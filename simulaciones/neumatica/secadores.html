@@ -80,6 +80,27 @@
     </div>
   </section>
 
+  <!-- ============ PROBATU ============ -->
+  <section class="panel" data-tab="probatu" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <p class="intro-s es">Elige el secador y baja la temperatura del sitio por donde pasa la red (por ejemplo, una nave fría en invierno).</p>
+    <p class="intro-s eu">Aukeratu lehorgailua eta jaitsi sarea igarotzen den lekuaren tenperatura (adibidez, nabe hotz bat neguan).</p>
+    <figure class="fig"><svg id="sec" viewBox="0 0 360 190" role="img" aria-label="Compresor, secador y red de aire"></svg></figure>
+    <div class="estado" id="sec-e"></div>
+    <!-- Barra fija abajo: tipo de secador y temperatura de la red -->
+    <div class="mando-fijo">
+      <div class="chips" id="sec-c">
+        <button type="button" data-v="0" data-es="Sin secador" data-eu="Lehorgailurik gabe"></button>
+        <button type="button" data-v="1" data-es="Frigorífico" data-eu="Hozkailua"></button>
+        <button type="button" data-v="2" data-es="Adsorción" data-eu="Adsortzioa"></button>
+      </div>
+      <div class="deslizador"><label><span data-es="Temperatura de la red" data-eu="Sarearen tenperatura"></span><output id="tr-t"></output></label><input id="tr" type="range" min="-20" max="35" step="1" value="10"></div>
+      <div class="lectura-g">
+        <div><small data-es="Punto de rocío del aire" data-eu="Airearen ihintz-puntua"></small><b id="sec-td"></b></div>
+        <div><small data-es="¿Agua en la red?" data-eu="Ura sarean?"></small><b id="sec-ok"></b></div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
     <div class="simbolos">
       <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M8 45h22M90 45h22M30 45L60 15 90 45 60 75z"/><path class="s-l" d="M36 45h48"/><path class="s-f" d="M54 28l6 10 6-10zM54 62l6-10 6 10z"/></svg><b data-es="Secador" data-eu="Lehorgailua"></b></div>
@@ -147,6 +168,50 @@
   });
   alCambiarIdioma(textos);
   requestAnimationFrame(anim);
+})();
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  // Punto de rocío (a presión de red) que deja cada opción:
+  // sin secador el aire sale del depósito saturado a unos 30 °C; frigorífico ≈ +3 °C; adsorción ≈ −40 °C
+  var ROCIO = [30, 3, -40], tipo = 1;
+  function dibuja(){
+    var tr = +$("tr").value, td = ROCIO[tipo], agua = tr < td, s = "";
+    var nombres = [T("sin secador", "lehorgailurik gabe"), T("frigorífico", "hozkailua"), T("adsorción", "adsortzioa")];
+    // compresor + depósito
+    s += '<rect x="10" y="60" width="58" height="50" rx="8" fill="#e4ecf7" stroke="#242d5f" stroke-width="2"/><text class="txt-s" x="39" y="128" text-anchor="middle">' + T("compresor", "konpresorea") + '</text>';
+    s += '<path d="M68 85h30" stroke="#242d5f" stroke-width="5"/>';
+    // secador (rombo del símbolo)
+    var colS = tipo === 0 ? "#cfd4de" : "#2b6cb0";
+    s += '<path d="M98 85l30-30 30 30-30 30z" fill="' + (tipo === 0 ? "#f1f2f5" : "#e4ecf7") + '" stroke="' + colS + '" stroke-width="2.5"' + (tipo === 0 ? ' stroke-dasharray="5 4"' : "") + '/>';
+    s += '<text class="txt-s" x="128" y="134" text-anchor="middle">' + nombres[tipo] + '</text>';
+    // red (tubo largo) con su temperatura
+    var frio = Math.max(0, Math.min(1, (25 - tr) / 45));
+    var col = "rgb(" + Math.round(220 - 150 * frio) + "," + Math.round(225 - 40 * frio) + "," + Math.round(232) + ")";
+    s += '<rect x="158" y="76" width="192" height="18" rx="4" fill="' + col + '" stroke="#242d5f" stroke-width="2"/>';
+    s += '<text class="txt-s" x="254" y="66" text-anchor="middle">' + T("red", "sarea") + ' · ' + tr + ' °C</text>';
+    // gotas y charco dentro del tubo si se condensa
+    if (agua){
+      var n = Math.round(3 + Math.min(1, (td - tr) / 25) * 10);
+      for (var k = 0; k < n; k++){ var x = 170 + k * (170 / n); s += '<path d="M' + x + ' 98q-5 8 0 11q5-3 0-11z" fill="#2f7fd1"/>'; }
+      s += '<rect x="160" y="88" width="188" height="5" fill="#2f7fd1"/>';
+      s += '<text class="txt-s" x="254" y="132" text-anchor="middle" style="fill:#2f7fd1;font-weight:600">' + T("se forma agua en los tubos", "ura sortzen da hodietan") + '</text>';
+    }
+    $("sec").innerHTML = s;
+    $("tr-t").textContent = tr + " °C";
+    $("sec-td").textContent = (td > 0 ? "+" : "") + td + " °C";
+    $("sec-ok").textContent = agua ? T("Sí", "Bai") : T("No", "Ez");
+    var e = $("sec-e");
+    e.className = "estado " + (agua ? "mal" : "ok");
+    e.textContent = agua
+      ? T("La red está más fría que el punto de rocío del aire: el vapor se convierte en agua.", "Sarea airearen ihintz-puntua baino hotzago dago: lurruna ur bihurtzen da.")
+      : T("La red está más caliente que el punto de rocío: el aire llega seco.", "Sarea ihintz-puntua baino beroago dago: airea lehor iristen da.");
+    [].forEach.call($("sec-c").children, function(b){ b.setAttribute("aria-pressed", +b.getAttribute("data-v") === tipo ? "true" : "false"); });
+  }
+  $("sec-c").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; tipo = +b.getAttribute("data-v"); dibuja(); });
+  $("tr").addEventListener("input", dibuja);
+  alCambiarIdioma(dibuja);
 })();
 </script>
 </body>

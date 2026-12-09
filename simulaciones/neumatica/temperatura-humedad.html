@@ -60,7 +60,63 @@
       <p class="eu">Hozten den aire beroa = <b>ura</b>. Hozkailu-lehorgailu batek ihintz-puntua <b>3 °C</b> ingurura jaisten du.</p>
     </div>
   </section>
+  <!-- ============ 3. PROBATU: IHINTZ-PUNTUA ============ -->
+  <section class="panel" data-tab="probatu" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <p class="intro-s es">Elige cómo es el aire y enfría el tubo. Cuando el tubo baja del punto de rocío, aparecen gotas.</p>
+    <p class="intro-s eu">Aukeratu airea nolakoa den eta hoztu tutua. Tutua ihintz-puntutik jaisten denean, tantak agertzen dira.</p>
+    <figure class="fig"><svg id="rocio" viewBox="0 0 360 200" role="img" aria-label="Tubo con aire húmedo"></svg></figure>
+    <!-- Barra fija abajo: temperatura, humedad y temperatura del tubo -->
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Temperatura del aire" data-eu="Airearen tenperatura"></span><output id="ta-t"></output></label><input id="ta" type="range" min="0" max="45" step="1" value="30"></div>
+      <div class="deslizador"><label><span data-es="Humedad relativa" data-eu="Hezetasun erlatiboa"></span><output id="hr-t"></output></label><input id="hr" type="range" min="10" max="100" step="1" value="60"></div>
+      <div class="deslizador"><label><span data-es="Temperatura del tubo" data-eu="Tutuaren tenperatura"></span><output id="tt-t"></output></label><input id="tt" type="range" min="-10" max="45" step="1" value="25"></div>
+      <div class="lectura-g">
+        <div><small data-es="Punto de rocío" data-eu="Ihintz-puntua"></small><b id="r-td"></b></div>
+        <div><small data-es="Agua en el aire" data-eu="Ura airean"></small><b id="r-g"></b></div>
+        <div><small data-es="¿Gotas?" data-eu="Tantak?"></small><b id="r-ok"></b></div>
+      </div>
+    </div>
+  </section>
 </main>
 <script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function n(v, d){ return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("es-ES"); }
+  // Punto de rocío con la fórmula de Magnus (vale de -45 a 60 °C)
+  function rocio(T, HR){ var g = Math.log(HR / 100) + 17.62 * T / (243.12 + T); return 243.12 * g / (17.62 - g); }
+  // Gramos de agua por m³ de aire (humedad absoluta)
+  function gramos(T, HR){ return 6.112 * Math.exp(17.67 * T / (T + 243.5)) * HR * 2.1674 / (273.15 + T); }
+  function dibuja(){
+    var ta = +$("ta").value, hr = +$("hr").value, tt = +$("tt").value;
+    var td = rocio(ta, hr), moja = tt < td, cuanto = Math.max(0, Math.min(1, (td - tt) / 15));
+    // color del tubo: azul si está frío, naranja si está caliente
+    var frio = Math.max(0, Math.min(1, (35 - tt) / 40));
+    var col = "rgb(" + Math.round(243 - 180 * frio) + "," + Math.round(146 + 20 * frio) + "," + Math.round(60 + 170 * frio) + ")";
+    var s = '<rect x="0" y="0" width="360" height="200" fill="#f4f8fc"/>';
+    s += '<text class="txt" x="12" y="22">' + T("Aire", "Airea") + ' ' + ta + ' °C · ' + hr + ' %</text>';
+    // nube de vapor (puntos) proporcional al agua que lleva el aire
+    var g = gramos(ta, hr), puntos = Math.round(g * 2);
+    for (var i = 0; i < puntos; i++){ var x = 20 + (i * 73) % 320, y = 36 + (i * 37) % 44; s += '<circle cx="' + x + '" cy="' + y + '" r="2.2" fill="#7fb3e0"/>'; }
+    // tubo
+    s += '<rect x="20" y="96" width="320" height="34" rx="17" fill="' + col + '" stroke="#242d5f" stroke-width="2"/>';
+    s += '<text class="txt" x="180" y="118" text-anchor="middle" fill="#fff" style="fill:#fff;font-weight:600">' + T("tubo", "tutua") + ' ' + tt + ' °C</text>';
+    // gotas bajo el tubo si se condensa
+    if (moja){
+      var nG = Math.round(4 + cuanto * 14);
+      for (var k = 0; k < nG; k++){ var gx = 34 + k * (292 / Math.max(1, nG - 1)), gy = 136 + (k % 3) * 12 + cuanto * 10;
+        s += '<path d="M' + gx + ' ' + gy + 'q-5 8 0 11q5-3 0-11z" fill="#2f7fd1"/>'; }
+      s += '<rect x="20" y="178" width="320" height="10" rx="5" fill="#2f7fd1" opacity="' + (0.25 + cuanto * 0.6).toFixed(2) + '"/>';
+    }
+    $("rocio").innerHTML = s;
+    $("ta-t").textContent = ta + " °C"; $("hr-t").textContent = hr + " %"; $("tt-t").textContent = tt + " °C";
+    $("r-td").textContent = n(td, 1) + " °C"; $("r-g").textContent = n(g, 1) + " g/m³";
+    $("r-ok").textContent = moja ? T("Sí: agua", "Bai: ura") : T("No", "Ez");
+    $("r-ok").style.color = moja ? "#2f7fd1" : "";
+  }
+  ["ta", "hr", "tt"].forEach(function(id){ $(id).addEventListener("input", dibuja); });
+  alCambiarIdioma(dibuja);
+})();
+</script>
 </body>
 </html>

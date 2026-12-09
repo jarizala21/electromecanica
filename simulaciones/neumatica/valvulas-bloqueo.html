@@ -34,8 +34,8 @@
       <p class="es">Muchas llevan un <b>muelle</b> que mantiene la bola cerrada hasta que el aire empuja con un poco de fuerza.</p>
       <p class="eu">Askok <b>malguki</b> bat dute, bola itxita mantentzen duena airea indar pixka batekin bultzatu arte.</p>
     </div>
-    <p class="intro-s es">Sopla por un lado o por el otro:</p>
-    <p class="intro-s eu">Putz egin alde batetik edo bestetik:</p>
+    <p class="intro-s es">Cambia la presión a cada lado. El aire solo pasa si la izquierda gana al muelle y a la derecha.</p>
+    <p class="intro-s eu">Aldatu alde bakoitzeko presioa. Airea ezkerrak malgukiari eta eskuinari irabazten badie bakarrik pasatzen da.</p>
     <figure class="fig"><svg id="sv-ar" viewBox="0 0 340 140" role="img" aria-label="Válvula antirretorno por dentro"></svg></figure>
     <div class="estado" id="e-ar"></div>
     <div class="recuerda">
@@ -43,11 +43,16 @@
       <p class="es">A la salida del compresor (que el aire del depósito no vuelva), dentro del <b>regulador de caudal</b> y para que una pieza no se caiga si falta aire.</p>
       <p class="eu">Konpresorearen irteeran (depositoko airea itzul ez dadin), <b>emari-erregulagailuaren</b> barruan eta airerik ez badago pieza bat eror ez dadin.</p>
     </div>
-    <div class="mando-fijo"><div class="chips" id="c-ar">
-      <button type="button" data-s="1" data-es="Aire por la izquierda ▶" data-eu="Airea ezkerretik ▶"></button>
-      <button type="button" data-s="-1" data-es="◀ Aire por la derecha" data-eu="◀ Airea eskuinetik"></button>
-      <button type="button" data-s="0" data-es="Sin aire" data-eu="Airerik gabe"></button>
-    </div></div>
+    <!-- Barra fija abajo: presión a cada lado de la válvula -->
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Presión a la izquierda (entrada)" data-eu="Ezkerreko presioa (sarrera)"></span><output id="p1-t"></output></label><input id="p1" type="range" min="0" max="8" step="0.1" value="6"></div>
+      <div class="deslizador"><label><span data-es="Presión a la derecha (salida)" data-eu="Eskuineko presioa (irteera)"></span><output id="p2-t"></output></label><input id="p2" type="range" min="0" max="8" step="0.1" value="2"></div>
+      <div class="lectura-g">
+        <div><small data-es="Diferencia" data-eu="Aldea"></small><b id="ar-d"></b></div>
+        <div><small data-es="Muelle" data-eu="Malgukia"></small><b>0,3 bar</b></div>
+        <div><small data-es="¿Pasa aire?" data-eu="Airea pasatzen da?"></small><b id="ar-ok"></b></div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ 2. GILTZA ============ -->
@@ -87,7 +92,7 @@
      El asiento está en x = 150. Aire por la izquierda: empuja la bola a la derecha
      (contra el muelle) y pasa. Aire por la derecha: aprieta la bola contra el asiento. */
   function antirretorno(){
-    var obj = sentido === 1 ? 190 : 150;
+    var obj = sentido === 1 ? 150 + abre * 40 : 150;
     bolaX += (obj - bolaX) * 0.15;
     var pasa = sentido === 1, s = "";
     s += '<rect x="20" y="50" width="300" height="40" fill="#e9eef5" stroke="#242d5f" stroke-width="2.4"/>';
@@ -113,10 +118,21 @@
     var e = $("e-ar");
     if (sentido === 1) { e.className = "estado ok"; e.textContent = T("El aire empuja la bola, aprieta el muelle y pasa.", "Aireak bola bultzatzen du, malgukia estutzen du eta pasatzen da."); }
     else if (sentido === -1) { e.className = "estado mal"; e.textContent = T("El aire aprieta la bola contra el asiento: no pasa nada.", "Aireak bola eserlekuaren kontra estutzen du: ez da ezer pasatzen."); }
-    else { e.className = "estado"; e.textContent = T("Sin aire, el muelle mantiene la bola cerrada.", "Airerik gabe, malgukiak bola itxita mantentzen du."); }
-    [].forEach.call($("c-ar").children, function(b){ b.setAttribute("aria-pressed", +b.getAttribute("data-s") === sentido ? "true" : "false"); });
+    else { e.className = "estado"; e.textContent = T("El muelle mantiene la bola cerrada: la diferencia no llega a 0,3 bar.", "Malgukiak bola itxita mantentzen du: aldea ez da 0,3 bar-era iristen."); }
   }
-  $("c-ar").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; sentido = +b.getAttribute("data-s"); textoAR(); });
+  /* Las barras deciden el sentido: pasa de izquierda a derecha si p1 > p2 + 0,3 bar (fuerza del muelle) */
+  var abre = 1;
+  function presiones(){
+    var p1 = +$("p1").value, p2 = +$("p2").value, d = p1 - p2;
+    sentido = d > 0.3 ? 1 : (p2 > p1 && p2 > 0.05 ? -1 : 0);
+    abre = Math.max(0.15, Math.min(1, (d - 0.3) / 2));   // cuanto más diferencia, más se abre la bola
+    $("p1-t").textContent = p1.toLocaleString("es-ES") + " bar"; $("p2-t").textContent = p2.toLocaleString("es-ES") + " bar";
+    $("ar-d").textContent = (Math.round(d * 10) / 10).toLocaleString("es-ES") + " bar";
+    $("ar-ok").textContent = sentido === 1 ? T("Sí ▶", "Bai ▶") : T("No", "Ez");
+    textoAR();
+  }
+  ["p1", "p2"].forEach(function(id){ $(id).addEventListener("input", presiones); });
+  alCambiarIdioma(presiones);
 
   /* ---------- LLAVE DE PASO ---------- */
   function llave(){

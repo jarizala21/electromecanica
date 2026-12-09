@@ -144,7 +144,7 @@ th{color:var(--marino-txt);font-weight:600;background:var(--naranja-soft)}
 @media print{.pestanas,.idioma{display:none}.panel{display:grid!important}body{background:#fff}}
 
 /* simulación existente metida dentro de una ficha */
-.sim-embebida{display:block;width:100%;height:min(82vh,760px);border:0;border-radius:22px;background:#fff;box-shadow:var(--sombra)}
+.sim-embebida{display:block;width:100%;height:calc(100dvh - 64px);max-height:820px;scroll-margin-top:56px;border:0;border-radius:22px;background:#fff;box-shadow:var(--sombra)}
 /* tarjetas de símbolos */
 .simbolos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
 .simbolo{background:var(--blanco);border-radius:20px;box-shadow:var(--sombra);padding:10px;display:grid;gap:6px;text-align:center}
@@ -176,3 +176,6 @@ th{color:var(--marino-txt);font-weight:600;background:var(--naranja-soft)}
 .hm{fill:#f39200;stroke:#242d5f;stroke-width:2;stroke-linejoin:round}
 .hn{fill:#2d3340;stroke:#242d5f;stroke-width:2;stroke-linejoin:round}
 .hl{fill:none;stroke:#242d5f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Pestañas con barras: el dibujo se encoge lo justo para que dibujo y barras quepan a la vez en pantalla (--mando-h lo mide ficha.js) */
+.panel:has(> .mando-fijo, > .deslizador, > .mandos input[type=range]) .fig svg{max-height:max(180px, calc(100dvh - 47px - var(--mando-h,140px) - 70px))}

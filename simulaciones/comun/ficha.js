@@ -108,5 +108,30 @@
       if (paneles.some(function(p){ return p.getAttribute("data-tab") === h; }) && h !== actual) abrir(h, true);
     });
     partes();
+    /* Mide la barra de mandos fija de la pestaña abierta (--mando-h) para que el
+       dibujo se encoja lo justo y quepan los dos a la vez en pantalla. */
+    function medirMandos(){
+      var alto = 0;
+      [].forEach.call(document.querySelectorAll(".mando-fijo, .panel > .deslizador, .panel > .mandos"), function(m){
+        if (m.offsetParent && m.querySelector("input[type=range]") || m.classList.contains("mando-fijo") && m.offsetParent) alto = Math.max(alto, m.offsetHeight);
+      });
+      if (alto) document.documentElement.style.setProperty("--mando-h", alto + "px");
+    }
+    /* Al mover una barra de la barra fija: si el dibujo de la pestaña no se ve entero,
+       la página baja sola hasta él (dibujo arriba, barras abajo, todo a la vista). */
+    document.addEventListener("input", function(ev){
+      var r = ev.target;
+      if (!r.matches || !r.matches("input[type=range]")) return;
+      var panel = r.closest(".panel"); if (!panel || !r.closest(".mando-fijo, .deslizador, .mandos")) return;
+      var figs = panel.querySelectorAll(".fig"), fig = figs[figs.length - 1]; if (!fig) return;   // el último dibujo, el más cercano a las barras
+      var c = fig.getBoundingClientRect();
+      var mando = r.closest(".mando-fijo, .deslizador, .mandos").getBoundingClientRect();
+      if (c.top < 50 || c.bottom > mando.top + 4) {
+        window.scrollBy({ top: c.top - 56, behavior: "smooth" });
+      }
+    });
+    document.addEventListener("pestana", function(){ setTimeout(medirMandos, 30); });
+    window.addEventListener("resize", medirMandos);
+    setTimeout(medirMandos, 60);
   });
 })();

@@ -11,6 +11,7 @@
   img{max-width:100%}
   [hidden]{display:none!important}
 /* Móvil: los mandos se quedan pegados abajo para ver el dibujo a la vez */ @media (max-width:860px){.controls{position:sticky;bottom:0;z-index:4;box-shadow:0 -6px 18px rgba(0,0,0,.18)}}
+/* Ordenador: el dibujo se queda fijo al bajar a los mandos y cabe en pantalla */ @media (min-width:881px){.stage{position:sticky;top:10px}.stage svg{max-height:calc(100dvh - 60px)}} @media (max-width:880px){.stage svg{max-height:52dvh} .layout > .panel{display:contents} .stage svg{max-height:48dvh} .controls{max-height:44dvh;overflow-y:auto;overscroll-behavior:contain}}
 </style>
 </head>
 <body>
