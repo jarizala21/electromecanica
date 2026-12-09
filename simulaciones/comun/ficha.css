@@ -179,3 +179,8 @@ th{color:var(--marino-txt);font-weight:600;background:var(--naranja-soft)}
 
 /* Pestañas con barras: el dibujo se encoge lo justo para que dibujo y barras quepan a la vez en pantalla (--mando-h lo mide ficha.js) */
 .panel:has(> .mando-fijo, > .deslizador, > .mandos input[type=range]) .fig svg{max-height:max(180px, calc(100dvh - 47px - var(--mando-h,140px) - 70px))}
+
+/* Foto real del elemento (pestaña «¿Qué es?») */
+.foto-real{margin:0;background:#fff;border-radius:22px;box-shadow:var(--sombra);padding:12px;display:grid;justify-items:center;gap:6px}
+.foto-real img{display:block;max-width:100%;width:auto;height:auto;max-height:190px;object-fit:contain}
+.foto-real figcaption{font-size:12.5px;color:#5d6382}
