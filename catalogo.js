@@ -419,9 +419,9 @@ self.CATALOGO = {
       // El campo "tema" agrupa las simulaciones en apartados dentro de la sección.
       simulaciones: [
         { archivo: "tornillos.html", id: "tornillos", tema: "Elementos de unión", icono: "simulacion",
-          titulo: "Tornillos",
-          descripcion: "Partes, tipos de cabeza y designación: M10 × 40 – 8.8.",
-          eu: { titulo: "Torlojuak", descripcion: "Atalak, buru motak eta izendapena: M10 × 40 – 8.8." } },
+          titulo: "Tornillos y tirafondos",
+          descripcion: "Partes, tipos de cabeza, tirafondos y designación: M10 × 40 – 8.8.",
+          eu: { titulo: "Torlojuak eta tirafondoak", descripcion: "Atalak, buru motak, tirafondoak eta izendapena: M10 × 40 – 8.8." } },
         { archivo: "tuercas.html", id: "tuercas", tema: "Elementos de unión", icono: "simulacion",
           titulo: "Tuercas",
           descripcion: "Tipos, cómo evitar que se aflojen y avance por vuelta.",
