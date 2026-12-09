@@ -138,14 +138,31 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
 .lever:hover{fill:var(--copper)}
 .plaque{fill:var(--sunk);stroke:var(--line);stroke-width:1.2}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+/* ===== Dos modos (la ficha los usa en pestañas distintas) ===== */
+.wrap{padding-block:12px 16px}
+/* que el dibujo entero quepa en el hueco de la ficha (contando márgenes y la frase de abajo) */
+@media (min-width:881px){ .stage svg{max-height:calc(100dvh - 84px)} }
+/* Partes: dibujo con números + lista de piezas. Sin mandos ni lecturas. */
+.modo-partes .status,.modo-partes .readouts,.modo-partes .controls,.modo-partes .solo-func{display:none}
+.partes-box{display:grid;gap:10px}
+/* Funcionamiento: simulador sin los números de las piezas */
+.modo-func .partes-box,.modo-func .badge,.modo-func .solo-partes{display:none}
+/* Más pequeño para que se vea todo junto */
+.modo-func .panel{gap:10px}
+.modo-func .status{padding:8px 12px}
+.modo-func .status p{display:none}            /* solo «Cerrado / Disparado», sin la explicación */
+.modo-func .ro{padding:6px 10px}
+.modo-func .ro .k{font-size:9.5px}
+.modo-func .ro .v{font-size:15px}
+.modo-func .controls{padding:10px 12px;gap:9px}
+.modo-func input[type=range]{margin-top:5px}
+.modo-func .row{gap:5px;margin-top:6px}
+.modo-func button{font-size:12px;padding:5px 9px}
+.modo-func button.wide{min-width:100px}
 </style>
 
 <div class="wrap">
-  <header>
-    <h1>Magnetotérmico por dentro</h1>
-    <p class="sub">Corte de un interruptor automático modular. Sube la corriente y mira qué elemento actúa: la lámina bimetálica tarda segundos o minutos, la bobina dispara en milisegundos.</p>
-    <p class="spec">1P+N · C16 · In 16 A · 230 V~ · Icn 6 000 A · curva C</p>
-  </header>
 
   <main class="layout">
     <section class="card stage">
@@ -291,10 +308,29 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
         <g class="badge" data-part="8" tabindex="0" role="button" aria-label="Borne de salida"><circle cx="81" cy="409" r="11"/><text x="81" y="413">8</text></g>
         <g class="badge" data-part="9" tabindex="0" role="button" aria-label="Fijación a carril DIN"><circle cx="352" cy="450" r="11"/><text x="352" y="454">9</text></g>
       </svg>
-      <p class="hint">Haz clic en los números para ver cada pieza. La palanca se acciona a mano.</p>
+      <p class="hint"><span class="solo-partes" data-es="Toca un número para ver qué es cada pieza." data-eu="Ukitu zenbaki bat pieza bakoitza zer den ikusteko."></span><span class="solo-func">La palanca también se acciona a mano.</span></p>
     </section>
 
     <section class="panel">
+      <!-- Modo «partes»: lista de piezas (solo se ve en la pestaña Partes de la ficha) -->
+      <div class="partes-box">
+        <div class="chips" id="chips">
+          <button type="button" class="card chip" data-part="1" aria-pressed="false"><b>1</b><span data-es="Borne de entrada" data-eu="Sarrerako bornea"></span></button>
+          <button type="button" class="card chip" data-part="2" aria-pressed="false"><b>2</b><span data-es="Contactos" data-eu="Kontaktuak"></span></button>
+          <button type="button" class="card chip" data-part="3" aria-pressed="false"><b>3</b><span data-es="Cámara apagachispas" data-eu="Txinparta-itzalgailuaren ganbera"></span></button>
+          <button type="button" class="card chip" data-part="4" aria-pressed="false"><b>4</b><span data-es="Palanca" data-eu="Palanka"></span></button>
+          <button type="button" class="card chip" data-part="5" aria-pressed="true"><b>5</b><span data-es="Mecanismo de disparo" data-eu="Jauzi-mekanismoa"></span></button>
+          <button type="button" class="card chip" data-part="6" aria-pressed="false"><b>6</b><span data-es="Bobina (magnético)" data-eu="Bobina (magnetikoa)"></span></button>
+          <button type="button" class="card chip" data-part="7" aria-pressed="false"><b>7</b><span data-es="Bimetal (térmico)" data-eu="Bimetala (termikoa)"></span></button>
+          <button type="button" class="card chip" data-part="8" aria-pressed="false"><b>8</b><span data-es="Borne de salida" data-eu="Irteerako bornea"></span></button>
+          <button type="button" class="card chip" data-part="9" aria-pressed="false"><b>9</b><span data-es="Carril DIN" data-eu="DIN errail"></span></button>
+        </div>
+        <div class="desc">
+          <h3 id="descT"></h3>
+          <p id="descP"></p>
+        </div>
+      </div>
+
       <div class="status" aria-live="polite">
         <span class="pill state-ok" id="pill"><span class="dot"></span><span id="pillTxt">Cerrado · servicio normal</span></span>
         <p id="stMain">La corriente atraviesa el bimetal y la bobina sin activarlos.</p>
@@ -343,56 +379,6 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
       </div>
     </section>
   </main>
-
-  <div class="grid2">
-    <section>
-      <h2>Partes principales</h2>
-      <div class="chips" id="chips">
-        <button type="button" class="card chip" data-part="1" aria-pressed="false"><b>1</b>Borne de entrada</button>
-        <button type="button" class="card chip" data-part="2" aria-pressed="false"><b>2</b>Contactos</button>
-        <button type="button" class="card chip" data-part="3" aria-pressed="false"><b>3</b>Cámara apagachispas</button>
-        <button type="button" class="card chip" data-part="4" aria-pressed="false"><b>4</b>Palanca</button>
-        <button type="button" class="card chip" data-part="5" aria-pressed="true"><b>5</b>Mecanismo de disparo</button>
-        <button type="button" class="card chip" data-part="6" aria-pressed="false"><b>6</b>Bobina (magnético)</button>
-        <button type="button" class="card chip" data-part="7" aria-pressed="false"><b>7</b>Bimetal (térmico)</button>
-        <button type="button" class="card chip" data-part="8" aria-pressed="false"><b>8</b>Borne de salida</button>
-        <button type="button" class="card chip" data-part="9" aria-pressed="false"><b>9</b>Carril DIN</button>
-      </div>
-      <div class="desc">
-        <h3 id="descT">Mecanismo de disparo</h3>
-        <p id="descP">Cerradura que mantiene cerrados los contactos. Tanto la bobina como el bimetal empujan la misma barra para liberarla. Es de disparo libre: aunque sujetes la palanca en I, los contactos se abren igual.</p>
-      </div>
-      <table>
-        <tr><th>&nbsp;</th><th>Térmico</th><th>Magnético</th></tr>
-        <tr><td>Protege de</td><td class="t">Sobrecarga</td><td class="m">Cortocircuito</td></tr>
-        <tr><td>Elemento</td><td class="t">Lámina bimetálica</td><td class="m">Bobina y núcleo</td></tr>
-        <tr><td>Corriente</td><td class="t">1,13 – 5 In</td><td class="m" id="tabMag">5 – 10 In</td></tr>
-        <tr><td>Tiempo</td><td class="t">Minutos a segundos</td><td class="m">Menos de 10 ms</td></tr>
-        <tr><td>Rearme</td><td class="t">Esperar a que enfríe</td><td class="m">Buscar la avería antes</td></tr>
-      </table>
-    </section>
-
-    <section>
-      <h2>Curva de disparo</h2>
-      <div class="card curvebox">
-        <svg id="curveSvg" viewBox="0 0 320 210" role="img" aria-label="Curva tiempo-corriente del magnetotérmico">
-          <rect id="magBand" x="0" y="14" width="0" height="160" fill="var(--mag)" opacity=".09"/>
-          <g id="axes"></g>
-          <path id="thermCurve" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linejoin="round"/>
-          <path id="magCurve" fill="none" stroke="var(--mag)" stroke-width="2.4" stroke-linejoin="round"/>
-          <g id="marker" opacity="0">
-            <circle r="5" fill="var(--panel)" stroke="var(--fg)" stroke-width="2.4"/>
-          </g>
-          <text class="lbl" id="lblTh" x="0" y="0">térmica</text>
-          <text class="lbl" id="lblMg" x="0" y="0">magnética</text>
-          <text class="lbl" x="175" y="205" text-anchor="middle">corriente (× In)</text>
-        </svg>
-        <p class="hint" style="text-align:left;padding:8px 2px 0">Valores orientativos de una curva C: el fabricante da una banda, no una línea exacta.</p>
-      </div>
-    </section>
-  </div>
-
-  <p class="foot">El reloj va acelerado para poder verlo en clase: a × 10, un disparo térmico real de 3 minutos ocurre en 18 segundos. El calor acumulado en el bimetal se conserva al rearmar, igual que en el aparato real.</p>
 </div>
 
 <script>
@@ -411,6 +397,30 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
     8:["Borne de salida","Hacia el circuito protegido. En un cuadro doméstico el magnetotérmico se coloca normalmente aguas abajo del diferencial, que vigila las fugas a tierra."],
     9:["Fijación a carril DIN","Pinza con muelle que lo sujeta al carril de 35 mm del cuadro. Un modular de un polo ocupa 17,5 mm de ancho, la medida con la que se cuentan los huecos."]
   };
+  // Las mismas piezas en euskera (la pestaña «Partes» de la ficha es bilingüe)
+  var PARTS_EU = {
+    1:["Sarrerako bornea","Fasea sartzen den konexio-torlojua. Eroalea metalezko kaiola batekin estutzen du; estutze lasai batek bornea berotzen du, eta koadro bateko matxura ohikoenetako bat da."],
+    2:["Kontaktuak (finkoa eta mugikorra)","Hemen mozten da benetan korrontea. Kontaktu mugikorra mekanismoak finkoaren kontra estu eusten dion beso batean doa; jauztean milisegundotan bereizten dira."],
+    3:["Txinparta-itzalgailuaren ganbera","Kontaktuak irekitzean sortzen den arku elektrikoa jasotzen duen xafla-multzoa. Arku txikietan zatitu, hoztu eta itzaltzen du kontaktuak erre baino lehen."],
+    4:["Palanka","Eskuz ireki eta ixten du (I / 0) eta egoera erakusten du. Jauzi baten ondoren erdiko posizioan geratzen da: guztiz jaitsi behar da berriro igo aurretik."],
+    5:["Jauzi-mekanismoa","Kontaktuak itxita eusten dituen sarraila. Bobinak zein bimetalak barra bera bultzatzen dute askatzeko. Jauzi askekoa da: palanka I-n eutsi arren, kontaktuak ireki egiten dira."],
+    6:["Bobina (elektroimana)","Babes magnetikoa. Korrontea bere espiretatik igarotzen da; oso handia bada, eremuak nukleo mugikorra erakartzen du eta honek mekanismoa jotzen du. Zirkuitulabur bati 10 ms baino gutxiagoan erantzuten dio."],
+    7:["Xafla bimetalikoa","Babes termikoa. Dilatazio desberdineko bi metal elkartuta: Joule efektuak berotzen du eta xafla okertu egiten da mekanismoa bultzatu arte. Zenbat eta gainkarga handiagoa, orduan eta lehenago jauzten da."],
+    8:["Irteerako bornea","Babestutako zirkuiturantz. Etxeko koadro batean magnetotermikoa diferentzialaren ondoren jartzen da normalean; diferentzialak lurrerako ihesak zaintzen ditu."],
+    9:["DIN errailerako finkapena","Koadroko 35 mm-ko errailari eusten dion malgukidun pintza. Polo bateko modular batek 17,5 mm-ko zabalera hartzen du; hutsuneak neurri horrekin zenbatzen dira."]
+  };
+  /* Modo: «magnetotermico.html?modo=partes» enseña solo el dibujo con las piezas;
+     sin modo (Funcionamiento) enseña el simulador sin los números de las piezas. */
+  var MODO = /modo=partes/.test(location.search) ? "partes" : "func";
+  document.body.classList.add(MODO === "partes" ? "modo-partes" : "modo-func");
+  // Idioma: el que se eligió en la app (lo guarda ficha.js)
+  function lengua(){ try { return localStorage.getItem("electromecanica:idioma") === "eu" ? "eu" : "es"; } catch(e){ return "es"; } }
+  function traducir(){
+    var l = lengua();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-es]"), function(el){ el.textContent = el.getAttribute("data-" + l) || el.getAttribute("data-es"); });
+    if (typeof S !== "undefined") select(S.sel);
+  }
+  window.addEventListener("storage", function(e){ if (e.key === "electromecanica:idioma") traducir(); });
 
   var S = { m:0.75, closed:true, cause:null, heat:0, t:0, speed:10, curve:"C", flash:0, strike:0, sel:5 };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -423,62 +433,12 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
       plunger=$("plunger"), tripbar=$("tripbar"), latch=$("latch"), arc=$("arc"),
       liveMain=$("liveMain"), liveOut=$("liveOut"), bladeLive=$("bladeLive"),
       heatBar=$("heatBar"), pill=$("pill"), pillTxt=$("pillTxt"), stMain=$("stMain"), stWhy=$("stWhy"),
-      rearmBtn=$("rearm"), slider=$("cur"), marker=$("marker");
+      rearmBtn=$("rearm"), slider=$("cur");
 
-  /* ---------- curva tiempo-corriente ---------- */
-  var ML=46, MR=16, MT=14, MB=36, W=320, H=210;
-  var PW=W-ML-MR, PH=H-MT-MB;
-  var TMAX=3000, TMIN=0.005, LSPAN=Math.log10(TMAX/TMIN), XSPAN=Math.log10(20);
-  function sx(m){ return ML + PW*Math.log10(Math.max(m,1))/XSPAN; }
-  function sy(t){ return MT + PH*Math.log10(TMAX/Math.min(Math.max(t,TMIN),TMAX))/LSPAN; }
+  /* La gráfica de la curva de disparo se ha quitado para simplificar: solo queda el texto del mando */
+  function drawCurve(){ $("curveVal").textContent="magnético a "+CURVES[S.curve].trip+" × In"; }
+  function updMarker(){}
 
-  (function axes(){
-    var g=$("axes"), parts=[];
-    var yt=[1000,100,10,1,0.1,0.01], ylab=["1000 s","100 s","10 s","1 s","0,1 s","0,01 s"];
-    for(var i=0;i<yt.length;i++){
-      var y=sy(yt[i]);
-      parts.push('<line x1="'+ML+'" y1="'+y.toFixed(1)+'" x2="'+(W-MR)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>');
-      parts.push('<text class="lbl" x="'+(ML-6)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end">'+ylab[i]+'</text>');
-    }
-    var xt=[1,2,3,5,10,20];
-    for(var j=0;j<xt.length;j++){
-      var x=sx(xt[j]);
-      parts.push('<line x1="'+x.toFixed(1)+'" y1="'+MT+'" x2="'+x.toFixed(1)+'" y2="'+(MT+PH)+'" stroke="var(--line)" stroke-width="1"/>');
-      parts.push('<text class="lbl" x="'+x.toFixed(1)+'" y="'+(MT+PH+14)+'" text-anchor="middle">'+xt[j]+'×</text>');
-    }
-    parts.push('<rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'" fill="none" stroke="var(--muted)" stroke-width="1.2"/>');
-    g.innerHTML=parts.join("");
-  })();
-
-  function drawCurve(){
-    var c=CURVES[S.curve];
-    var mStart=Math.sqrt(Math.pow(1000/TMAX,2/3)+1);
-    var d="", n=48;
-    for(var i=0;i<=n;i++){
-      var m=mStart+(c.trip-mStart)*i/n;
-      d+=(i?" L ":"M ")+sx(m).toFixed(1)+" "+sy(thermalTime(m)).toFixed(1);
-    }
-    $("thermCurve").setAttribute("d", d);
-    $("magCurve").setAttribute("d",
-      "M "+sx(c.trip).toFixed(1)+" "+sy(thermalTime(c.trip)).toFixed(1)+
-      " L "+sx(c.trip).toFixed(1)+" "+sy(0.008).toFixed(1)+
-      " L "+sx(20).toFixed(1)+" "+sy(0.008).toFixed(1));
-    var b=$("magBand");
-    b.setAttribute("x", sx(c.lo).toFixed(1));
-    b.setAttribute("width", (sx(c.hi)-sx(c.lo)).toFixed(1));
-    $("lblTh").setAttribute("x", (sx(1.3)).toFixed(1)); $("lblTh").setAttribute("y", (sy(2)).toFixed(1));
-    $("lblMg").setAttribute("x", (sx(c.trip)+6).toFixed(1)); $("lblMg").setAttribute("y", (sy(0.02)).toFixed(1));
-    $("curveVal").textContent="magnético a "+c.trip+" × In";
-    $("tabMag").textContent=c.lo+" – "+c.hi+" In";
-  }
-
-  function updMarker(){
-    var c=CURVES[S.curve], m=S.m;
-    if(m<=1.02){ marker.setAttribute("opacity","0"); return; }
-    var t=(m>=c.trip)?0.008:thermalTime(m);
-    marker.setAttribute("opacity","1");
-    marker.setAttribute("transform","translate("+sx(m).toFixed(1)+","+sy(t).toFixed(1)+")");
-  }
 
   /* ---------- estado visual ---------- */
   function setHeat(h){
@@ -613,7 +573,7 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
   var PART_EL = {1:"p-in",2:"p-con",3:"p-arc",4:"leverG",5:"p-mech",6:"p-coil",7:"blade",8:"p-out",9:null};
   function select(n){
     S.sel=n;
-    var d=PARTS[n];
+    var d=(lengua() === "eu" ? PARTS_EU : PARTS)[n];
     $("descT").textContent=d[0]; $("descP").textContent=d[1];
     Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
       b.setAttribute("aria-pressed", b.dataset.part===String(n)?"true":"false");
@@ -668,7 +628,7 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
     else rearm();
   });
 
-  drawCurve(); select(5); setOpen(false); setHeat(0); readouts(); updMarker(); status();
+  traducir(); drawCurve(); select(5); setOpen(false); setHeat(0); readouts(); updMarker(); status();
   requestAnimationFrame(function(t){ last=t; requestAnimationFrame(frame); });
 })();
 </script>

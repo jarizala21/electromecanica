@@ -13,6 +13,8 @@
 .txt{font-size:11px;fill:#242d5f;font-weight:600}
 .txt-s{font-size:9.5px;fill:#5d6382}
 .rejilla-osc{stroke:#dde1e7;stroke-width:1}
+/* «Ondas»: las dos gráficas del mismo tamaño, una al lado de la otra en PC */
+@media (min-width:760px){ .dos.ondas{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -36,12 +38,6 @@
       <div class="card"><h3 class="es">Trifásica</h3><h3 class="eu">Trifasikoa</h3>
         <p class="es">Tres fases <b>L1, L2, L3</b> y normalmente el <b>neutro N</b>. Entre dos fases hay <b>400 V</b> (tensión de línea). Entre una fase y el neutro, <b>230 V</b> (tensión de fase).</p>
         <p class="eu">Hiru fase <b>L1, L2, L3</b> eta normalean <b>N neutroa</b>. Bi faseren artean <b>400 V</b> daude (linea-tentsioa). Fase baten eta neutroaren artean, <b>230 V</b> (fase-tentsioa).</p></div>
-    </div>
-    <div class="card">
-      <h2 data-es="Relación entre las dos tensiones" data-eu="Bi tentsioen arteko erlazioa"></h2>
-      <div class="formula">U<sub>L</sub> = √3 · U<sub>F</sub></div>
-      <p class="es">400 V = 1,732 · 230 V. No es 2 · 230 = 460 V porque las fases no suben y bajan a la vez (mira la pestaña «Ondas»).</p>
-      <p class="eu">400 V = 1,732 · 230 V. Ez da 2 · 230 = 460 V, faseak ez direlako aldi berean igotzen eta jaisten («Uhinak» fitxa begiratu).</p>
     </div>
     <div class="dos">
       <figure class="fig">
@@ -106,10 +102,17 @@
       <p class="es">En trifásica hay <b>tres ondas iguales desfasadas 120°</b>: cada fase llega a su pico un tercio de ciclo (6,7 ms) después que la anterior.</p>
       <p class="eu">Trifasikoan <b>120°-ko desfasea duten hiru uhin berdin</b> daude: fase bakoitza bere gailurrera aurrekoa baino ziklo-heren bat (6,7 ms) geroago iristen da.</p>
     </div>
-    <figure class="fig">
-      <svg id="svg-ondas" viewBox="0 0 340 200" role="img" aria-label="Tres ondas desfasadas 120 grados"></svg>
-      <figcaption data-es="L1 marrón, L2 negro, L3 gris. Un ciclo = 20 ms = 360°" data-eu="L1 marroia, L2 beltza, L3 grisa. Ziklo bat = 20 ms = 360°"></figcaption>
-    </figure>
+    <!-- Dos gráficas: la monofásica (una onda) y la trifásica (tres ondas) -->
+    <div class="dos ondas">
+      <figure class="fig">
+        <svg id="svg-mono" viewBox="0 0 340 200" role="img" aria-label="Onda monofásica"></svg>
+        <figcaption data-es="Monofásica: una sola onda (L). Un ciclo = 20 ms" data-eu="Monofasikoa: uhin bakarra (L). Ziklo bat = 20 ms"></figcaption>
+      </figure>
+      <figure class="fig">
+        <svg id="svg-ondas" viewBox="0 0 340 200" role="img" aria-label="Tres ondas desfasadas 120 grados"></svg>
+        <figcaption data-es="Trifásica: L1 marrón, L2 negro, L3 gris, desfasadas 120°" data-eu="Trifasikoa: L1 marroia, L2 beltza, L3 grisa, 120°-ko desfasearekin"></figcaption>
+      </figure>
+    </div>
     <div class="recuerda">
       <h2 data-es="Fíjate" data-eu="Erreparatu"></h2>
       <p class="es">En cualquier instante, <b>la suma de las tres tensiones es 0</b>. Por eso, si las tres fases llevan la misma carga, <b>por el neutro no circula corriente</b>.</p>
@@ -119,14 +122,6 @@
 
   <!-- ============ 4. POTENTZIA ============ -->
   <section class="panel" data-tab="potentzia" data-es="Potencia y usos" data-eu="Potentzia eta erabilerak" hidden>
-    <div class="rejilla">
-      <div class="card"><h3 class="es">Potencia monofásica</h3><h3 class="eu">Potentzia monofasikoa</h3>
-        <div class="formula">P = U · I · cos φ</div>
-        <p class="es">U = 230 V (fase-neutro).</p><p class="eu">U = 230 V (fase-neutroa).</p></div>
-      <div class="card"><h3 class="es">Potencia trifásica</h3><h3 class="eu">Potentzia trifasikoa</h3>
-        <div class="formula">P = √3 · U · I · cos φ</div>
-        <p class="es">U = 400 V (entre fases), I = corriente de cada línea.</p><p class="eu">U = 400 V (faseen artean), I = linea bakoitzeko korrontea.</p></div>
-    </div>
     <div class="card">
       <h2 data-es="Ejemplo: horno de 9 kW (cos φ = 1)" data-eu="Adibidea: 9 kW-ko labea (cos φ = 1)"></h2>
       <p class="es"><b>Monofásica:</b> I = 9000 / 230 ≈ <b>39 A</b> → cable de unos 10 mm².</p>
@@ -169,8 +164,8 @@
     <div class="estado" id="tri-exp"></div>
     <div class="recuerda">
       <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">Fase–neutro = <b>230 V</b>. Fase–fase = <b>400 V</b> (230 × √3 ≈ 400). Las dos a <b>50 Hz</b>.</p>
-      <p class="eu">Fasea–neutroa = <b>230 V</b>. Fasea–fasea = <b>400 V</b> (230 × √3 ≈ 400). Biak <b>50 Hz</b>-an.</p>
+      <p class="es">Fase–neutro = <b>230 V</b>. Fase–fase = <b>400 V</b>. Las dos a <b>50 Hz</b>.</p>
+      <p class="eu">Fasea–neutroa = <b>230 V</b>. Fasea–fasea = <b>400 V</b>. Biak <b>50 Hz</b>-an.</p>
     </div>
   </section>
 
@@ -236,8 +231,11 @@
     return s;
   }
 
-  // ---------- Pestaña «Ondas»: dibujo fijo ----------
+  // ---------- Pestaña «Ondas»: dos dibujos fijos ----------
   function ondasFijas(){
+    // monofásica: solo la onda de la fase L
+    $("svg-mono").innerHTML = pantalla(80) + onda(0) + '<text class="txt" x="300" y="194" style="fill:#8b5a2b">L</text>';
+    // trifásica: las tres ondas
     var s = pantalla(80);
     for (var k = 0; k < 3; k++) s += onda(k);
     // flecha de 120° entre los picos de L1 (5 ms) y L2 (11,7 ms)
@@ -354,7 +352,7 @@
     $("tri").innerHTML = s;
     var e = $("tri-exp");
     e.className = "estado" + (U === 0 ? " ok" : "");
-    if (U === 400) e.textContent = T("Entre dos fases: 400 V. Es la tensión de los motores trifásicos del taller. 400 ≈ 230 × √3 (≈ 1,73).", "Bi faseren artean: 400 V. Tailerreko motor trifasikoen tentsioa da. 400 ≈ 230 × √3 (≈ 1,73).");
+    if (U === 400) e.textContent = T("Entre dos fases: 400 V. Es la tensión de los motores trifásicos del taller.", "Bi faseren artean: 400 V. Tailerreko motor trifasikoen tentsioa da.");
     else if (U === 230) e.textContent = a[1] === "PE" ? T("Entre una fase y tierra: 230 V. Por eso es peligroso tocar una fase estando en el suelo.", "Fase baten eta lurraren artean: 230 V. Horregatik da arriskutsua lurrean egonda fase bat ukitzea.")
                                                      : T("Entre una fase y el neutro: 230 V. Es la tensión monofásica de los enchufes de casa.", "Fase baten eta neutroaren artean: 230 V. Etxeko entxufeen tentsio monofasikoa da.");
     else e.textContent = T("Entre neutro y tierra: casi 0 V en una instalación bien hecha.", "Neutroaren eta lurraren artean: ia 0 V ondo egindako instalazio batean.");
