@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Procesadores de señal (Y – O)</title>
+<meta name="description" content="Válvula O (selectora) y válvula Y (simultaneidad): cómo funcionan, tabla de verdad, simulador con dos pulsadores y ejemplos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:var(--muted)}
+.verdad td,.verdad th{text-align:center}
+.verdad tr.on td{background:color-mix(in srgb,var(--naranja) 22%,transparent);font-weight:700}
+.mando-fijo .chips{justify-content:center}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Válvulas" data-eu="Pneumatika · Balbulak"></p>
+      <h1 data-es="Procesadores de señal (Y – O)" data-eu="Seinale-prozesadoreak (ETA – EDO)"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. EDO ============ -->
+  <section class="panel" data-tab="o" data-es="Válvula O" data-eu="EDO balbula">
+    <div class="card">
+      <p class="es">La <span class="clave">válvula O</span> (o <b>selectora</b>) tiene <b>dos entradas</b> (X e Y) y <b>una salida</b> (A). Da aire a la salida si llega aire <b>por una entrada O por la otra</b> (o por las dos).</p>
+      <p class="eu"><span class="clave">EDO balbulak</span> (edo <b>hautatzaileak</b>) <b>bi sarrera</b> (X eta Y) eta <b>irteera bat</b> (A) ditu. Irteerari airea ematen dio <b>sarrera batetik EDO bestetik</b> (edo bietatik) airea iristen bada.</p>
+      <p class="es">Por dentro tiene una <b>bola</b> que se va al lado contrario del que sopla y tapa la otra entrada, para que el aire no se escape por ella.</p>
+      <p class="eu">Barruan <b>bola</b> bat du, putz egiten duen aldearen kontrako aldera joaten dena eta beste sarrera ixten duena, airea bertatik ihes egin ez dezan.</p>
+    </div>
+    <div class="card"><h2 data-es="Tabla de verdad" data-eu="Egia-taula"></h2>
+      <div class="tabla"><table class="verdad"><tr><th>X</th><th>Y</th><th>A</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div>
+      <p class="nota es">1 = hay aire · 0 = no hay aire</p><p class="nota eu">1 = airea dago · 0 = ez dago airerik</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. ETA ============ -->
+  <section class="panel" data-tab="y" data-es="Válvula Y" data-eu="ETA balbula" hidden>
+    <div class="card">
+      <p class="es">La <span class="clave">válvula Y</span> (o <b>de simultaneidad</b>) también tiene dos entradas y una salida, pero solo da aire si llega <b>por las dos entradas a la vez</b>.</p>
+      <p class="eu"><span class="clave">ETA balbulak</span> (edo <b>aldiberekotasunekoak</b>) ere bi sarrera eta irteera bat ditu, baina <b>bi sarreretatik aldi berean</b> iristen bada bakarrik ematen du airea.</p>
+      <p class="es">Por dentro tiene una <b>corredera</b>: si solo sopla una entrada, el aire la empuja y él mismo se tapa el paso.</p>
+      <p class="eu">Barruan <b>labaingailu</b> bat du: sarrera batek bakarrik putz egiten badu, aireak bultzatu eta bere pasabidea berak ixten du.</p>
+    </div>
+    <div class="card"><h2 data-es="Tabla de verdad" data-eu="Egia-taula"></h2>
+      <div class="tabla"><table class="verdad"><tr><th>X</th><th>Y</th><th>A</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PROBATU ============ -->
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <div class="chips" id="tipo">
+      <button type="button" data-t="o" aria-pressed="true" data-es="Válvula O" data-eu="EDO balbula"></button>
+      <button type="button" data-t="y" aria-pressed="false" data-es="Válvula Y" data-eu="ETA balbula"></button>
+    </div>
+    <figure class="fig"><svg id="sim" viewBox="0 0 340 210" role="img" aria-label="Dos pulsadores, válvula y cilindro"></svg></figure>
+    <div class="tabla"><table class="verdad" id="tv"></table></div>
+    <div class="estado" id="estado"></div>
+    <div class="mando-fijo"><div class="chips">
+      <button type="button" id="bx" data-es="Pulsador X" data-eu="X sakagailua"></button>
+      <button type="button" id="by" data-es="Pulsador Y" data-eu="Y sakagailua"></button>
+    </div></div>
+  </section>
+
+  <!-- ============ 4. ADIBIDEAK ============ -->
+  <section class="panel" data-tab="ejemplos" data-es="Ejemplos" data-eu="Adibideak" hidden>
+    <div class="card">
+      <h2 data-es="Y: mando a dos manos" data-eu="ETA: bi eskuko agintea"></h2>
+      <p class="es">En una <b>prensa</b>, el cilindro solo baja si el operario pulsa <b>los dos pulsadores a la vez</b>, uno con cada mano. Así es imposible que tenga una mano debajo.</p>
+      <p class="eu"><b>Prentsa</b> batean, zilindroa operarioak <b>bi sakagailuak aldi berean</b> sakatzen baditu bakarrik jaisten da, bakoitza esku batekin. Horrela ezinezkoa da esku bat azpian edukitzea.</p>
+    </div>
+    <div class="card">
+      <h2 data-es="O: mandar desde dos sitios" data-eu="EDO: bi lekutatik agindu"></h2>
+      <p class="es">Una <b>puerta</b> o una cinta que se puede poner en marcha <b>desde dos puestos</b> distintos: vale con pulsar en cualquiera de los dos.</p>
+      <p class="eu">Bi lanpostu desberdinetatik martxan jar daitekeen <b>ate</b> edo zinta bat: bietako edozeinetan sakatzea nahikoa da.</p>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">No se puede hacer una O uniendo dos tubos con una «T»: el aire de un pulsador se escaparía por el escape del otro. Para eso está la bola de la válvula O.</p>
+      <p class="eu">Ezin da EDO bat egin bi tutu «T» batekin lotuz: sakagailu baten airea bestearen ihesetik joango litzateke. Horretarako dago EDO balbularen bola.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. SINBOLOAK ============ -->
+  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 100 80"><rect class="s-l" x="22" y="30" width="56" height="26"/><path class="s-l" d="M8 43h14M78 43h14M50 30V12"/><circle class="s-l" cx="50" cy="43" r="7"/><path class="s-l" d="M30 34l8 9-8 9M70 34l-8 9 8 9"/></svg><b data-es="Válvula O (selectora)" data-eu="EDO balbula (hautatzailea)"></b><small>X · Y → A</small></div>
+      <div class="simbolo"><svg viewBox="0 0 100 80"><rect class="s-l" x="22" y="30" width="56" height="26"/><path class="s-l" d="M8 43h14M78 43h14M50 30V12"/><rect class="s-l" x="38" y="37" width="24" height="12"/><path class="s-l" d="M30 34v18M70 34v18"/></svg><b data-es="Válvula Y (simultaneidad)" data-eu="ETA balbula (aldiberekotasuna)"></b><small>X · Y → A</small></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var tipo = "o", X = false, Yy = false, pos = 0, bola = 0;   // pos: vástago del cilindro (0 dentro, 1 fuera)
+  var AZUL = "#3a7bd5", GRIS = "#9aa3b2", ult = performance.now();
+
+  function salida(){ return tipo === "o" ? (X || Yy) : (X && Yy); }
+
+  function pintar(){
+    var A = salida(), s = "";
+    // cilindro de simple efecto arriba
+    s += '<rect x="110" y="14" width="140" height="36" fill="#f4f6f9" stroke="#242d5f" stroke-width="2.4"/>';
+    var px = 114 + pos * 96;
+    s += '<rect x="112" y="16" width="' + (px - 112) + '" height="32" fill="' + (A ? "#bcd4f6" : "#eef1f5") + '"/>';
+    s += '<rect x="' + px + '" y="16" width="10" height="32" fill="' + GRIS + '" stroke="#242d5f"/><rect x="' + (px + 10) + '" y="27" width="130" height="10" fill="#c9cfd8" stroke="#242d5f"/>';
+    var a = px + 10, b = 248, z = "M" + a + " 32";
+    for (var k = 1; k <= 8; k++) z += "L" + (a + (b - a) * k / 8) + " " + (k % 2 ? 20 : 44);
+    s += '<path d="' + z + '" stroke="#242d5f" stroke-width="1.5" fill="none"/>';
+    // tubo A: de la válvula al cilindro
+    s += '<path d="M170 110V70H120V50" stroke="' + (A ? AZUL : GRIS) + '" stroke-width="4" fill="none"/><text class="txt" x="176" y="96">A</text>';
+    // cuerpo de la válvula
+    s += '<rect x="120" y="110" width="100" height="40" rx="4" fill="#fff" stroke="#242d5f" stroke-width="2.4"/>';
+    if (tipo === "o") {
+      // bola: va hacia el lado contrario al que sopla
+      var bx = 170 + bola * 30;
+      s += '<path d="M134 116l8 14-8 14M206 116l-8 14 8 14" stroke="#242d5f" stroke-width="2" fill="none"/>';
+      s += '<circle cx="' + bx + '" cy="130" r="10" fill="#c62f2f" stroke="#242d5f" stroke-width="2"/>';
+    } else {
+      // corredera con dos topes
+      var cx = 170 + bola * 14;
+      s += '<rect x="' + (cx - 28) + '" y="122" width="56" height="16" fill="#c62f2f" stroke="#242d5f" stroke-width="2"/>';
+      s += '<path d="M134 116v28M206 116v28" stroke="#242d5f" stroke-width="2"/>';
+    }
+    // entradas X e Y con su pulsador
+    s += '<path d="M120 130H60V180" stroke="' + (X ? AZUL : GRIS) + '" stroke-width="4" fill="none"/><path d="M220 130H280V180" stroke="' + (Yy ? AZUL : GRIS) + '" stroke-width="4" fill="none"/>';
+    s += '<text class="txt" x="100" y="124">X</text><text class="txt" x="230" y="124">Y</text>';
+    [[60, X, "X"], [280, Yy, "Y"]].forEach(function(p){
+      s += '<rect x="' + (p[0] - 22) + '" y="180" width="44" height="22" rx="4" fill="#fff" stroke="#242d5f" stroke-width="2"/>';
+      s += '<circle cx="' + p[0] + '" cy="' + (p[1] ? 176 : 172) + '" r="9" fill="' + (p[1] ? "#36b24a" : "#e1e5ea") + '" stroke="#242d5f" stroke-width="2"/>';
+    });
+    $("sim").innerHTML = s;
+  }
+  function tabla(){
+    var filas = [[0, 0], [1, 0], [0, 1], [1, 1]], h = '<tr><th>X</th><th>Y</th><th>A</th></tr>';
+    filas.forEach(function(f){
+      var a = tipo === "o" ? (f[0] || f[1]) : (f[0] && f[1]), on = f[0] === +X && f[1] === +Yy;
+      h += '<tr' + (on ? ' class="on"' : '') + '><td>' + f[0] + '</td><td>' + f[1] + '</td><td>' + (a ? 1 : 0) + '</td></tr>';
+    });
+    $("tv").innerHTML = h;
+  }
+  function textos(){
+    var e = $("estado"), A = salida();
+    $("bx").setAttribute("aria-pressed", X ? "true" : "false"); $("by").setAttribute("aria-pressed", Yy ? "true" : "false");
+    if (tipo === "o") e.textContent = A ? T("Llega aire por una entrada (o por las dos): sale aire por A y el cilindro sale.", "Sarrera batetik (edo bietatik) airea iristen da: A-tik airea ateratzen da eta zilindroa irteten da.")
+                                        : T("No llega aire por ninguna entrada.", "Ez da airerik iristen inongo sarreratik.");
+    else e.textContent = A ? T("Aire por las dos entradas a la vez: sale aire por A.", "Airea bi sarreretatik aldi berean: A-tik airea ateratzen da.")
+                           : (X || Yy) ? T("Solo llega por una entrada: la corredera se tapa sola y A no recibe aire.", "Sarrera batetik bakarrik iristen da: labaingailuak bera ixten du eta A-k ez du airerik jasotzen.")
+                                       : T("No llega aire por ninguna entrada.", "Ez da airerik iristen inongo sarreratik.");
+    e.className = "estado " + (A ? "ok" : "");
+    tabla();
+  }
+  $("tipo").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    tipo = b.getAttribute("data-t");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    textos();
+  });
+  $("bx").addEventListener("click", function(){ X = !X; textos(); });
+  $("by").addEventListener("click", function(){ Yy = !Yy; textos(); });
+
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t;
+    var obj = salida() ? 1 : 0; pos += Math.max(-1.5 * dt, Math.min(1.5 * dt, obj - pos));
+    // la bola / corredera se va al lado contrario del que sopla
+    var ob = tipo === "o" ? (X && !Yy ? 1 : (!X && Yy ? -1 : bola)) : (X && !Yy ? 1 : (!X && Yy ? -1 : 0));
+    bola += (ob - bola) * 0.2;
+    pintar(); requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(textos);
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

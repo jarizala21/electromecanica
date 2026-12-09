@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Válvulas de bloqueo</title>
+<meta name="description" content="Válvulas de bloqueo: antirretorno y llave de paso. Cómo funcionan, simuladores y símbolos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:var(--muted)}
+.mando-fijo .chips{justify-content:center}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Válvulas" data-eu="Pneumatika · Balbulak"></p>
+      <h1 data-es="Válvulas de bloqueo" data-eu="Blokeo-balbulak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ATZERA-EZINA ============ -->
+  <section class="panel" data-tab="antirretorno" data-es="Antirretorno" data-eu="Atzera-ezina">
+    <div class="card">
+      <p class="es">La <span class="clave">válvula antirretorno</span> deja pasar el aire <b>en un solo sentido</b>. Si el aire intenta volver, una <b>bola</b> (o un disco) se aprieta contra su asiento y tapa el paso.</p>
+      <p class="eu"><span class="clave">Atzera-ezineko balbulak</span> airea <b>noranzko bakarrean</b> uzten du pasatzen. Airea itzultzen saiatzen bada, <b>bola</b> bat (edo disko bat) bere eserlekuaren kontra estutzen da eta pasabidea ixten du.</p>
+      <p class="es">Muchas llevan un <b>muelle</b> que mantiene la bola cerrada hasta que el aire empuja con un poco de fuerza.</p>
+      <p class="eu">Askok <b>malguki</b> bat dute, bola itxita mantentzen duena airea indar pixka batekin bultzatu arte.</p>
+    </div>
+    <p class="intro-s es">Sopla por un lado o por el otro:</p>
+    <p class="intro-s eu">Putz egin alde batetik edo bestetik:</p>
+    <figure class="fig"><svg id="sv-ar" viewBox="0 0 340 140" role="img" aria-label="Válvula antirretorno por dentro"></svg></figure>
+    <div class="estado" id="e-ar"></div>
+    <div class="recuerda">
+      <h2 data-es="¿Dónde se usa?" data-eu="Non erabiltzen da?"></h2>
+      <p class="es">A la salida del compresor (que el aire del depósito no vuelva), dentro del <b>regulador de caudal</b> y para que una pieza no se caiga si falta aire.</p>
+      <p class="eu">Konpresorearen irteeran (depositoko airea itzul ez dadin), <b>emari-erregulagailuaren</b> barruan eta airerik ez badago pieza bat eror ez dadin.</p>
+    </div>
+    <div class="mando-fijo"><div class="chips" id="c-ar">
+      <button type="button" data-s="1" data-es="Aire por la izquierda ▶" data-eu="Airea ezkerretik ▶"></button>
+      <button type="button" data-s="-1" data-es="◀ Aire por la derecha" data-eu="◀ Airea eskuinetik"></button>
+      <button type="button" data-s="0" data-es="Sin aire" data-eu="Airerik gabe"></button>
+    </div></div>
+  </section>
+
+  <!-- ============ 2. GILTZA ============ -->
+  <section class="panel" data-tab="llave" data-es="Llave de paso" data-eu="Pasabide-giltza" hidden>
+    <div class="card">
+      <p class="es">La <span class="clave">llave de paso</span> abre o corta el aire <b>a mano</b>. La más usada es la de <b>bola</b>: una bola con un agujero que gira <b>¼ de vuelta</b>.</p>
+      <p class="eu"><span class="clave">Pasabide-giltzak</span> airea <b>eskuz</b> ireki edo mozten du. Erabiliena <b>bola</b>-duna da: zulo bat duen bola, <b>¼ bira</b> biratzen dena.</p>
+      <p class="es">Truco: <b>maneta paralela al tubo = abierta</b>; maneta cruzada = cerrada.</p>
+      <p class="eu">Trikimailua: <b>maneta tutuaren paraleloan = irekita</b>; maneta gurutzatuta = itxita.</p>
+    </div>
+    <figure class="fig"><svg id="sv-ll" viewBox="0 0 340 150" role="img" aria-label="Llave de paso de bola"></svg></figure>
+    <div class="estado" id="e-ll"></div>
+    <div class="recuerda">
+      <h2 data-es="Seguridad" data-eu="Segurtasuna"></h2>
+      <p class="es">Antes de soltar un tubo o cambiar un elemento, <b>cierra la llave y purga el aire</b> que queda dentro.</p>
+      <p class="eu">Tutu bat askatu edo elementu bat aldatu aurretik, <b>itxi giltza eta purgatu barruan geratzen den airea</b>.</p>
+    </div>
+    <div class="mando-fijo"><div class="chips"><button type="button" id="b-ll"></button></div></div>
+  </section>
+
+  <!-- ============ 3. SINBOLOAK ============ -->
+  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M8 40h32M60 40h32"/><circle class="s-l" cx="46" cy="40" r="8"/><path class="s-l" d="M64 26L54 40l10 14"/></svg><b data-es="Antirretorno" data-eu="Atzera-ezina"></b><small data-es="pasa de izquierda a derecha" data-eu="ezkerretik eskuinera pasatzen da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M8 40h8M60 40h32"/><path class="s-l" d="M16 40l3-7 4 14 4-14 4 14 3-7"/><circle class="s-l" cx="46" cy="40" r="8"/><path class="s-l" d="M64 26L54 40l10 14"/></svg><b data-es="Antirretorno con muelle" data-eu="Atzera-ezina malgukiarekin"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M8 40h22M70 40h22M30 26v28l40-28v28z"/><path class="s-l" d="M50 40V18M40 18h20"/></svg><b data-es="Llave de paso" data-eu="Pasabide-giltza"></b><small data-es="mando manual" data-eu="eskuzko agintea"></small></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var sentido = 1, bolaX = 150, abierta = true, giro = 0, fase = 0, ult = performance.now();
+
+  /* ---------- ANTIRRETORNO ----------
+     El asiento está en x = 150. Aire por la izquierda: empuja la bola a la derecha
+     (contra el muelle) y pasa. Aire por la derecha: aprieta la bola contra el asiento. */
+  function antirretorno(){
+    var obj = sentido === 1 ? 190 : 150;
+    bolaX += (obj - bolaX) * 0.15;
+    var pasa = sentido === 1, s = "";
+    s += '<rect x="20" y="50" width="300" height="40" fill="#e9eef5" stroke="#242d5f" stroke-width="2.4"/>';
+    s += '<path d="M120 52L138 62V78L120 88z" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/>';   // asiento (estrechamiento)
+    s += '<path d="M120 52L138 62M120 88L138 78" stroke="#242d5f" stroke-width="2"/>';
+    s += '<rect x="250" y="56" width="6" height="28" fill="#9aa3b2" stroke="#242d5f"/>';             // tope del muelle
+    var a = bolaX + 14, b = 250, z = "M" + a + " 70";
+    for (var k = 1; k <= 8; k++) z += "L" + (a + (b - a) * k / 8) + " " + (k % 2 ? 60 : 80);
+    s += '<path d="' + z + '" stroke="#242d5f" stroke-width="1.8" fill="none"/>';
+    s += '<circle cx="' + bolaX + '" cy="70" r="14" fill="#c62f2f" stroke="#242d5f" stroke-width="2"/>';
+    // bolitas de aire
+    if (sentido !== 0) for (var i = 0; i < 12; i++) {
+      var f = (fase + i / 12) % 1, x;
+      if (sentido === 1) x = 26 + f * 290;            // atraviesa toda la válvula
+      else { x = 314 - f * 100; if (x < bolaX + 18) continue; }   // se para en la bola
+      if (sentido === 1 && x > 130 && x < bolaX + 18) { var y = 70 + (i % 2 ? -18 : 18); if (Math.abs(x - bolaX) < 16) continue; s += '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="#3a7bd5"/>'; continue; }
+      s += '<circle cx="' + x + '" cy="' + (64 + (i * 5) % 12) + '" r="2.6" fill="#3a7bd5"/>';
+    }
+    s += '<text class="txt-s" x="150" y="112" text-anchor="middle">' + T("asiento", "eserlekua") + '</text><text class="txt-s" x="' + bolaX + '" y="40" text-anchor="middle">' + T("bola", "bola") + '</text><text class="txt-s" x="226" y="112" text-anchor="middle">' + T("muelle", "malgukia") + '</text>';
+    $("sv-ar").innerHTML = s;
+  }
+  function textoAR(){
+    var e = $("e-ar");
+    if (sentido === 1) { e.className = "estado ok"; e.textContent = T("El aire empuja la bola, aprieta el muelle y pasa.", "Aireak bola bultzatzen du, malgukia estutzen du eta pasatzen da."); }
+    else if (sentido === -1) { e.className = "estado mal"; e.textContent = T("El aire aprieta la bola contra el asiento: no pasa nada.", "Aireak bola eserlekuaren kontra estutzen du: ez da ezer pasatzen."); }
+    else { e.className = "estado"; e.textContent = T("Sin aire, el muelle mantiene la bola cerrada.", "Airerik gabe, malgukiak bola itxita mantentzen du."); }
+    [].forEach.call($("c-ar").children, function(b){ b.setAttribute("aria-pressed", +b.getAttribute("data-s") === sentido ? "true" : "false"); });
+  }
+  $("c-ar").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; sentido = +b.getAttribute("data-s"); textoAR(); });
+
+  /* ---------- LLAVE DE PASO ---------- */
+  function llave(){
+    var obj = abierta ? 0 : 90; giro += (obj - giro) * 0.15;
+    var s = '<rect x="20" y="80" width="300" height="34" fill="#e9eef5" stroke="#242d5f" stroke-width="2.4"/>';
+    s += '<circle cx="170" cy="97" r="30" fill="#d4a017" stroke="#242d5f" stroke-width="2.4"/>';
+    // agujero de la bola: horizontal = abierta, vertical = cerrada
+    s += '<g transform="rotate(' + giro + ' 170 97)"><rect x="140" y="88" width="60" height="18" fill="#e9eef5" stroke="#242d5f" stroke-width="1.5"/></g>';
+    // maneta vista desde arriba (gira igual)
+    s += '<g transform="rotate(' + giro + ' 170 40)"><rect x="120" y="34" width="100" height="12" rx="6" fill="#c62f2f" stroke="#242d5f" stroke-width="1.5"/></g><circle cx="170" cy="40" r="5" fill="#242d5f"/>';
+    s += '<path d="M170 46V67" stroke="#242d5f" stroke-width="3"/>';
+    var pasa = giro < 20;
+    for (var i = 0; i < 12; i++) {
+      var f = (fase + i / 12) % 1, x = 26 + f * 290;
+      if (!pasa && x > 140) continue;
+      s += '<circle cx="' + x + '" cy="' + (91 + (i * 5) % 12) + '" r="2.6" fill="#3a7bd5"/>';
+    }
+    s += '<text class="txt-s" x="232" y="44">' + T("maneta", "maneta") + '</text>';
+    $("sv-ll").innerHTML = s;
+  }
+  function textoLL(){
+    var e = $("e-ll");
+    e.className = "estado " + (abierta ? "ok" : "mal");
+    e.textContent = abierta ? T("Abierta: maneta paralela al tubo, el aire pasa.", "Irekita: maneta tutuaren paraleloan, airea pasatzen da.")
+                            : T("Cerrada: maneta cruzada, el agujero de la bola queda atravesado y el aire no pasa.", "Itxita: maneta gurutzatuta, bolaren zuloa zeharka geratzen da eta airea ez da pasatzen.");
+    $("b-ll").textContent = abierta ? T("Cerrar ¼ de vuelta", "Itxi ¼ bira") : T("Abrir ¼ de vuelta", "Ireki ¼ bira");
+  }
+  $("b-ll").addEventListener("click", function(){ abierta = !abierta; textoLL(); });
+
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t; fase = (fase + dt * 0.5) % 1;
+    antirretorno(); llave(); requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(function(){ textoAR(); textoLL(); });
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

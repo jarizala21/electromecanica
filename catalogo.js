@@ -222,7 +222,7 @@ self.CATALOGO = {
     {
       carpeta: "neumatica",
       nombre: "Neumática",
-      descripcion: "Magnitudes, producción, regulación, distribución y vacío del aire comprimido.",
+      descripcion: "Magnitudes, producción, regulación, distribución, válvulas y vacío.",
       imagen: "imagenes/area-neumatica.webp",
       icono: "manometro",
       eu: { nombre: "Pneumatika", descripcion: "Aire konprimituaren erregulazio- eta agintze-elementuak." },
@@ -231,6 +231,7 @@ self.CATALOGO = {
         "Producción y tratamiento": "Ekoizpena eta tratamendua",
         "Regulación": "Erregulazioa",
         "Distribución": "Banaketa",
+        "Válvulas": "Balbulak",
         "Vacío": "Hutsa",
         "Mando por presión": "Presio bidezko agintea"
       },
@@ -248,6 +249,9 @@ self.CATALOGO = {
         { id: "distribucion", tema: "Distribución", icono: "simulacion",
           descripcion: "Tubos y racores.",
           eu: { nombre: "Banaketa", descripcion: "Tutuak eta rakorrak." } },
+        { id: "valvulas", tema: "Válvulas", icono: "regulador",
+          descripcion: "Bloqueo, distribuidoras (2/2 a 5/3), construye la tuya y válvulas Y – O.",
+          eu: { nombre: "Balbulak", descripcion: "Blokeokoak, banaketakoak (2/2tik 5/3ra), eraiki zurea eta ETA – EDO balbulak." } },
         { id: "vacio", tema: "Vacío", icono: "manometro",
           descripcion: "Eyector y vacuostato.",
           eu: { nombre: "Hutsa", descripcion: "Eiektorea eta hutsostatoa." } },
@@ -311,6 +315,24 @@ self.CATALOGO = {
           titulo: "Racores",
           descripcion: "Racor instantáneo: meter y sacar el tubo. Tipos.",
           eu: { titulo: "Rakorrak", descripcion: "Berehalako rakorra: tutua sartu eta atera. Motak." } },
+
+        /* ---------- Válvulas ---------- */
+        { archivo: "valvulas-bloqueo.html", id: "valvulas-bloqueo", tema: "Válvulas", icono: "simulacion",
+          titulo: "Válvulas de bloqueo",
+          descripcion: "Antirretorno y llave de paso: cómo funcionan y sus símbolos.",
+          eu: { titulo: "Blokeo-balbulak", descripcion: "Atzera-ezina eta pasabide-giltza: nola dabiltzan eta haien sinboloak." } },
+        { archivo: "valvulas-distribuidoras.html", id: "valvulas-distribuidoras", tema: "Válvulas", icono: "regulador",
+          titulo: "Válvulas distribuidoras",
+          descripcion: "Vías y posiciones, reposo, accionamientos y las más usadas con su cilindro.",
+          eu: { titulo: "Banaketa-balbulak", descripcion: "Bideak eta posizioak, atsedena, eragingailuak eta erabilienak beren zilindroarekin." } },
+        { archivo: "construye-valvula.html", id: "construye-valvula", tema: "Válvulas", icono: "regulador",
+          titulo: "Construye tu válvula",
+          descripcion: "Paso a paso: elige vías, posiciones, reposo y accionamiento. Y ponte a prueba.",
+          eu: { titulo: "Eraiki zure balbula", descripcion: "Urratsez urrats: aukeratu bideak, posizioak, atsedena eta eragingailua. Eta jarri zeure burua proban." } },
+        { archivo: "procesadores-senal.html", id: "procesadores-senal", tema: "Válvulas", icono: "simulacion",
+          titulo: "Procesadores de señal (Y – O)",
+          descripcion: "Válvula selectora y de simultaneidad: tabla de verdad y simulador.",
+          eu: { titulo: "Seinale-prozesadoreak (ETA – EDO)", descripcion: "Balbula hautatzailea eta aldiberekotasunekoa: egia-taula eta simulagailua." } },
 
         /* ---------- Vacío ---------- */
         { archivo: "eyector.html", id: "eyector", tema: "Vacío", icono: "simulacion",

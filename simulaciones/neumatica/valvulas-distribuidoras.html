@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Válvulas distribuidoras</title>
+<meta name="description" content="Válvulas distribuidoras: vías y posiciones, posición de reposo, accionamientos y las más usadas (2/2, 3/2, 4/2, 5/2, 5/3) con su cilindro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.mini figure{margin:0}
+.mando-fijo .chips{justify-content:center}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Válvulas" data-eu="Pneumatika · Balbulak"></p>
+      <h1 data-es="Válvulas distribuidoras" data-eu="Banaketa-balbulak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Una <span class="clave">válvula distribuidora</span> decide <b>por dónde va el aire</b>: lo manda a un lado o a otro del cilindro, o lo deja escapar. Así el cilindro <b>sale, entra o se para</b>.</p>
+      <p class="eu"><span class="clave">Banaketa-balbulak</span> <b>airea nondik doan</b> erabakitzen du: zilindroaren alde batera edo bestera bidaltzen du, edo ihes egiten uzten dio. Horrela zilindroa <b>irten, sartu edo gelditu</b> egiten da.</p>
+      <p class="es">Es como el <b>interruptor</b> de la neumática: en vez de corriente, conmuta aire.</p>
+      <p class="eu">Pneumatikaren <b>etengailua</b> bezalakoa da: korrontearen ordez, airea kommutatzen du.</p>
+    </div>
+    <div class="card">
+      <h2 data-es="Para conocer una válvula hay que saber 3 cosas" data-eu="Balbula bat ezagutzeko 3 gauza jakin behar dira"></h2>
+      <ol>
+        <li><span class="es">Cuántas <b>vías</b> y cuántas <b>posiciones</b> tiene (por ejemplo 5/2).</span><span class="eu">Zenbat <b>bide</b> eta zenbat <b>posizio</b> dituen (adibidez 5/2).</span></li>
+        <li><span class="es">Cómo está en <b>reposo</b>, sin tocarla.</span><span class="eu"><b>Atsedenean</b> nola dagoen, ukitu gabe.</span></li>
+        <li><span class="es">Cómo se <b>acciona</b> y cómo <b>vuelve</b>.</span><span class="eu">Nola <b>eragiten</b> den eta nola <b>itzultzen</b> den.</span></li>
+      </ol>
+      <p class="es">Cada cosa tiene su pestaña. Al final, en «Las más usadas», las verás funcionar con su cilindro.</p>
+      <p class="eu">Gauza bakoitzak bere atala du. Amaieran, «Erabilienak» atalean, bere zilindroarekin lanean ikusiko dituzu.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. BIDEAK ETA POSIZIOAK ============ -->
+  <section class="panel" data-tab="bideak" data-es="Vías y posiciones" data-eu="Bideak eta posizioak" hidden>
+    <figure class="fig"><svg id="f-52" role="img" aria-label="Símbolo 5/2"></svg>
+      <figcaption data-es="Válvula 5/2: 5 vías y 2 casillas (posiciones)" data-eu="5/2 balbula: 5 bide eta 2 lauki (posizio)"></figcaption></figure>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Posiciones = casillas</h3><h3 class="eu">Posizioak = laukiak</h3>
+        <p class="es">Cada <b>cuadrado</b> es una posición de la válvula. 2 cuadrados → 2 posiciones.</p>
+        <p class="eu"><b>Lauki</b> bakoitza balbularen posizio bat da. 2 lauki → 2 posizio.</p></div>
+      <div class="card"><h3 class="es">Vías = conexiones</h3><h3 class="eu">Bideak = konexioak</h3>
+        <p class="es">Se cuentan las conexiones de <b>una sola casilla</b>. Aquí: 2 arriba + 3 abajo = <b>5 vías</b>.</p>
+        <p class="eu"><b>Lauki bakar baten</b> konexioak zenbatzen dira. Hemen: 2 goian + 3 behean = <b>5 bide</b>.</p></div>
+      <div class="card"><h3 class="es">Flecha y «T»</h3><h3 class="eu">Gezia eta «T»</h3>
+        <p class="es"><b>Flecha</b>: el aire pasa en ese sentido. <b>T</b>: esa vía está tapada.</p>
+        <p class="eu"><b>Gezia</b>: airea noranzko horretan igarotzen da. <b>T</b>: bide hori itxita dago.</p></div>
+    </div>
+    <div class="card">
+      <h2 data-es="Números de las vías" data-eu="Bideen zenbakiak"></h2>
+      <div class="tabla"><table>
+        <tr><th>Nº</th><th><span class="es">Qué es</span><span class="eu">Zer da</span></th></tr>
+        <tr><td><b>1</b></td><td><span class="es">Entrada de presión</span><span class="eu">Presio-sarrera</span></td></tr>
+        <tr><td><b>2 · 4</b></td><td><span class="es">Salidas de trabajo (al cilindro)</span><span class="eu">Lan-irteerak (zilindrora)</span></td></tr>
+        <tr><td><b>3 · 5</b></td><td><span class="es">Escapes (triángulo)</span><span class="eu">Ihesak (triangelua)</span></td></tr>
+        <tr><td><b>12 · 14</b></td><td><span class="es">Pilotajes: 14 conecta 1 con 4; 12 conecta 1 con 2</span><span class="eu">Pilotajeak: 14k 1 eta 4 lotzen ditu; 12k 1 eta 2</span></td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ATSEDENA ============ -->
+  <section class="panel" data-tab="reposo" data-es="Reposo" data-eu="Atsedena" hidden>
+    <div class="card">
+      <p class="es">La posición de <span class="clave">reposo</span> es como está la válvula <b>sin accionarla</b>. Es la casilla <b>pegada al muelle</b>, y es la que tiene dibujadas las conexiones.</p>
+      <p class="eu"><span class="clave">Atseden</span>-posizioa balbula <b>eragin gabe</b> nola dagoen da. <b>Malgukiari itsatsitako</b> laukia da, eta konexioak marraztuta dituena.</p>
+    </div>
+    <h2 data-es="2 posiciones: NC o NA" data-eu="2 posizio: NC edo NA"></h2>
+    <div class="mini">
+      <figure class="fig"><svg id="f-nc" role="img" aria-label="3/2 NC"></svg><figcaption data-es="3/2 NC: en reposo el aire NO pasa" data-eu="3/2 NC: atsedenean airea EZ da igarotzen"></figcaption></figure>
+      <figure class="fig"><svg id="f-na" role="img" aria-label="3/2 NA"></svg><figcaption data-es="3/2 NA: en reposo el aire SÍ pasa" data-eu="3/2 NA: atsedenean airea BAI igarotzen da"></figcaption></figure>
+    </div>
+    <h2 data-es="3 posiciones: el centro" data-eu="3 posizio: erdigunea"></h2>
+    <div class="mini">
+      <figure class="fig"><svg id="f-cc" role="img" aria-label="5/3 centro cerrado"></svg><figcaption data-es="Centro cerrado: todo tapado, el cilindro se queda quieto y frenado" data-eu="Erdigune itxia: dena itxita, zilindroa geldi eta balaztatuta"></figcaption></figure>
+      <figure class="fig"><svg id="f-ce" role="img" aria-label="5/3 centro a escape"></svg><figcaption data-es="Centro a escape: el cilindro queda sin aire y se puede mover a mano" data-eu="Erdigunea ihesera: zilindroa airerik gabe, eskuz mugi daiteke"></figcaption></figure>
+      <figure class="fig"><svg id="f-cp" role="img" aria-label="5/3 centro a presión"></svg><figcaption data-es="Centro a presión: aire a los dos lados del émbolo" data-eu="Erdigunea presiora: airea enboloaren bi aldeetan"></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ 4. ERAGINGAILUAK ============ -->
+  <section class="panel" data-tab="accionamientos" data-es="Accionamientos" data-eu="Eragingailuak" hidden>
+    <div class="card">
+      <p class="es">El <span class="clave">accionamiento</span> es lo que <b>cambia la válvula de posición</b>. Se dibuja a los lados de las casillas.</p>
+      <p class="eu"><span class="clave">Eragingailuak</span> <b>balbula posizioz aldatzen du</b>. Laukien alboetan marrazten da.</p>
+    </div>
+    <div class="simbolos" id="accs"></div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Monoestable</h3><h3 class="eu">Monoegonkorra</h3>
+        <p class="es">Lleva <b>muelle</b>: al soltar, vuelve sola a reposo. Como un pulsador.</p>
+        <p class="eu"><b>Malgukia</b> du: askatzean, bakarrik itzultzen da atsedenera. Sakagailu bat bezala.</p></div>
+      <div class="card"><h3 class="es">Biestable</h3><h3 class="eu">Biegonkorra</h3>
+        <p class="es">Accionamiento <b>a los dos lados</b> y sin muelle: se queda donde la dejas (tiene «memoria»). Como un interruptor.</p>
+        <p class="eu">Eragingailua <b>bi aldeetan</b> eta malgukirik gabe: uzten duzun tokian geratzen da («memoria» du). Etengailu bat bezala.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. ERABILIENAK ============ -->
+  <section class="panel" data-tab="usadas" data-es="Las más usadas" data-eu="Erabilienak" hidden>
+    <div class="chips" id="tipos"></div>
+    <figure class="fig"><svg id="sim" role="img" aria-label="Válvula con cilindro"></svg></figure>
+    <div class="card"><p id="t-nombre" class="enunciado" style="margin:0"></p><p id="t-uso" style="margin:6px 0 0"></p></div>
+    <div class="mando-fijo"><div class="chips" id="ctl"></div></div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="../comun/valvulas.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  // Las 5 válvulas más usadas, cada una con un accionamiento típico
+  var TIPOS = [
+    { k: "2/2", c: { vias: 2, pos: 2, reposo: "NC", acc: "pulsador", ret: "muelle" } },
+    { k: "3/2", c: { vias: 3, pos: 2, reposo: "NC", acc: "pulsador", ret: "muelle" } },
+    { k: "4/2", c: { vias: 4, pos: 2, acc: "palanca", ret: "muelle" } },
+    { k: "5/2", c: { vias: 5, pos: 2, acc: "solenoide", ret: "muelle" } },
+    { k: "5/3", c: { vias: 5, pos: 3, reposo: "cerrado", acc: "solenoide" } }
+  ];
+  var actual = 3, api;
+
+  // Figuras fijas de las pestañas de explicación
+  function fijas(){
+    VALV.montar($("f-52"), { vias: 5, pos: 2, acc: "pulsador", ret: "muelle" }, { cilindro: false });
+    VALV.montar($("f-nc"), { vias: 3, pos: 2, reposo: "NC", acc: "pulsador", ret: "muelle" }, { cilindro: false });
+    VALV.montar($("f-na"), { vias: 3, pos: 2, reposo: "NA", acc: "pulsador", ret: "muelle" }, { cilindro: false });
+    VALV.montar($("f-cc"), { vias: 5, pos: 3, reposo: "cerrado", acc: "solenoide" }, { cilindro: false });
+    VALV.montar($("f-ce"), { vias: 5, pos: 3, reposo: "escape", acc: "solenoide" }, { cilindro: false });
+    VALV.montar($("f-cp"), { vias: 5, pos: 3, reposo: "presion", acc: "solenoide" }, { cilindro: false });
+    var A = [["pulsador", "Pulsador", "Sakagailua", "manual"], ["palanca", "Palanca", "Palanka", "manual"], ["pedal", "Pedal", "Pedala", "manual"],
+             ["rodillo", "Rodillo", "Arrabola", "mecánico · mekanikoa"], ["muelle", "Muelle", "Malgukia", "mecánico · mekanikoa"],
+             ["piloto", "Pilotaje neumático", "Pilotaje pneumatikoa", "aire · airea"], ["solenoide", "Solenoide", "Solenoidea", "eléctrico · elektrikoa"]];
+    $("accs").innerHTML = A.map(function(a){ return '<div class="simbolo">' + VALV.svgAccion(a[0]) + '<b>' + T(a[1], a[2]) + '</b><small>' + a[3] + '</small></div>'; }).join("");
+  }
+
+  // Pestaña «Las más usadas»
+  function elegir(i){
+    actual = i;
+    $("tipos").innerHTML = TIPOS.map(function(t, k){ return '<button type="button" data-i="' + k + '" aria-pressed="' + (k === i) + '">' + t.k + '</button>'; }).join("");
+    api = VALV.montar($("sim"), TIPOS[i].c);
+    $("t-nombre").textContent = VALV.nombre(TIPOS[i].c);
+    $("t-uso").textContent = VALV.uso(TIPOS[i].c);
+    VALV.controles($("ctl"), api);
+  }
+  $("tipos").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (b) elegir(+b.getAttribute("data-i")); });
+
+  alCambiarIdioma(function(){ fijas(); elegir(actual); });
+})();
+</script>
+</body>
+</html>

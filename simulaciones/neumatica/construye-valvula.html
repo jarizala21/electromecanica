@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Construye tu válvula</title>
+<meta name="description" content="Construye paso a paso una válvula distribuidora (vías, posiciones, reposo, accionamiento y retorno) y ponte a prueba reconociendo símbolos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+/* El dibujo se queda pegado arriba mientras se contestan las preguntas */
+.fig.pegada{position:sticky;top:0;z-index:3;margin:0}
+.paso h3{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.paso .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--naranja);color:#fff;font-size:13px;flex:none}
+.paso p.ayuda{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.chips button[disabled]{opacity:.35;cursor:not-allowed}
+.vacia{display:grid;place-items:center;min-height:110px;color:var(--muted);font-size:14px;text-align:center;padding:0 10px}
+.mando-fijo .chips{justify-content:center}
+#marcador{font-weight:700}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Válvulas" data-eu="Pneumatika · Balbulak"></p>
+      <h1 data-es="Construye tu válvula" data-eu="Eraiki zure balbula"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ERAIKI ============ -->
+  <section class="panel" data-tab="eraiki" data-es="Construye" data-eu="Eraiki">
+    <figure class="fig pegada"><div id="vacia" class="vacia"></div><svg id="dib" role="img" aria-label="Válvula que vas construyendo" hidden></svg></figure>
+
+    <div class="card paso" id="p1"><h3><span class="num">1</span><span data-es="¿Cuántas vías?" data-eu="Zenbat bide?"></span></h3>
+      <div class="chips" data-q="vias"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div>
+      <p class="ayuda" data-es="Vías = conexiones: entrada de presión, salidas al cilindro y escapes." data-eu="Bideak = konexioak: presio-sarrera, zilindrorako irteerak eta ihesak."></p></div>
+
+    <div class="card paso" id="p2" hidden><h3><span class="num">2</span><span data-es="¿Cuántas posiciones?" data-eu="Zenbat posizio?"></span></h3>
+      <div class="chips" data-q="pos"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
+      <p class="ayuda" id="a2"></p></div>
+
+    <div class="card paso" id="p3" hidden><h3><span class="num">3</span><span data-es="¿Cómo está en reposo?" data-eu="Nola dago atsedenean?"></span></h3>
+      <div class="chips" data-q="reposo" id="c3"></div>
+      <p class="ayuda" id="a3"></p></div>
+
+    <div class="card paso" id="p4" hidden><h3><span class="num">4</span><span data-es="¿Cómo se acciona?" data-eu="Nola eragiten da?"></span></h3>
+      <div class="chips" data-q="acc" id="c4"></div></div>
+
+    <div class="card paso" id="p5" hidden><h3><span class="num">5</span><span data-es="¿Cómo vuelve?" data-eu="Nola itzultzen da?"></span></h3>
+      <div class="chips" data-q="ret" id="c5"></div>
+      <p class="ayuda" id="a5"></p></div>
+
+    <div id="final" hidden>
+      <div class="recuerda">
+        <h2 data-es="Tu válvula" data-eu="Zure balbula"></h2>
+        <p id="f-nombre" style="font-weight:600"></p>
+        <p id="f-uso"></p>
+      </div>
+      <figure class="fig"><svg id="sim" role="img" aria-label="Tu válvula con su cilindro"></svg></figure>
+      <div class="mando-fijo"><div class="chips" id="ctl"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. PROBA ============ -->
+  <section class="panel" data-tab="proba" data-es="Ponte a prueba" data-eu="Jarri zeure burua proban" hidden>
+    <p class="intro-s es">¿Qué válvula es? Cuenta las <b>casillas</b> y las <b>vías</b> de una casilla, y mira el reposo.</p>
+    <p class="intro-s eu">Zer balbula da? Zenbatu <b>laukiak</b> eta lauki bateko <b>bideak</b>, eta begiratu atsedena.</p>
+    <figure class="fig"><svg id="q-svg" role="img" aria-label="Símbolo de válvula"></svg></figure>
+    <div class="chips" id="q-op"></div>
+    <div class="estado" id="q-res"></div>
+    <p><span data-es="Aciertos:" data-eu="Asmatuak:"></span> <span id="marcador">0 / 0</span></p>
+    <div class="chips"><button type="button" id="q-sig" data-es="Otra válvula ▶" data-eu="Beste balbula bat ▶"></button></div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="../comun/valvulas.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  // Respuestas del alumno (null = todavía sin contestar)
+  var R = { vias: null, pos: null, reposo: null, acc: null, ret: null };
+  var ACCS = [["pulsador", "Pulsador", "Sakagailua"], ["palanca", "Palanca", "Palanka"], ["pedal", "Pedal", "Pedala"],
+              ["rodillo", "Rodillo", "Arrabola"], ["piloto", "Aire (pilotaje)", "Airea (pilotajea)"], ["solenoide", "Solenoide (eléctrico)", "Solenoidea (elektrikoa)"]];
+
+  function chips(el, lista, q){
+    el.innerHTML = lista.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join("");
+  }
+
+  // Rellena las preguntas que dependen de las respuestas anteriores
+  function prepararPreguntas(){
+    // 2: con 2 o 3 vías no existen válvulas de 3 posiciones
+    var b3 = document.querySelector('[data-q="pos"] [data-v="3"]');
+    b3.disabled = R.vias !== null && R.vias < 4;
+    $("a2").textContent = R.vias !== null && R.vias < 4
+      ? T("Con " + R.vias + " vías solo hay válvulas de 2 posiciones.", R.vias + " biderekin 2 posizioko balbulak bakarrik daude.")
+      : T("Con 3 posiciones el cilindro se puede parar a mitad de camino (posición central).", "3 posiziorekin zilindroa bide erdian gelditu daiteke (erdiko posizioa).");
+    // 3: reposo
+    if (R.pos === 3) {
+      chips($("c3"), [["cerrado", T("Centro cerrado", "Erdigune itxia")], ["escape", T("Centro a escape", "Erdigunea ihesera")], ["presion", T("Centro a presión", "Erdigunea presiora")]]);
+      $("a3").textContent = T("El reposo es la casilla del centro. Elige qué hace con el aire.", "Atsedena erdiko laukia da. Aukeratu zer egiten duen airearekin.");
+    } else if (R.vias !== null && R.vias >= 4) {
+      chips($("c3"), [["1-2", T("1 → 2 (lo normal)", "1 → 2 (ohikoa)")]]);
+      $("a3").textContent = T("En 4/2 y 5/2 siempre sale aire por un lado: en reposo, de 1 a 2, y el cilindro está dentro.", "4/2 eta 5/2 balbuletan beti ateratzen da airea alde batetik: atsedenean, 1etik 2ra, eta zilindroa barruan dago.");
+    } else {
+      chips($("c3"), [["NC", T("Normalmente cerrada (NC)", "Normalean itxia (NC)")], ["NA", T("Normalmente abierta (NA)", "Normalean irekia (NA)")]]);
+      $("a3").textContent = T("NC: sin tocarla el aire no pasa. NA: sin tocarla el aire pasa.", "NC: ukitu gabe airea ez da igarotzen. NA: ukitu gabe airea igarotzen da.");
+    }
+    // 4: accionamiento
+    chips($("c4"), ACCS.map(function(a){ return [a[0], T(a[1], a[2])]; }));
+    // 5: retorno
+    if (R.pos === 3) {
+      chips($("c5"), [["muelles", T("Muelles a los dos lados", "Malgukiak bi aldeetan")]]);
+      $("a5").textContent = T("En 3 posiciones, dos muelles la devuelven sola al centro al soltar.", "3 posiziotan, bi malgukik erdigunera itzultzen dute askatzean.");
+    } else {
+      chips($("c5"), [["muelle", T("Muelle (monoestable)", "Malgukia (monoegonkorra)")], ["igual", T("Igual que al accionar (biestable)", "Eragitean bezala (biegonkorra)")]]);
+      $("a5").textContent = T("Monoestable: vuelve sola al soltar. Biestable: se queda donde la dejas.", "Monoegonkorra: askatzean bakarrik itzultzen da. Biegonkorra: uzten duzun tokian geratzen da.");
+    }
+    marcar();
+  }
+  // Marca en los botones lo que ya está elegido
+  function marcar(){
+    document.querySelectorAll(".paso .chips").forEach(function(el){
+      var v = R[el.getAttribute("data-q")];
+      [].forEach.call(el.children, function(b){ b.setAttribute("aria-pressed", v !== null && String(v) === b.getAttribute("data-v") ? "true" : "false"); });
+    });
+  }
+
+  // Configuración para dibujar (lo no contestado se deja sin dibujar)
+  function cfg(){
+    var c = { vias: R.vias, pos: R.pos || 2, acc: R.acc, ret: null };
+    c.reposo = R.reposo === "1-2" ? null : R.reposo || (c.pos === 3 ? "cerrado" : "NC");
+    if (R.ret === "muelle" || R.ret === "igual") c.ret = R.ret;
+    return c;
+  }
+  function dibujar(){
+    var hay = R.vias !== null;
+    $("vacia").hidden = hay;
+    if (hay) $("dib").removeAttribute("hidden"); else $("dib").setAttribute("hidden", "");   // en un <svg>, .hidden no funciona
+    $("vacia").textContent = T("Contesta las preguntas y la válvula se irá dibujando aquí.", "Erantzun galderak eta balbula hemen marraztuz joango da.");
+    if (hay) VALV.montar($("dib"), cfg(), { cilindro: false });
+    // ¿Qué preguntas se ven? Cada una aparece al contestar la anterior
+    $("p2").hidden = R.vias === null; $("p3").hidden = R.pos === null; $("p4").hidden = R.reposo === null; $("p5").hidden = R.acc === null;
+    var fin = R.ret !== null;
+    $("final").hidden = !fin;
+    $("dib").parentNode.classList.toggle("pegada", !fin);   // al terminar ya no hace falta tenerlo pegado arriba
+    if (fin) {
+      var c = cfg();
+      $("f-nombre").textContent = VALV.nombre(c);
+      $("f-uso").textContent = VALV.uso(c);
+      VALV.controles($("ctl"), VALV.montar($("sim"), c));
+    }
+  }
+
+  // Al pulsar una respuesta
+  document.querySelector('[data-tab="eraiki"]').addEventListener("click", function(ev){
+    var b = ev.target.closest(".paso .chips button"); if (!b || b.disabled) return;
+    var q = b.parentNode.getAttribute("data-q"), v = b.getAttribute("data-v");
+    var orden = ["vias", "pos", "reposo", "acc", "ret"], k = orden.indexOf(q);
+    if (q === "vias" || q === "pos") v = +v;
+    var cambia = R[q] !== v;
+    R[q] = v;
+    // Si cambia una respuesta que condiciona las siguientes, se borran
+    if (cambia && (q === "vias" || q === "pos")) for (var i = k + 1; i < orden.length; i++) if (orden[i] !== "acc") R[orden[i]] = null;
+    if (q === "vias" && v < 4 && R.pos === 3) R.pos = null;
+    prepararPreguntas(); dibujar();
+    var sig = $("p" + (k + 2));
+    if (sig && !sig.hidden && cambia) sig.scrollIntoView({ behavior: "smooth", block: "end" });
+  });
+
+  /* ================= PONTE A PRUEBA ================= */
+  var Q = [
+    { t: "2/2 NC", c: { vias: 2, pos: 2, reposo: "NC" } }, { t: "2/2 NA", c: { vias: 2, pos: 2, reposo: "NA" } },
+    { t: "3/2 NC", c: { vias: 3, pos: 2, reposo: "NC" } }, { t: "3/2 NA", c: { vias: 3, pos: 2, reposo: "NA" } },
+    { t: "4/2", c: { vias: 4, pos: 2 } }, { t: "5/2", c: { vias: 5, pos: 2 } },
+    { t: "5/3 C. cerrado", eu: "5/3 E. itxia", c: { vias: 5, pos: 3, reposo: "cerrado" } },
+    { t: "5/3 C. escape", eu: "5/3 E. ihesera", c: { vias: 5, pos: 3, reposo: "escape" } },
+    { t: "5/3 C. presión", eu: "5/3 E. presiora", c: { vias: 5, pos: 3, reposo: "presion" } }
+  ];
+  var bien = 0, total = 0, actual = null, opciones = [], contestada = false;
+  function etiqueta(q){ return q.eu ? T(q.t, q.eu) : q.t; }
+  function nueva(){
+    var a = ACCS[Math.floor(Math.random() * ACCS.length)][0];
+    actual = Q[Math.floor(Math.random() * Q.length)];
+    var c = JSON.parse(JSON.stringify(actual.c)); c.acc = a; c.ret = "muelle";
+    VALV.montar($("q-svg"), c, { cilindro: false });
+    // 4 opciones: la buena y 3 distintas al azar
+    opciones = [actual];
+    while (opciones.length < 4) { var o = Q[Math.floor(Math.random() * Q.length)]; if (opciones.indexOf(o) < 0) opciones.push(o); }
+    opciones.sort(function(){ return Math.random() - 0.5; });
+    contestada = false; $("q-res").hidden = true;
+    pintarOpciones();
+  }
+  function pintarOpciones(){
+    $("q-op").innerHTML = opciones.map(function(o, i){ return '<button type="button" data-i="' + i + '">' + etiqueta(o) + '</button>'; }).join("");
+  }
+  $("q-op").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b || contestada) return;
+    contestada = true; total++;
+    var o = opciones[+b.getAttribute("data-i")], ok = o === actual;
+    if (ok) bien++;
+    [].forEach.call(this.children, function(x, i){ if (opciones[i] === actual) x.setAttribute("aria-pressed", "true"); });
+    $("q-res").hidden = false; $("q-res").className = "estado " + (ok ? "ok" : "mal");
+    $("q-res").textContent = ok ? T("¡Bien! Es una " + etiqueta(actual) + ".", "Ondo! " + etiqueta(actual) + " bat da.")
+                                : T("No. Es una " + etiqueta(actual) + ": cuenta las casillas y las vías de una casilla.", "Ez. " + etiqueta(actual) + " bat da: zenbatu laukiak eta lauki bateko bideak.");
+    $("marcador").textContent = bien + " / " + total;
+  });
+  $("q-sig").addEventListener("click", nueva);
+
+  var primera = true;
+  alCambiarIdioma(function(){
+    prepararPreguntas(); dibujar();
+    if (primera) { nueva(); primera = false; } else pintarOpciones();
+  });
+})();
+</script>
+</body>
+</html>
