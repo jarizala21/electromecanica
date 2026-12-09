@@ -115,6 +115,10 @@ select{font:inherit;border:0;border-radius:12px;padding:8px 10px;background:var(
 .barra{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
 .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--naranja),var(--rojo));transition:width .15s linear}
 
+/* Dibujo con lista de partes debajo: el dibujo se queda pegado arriba
+   mientras se baja por la lista, así se ve qué se resalta (toda la app) */
+.fig:has(+ .partes){position:sticky;top:54px;z-index:3;align-self:start;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+@media (max-width:759px){ .fig:has(+ .partes) svg{max-height:38vh} .fig:has(+ .partes) figcaption{display:none} }
 /* lista de partes que se resaltan en el dibujo */
 .partes{list-style:none;padding:0;display:grid;gap:6px}
 .partes button{width:100%;text-align:left;border:0;border-radius:14px;padding:8px 12px;background:var(--blanco);box-shadow:var(--sombra);cursor:pointer;

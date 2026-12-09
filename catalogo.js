@@ -73,8 +73,8 @@ self.CATALOGO = {
           descripcion: "Interruptor, conmutada, cruzamiento y enchufe.",
           eu: { nombre: "Instalazio elektrikoak", descripcion: "Etengailua, konmutatua, gurutzagailua eta entxufea." } },
         { id: "control", tema: "Elementos de control", icono: "pulsador",
-          descripcion: "Pulsador, contactor, piloto luminoso y bornero.",
-          eu: { nombre: "Kontrol-elementuak", descripcion: "Sakagailua, kontaktorea, seinale-argia eta borne-regleta." } },
+          descripcion: "Pulsador, contactor, piloto luminoso, bornero y detectores.",
+          eu: { nombre: "Kontrol-elementuak", descripcion: "Sakagailua, kontaktorea, seinale-argia, borne-regleta eta detektagailuak." } },
         { id: "potencia", tema: "Elementos de potencia", icono: "motor",
           descripcion: "Motores trifásicos y su placa de características.",
           eu: { nombre: "Potentzia-elementuak", descripcion: "Motor trifasikoak eta haien ezaugarri-plaka." } }
@@ -169,6 +169,11 @@ self.CATALOGO = {
           titulo: "Bornero",
           descripcion: "Bornes de paso, tierra, neutro y seccionables; accesorios y numeración.",
           eu: { titulo: "Borne-regleta", descripcion: "Pasabideko, lurreko, neutroko eta ebakigarriak diren borneak; osagarriak eta zenbakitzea." } },
+
+        { archivo: "detectores.html", id: "detectores", tema: "Elementos de control", icono: "simulacion",
+          titulo: "Detectores",
+          descripcion: "Inductivo, capacitivo, fotocélula y magnético: símbolos, hilos y PNP/NPN.",
+          eu: { titulo: "Detektagailuak", descripcion: "Induktiboa, kapazitiboa, fotozelula eta magnetikoa: sinboloak, hariak eta PNP/NPN." } },
 
         /* ---------- Elementos de potencia ---------- */
         { archivo: "motor-jaula-ardilla.html", id: "motor-jaula-ardilla", tema: "Elementos de potencia", icono: "motor",
