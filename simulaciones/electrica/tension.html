@@ -18,6 +18,24 @@
 .quiz{display:grid;gap:10px}
 .quiz .preg{font-weight:600;color:var(--marino-txt);margin:0 0 4px}
 .quiz .res{font-size:13px;margin-left:4px}
+/* Pestaña «¿De dónde sale?»: tarjetas con dibujo a la izquierda */
+.fuentes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.fuente{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:14px 16px}
+.fuente svg{width:72px;height:72px}
+.fuente p{margin:0}
+/* Pestaña «Pruébalo» */
+.intro-s{margin:0;font-size:14px}
+.chips.centro{justify-content:center}
+.chips.centro button{padding:6px 11px;font-size:12.5px}
+/* mandos pegados a la parte de abajo de la pantalla mientras se ve el circuito */
+.mando-fijo{position:sticky;bottom:0;z-index:4;display:grid;gap:8px;margin:0 -16px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line)}
+.mando-fijo .lectura-g div{padding:5px 8px}
+@media (max-width:759px){
+  #agua{max-height:190px}   /* en el móvil el dibujo del agua más pequeño */
+}
 </style>
 </head>
 <body>
@@ -88,20 +106,6 @@
       </figure>
     </div>
 
-    <div class="card">
-      <h2 data-es="¿De dónde sale la tensión?" data-eu="Nondik dator tentsioa?"></h2>
-      <div class="rejilla">
-        <div><h3 class="es">Pilas y baterías</h3><h3 class="eu">Pilak eta bateriak</h3>
-          <p class="es">Por una reacción química. Dan corriente continua (CC).</p><p class="eu">Erreakzio kimiko baten bidez. Korronte zuzena (KZ) ematen dute.</p></div>
-        <div><h3 class="es">Alternadores (red)</h3><h3 class="eu">Alternadoreak (sarea)</h3>
-          <p class="es">Un imán que gira dentro de bobinas. Dan corriente alterna (CA) de 50 Hz.</p><p class="eu">Bobinen barruan biratzen duen iman bat. 50 Hz-ko korronte alternoa (KA) ematen dute.</p></div>
-        <div><h3 class="es">Placas solares</h3><h3 class="eu">Eguzki-plakak</h3>
-          <p class="es">La luz del sol crea tensión continua en las células.</p><p class="eu">Eguzki-argiak tentsio zuzena sortzen du zeluletan.</p></div>
-        <div><h3 class="es">Fuentes de alimentación</h3><h3 class="eu">Elikadura-iturriak</h3>
-          <p class="es">Convierten los 230 V de la red en 24 V, 12 V o 5 V de continua.</p><p class="eu">Sareko 230 V-ak 24 V, 12 V edo 5 V-ko tentsio zuzen bihurtzen dituzte.</p></div>
-      </div>
-    </div>
-
     <div class="recuerda">
       <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
       <p class="es">Tensión = <b>empuje</b>, siempre <b>entre dos puntos</b>. Letra <b>U</b> (a veces V), unidad <b>voltio (V)</b>.</p>
@@ -109,12 +113,70 @@
     </div>
   </section>
 
-  <!-- ============ 2. NEURKETA ============ -->
+  <!-- ============ 2. NONDIK DATOR? ============ -->
+  <!-- Cuatro tarjetas cortas, cada una con su dibujo -->
+  <section class="panel" data-tab="nondik" data-es="¿De dónde sale?" data-eu="Nondik dator?" hidden>
+    <div class="fuentes">
+      <div class="card fuente">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <!-- pila -->
+          <rect x="24" y="14" width="32" height="56" rx="6" fill="#f39200" stroke="#242d5f" stroke-width="2.5"/>
+          <rect x="33" y="8" width="14" height="7" rx="2" fill="#242d5f"/>
+          <rect x="24" y="46" width="32" height="24" rx="0" fill="#242d5f"/>
+          <text x="40" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#242d5f">+</text>
+          <text x="40" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1,5 V</text>
+        </svg>
+        <div><h3 class="es">Pilas y baterías</h3><h3 class="eu">Pilak eta bateriak</h3>
+          <p class="es">Reacción química. Dan <b>continua (CC)</b>.</p><p class="eu">Erreakzio kimikoa. <b>Zuzena (KZ)</b> ematen dute.</p></div>
+      </div>
+      <div class="card fuente">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <!-- alternador: imán girando entre dos bobinas -->
+          <rect x="6" y="28" width="14" height="24" rx="3" fill="#b45f00"/>
+          <rect x="60" y="28" width="14" height="24" rx="3" fill="#b45f00"/>
+          <path d="M6 33h14M6 38h14M6 43h14M6 48h14M60 33h14M60 38h14M60 43h14M60 48h14" stroke="#ffd257" stroke-width="1.5"/>
+          <g transform="rotate(-25 40 40)"><rect x="24" y="33" width="16" height="14" fill="#e3342f"/><rect x="40" y="33" width="16" height="14" fill="#2b6cb0"/>
+          <text x="32" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">N</text><text x="48" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">S</text></g>
+          <path d="M40 14a26 26 0 0 1 22 12" stroke="#242d5f" stroke-width="2.5" fill="none"/><path d="M58 20l5 7-8 0z" fill="#242d5f"/>
+          <path d="M14 68q6-10 12 0t12 0 12 0 12 0" stroke="#f39200" stroke-width="2.5" fill="none"/>
+        </svg>
+        <div><h3 class="es">Alternadores (red)</h3><h3 class="eu">Alternadoreak (sarea)</h3>
+          <p class="es">Un imán gira entre bobinas. Dan <b>alterna (CA)</b>.</p><p class="eu">Iman bat bobinen artean biratzen da. <b>Alternoa (KA)</b> ematen dute.</p></div>
+      </div>
+      <div class="card fuente">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <!-- sol y placa solar -->
+          <circle cx="62" cy="16" r="8" fill="#ffd257"/>
+          <path d="M62 2v4M62 26v4M48 16h4M72 16h4M52 6l3 3M69 23l3 3M72 6l-3 3" stroke="#f39200" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 62L20 34h44L52 62z" fill="#2b4c8c" stroke="#242d5f" stroke-width="2"/>
+          <path d="M24 34l-7 28M38 34l-4 28M52 34l-1 28M14 48h46" stroke="#9cc8f0" stroke-width="1.2"/>
+          <path d="M30 62v10M44 62v10M24 72h26" stroke="#242d5f" stroke-width="2.5"/>
+        </svg>
+        <div><h3 class="es">Placas solares</h3><h3 class="eu">Eguzki-plakak</h3>
+          <p class="es">La luz crea tensión. Dan <b>continua (CC)</b>.</p><p class="eu">Argiak tentsioa sortzen du. <b>Zuzena (KZ)</b> ematen dute.</p></div>
+      </div>
+      <div class="card fuente">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <!-- fuente de alimentación de carril DIN -->
+          <rect x="18" y="8" width="44" height="64" rx="5" fill="#d9dde3" stroke="#242d5f" stroke-width="2.5"/>
+          <rect x="24" y="14" width="32" height="8" rx="2" fill="#242d5f"/>
+          <circle cx="28" cy="18" r="2" fill="#fff"/><circle cx="36" cy="18" r="2" fill="#fff"/><circle cx="44" cy="18" r="2" fill="#fff"/><circle cx="52" cy="18" r="2" fill="#fff"/>
+          <text x="40" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="#242d5f">230 V~</text>
+          <path d="M40 42v8M36 46l4 5 4-5" stroke="#f39200" stroke-width="2.5" fill="none"/>
+          <text x="40" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#b45f00">24 V⎓</text>
+        </svg>
+        <div><h3 class="es">Fuentes de alimentación</h3><h3 class="eu">Elikadura-iturriak</h3>
+          <p class="es">Pasan los 230 V de la red a <b>24, 12 o 5 V de continua</b>.</p><p class="eu">Sareko 230 V-ak <b>24, 12 edo 5 V zuzen</b> bihurtzen dituzte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. NEURKETA ============ -->
   <section class="panel" data-tab="neurketa" data-es="Unidades y medida" data-eu="Unitateak eta neurketa" hidden>
     <div class="card">
       <h2 data-es="El voltio y sus múltiplos" data-eu="Volta eta bere multiploak"></h2>
-      <p class="es">La unidad es el <b>voltio (V)</b>, en honor a Alessandro Volta, el inventor de la pila. Para valores muy pequeños o muy grandes usamos múltiplos y submúltiplos:</p>
-      <p class="eu">Unitatea <b>volta (V)</b> da, Alessandro Volta pilaren asmatzailearen omenez. Balio oso txiki edo oso handietarako multiploak eta azpimultiploak erabiltzen ditugu:</p>
+      <p class="es">Para valores muy pequeños o muy grandes usamos múltiplos y submúltiplos del voltio:</p>
+      <p class="eu">Balio oso txiki edo oso handietarako voltaren multiploak eta azpimultiploak erabiltzen ditugu:</p>
       <div class="tabla"><table>
         <tr><th><span class="es">Unidad</span><span class="eu">Unitatea</span></th><th><span class="es">Equivale a</span><span class="eu">Baliokidea</span></th><th><span class="es">Ejemplo</span><span class="eu">Adibidea</span></th></tr>
         <tr><td><b>mV</b> <span class="es">(milivoltio)</span><span class="eu">(milivolta)</span></td><td>1 mV = 0,001 V</td><td><span class="es">señal de un sensor: 20 mV</span><span class="eu">sentsore baten seinalea: 20 mV</span></td></tr>
@@ -164,19 +226,14 @@
         <p class="nota eu">Voltmetroak barne-erresistentzia oso handia du: ia ez du korronterik uzten igarotzen, eta horregatik ez du zirkuitua aldatzen.</p>
       </div>
     </div>
-
-    <div class="card">
-      <h2 data-es="Ponte a prueba" data-eu="Jarri zeure burua proban"></h2>
-      <div class="quiz" id="quiz"></div>
-    </div>
   </section>
 
-  <!-- ============ 3. PROBATU ============ -->
+  <!-- ============ 4. PROBATU ============ -->
+  <!-- Orden pensado para el móvil: circuito arriba y los mandos fijos abajo,
+       así se ve el circuito mientras se mueve la barra -->
   <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
-    <div class="card">
-      <p class="es">La bombilla es de <b>12 V</b>. Sube y baja la tensión con la <b>fuente regulable</b> o poniendo <b>pilas en serie</b>, y mira qué pasa con la bombilla y con el agua. Mueve el <b>voltímetro</b> (siempre en paralelo) a distintos puntos. ¿Qué ocurre si te pasas de tensión?</p>
-      <p class="eu">Bonbilla <b>12 V</b>-koa da. Igo eta jaitsi tentsioa <b>iturri erregulagarriarekin</b> edo <b>pilak seriean</b> jarrita, eta begiratu zer gertatzen den bonbillarekin eta urarekin. Eraman <b>voltmetroa</b> (beti paraleloan) puntu desberdinetara. Zer gertatzen da tentsioa gehiegi igotzen baduzu?</p>
-    </div>
+    <p class="intro-s es">Bombilla de <b>12 V</b>. Cambia la tensión y mira qué pasa. ¿Y si te pasas?</p>
+    <p class="intro-s eu"><b>12 V</b>-ko bonbilla. Aldatu tentsioa eta begiratu zer gertatzen den. Eta gehiegi igotzen baduzu?</p>
     <div class="chips" id="modo">
       <button type="button" data-m="fuente" aria-pressed="true" data-es="Fuente regulable" data-eu="Iturri erregulagarria"></button>
       <button type="button" data-m="pilas" aria-pressed="false" data-es="Pilas en serie" data-eu="Pilak seriean"></button>
@@ -184,39 +241,42 @@
     <div class="dos">
       <figure class="fig">
         <svg id="sim" viewBox="0 0 340 230" role="img" aria-label="Circuito"></svg>
-        <figcaption data-es="Circuito con voltímetro en paralelo" data-eu="Zirkuitua voltmetroa paraleloan duela"></figcaption>
+        <div class="chips centro" id="punto">
+          <button type="button" data-p="bombilla" aria-pressed="true" data-es="V en la bombilla" data-eu="V bonbillan"></button>
+          <button type="button" data-p="fuente" aria-pressed="false" data-es="V en la fuente" data-eu="V iturrian"></button>
+          <button type="button" data-p="cable" aria-pressed="false" data-es="V en un cable" data-eu="V kable batean"></button>
+        </div>
       </figure>
       <figure class="fig">
         <svg id="agua" viewBox="0 0 200 230" role="img" aria-label="Analogía del agua"></svg>
-        <figcaption data-es="Comparación: altura del agua = tensión" data-eu="Konparaketa: uraren altuera = tentsioa"></figcaption>
+        <figcaption data-es="Altura del agua = tensión" data-eu="Uraren altuera = tentsioa"></figcaption>
       </figure>
-    </div>
-    <div class="mandos" id="c-fuente">
-      <div class="deslizador"><label><span data-es="Tensión de la fuente" data-eu="Iturriaren tentsioa"></span><output id="u-t"></output></label><input id="u" type="range" min="0" max="24" step="0.5" value="6"></div>
-    </div>
-    <div class="mandos" id="c-pilas" hidden>
-      <button type="button" class="boton claro" id="menos" data-es="− Quitar pila" data-eu="− Pila kendu"></button>
-      <span class="clave" id="n-pilas"></span>
-      <button type="button" class="boton claro" id="mas" data-es="+ Añadir pila" data-eu="+ Pila gehitu"></button>
-    </div>
-    <div class="chips" id="punto">
-      <button type="button" data-p="bombilla" aria-pressed="true" data-es="V en la bombilla" data-eu="V bonbillan"></button>
-      <button type="button" data-p="fuente" aria-pressed="false" data-es="V en la fuente" data-eu="V iturrian"></button>
-      <button type="button" data-p="cable" aria-pressed="false" data-es="V en un cable" data-eu="V kable batean"></button>
-    </div>
-    <div class="lectura-g">
-      <div><small data-es="Voltímetro" data-eu="Voltmetroa"></small><b id="l-u"></b></div>
-      <div><small data-es="Corriente" data-eu="Korrontea"></small><b id="l-i"></b></div>
-      <div><small data-es="Brillo" data-eu="Distira"></small><b id="l-b"></b></div>
     </div>
     <div class="estado" id="estado"></div>
     <div class="mandos"><button type="button" class="boton naranja" id="cambiar" hidden data-es="Cambiar la bombilla" data-eu="Bonbilla aldatu"></button></div>
-    <p class="nota es">Simplificación: suponemos que la resistencia de la bombilla no cambia (24 Ω). La corriente se explica a fondo en la ficha de Intensidad.</p>
-    <p class="nota eu">Sinplifikazioa: bonbillaren erresistentzia aldatzen ez dela suposatzen dugu (24 Ω). Korrontea Intentsitatea fitxan azaltzen da sakonago.</p>
+    <p class="nota es">Simplificación: la resistencia de la bombilla no cambia (24 Ω).</p>
+    <p class="nota eu">Sinplifikazioa: bonbillaren erresistentzia ez da aldatzen (24 Ω).</p>
+
+    <!-- Barra fija abajo: mando de tensión + lecturas -->
+    <div class="mando-fijo">
+      <div class="mandos" id="c-fuente">
+        <div class="deslizador"><label><span data-es="Tensión de la fuente" data-eu="Iturriaren tentsioa"></span><output id="u-t"></output></label><input id="u" type="range" min="0" max="24" step="0.5" value="6"></div>
+      </div>
+      <div class="mandos" id="c-pilas" hidden>
+        <button type="button" class="boton claro" id="menos" data-es="− Pila" data-eu="− Pila"></button>
+        <span class="clave" id="n-pilas"></span>
+        <button type="button" class="boton claro" id="mas" data-es="+ Pila" data-eu="+ Pila"></button>
+      </div>
+      <div class="lectura-g">
+        <div><small data-es="Voltímetro" data-eu="Voltmetroa"></small><b id="l-u"></b></div>
+        <div><small data-es="Corriente" data-eu="Korrontea"></small><b id="l-i"></b></div>
+        <div><small data-es="Brillo" data-eu="Distira"></small><b id="l-b"></b></div>
+      </div>
+    </div>
   </section>
 
-  <!-- ============ 4. SAREA ETA SEGURTASUNA ============ -->
-  <section class="panel" data-tab="sarea" data-es="Red y seguridad" data-eu="Sarea eta segurtasuna" hidden>
+  <!-- ============ 5. BALIOAK ETA SEGURTASUNA ============ -->
+  <section class="panel" data-tab="sarea" data-es="Valores y seguridad" data-eu="Balioak eta segurtasuna" hidden>
     <div class="card">
       <h2 data-es="Valores típicos" data-eu="Balio ohikoak"></h2>
       <div class="tabla"><table>
@@ -227,20 +287,10 @@
         <tr><td><span class="es">Batería de coche</span><span class="eu">Autoaren bateria</span></td><td>12 V</td><td><span class="es">CC</span><span class="eu">KZ</span></td></tr>
         <tr><td><span class="es">Mando de máquinas, PLC, sensores</span><span class="eu">Makinen agintea, PLCa, sentsoreak</span></td><td>24 V</td><td><span class="es">CC (o CA)</span><span class="eu">KZ (edo KA)</span></td></tr>
         <tr><td><span class="es">Enchufe de casa (fase–neutro)</span><span class="eu">Etxeko entxufea (fasea–neutroa)</span></td><td><b>230 V</b></td><td><span class="es">CA 50 Hz</span><span class="eu">KA 50 Hz</span></td></tr>
-        <tr><td><span class="es">Red trifásica (entre fases)</span><span class="eu">Sare trifasikoa (faseen artean)</span></td><td><b>400 V</b></td><td><span class="es">CA 50 Hz</span><span class="eu">KA 50 Hz</span></td></tr>
         <tr><td><span class="es">Líneas de distribución</span><span class="eu">Banaketa-lineak</span></td><td>13 – 30 kV</td><td><span class="es">CA</span><span class="eu">KA</span></td></tr>
         <tr><td><span class="es">Líneas de transporte (torres grandes)</span><span class="eu">Garraio-lineak (dorre handiak)</span></td><td>220 – 400 kV</td><td><span class="es">CA</span><span class="eu">KA</span></td></tr>
       </table></div>
     </div>
-
-    <div class="card">
-      <h2 data-es="230 V o 400 V: ¿entre qué puntos mides?" data-eu="230 V edo 400 V: zein punturen artean neurtzen duzu?"></h2>
-      <p class="es">En la red trifásica hay tres fases (L1, L2, L3), el neutro (N) y la tierra (PE). Elige dónde pones las puntas del voltímetro:</p>
-      <p class="eu">Sare trifasikoan hiru fase (L1, L2, L3), neutroa (N) eta lurra (PE) daude. Aukeratu non jartzen dituzun voltmetroaren puntak:</p>
-      <div class="chips" id="pares"></div>
-    </div>
-    <figure class="fig"><svg id="tri" viewBox="0 0 340 180" role="img" aria-label="Red trifásica"></svg></figure>
-    <div class="estado" id="tri-exp"></div>
 
     <div class="rejilla">
       <div class="card"><h3 class="es">El pájaro en el cable</h3><h3 class="eu">Kablean dagoen txoria</h3>
@@ -258,8 +308,16 @@
     </div>
     <div class="recuerda">
       <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">Fase–neutro = <b>230 V</b>. Fase–fase = <b>400 V</b> (230 × √3 ≈ 400). Las dos a <b>50 Hz</b>.</p>
-      <p class="eu">Fasea–neutroa = <b>230 V</b>. Fasea–fasea = <b>400 V</b> (230 × √3 ≈ 400). Biak <b>50 Hz</b>-an.</p>
+      <p class="es">Hay peligro cuando tu cuerpo queda <b>entre dos puntos con tensión</b>. Antes de tocar, <b>comprueba que no hay tensión</b>.</p>
+      <p class="eu">Arriskua dago zure gorputza <b>tentsioa duten bi punturen artean</b> geratzen denean. Ukitu aurretik, <b>egiaztatu ez dagoela tentsiorik</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. JARRI PROBAN ============ -->
+  <section class="panel" data-tab="galdetegia" data-es="Ponte a prueba" data-eu="Jarri proban" hidden>
+    <div class="card">
+      <h2 data-es="Ponte a prueba" data-eu="Jarri zeure burua proban"></h2>
+      <div class="quiz" id="quiz"></div>
     </div>
   </section>
 </main>
@@ -271,13 +329,15 @@
   function n(v, d){ return v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); }
 
   /* =====================================================
-     1) TEST RÁPIDO (pestaña «Unidades y medida»)
+     1) TEST RÁPIDO (pestaña «Ponte a prueba»)
      ===================================================== */
   var PREGUNTAS = [
     { es: "0,4 kV son…", eu: "0,4 kV hau da…", ops: ["4 V", "400 V", "4000 V"], ok: 1 },
     { es: "230 V son…", eu: "230 V hau da…", ops: ["0,23 kV", "2,3 kV", "23 kV"], ok: 0 },
     { es: "1500 mV son…", eu: "1500 mV hau da…", ops: ["1,5 V", "15 V", "150 V"], ok: 0 },
-    { es: "El voltímetro se conecta…", eu: "Voltmetroa honela konektatzen da…", ops: [["en serie", "seriean"], ["en paralelo", "paraleloan"]], ok: 1 }
+    { es: "El voltímetro se conecta…", eu: "Voltmetroa honela konektatzen da…", ops: [["en serie", "seriean"], ["en paralelo", "paraleloan"]], ok: 1 },
+    { es: "Una pila da corriente…", eu: "Pila batek korronte hau ematen du…", ops: [["continua (CC)", "zuzena (KZ)"], ["alterna (CA)", "alternoa (KA)"]], ok: 0 },
+    { es: "Un pájaro en un solo cable no se electrocuta porque…", eu: "Kable bakar batean dagoen txoria ez da elektrokutatzen…", ops: [["sus patas aíslan", "hankek isolatzen dutelako"], ["no hay tensión entre sus patas", "ez dagoelako tentsiorik bere hanken artean"]], ok: 1 }
   ];
   var respuestas = {};   // guarda qué opción ha elegido el alumno en cada pregunta
   function pintarQuiz(){
@@ -289,7 +349,7 @@
       var res = "";
       if (respuestas[i] !== undefined) {
         res = respuestas[i] === p.ok ? '<span class="res ok">' + T("¡Bien!", "Ondo!") + '</span>'
-                                     : '<span class="res mal">' + T("Repasa la tabla y los pasos", "Berrikusi taula eta urratsak") + '</span>';
+                                     : '<span class="res mal">' + T("Repasa las pestañas anteriores", "Berrikusi aurreko fitxak") + '</span>';
       }
       return '<div><p class="preg">' + (i + 1) + '. ' + T(p.es, p.eu) + '</p><div class="chips">' + botones + res + '</div></div>';
     }).join("");
@@ -462,50 +522,8 @@
     fundida = false; textos();
   });
 
-  /* =====================================================
-     3) RED TRIFÁSICA: tensión entre dos conductores
-     ===================================================== */
-  var LINEAS = { L1: { y: 30, c: "#8b5a2b" }, L2: { y: 60, c: "#222" }, L3: { y: 90, c: "#8d95a3" }, N: { y: 120, c: "#2b6cb0" }, PE: { y: 150, c: "#2e9e4f" } };
-  var PARES = ["L1-N", "L2-N", "L1-L2", "L2-L3", "L3-L1", "L1-PE", "N-PE"];
-  var par = "L1-N";
-  function valorPar(p){
-    var a = p.split("-");
-    if (a[0].charAt(0) === "L" && a[1].charAt(0) === "L") return 400;   // entre dos fases
-    if (a[0].charAt(0) === "L" || a[1].charAt(0) === "L") return 230;   // fase con neutro o tierra
-    return 0;                                                           // neutro con tierra
-  }
-  function dibujarTri(){
-    var a = par.split("-"), s = "";
-    Object.keys(LINEAS).forEach(function(k){
-      var l = LINEAS[k];
-      s += '<path d="M34 ' + l.y + 'H220" stroke="' + l.c + '" stroke-width="5" stroke-linecap="round"/>';
-      if (k === "PE") s += '<path d="M34 ' + l.y + 'H220" stroke="#ebb400" stroke-width="5" stroke-dasharray="8 8"/>';
-      s += '<text class="txt" x="6" y="' + (l.y + 4) + '">' + k + '</text>';
-    });
-    var yA = LINEAS[a[0]].y, yB = LINEAS[a[1]].y, U = valorPar(par);
-    s += '<path d="M150 ' + yA + 'C210 ' + yA + ' 230 70 262 80" stroke="var(--rojo)" stroke-width="3" fill="none"/>';
-    s += '<path d="M190 ' + yB + 'C230 ' + yB + ' 240 110 262 104" stroke="#222" stroke-width="3" fill="none"/>';
-    s += '<circle cx="150" cy="' + yA + '" r="5" fill="var(--rojo)"/><circle cx="190" cy="' + yB + '" r="5" fill="#222"/>';
-    s += '<circle cx="290" cy="92" r="30" fill="#fff" stroke="var(--marino)" stroke-width="2.5"/>';
-    s += '<text class="med" x="290" y="94" text-anchor="middle" style="font-size:16px">' + U + '</text><text class="txt" x="290" y="110" text-anchor="middle">V~</text>';
-    $("tri").innerHTML = s;
-    var e = $("tri-exp");
-    e.className = "estado" + (U === 0 ? " ok" : "");
-    if (U === 400) e.textContent = T("Entre dos fases: 400 V. Es la tensión de los motores trifásicos del taller. 400 ≈ 230 × √3 (≈ 1,73).", "Bi faseren artean: 400 V. Tailerreko motor trifasikoen tentsioa da. 400 ≈ 230 × √3 (≈ 1,73).");
-    else if (U === 230) e.textContent = a[1] === "PE" ? T("Entre una fase y tierra: 230 V. Por eso es peligroso tocar una fase estando en el suelo.", "Fase baten eta lurraren artean: 230 V. Horregatik da arriskutsua lurrean egonda fase bat ukitzea.")
-                                                     : T("Entre una fase y el neutro: 230 V. Es la tensión monofásica de los enchufes de casa.", "Fase baten eta neutroaren artean: 230 V. Etxeko entxufeen tentsio monofasikoa da.");
-    else e.textContent = T("Entre neutro y tierra: casi 0 V en una instalación bien hecha.", "Neutroaren eta lurraren artean: ia 0 V ondo egindako instalazio batean.");
-  }
-  $("pares").innerHTML = PARES.map(function(p){ return '<button type="button" data-p="' + p + '" aria-pressed="' + (p === par) + '">' + p.replace("-", " – ") + '</button>'; }).join("");
-  $("pares").addEventListener("click", function(ev){
-    var b = ev.target.closest("button"); if (!b) return;
-    par = b.getAttribute("data-p");
-    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    dibujarTri();
-  });
-
   // Al cambiar de idioma se repintan todos los textos hechos con T()
-  alCambiarIdioma(function(){ pintarQuiz(); textos(); dibujarTri(); });
+  alCambiarIdioma(function(){ pintarQuiz(); textos(); });
   requestAnimationFrame(paso);
 })();
 </script>

@@ -370,7 +370,11 @@ svg .t{fill:var(--naranja-soft)}
   .portada{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr}
   .portada-top{flex-direction:column;justify-content:center;gap:56px;border-radius:0 56px 56px 0;padding:48px}
   .logo{height:clamp(110px,18vh,160px)}
-  .trio{flex:none;align-self:center;width:min(420px,80%);aspect-ratio:1.25;min-height:0}
+  .trio{flex:none;align-self:center;width:min(480px,85%);aspect-ratio:1.15;min-height:0;max-height:52vh}
+  /* En escritorio cada foto se coloca por su alto para que ninguna se salga del recuadro */
+  .trio .t1{width:58%;height:auto;left:0;right:auto;top:4%}
+  .trio .t2{width:auto;height:50%;left:6%;right:auto;bottom:0}
+  .trio .t3{width:auto;height:96%;right:0;bottom:0}
   .portada-in{margin:0;align-self:center;padding:48px clamp(32px,5vw,72px)}
   .bienvenida{padding:26px 26px 22px}
   .creditos{margin-top:18px}

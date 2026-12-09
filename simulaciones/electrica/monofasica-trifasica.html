@@ -156,7 +156,24 @@
     </div>
   </section>
 
-  <!-- ============ 5. PROBATU ============ -->
+  <!-- ============ 5. NEURTU: 230 V edo 400 V ============ -->
+  <section class="panel" data-tab="neurtu" data-es="230 V o 400 V" data-eu="230 V edo 400 V" hidden>
+    <div class="card">
+      <h2 data-es="¿Entre qué puntos mides?" data-eu="Zein punturen artean neurtzen duzu?"></h2>
+      <p class="es">Tres fases (L1, L2, L3), neutro (N) y tierra (PE). Elige dónde pones las puntas del voltímetro:</p>
+      <p class="eu">Hiru fase (L1, L2, L3), neutroa (N) eta lurra (PE). Aukeratu non jartzen dituzun voltmetroaren puntak:</p>
+      <div class="chips" id="pares"></div>
+    </div>
+    <figure class="fig"><svg id="tri" viewBox="0 0 340 180" role="img" aria-label="Red trifásica"></svg></figure>
+    <div class="estado" id="tri-exp"></div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">Fase–neutro = <b>230 V</b>. Fase–fase = <b>400 V</b> (230 × √3 ≈ 400). Las dos a <b>50 Hz</b>.</p>
+      <p class="eu">Fasea–neutroa = <b>230 V</b>. Fasea–fasea = <b>400 V</b> (230 × √3 ≈ 400). Biak <b>50 Hz</b>-an.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. PROBATU ============ -->
   <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
     <div class="card">
       <p class="es">Elige <b>monofásica o trifásica</b> y mira el osciloscopio: el cursor recorre las ondas (el tiempo va muy despacio) y abajo ves los valores en cada instante. Mueve la <b>potencia</b> de la carga y compara la corriente que hace falta en cada sistema.</p>
@@ -304,8 +321,53 @@
     [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
   });
 
+  /* =====================================================
+     230 V o 400 V: lo que marca el voltímetro entre dos conductores
+     ===================================================== */
+  // Cada conductor: altura de su línea en el dibujo y color normalizado
+  var LINEAS = { L1: { y: 30, c: "#8b5a2b" }, L2: { y: 60, c: "#222" }, L3: { y: 90, c: "#8d95a3" }, N: { y: 120, c: "#2b6cb0" }, PE: { y: 150, c: "#2e9e4f" } };
+  var PARES = ["L1-N", "L2-N", "L1-L2", "L2-L3", "L3-L1", "L1-PE", "N-PE"];
+  var par = "L1-N";
+  // Tensión entre los dos conductores elegidos
+  function valorPar(p){
+    var a = p.split("-");
+    if (a[0].charAt(0) === "L" && a[1].charAt(0) === "L") return 400;   // entre dos fases
+    if (a[0].charAt(0) === "L" || a[1].charAt(0) === "L") return 230;   // fase con neutro o tierra
+    return 0;                                                           // neutro con tierra
+  }
+  // Dibuja las cinco líneas, las puntas del voltímetro y la explicación
+  function dibujarTri(){
+    var a = par.split("-"), s = "";
+    Object.keys(LINEAS).forEach(function(k){
+      var l = LINEAS[k];
+      s += '<path d="M34 ' + l.y + 'H220" stroke="' + l.c + '" stroke-width="5" stroke-linecap="round"/>';
+      if (k === "PE") s += '<path d="M34 ' + l.y + 'H220" stroke="#ebb400" stroke-width="5" stroke-dasharray="8 8"/>';
+      s += '<text class="txt" x="6" y="' + (l.y + 4) + '" style="font-size:11px;font-weight:600;fill:var(--marino)">' + k + '</text>';
+    });
+    var yA = LINEAS[a[0]].y, yB = LINEAS[a[1]].y, U = valorPar(par);
+    s += '<path d="M150 ' + yA + 'C210 ' + yA + ' 230 70 262 80" stroke="var(--rojo)" stroke-width="3" fill="none"/>';
+    s += '<path d="M190 ' + yB + 'C230 ' + yB + ' 240 110 262 104" stroke="#222" stroke-width="3" fill="none"/>';
+    s += '<circle cx="150" cy="' + yA + '" r="5" fill="var(--rojo)"/><circle cx="190" cy="' + yB + '" r="5" fill="#222"/>';
+    s += '<circle cx="290" cy="92" r="30" fill="#fff" stroke="var(--marino)" stroke-width="2.5"/>';
+    s += '<text x="290" y="94" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--marino)">' + U + '</text><text x="290" y="110" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--marino)">V~</text>';
+    $("tri").innerHTML = s;
+    var e = $("tri-exp");
+    e.className = "estado" + (U === 0 ? " ok" : "");
+    if (U === 400) e.textContent = T("Entre dos fases: 400 V. Es la tensión de los motores trifásicos del taller. 400 ≈ 230 × √3 (≈ 1,73).", "Bi faseren artean: 400 V. Tailerreko motor trifasikoen tentsioa da. 400 ≈ 230 × √3 (≈ 1,73).");
+    else if (U === 230) e.textContent = a[1] === "PE" ? T("Entre una fase y tierra: 230 V. Por eso es peligroso tocar una fase estando en el suelo.", "Fase baten eta lurraren artean: 230 V. Horregatik da arriskutsua lurrean egonda fase bat ukitzea.")
+                                                     : T("Entre una fase y el neutro: 230 V. Es la tensión monofásica de los enchufes de casa.", "Fase baten eta neutroaren artean: 230 V. Etxeko entxufeen tentsio monofasikoa da.");
+    else e.textContent = T("Entre neutro y tierra: casi 0 V en una instalación bien hecha.", "Neutroaren eta lurraren artean: ia 0 V ondo egindako instalazio batean.");
+  }
+  $("pares").innerHTML = PARES.map(function(p){ return '<button type="button" data-p="' + p + '" aria-pressed="' + (p === par) + '">' + p.replace("-", " – ") + '</button>'; }).join("");
+  $("pares").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    par = b.getAttribute("data-p");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    dibujarTri();
+  });
+
   // al cambiar de idioma se repintan los textos hechos con JS
-  alCambiarIdioma(ondasFijas);
+  alCambiarIdioma(function(){ ondasFijas(); dibujarTri(); });
   requestAnimationFrame(bucle);
 })();
 </script>
