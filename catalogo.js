@@ -222,55 +222,107 @@ self.CATALOGO = {
     {
       carpeta: "neumatica",
       nombre: "Neumática",
-      descripcion: "Elementos de regulación y mando del aire comprimido.",
+      descripcion: "Magnitudes, producción, regulación, distribución y vacío del aire comprimido.",
       imagen: "imagenes/area-neumatica.webp",
       icono: "manometro",
       eu: { nombre: "Pneumatika", descripcion: "Aire konprimituaren erregulazio- eta agintze-elementuak." },
       temas_eu: {
-        "Preparación del aire": "Airearen prestaketa",
-        "Mando por presión": "Presio bidezko agintea",
         "Magnitudes": "Magnitudeak",
-        "Elementos neumáticos": "Elementu neumatikoak"
+        "Producción y tratamiento": "Ekoizpena eta tratamendua",
+        "Regulación": "Erregulazioa",
+        "Distribución": "Banaketa",
+        "Vacío": "Hutsa",
+        "Mando por presión": "Presio bidezko agintea"
       },
-      simulaciones: [
-        { archivo: "magnitudes-neumaticas.html", id: "magnitudes-neumaticas", tema: "Magnitudes", icono: "manometro",
-          titulo: "Magnitudes neumáticas",
+      /* Submenú: cada apartado reúne las fichas con el mismo «tema» */
+      submenu: [
+        { id: "magnitudes", tema: "Magnitudes", icono: "manometro",
           descripcion: "Presión, caudal, fuerza, temperatura y humedad.",
-          eu: { titulo: "Magnitude neumatikoak", descripcion: "Presioa, emaria, indarra, tenperatura eta hezetasuna." } },
-        { archivo: "compresor.html", id: "compresor", tema: "Elementos neumáticos", icono: "simulacion",
+          eu: { nombre: "Magnitudeak", descripcion: "Presioa, emaria, indarra, tenperatura eta hezetasuna." } },
+        { id: "produccion", tema: "Producción y tratamiento", icono: "simulacion",
+          descripcion: "Compresor, secadores y lubricador.",
+          eu: { nombre: "Ekoizpena eta tratamendua", descripcion: "Konpresorea, lehorgailuak eta lubrikadorea." } },
+        { id: "regulacion", tema: "Regulación", icono: "regulador",
+          descripcion: "Regulador y limitador de presión, regulador de caudal.",
+          eu: { nombre: "Erregulazioa", descripcion: "Presio-erregulagailua eta -mugatzailea, emari-erregulagailua." } },
+        { id: "distribucion", tema: "Distribución", icono: "simulacion",
+          descripcion: "Tubos y racores.",
+          eu: { nombre: "Banaketa", descripcion: "Tutuak eta rakorrak." } },
+        { id: "vacio", tema: "Vacío", icono: "manometro",
+          descripcion: "Eyector y vacuostato.",
+          eu: { nombre: "Hutsa", descripcion: "Eiektorea eta hutsostatoa." } },
+        { id: "mando", tema: "Mando por presión", icono: "presostato",
+          descripcion: "Presostato.",
+          eu: { nombre: "Presio bidezko agintea", descripcion: "Presostatoa." } }
+      ],
+      simulaciones: [
+        /* ---------- Magnitudes ---------- */
+        { archivo: "presion.html", id: "presion", tema: "Magnitudes", icono: "manometro",
+          titulo: "Presión",
+          descripcion: "Bar, pascal y psi; presión relativa y absoluta; el manómetro.",
+          eu: { titulo: "Presioa", descripcion: "Bar, pascal eta psi; presio erlatiboa eta absolutua; manometroa." } },
+        { archivo: "caudal.html", id: "caudal", tema: "Magnitudes", icono: "simulacion",
+          titulo: "Caudal",
+          descripcion: "Cuánto aire pasa: l/min, m³/h y el caudalímetro.",
+          eu: { titulo: "Emaria", descripcion: "Zenbat aire igarotzen den: l/min, m³/h eta emari-neurgailua." } },
+        { archivo: "fuerza.html", id: "fuerza", tema: "Magnitudes", icono: "simulacion",
+          titulo: "Fuerza de un cilindro",
+          descripcion: "F = p · A: calcula la fuerza según el diámetro y la presión.",
+          eu: { titulo: "Zilindro baten indarra", descripcion: "F = p · A: kalkulatu indarra diametroaren eta presioaren arabera." } },
+        { archivo: "temperatura-humedad.html", id: "temperatura-humedad", tema: "Magnitudes", icono: "simulacion",
+          titulo: "Temperatura y humedad",
+          descripcion: "Por qué el aire comprimido suelta agua: punto de rocío.",
+          eu: { titulo: "Tenperatura eta hezetasuna", descripcion: "Zergatik askatzen duen urak aire konprimituak: ihintz-puntua." } },
+
+        /* ---------- Producción y tratamiento ---------- */
+        { archivo: "compresor.html", id: "compresor", tema: "Producción y tratamiento", icono: "simulacion",
           titulo: "Compresor",
           descripcion: "Partes y simulador con depósito y presostato.",
           eu: { titulo: "Konpresorea", descripcion: "Zatiak eta simulagailua depositoarekin eta presostatoarekin." } },
-        { archivo: "secadores.html", id: "secadores", tema: "Elementos neumáticos", icono: "simulacion",
+        { archivo: "secadores.html", id: "secadores", tema: "Producción y tratamiento", icono: "simulacion",
           titulo: "Secadores de aire",
           descripcion: "Frigorífico, de adsorción y de membrana.",
           eu: { titulo: "Lehorgailuak", descripcion: "Hozkailua, adsortziozkoa eta mintzazkoa." } },
-        { archivo: "regulador.html", id: "regulador", tema: "Elementos neumáticos", icono: "regulador",
-          titulo: "Regulador de presión",
-          descripcion: "Partes, características, símbolo y simulador.",
-          eu: { titulo: "Presio erreguladorea", descripcion: "Zatiak, ezaugarriak, sinboloa eta simulagailua." } },
-        { archivo: "lubricador.html", id: "lubricador", tema: "Elementos neumáticos", icono: "simulacion",
+        { archivo: "lubricador.html", id: "lubricador", tema: "Producción y tratamiento", icono: "simulacion",
           titulo: "Lubricador",
           descripcion: "Efecto Venturi: regula el goteo de aceite.",
           eu: { titulo: "Lubrikadorea", descripcion: "Venturi efektua: erregulatu olio-tantak." } },
-        { archivo: "tubos.html", id: "tubos", tema: "Elementos neumáticos", icono: "simulacion",
+
+        /* ---------- Regulación ---------- */
+        { archivo: "regulador.html", id: "regulador", tema: "Regulación", icono: "regulador",
+          titulo: "Regulador de presión",
+          descripcion: "Partes, características, símbolo y simulador.",
+          eu: { titulo: "Presio erreguladorea", descripcion: "Zatiak, ezaugarriak, sinboloa eta simulagailua." } },
+        { archivo: "limitador-presion.html", id: "limitador-presion", tema: "Regulación", icono: "regulador",
+          titulo: "Limitador de presión",
+          descripcion: "Válvula de seguridad: al pasar del tarado abre y suelta aire.",
+          eu: { titulo: "Presio-mugatzailea", descripcion: "Segurtasun-balbula: taraketa gainditzean ireki eta airea askatzen du." } },
+        { archivo: "regulador-caudal.html", id: "regulador-caudal", tema: "Regulación", icono: "simulacion",
+          titulo: "Regulador de caudal",
+          descripcion: "Frena el aire para cambiar la velocidad de un cilindro.",
+          eu: { titulo: "Emari-erregulagailua", descripcion: "Airea balaztatzen du zilindro baten abiadura aldatzeko." } },
+
+        /* ---------- Distribución ---------- */
+        { archivo: "tubos.html", id: "tubos", tema: "Distribución", icono: "simulacion",
           titulo: "Tubos neumáticos",
           descripcion: "Diámetros, materiales y velocidad del aire.",
           eu: { titulo: "Tutu neumatikoak", descripcion: "Diametroak, materialak eta airearen abiadura." } },
-        { archivo: "racores.html", id: "racores", tema: "Elementos neumáticos", icono: "simulacion",
+        { archivo: "racores.html", id: "racores", tema: "Distribución", icono: "simulacion",
           titulo: "Racores",
           descripcion: "Racor instantáneo: meter y sacar el tubo. Tipos.",
           eu: { titulo: "Rakorrak", descripcion: "Berehalako rakorra: tutua sartu eta atera. Motak." } },
-        {
-          archivo: "regulador_presion.html",
-          id: "regulador-sim",
-          oculta: true,
-          titulo: "Regulador de presión",
-          tema: "Preparación del aire",
-          descripcion: "El tornillo comprime el muelle y fija la presión de salida; el diafragma la mantiene aunque cambie el consumo.",
-          icono: "regulador",
-          eu: { titulo: "Presio-erregulagailua", descripcion: "Torlojuak malgukia estutzen du eta irteerako presioa finkatzen du; diafragmak mantendu egiten du, kontsumoa aldatu arren." }
-        },
+
+        /* ---------- Vacío ---------- */
+        { archivo: "eyector.html", id: "eyector", tema: "Vacío", icono: "simulacion",
+          titulo: "Eyector de vacío",
+          descripcion: "Efecto Venturi: hace vacío con aire comprimido para una ventosa.",
+          eu: { titulo: "Huts-eiektorea", descripcion: "Venturi efektua: aire konprimituarekin hutsa egiten du bentosa baterako." } },
+        { archivo: "vacuostato.html", id: "vacuostato", tema: "Vacío", icono: "presostato",
+          titulo: "Vacuostato",
+          descripcion: "Conmuta al llegar a un nivel de vacío: ¿la ventosa ha cogido la pieza?",
+          eu: { titulo: "Hutsostatoa", descripcion: "Huts-maila batera iristean kommutatzen du: bentosak pieza heldu du?" } },
+
+        /* ---------- Mando por presión ---------- */
         {
           archivo: "presostato_interactivo.html",
           id: "presostato",
@@ -279,6 +331,22 @@ self.CATALOGO = {
           descripcion: "Al llegar a la presión de corte, la membrana conmuta el contacto NA/NC y se enciende la bombilla.",
           icono: "presostato",
           eu: { titulo: "Presostatoa", descripcion: "Ebaketa-presiora iristean, mintzak NA/NC kontaktua kommutatzen du eta bonbilla pizten da." }
+        },
+
+        /* ---------- Fichas antiguas: no salen en la lista, pero sus enlaces siguen funcionando ---------- */
+        { archivo: "magnitudes-neumaticas.html", id: "magnitudes-neumaticas", tema: "Magnitudes", icono: "manometro", oculta: true,
+          titulo: "Magnitudes neumáticas",
+          descripcion: "Presión, caudal, fuerza, temperatura y humedad.",
+          eu: { titulo: "Magnitude neumatikoak", descripcion: "Presioa, emaria, indarra, tenperatura eta hezetasuna." } },
+        {
+          archivo: "regulador_presion.html",
+          id: "regulador-sim",
+          oculta: true,
+          titulo: "Regulador de presión",
+          tema: "Regulación",
+          descripcion: "El tornillo comprime el muelle y fija la presión de salida; el diafragma la mantiene aunque cambie el consumo.",
+          icono: "regulador",
+          eu: { titulo: "Presio-erregulagailua", descripcion: "Torlojuak malgukia estutzen du eta irteerako presioa finkatzen du; diafragmak mantendu egiten du, kontsumoa aldatu arren." }
         }
       ]
     },
@@ -298,6 +366,29 @@ self.CATALOGO = {
         "Engranajes": "Engranajeak",
         "Poleas, correas y cadenas": "Poleak, uhalak eta kateak"
       },
+      submenu: [
+        { id: "union", tema: "Elementos de unión", icono: "simulacion",
+          descripcion: "Tornillos, tuercas, roscachapas y remaches.",
+          eu: { nombre: "Lotura-elementuak", descripcion: "Torlojuak, azkoinak, roskatxapak eta errematxeak." } },
+        { id: "guias", tema: "Guías de deslizamiento", icono: "guia",
+          descripcion: "Redonda, plana, prismática y cola de milano.",
+          eu: { nombre: "Irristatze-gidak", descripcion: "Biribila, laua, prismatikoa eta enara-buztana." } },
+        { id: "acoplamientos", tema: "Acoplamientos flexibles", icono: "acoplamiento",
+          descripcion: "Oldham, garras, fuelle y cardán.",
+          eu: { nombre: "Akoplamendu malguak", descripcion: "Oldham, atzaparrak, hauspoa eta kardana." } },
+        { id: "embragues", tema: "Embragues", icono: "embrague",
+          descripcion: "De dientes y de disco.",
+          eu: { nombre: "Enbrageak", descripcion: "Hortzduna eta diskoduna." } },
+        { id: "transformadores", tema: "Transformadores de movimiento", icono: "biela",
+          descripcion: "Biela-manivela, piñón-cremallera y levas.",
+          eu: { nombre: "Mugimendu-eraldatzaileak", descripcion: "Biela-birabarkia, pinoi-kremailera eta espekak." } },
+        { id: "engranajes", tema: "Engranajes", icono: "engranaje",
+          descripcion: "Rectos, helicoidales, cónicos, sin fin y dentado interior.",
+          eu: { nombre: "Engranajeak", descripcion: "Zuzenak, helikoidalak, konikoak, amaigabea eta barne-hortzeria." } },
+        { id: "poleas", tema: "Poleas, correas y cadenas", icono: "polea",
+          descripcion: "Formas de poleas, tipos de correas y de cadenas.",
+          eu: { nombre: "Poleak, uhalak eta kateak", descripcion: "Polea-formak, uhal motak eta kate motak." } }
+      ],
       // El campo "tema" agrupa las simulaciones en apartados dentro de la sección.
       simulaciones: [
         { archivo: "tornillos.html", id: "tornillos", tema: "Elementos de unión", icono: "simulacion",
@@ -414,6 +505,14 @@ self.CATALOGO = {
       icono: "simulacion",
       eu: { nombre: "Marrazketa teknikoa", descripcion: "Planoak, krokisak, akotazioa, prozesu-orriak, tolestura eta profilak." },
       temas_eu: { "Fabricación": "Fabrikazioa", "Dibujo técnico": "Marrazketa teknikoa" },
+      submenu: [
+        { id: "dibujo", tema: "Dibujo técnico", icono: "simulacion",
+          descripcion: "Planos y croquis, acotación y perfiles normalizados.",
+          eu: { nombre: "Marrazketa teknikoa", descripcion: "Planoak eta krokisak, akotazioa eta profil normalizatuak." } },
+        { id: "fabricacion", tema: "Fabricación", icono: "simulacion",
+          descripcion: "Hojas de proceso y plegado de chapa.",
+          eu: { nombre: "Fabrikazioa", descripcion: "Prozesu-orriak eta txaparen tolestura." } }
+      ],
       simulaciones: [
         { archivo: "planos.html", id: "planos", tema: "Dibujo técnico", icono: "simulacion",
           titulo: "Interpretación de planos y croquizado",
@@ -432,8 +531,8 @@ self.CATALOGO = {
           descripcion: "Elementos de una cota, normas, tipos y símbolos.",
           eu: { titulo: "Akotazioa", descripcion: "Kota baten elementuak, arauak, motak eta ikurrak." } },
         { archivo: "perfiles.html", id: "perfiles", tema: "Dibujo técnico", icono: "simulacion",
-          titulo: "Perfiles metálicos normalizados",
-          descripcion: "IPE, HEB, UPN, L, tubos… medidas, designación y peso.",
+          titulo: "Perfiles y chapas normalizados",
+          descripcion: "IPE, HEB, UPN, L, tubos y tipos de chapa: medidas, designación y peso.",
           eu: { titulo: "Metalezko profil normalizatuak", descripcion: "IPE, HEB, UPN, L, hodiak… neurriak, izendapena eta pisua." } }
       ]
     },

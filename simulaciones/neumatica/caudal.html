@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caudal</title>
+<meta name="description" content="Qué es el caudal de aire, unidades (l/min, m³/h, Nl/min), el caudalímetro y sus símbolos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.particula{fill:#3a7bd5}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Magnitudes neumáticas" data-eu="Magnitude neumatikoak"></p>
+      <h1 data-es="Caudal (l/min)" data-eu="Emaria (l/min)"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">El <span class="clave">caudal</span> es la <b>cantidad de aire que pasa por un tubo en un tiempo</b>. Si la presión es la «fuerza» del aire, el caudal es «cuánto aire» llega.</p>
+      <p class="eu"><span class="clave">Emaria</span> <b>denbora jakin batean hodi batetik igarotzen den aire-kantitatea</b> da. Presioa airearen «indarra» bada, emaria «zenbat aire» iristen den da.</p>
+      <div class="formula">Q = V / t</div>
+      <p class="es">Un cilindro <b>grande</b> o <b>rápido</b> necesita mucho caudal.</p>
+      <p class="eu">Zilindro <b>handi</b> edo <b>azkar</b> batek emari handia behar du.</p>
+    </div>
+    <div class="card">
+      <h2 data-es="¿En qué se mide?" data-eu="Zertan neurtzen da?"></h2>
+      <p class="es">En <b>litros por minuto (l/min)</b> o <b>m³/h</b>. Se suele dar en <b>litros normales (Nl/min)</b>: aire medido a presión atmosférica, para poder comparar. Se mide con el <b>caudalímetro</b>.</p>
+      <p class="eu"><b>Litro minutuko (l/min)</b> edo <b>m³/h</b>. Normalean <b>litro normaletan (Nl/min)</b> ematen da: presio atmosferikoan neurtutako airea, alderatu ahal izateko. <b>Emari-neurgailuarekin</b> neurtzen da.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. PROBATU ============ -->
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <p class="intro-s es">Cambia el caudal y mira cuánto aire pasa por el tubo.</p>
+    <p class="intro-s eu">Aldatu emaria eta begiratu zenbat aire igarotzen den tututik.</p>
+    <figure class="fig"><svg id="tubo" viewBox="0 0 340 90" role="img" aria-label="Caudal en un tubo"></svg></figure>
+    <p class="nota es">1 m³/h = 1000 l / 60 min ≈ 16,7 l/min</p>
+    <p class="nota eu">1 m³/h = 1000 l / 60 min ≈ 16,7 l/min</p>
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Caudal" data-eu="Emaria"></span><output id="q-t"></output></label><input id="q" type="range" min="0" max="1000" step="10" value="300"></div>
+      <div class="lectura-g"><div><small>l/min</small><b id="q-l"></b></div><div><small>m³/h</small><b id="q-m"></b></div><div><small>l/s</small><b id="q-s"></b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SINBOLOAK ============ -->
+  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M8 40h84"/><path class="s-l" d="M40 30l12 10-12 10"/></svg><b data-es="Sentido del caudal" data-eu="Emariaren noranzkoa"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 100 80"><circle class="s-l" cx="50" cy="40" r="20"/><path class="s-l" d="M8 40h22M70 40h22M40 50l20-20"/><path class="s-f" d="M60 30l-8 2 6 6z"/></svg><b data-es="Caudalímetro" data-eu="Emari-neurgailua"></b></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function n(v, d){ d = d === undefined ? 1 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("es-ES"); }
+  var fase = 0, ult = performance.now();
+
+  // Animación: más caudal → bolitas más rápidas y más juntas
+  function tubo(t){
+    var q = +$("q").value, dt = Math.min((t - ult) / 1000, 0.1); ult = t; fase = (fase + dt * q / 25) % 30;
+    var s = '<rect x="10" y="30" width="320" height="30" rx="6" fill="#e9eef5" stroke="#242d5f" stroke-width="2"/>';
+    var dens = Math.max(2, Math.round(q / 60));
+    for (var i = 0; i < 12; i++) for (var k = 0; k < Math.min(dens, 6); k++) {
+      var x = 14 + ((i * 30 + fase + k * 7) % 312), y = 36 + ((i * 7 + k * 5) % 18);
+      if (q > 0) s += '<circle class="particula" cx="' + x + '" cy="' + y + '" r="2.6"/>';
+    }
+    s += '<text class="txt" x="170" y="82" text-anchor="middle">' + n(q, 0) + ' l/min</text>';
+    $("tubo").innerHTML = s;
+    requestAnimationFrame(tubo);
+  }
+  // Conversiones: l/min → m³/h (×60/1000) y l/s (/60)
+  function caudal(){ var q = +$("q").value; $("q-t").textContent = n(q, 0) + " l/min"; $("q-l").textContent = n(q, 0); $("q-m").textContent = n(q * 60 / 1000, 1); $("q-s").textContent = n(q / 60, 1); }
+  $("q").addEventListener("input", caudal);
+  alCambiarIdioma(caudal);
+  requestAnimationFrame(tubo);
+})();
+</script>
+</body>
+</html>

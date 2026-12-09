@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuerza de un cilindro</title>
+<meta name="description" content="La fuerza que hace un cilindro neumático: F = p · A. Calculadora con diámetro y presión, y ejercicios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Magnitudes neumáticas" data-eu="Magnitude neumatikoak"></p>
+      <h1 data-es="Fuerza (N)" data-eu="Indarra (N)"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">La <span class="clave">fuerza</span> es lo que empuja el vástago de un cilindro. Depende de <b>la presión</b> del aire y de <b>la superficie del émbolo</b>.</p>
+      <p class="eu"><span class="clave">Indarra</span> zilindro baten zurtoinak bultzatzen duena da. Airearen <b>presioaren</b> eta <b>enboloaren azaleraren</b> araberakoa da.</p>
+      <div class="formula">F = p · A</div>
+      <p class="es">Se mide en <b>newtons (N)</b>. 10 N ≈ 1 kg.</p>
+      <p class="eu"><b>Newtonetan (N)</b> neurtzen da. 10 N ≈ 1 kg.</p>
+    </div>
+    <div class="card">
+      <h2 data-es="Ojo con las unidades" data-eu="Kontuz unitateekin"></h2>
+      <p class="es">Si pones la presión en <b>N/mm²</b> y la superficie en <b>mm²</b>, la fuerza sale en <b>N</b>. 1 bar = 0,1 N/mm².</p>
+      <p class="eu">Presioa <b>N/mm²</b>-tan eta azalera <b>mm²</b>-tan jartzen badituzu, indarra <b>N</b>-tan ateratzen da. 1 bar = 0,1 N/mm².</p>
+      <div class="formula">A = π · D² / 4</div>
+      <p class="es">Al recoger, el vástago quita superficie: el cilindro empuja <b>menos</b> hacia dentro que hacia fuera.</p>
+      <p class="eu">Atzera egitean, zurtoinak azalera kentzen du: zilindroak barrurantz kanporantz baino <b>gutxiago</b> bultzatzen du.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. KALKULATU ============ -->
+  <section class="panel" data-tab="kalkulatu" data-es="Calcula" data-eu="Kalkulatu" hidden>
+    <div class="chips" id="cil"></div>
+    <figure class="fig"><svg id="svg-cil" viewBox="0 0 340 120" role="img" aria-label="Cilindro"></svg>
+      <p class="formula" id="f-r" style="margin:0;justify-self:center;font-size:15px"></p></figure>
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Presión" data-eu="Presioa"></span><output id="fp-t"></output></label><input id="fp" type="range" min="1" max="10" step="0.5" value="6"></div>
+      <div class="lectura-g"><div><small data-es="Superficie" data-eu="Azalera"></small><b id="l-a"></b></div><div><small data-es="Fuerza" data-eu="Indarra"></small><b id="l-f"></b></div><div><small data-es="≈ masa" data-eu="≈ masa"></small><b id="l-kg"></b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ARIKETAK ============ -->
+  <section class="panel" data-tab="ariketak" data-es="Ejercicios" data-eu="Ariketak" hidden>
+    <div class="card ejercicio">
+      <p class="enunciado es">1. Un cilindro de Ø 50 mm trabaja a 6 bar. ¿Qué fuerza hace al salir?</p>
+      <p class="enunciado eu">1. Ø 50 mm-ko zilindro batek 6 bar-etan lan egiten du. Zer indar egiten du irtetean?</p>
+      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+        <p>A = π · 50² / 4 ≈ 1963 mm² · F = 0,6 N/mm² × 1963 mm² ≈ <b>1178 N (≈ 120 kg)</b></p>
+      </details>
+    </div>
+    <div class="card ejercicio">
+      <p class="enunciado es">2. Necesitamos empujar 500 N con 6 bar. ¿Vale un cilindro de Ø 25 mm?</p>
+      <p class="enunciado eu">2. 500 N bultzatu behar ditugu 6 bar-ekin. Ø 25 mm-ko zilindro batek balio du?</p>
+      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+        <p class="es">A ≈ 491 mm² → F = 0,6 × 491 ≈ 295 N. <b>No</b> llega: hace falta uno de Ø 32 o mayor (Ø 32 → 483 N justo; mejor Ø 40).</p>
+        <p class="eu">A ≈ 491 mm² → F = 0,6 × 491 ≈ 295 N. <b>Ez</b> da iristen: Ø 32 edo handiagoa behar da (Ø 32 → 483 N justu; hobe Ø 40).</p>
+      </details>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function n(v, d){ d = d === undefined ? 1 : d; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("es-ES"); }
+  var DIAM = [16, 25, 32, 50, 63, 80, 100], d = 50;   // diámetros normalizados de cilindro (mm)
+
+  // Botones de diámetro
+  $("cil").innerHTML = DIAM.map(function(x){ return '<button type="button" data-d="' + x + '" aria-pressed="' + (x === d) + '">Ø ' + x + '</button>'; }).join("");
+  $("cil").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    d = +b.getAttribute("data-d");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    fuerza();
+  });
+
+  function fuerza(){
+    var p = +$("fp").value, A = Math.PI * d * d / 4, F = p * 0.1 * A;   // p en bar → ×0,1 = N/mm²
+    $("fp-t").textContent = n(p) + " bar";
+    $("f-r").textContent = "F = " + n(p * 0.1, 2) + " N/mm² × " + n(A, 0) + " mm² ≈ " + n(F, 0) + " N";
+    $("l-a").textContent = n(A, 0) + " mm²"; $("l-f").textContent = n(F, 0) + " N"; $("l-kg").textContent = n(F / 9.81, 0) + " kg";
+    // Dibujo: el cilindro crece con el diámetro y la flecha F con la fuerza
+    var h = 20 + d * 0.6, cy = 55, s = '<rect x="30" y="' + (cy - h / 2) + '" width="170" height="' + h + '" fill="#e9eef5" stroke="#242d5f" stroke-width="2.4"/>';
+    s += '<rect x="33" y="' + (cy - h / 2 + 3) + '" width="107" height="' + (h - 6) + '" fill="#bcd4f6"/>';
+    s += '<rect x="140" y="' + (cy - h / 2 + 3) + '" width="14" height="' + (h - 6) + '" fill="#9aa3b2" stroke="#242d5f"/><rect x="154" y="' + (cy - 5) + '" width="110" height="10" fill="#c9cfd8" stroke="#242d5f"/>';
+    for (var i = 0; i < 4; i++) s += '<path d="M50 ' + (cy - h / 3 + i * h / 5) + 'h70" stroke="#3a7bd5" stroke-width="2" marker-end="url(#fl2)"/>';
+    s += '<defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#3a7bd5"/></marker></defs>';
+    var L = Math.min(70, 10 + F / 80);
+    s += '<path d="M264 ' + cy + 'h' + L + '" stroke="#c62f2f" stroke-width="4"/><path d="M' + (264 + L + 6) + ' ' + cy + 'l-10-7v14z" fill="#c62f2f"/>';
+    s += '<text class="txt" x="270" y="' + (cy - 12) + '">F</text><text class="txt" x="86" y="' + (cy + h / 2 + 14) + '" text-anchor="middle">p</text><text class="txt" x="4" y="' + (cy + 4) + '">Ø' + d + '</text>';
+    $("svg-cil").innerHTML = s;
+  }
+  $("fp").addEventListener("input", fuerza);
+  alCambiarIdioma(fuerza);
+})();
+</script>
+</body>
+</html>

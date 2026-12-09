@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eyector de vacío</title>
+<meta name="description" content="Eyector de vacío: efecto Venturi, cómo crea vacío con aire comprimido, símbolo y simulador con ventosa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:var(--muted)}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática" data-eu="Pneumatika"></p>
+      <h1 data-es="Eyector de vacío" data-eu="Huts-eiektorea"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">El <span class="clave">eyector</span> <b>crea vacío usando aire comprimido</b>. No tiene piezas que se muevan: es un tubo con un estrechamiento.</p>
+      <p class="eu"><span class="clave">Eiektoreak</span> <b>aire konprimitua erabiliz hutsa sortzen du</b>. Ez du mugitzen den piezarik: estugune bat duen tutu bat da.</p>
+    </div>
+    <div class="card">
+      <h2 data-es="Efecto Venturi" data-eu="Venturi efektua"></h2>
+      <p class="es">Cuando el aire pasa por el estrechamiento <b>va muy rápido y su presión baja</b>. En ese punto hay una toma lateral: el aire de fuera es <b>aspirado</b>. Si ahí ponemos una ventosa, se queda pegada.</p>
+      <p class="eu">Airea estugunetik igarotzean <b>oso azkar doa eta bere presioa jaisten da</b>. Puntu horretan alboko hartune bat dago: kanpoko airea <b>xurgatu</b> egiten da. Bertan bentosa bat jartzen badugu, itsatsita geratzen da.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Ventajas</h3><h3 class="eu">Abantailak</h3>
+        <p class="es">Pequeño, barato, sin mantenimiento y responde al instante.</p><p class="eu">Txikia, merkea, mantentze-lanik gabea eta berehala erantzuten du.</p></div>
+      <div class="card"><h3 class="es">Inconveniente</h3><h3 class="eu">Eragozpena</h3>
+        <p class="es">Gasta aire comprimido todo el rato mientras hace vacío.</p><p class="eu">Aire konprimitua gastatzen du hutsa egiten duen bitartean.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. PROBATU ============ -->
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <p class="intro-s es">Sube la presión de alimentación. Con unos <b>−0,4 bar</b> de vacío la ventosa ya levanta la pieza.</p>
+    <p class="intro-s eu">Igo elikatze-presioa. <b>−0,4 bar</b> inguruko hutsarekin bentosak pieza altxatzen du.</p>
+    <figure class="fig"><svg id="sim" viewBox="0 0 340 180" role="img" aria-label="Eyector con ventosa"></svg></figure>
+    <div class="estado" id="estado"></div>
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Presión de alimentación" data-eu="Elikatze-presioa"></span><output id="p-t"></output></label><input id="p" type="range" min="0" max="7" step="0.5" value="0"></div>
+      <div class="lectura-g"><div><small data-es="Vacío" data-eu="Hutsa"></small><b id="l-v"></b></div><div><small data-es="Consumo de aire" data-eu="Aire-kontsumoa"></small><b id="l-q"></b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SINBOLOA ============ -->
+  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M20 22h60v36H20z"/><path class="s-l" d="M8 40h12M80 40h12"/><path class="s-l" d="M30 32l18 8-18 8M70 32l-18 8 18 8"/><path class="s-l" d="M50 58v16"/><path class="s-l" d="M44 68l6 6 6-6"/></svg><b data-es="Eyector de vacío" data-eu="Huts-eiektorea"></b><small data-es="toma de vacío abajo" data-eu="huts-hartunea behean"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M50 8v26M30 34h40l10 18H20z"/></svg><b data-es="Ventosa" data-eu="Bentosa"></b></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fase = 0, ult = performance.now();
+  function n(v, d){ return v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  // Vacío que da el eyector según la presión: crece hasta unos 5 bar y luego ya no mejora
+  function vacio(p){ return 0.85 * Math.min(p / 5, 1) * (p > 5.5 ? 1 - (p - 5.5) * 0.04 : 1); }
+
+  function pintar(){
+    var p = +$("p").value, v = vacio(p), coge = v >= 0.4, s = "";
+    // cuerpo del eyector con estrechamiento (tobera)
+    s += '<path d="M20 30H120L160 44H180L220 30H320V70H220L180 56H160L120 70H20Z" fill="#e9eef5" stroke="#242d5f" stroke-width="2.4"/>';
+    s += '<text class="txt-s" x="24" y="22">' + T("aire comprimido", "aire konprimitua") + '</text><text class="txt-s" x="316" y="22" text-anchor="end">' + T("escape", "ihesa") + '</text>';
+    // bolitas de aire: muy rápidas en el estrechamiento
+    if (p > 0) for (var i = 0; i < 14; i++) {
+      var f = (fase + i / 14) % 1, x = 24 + f * 292, ancho = x > 120 && x < 220 ? 6 : 16;
+      s += '<circle cx="' + x + '" cy="' + (50 + ((i * 7) % 3 - 1) * ancho / 2) + '" r="2.6" fill="#3a7bd5"/>';
+    }
+    // toma de vacío hacia la ventosa
+    s += '<path d="M170 56V100" stroke="#242d5f" stroke-width="2.4"/><path d="M164 56V100M176 56V100" stroke="#242d5f" stroke-width="1"/>';
+    if (v > 0.05) for (var k = 0; k < 3; k++) { var y = 100 - ((fase * 3 + k / 3) % 1) * 40; s += '<circle cx="170" cy="' + y + '" r="2" fill="#2f8a3e"/>'; }
+    s += '<path d="M150 100h40l10 20h-60z" fill="#555c68" stroke="#242d5f" stroke-width="2"/>';
+    var y0 = coge ? 122 : 148;
+    s += '<rect x="130" y="' + y0 + '" width="80" height="20" rx="3" fill="#c9cfd8" stroke="#242d5f" stroke-width="2"/><text class="txt-s" x="170" y="' + (y0 + 14) + '" text-anchor="middle">' + T("pieza", "pieza") + '</text>';
+    s += '<text class="txt" x="220" y="114">' + T("vacío", "hutsa") + ' −' + n(v, 2) + ' bar</text>';
+    $("sim").innerHTML = s;
+  }
+  function textos(){
+    var p = +$("p").value, v = vacio(p), e = $("estado");
+    $("p-t").textContent = n(p, 1) + " bar"; $("l-v").textContent = "−" + n(v, 2) + " bar"; $("l-q").textContent = Math.round(p * 12) + " Nl/min";
+    if (p === 0) { e.className = "estado"; e.textContent = T("Sin aire comprimido no hay vacío.", "Aire konprimiturik gabe ez dago hutsik."); }
+    else if (v < 0.4) { e.className = "estado mal"; e.textContent = T("Poco vacío: la ventosa no puede con la pieza.", "Huts gutxi: bentosak ezin du piezarekin."); }
+    else if (p > 5.5) { e.className = "estado"; e.textContent = T("Más presión ya no da más vacío: solo gasta más aire. Lo ideal suele ser unos 5 bar.", "Presio gehiagok ez du huts gehiago ematen: aire gehiago gastatzen du bakarrik. Normalean 5 bar inguru da onena."); }
+    else { e.className = "estado ok"; e.textContent = T("El aire rápido arrastra el de la ventosa: hay vacío y la pieza sube.", "Aire azkarrak bentosakoa arrastatzen du: hutsa dago eta pieza igotzen da."); }
+  }
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t;
+    fase = (fase + dt * (+$("p").value) * 0.12) % 1;
+    pintar(); requestAnimationFrame(bucle);
+  }
+  $("p").addEventListener("input", textos);
+  alCambiarIdioma(textos);
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

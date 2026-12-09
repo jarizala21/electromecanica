@@ -93,6 +93,21 @@ svg text{font-family:"Poppins",system-ui,sans-serif}
 .deslizador label{font-size:13px;font-weight:600;color:var(--marino-txt);display:flex;justify-content:space-between;gap:8px}
 .deslizador output{color:var(--naranja-osc);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--naranja)}
+/* Barras de desplazamiento pegadas abajo de la pantalla: mientras se mueven,
+   se sigue viendo el dibujo que hay encima (sirve para todas las fichas) */
+.panel > .mandos:has(input[type=range]),.panel > .deslizador,.mando-fijo{
+  position:sticky;bottom:0;z-index:4;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line)}
+.mando-fijo{display:grid;gap:8px}
+.mando-fijo .lectura-g div{padding:5px 8px}
+.intro-s{margin:0;font-size:14px}
+
+/* Ejercicios: el enunciado siempre se ve y la solución se abre aparte */
+.ejercicio details summary{cursor:pointer;font-weight:600;color:var(--naranja-osc)}
+.ejercicio details[open] summary{margin-bottom:6px}
+.ejercicio details p:last-child{margin-bottom:0}
+.enunciado{font-weight:600;color:var(--marino-txt)}
 select{font:inherit;border:0;border-radius:12px;padding:8px 10px;background:var(--blanco);box-shadow:var(--sombra);color:var(--marino-txt);font-weight:600}
 .estado{border-radius:16px;padding:10px 14px;font-weight:600;background:var(--azul-soft);color:var(--marino-txt)}
 .estado.ok{background:var(--verde-soft);color:var(--verde)}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Potencia eléctrica</title>
-<meta name="description" content="Qué es la potencia, P = U·I, unidades, cómo se mide con el vatímetro, simulador con varias cargas, monofásica y trifásica, y ejercicios resueltos.">
+<meta name="description" content="Qué es la potencia, P = U·I, unidades, cómo se mide con el vatímetro, simulador con varias cargas y ejercicios resueltos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -15,9 +15,6 @@
 .med{font-size:13px;font-weight:700;fill:var(--marino)}
 .hilo{stroke:#9aa3b2;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .hilo.con{stroke:var(--naranja)}
-details.card summary{cursor:pointer;font-weight:600;color:var(--naranja-osc);margin-top:6px}
-details.card[open] summary{margin-bottom:6px}
-.enunciado{font-weight:600;color:var(--marino-txt)}
 </style>
 </head>
 <body>
@@ -39,8 +36,8 @@ details.card[open] summary{margin-bottom:6px}
       <p class="es">Depende de las otras dos magnitudes: de la <b>tensión</b> (el empuje) y de la <b>intensidad</b> (el caudal de corriente).</p>
       <p class="eu">Beste bi magnitudeen araberakoa da: <b>tentsioaren</b> (bultzada) eta <b>intentsitatearen</b> (korronte-emaria).</p>
       <div class="formula">P = U · I</div>
-      <p class="es">Unidad: <b>vatio (W)</b>, en honor a James Watt. 1 W = 1 V × 1 A.</p>
-      <p class="eu">Unitatea: <b>watta (W)</b>, James Watt-en omenez. 1 W = 1 V × 1 A.</p>
+      <p class="es">Unidad: <b>vatio (W)</b>. 1 W = 1 V × 1 A.</p>
+      <p class="eu">Unitatea: <b>watta (W)</b>. 1 W = 1 V × 1 A.</p>
     </div>
 
     <figure class="fig">
@@ -65,6 +62,15 @@ details.card[open] summary{margin-bottom:6px}
       <figcaption data-es="La potencia junta las dos cosas: empuje y caudal" data-eu="Potentziak bi gauzak batzen ditu: bultzada eta emaria"></figcaption>
     </figure>
 
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es"><b>P = U · I</b> → vatios (W). Cuánta energía gasta un aparato durante un tiempo (kWh) y cuánto cuesta lo verás en las fichas de <b>Consumo</b> y <b>Energía</b>.</p>
+      <p class="eu"><b>P = U · I</b> → wattak (W). Aparatu batek denbora batean zenbat energia gastatzen duen (kWh) eta zenbat balio duen <b>Kontsumoa</b> eta <b>Energia</b> fitxetan ikusiko duzu.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. APARATUETAN ============ -->
+  <section class="panel" data-tab="aparatuak" data-es="En los aparatos" data-eu="Aparatuetan" hidden>
     <div class="rejilla">
       <div class="card"><h3 class="es">Bombilla</h3><h3 class="eu">Bonbilla</h3>
         <p class="es">Electricidad → <b>luz</b> (y algo de calor).</p><p class="eu">Elektrizitatea → <b>argia</b> (eta bero pixka bat).</p></div>
@@ -103,15 +109,9 @@ details.card[open] summary{margin-bottom:6px}
         <p class="eu">Ile-lehorgailua: I = 2000 W / 230 V ≈ <b>8,7 A</b>.</p>
       </div>
     </div>
-
-    <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es"><b>P = U · I</b> → vatios (W). Cuánta energía gasta un aparato durante un tiempo (kWh) y cuánto cuesta lo verás en las fichas de <b>Consumo</b> y <b>Energía</b>.</p>
-      <p class="eu"><b>P = U · I</b> → wattak (W). Aparatu batek denbora batean zenbat energia gastatzen duen (kWh) eta zenbat balio duen <b>Kontsumoa</b> eta <b>Energia</b> fitxetan ikusiko duzu.</p>
-    </div>
   </section>
 
-  <!-- ============ 2. NEURKETA ============ -->
+  <!-- ============ 3. NEURKETA ============ -->
   <section class="panel" data-tab="neurketa" data-es="Unidades y medida" data-eu="Unitateak eta neurketa" hidden>
     <div class="card">
       <h2 data-es="El vatio y sus múltiplos" data-eu="Watta eta bere multiploak"></h2>
@@ -169,105 +169,66 @@ details.card[open] summary{margin-bottom:6px}
       <h2 data-es="Sin vatímetro: medir U e I y multiplicar" data-eu="Watt-metrorik gabe: U eta I neurtu eta biderkatu"></h2>
       <p class="es">Con el <b>voltímetro</b> (o polímetro) mides la tensión y con la <b>pinza amperimétrica</b> la intensidad. Multiplicas: P = U · I. Ejemplo: 230 V × 4,3 A ≈ 990 W.</p>
       <p class="eu"><b>Voltmetroarekin</b> (edo polimetroarekin) tentsioa neurtzen duzu eta <b>pintza anperemetrikoarekin</b> intentsitatea. Biderkatu: P = U · I. Adibidea: 230 V × 4,3 A ≈ 990 W.</p>
-      <p class="nota es">Ojo: esto vale para bombillas y resistencias. En motores y aparatos con bobinas, U·I sale más que la potencia real (por el cos φ, mira la pestaña «Monofásica y trifásica»): ahí hay que usar el vatímetro.</p>
-      <p class="nota eu">Kontuz: hau bonbilla eta erresistentzietarako balio du. Motorretan eta bobinak dituzten aparatuetan, U·I benetako potentzia baino handiagoa ateratzen da (cos φ-gatik, begiratu «Monofasikoa eta trifasikoa» atala): hor watt-metroa erabili behar da.</p>
+      <p class="nota es">Ojo: esto vale para bombillas y resistencias. En motores, U·I sale más que la potencia real (lo verás en la ficha de la placa del motor): ahí hay que usar el vatímetro.</p>
+      <p class="nota eu">Kontuz: hau bonbilla eta erresistentzietarako balio du. Motorretan, U·I benetako potentzia baino handiagoa ateratzen da (motorraren plakaren fitxan ikusiko duzu): hor watt-metroa erabili behar da.</p>
     </div>
   </section>
 
-  <!-- ============ 3. PROBATU ============ -->
+  <!-- ============ 4. PROBATU ============ -->
   <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
-    <div class="card">
-      <p class="es">Enciende y apaga aparatos y cambia la tensión de la fuente. Mira lo que marcan el <b>voltímetro</b> (en paralelo), el <b>amperímetro</b> (en serie) y el <b>vatímetro</b>. Todos los aparatos son de <b>230 V</b>.</p>
-      <p class="eu">Piztu eta itzali aparatuak eta aldatu iturriaren tentsioa. Begiratu zer markatzen duten <b>voltmetroak</b> (paraleloan), <b>anperemetroak</b> (seriean) eta <b>watt-metroak</b>. Aparatu guztiak <b>230 V</b>-koak dira.</p>
-    </div>
-    <figure class="fig"><svg id="circ" viewBox="0 0 340 240" role="img" aria-label="Circuito con varias cargas"></svg></figure>
-    <div class="mandos">
-      <div class="deslizador"><label><span data-es="Tensión de la fuente" data-eu="Iturriaren tentsioa"></span><output id="u-t"></output></label><input id="u" type="range" min="0" max="230" step="5" value="230"></div>
-      <div class="chips" id="cargas"></div>
-    </div>
-    <div class="lectura-g"><div><small>U</small><b id="l-u"></b></div><div><small>I</small><b id="l-i"></b></div><div><small>P = U · I</small><b id="l-p"></b></div></div>
-    <div class="card"><p class="formula" id="cuenta" style="margin:0"></p></div>
+    <p class="intro-s es">Enciende aparatos (todos de <b>230 V</b>) y cambia la tensión. Mira el voltímetro, el amperímetro y el vatímetro.</p>
+    <p class="intro-s eu">Piztu aparatuak (guztiak <b>230 V</b>-koak) eta aldatu tentsioa. Begiratu voltmetroa, anperemetroa eta watt-metroa.</p>
+    <div class="chips" id="cargas"></div>
+    <figure class="fig"><svg id="circ" viewBox="0 0 340 240" role="img" aria-label="Circuito con varias cargas"></svg>
+      <p class="formula" id="cuenta" style="margin:0;justify-self:center;font-size:16px"></p></figure>
     <div class="estado" id="estado"></div>
-  </section>
-
-  <!-- ============ 4. TRIFASIKOA ============ -->
-  <section class="panel" data-tab="trifasikoa" data-es="Monofásica y trifásica" data-eu="Monofasikoa eta trifasikoa" hidden>
-    <div class="rejilla">
-      <div class="card"><h2 data-es="Monofásica (230 V)" data-eu="Monofasikoa (230 V)"></h2>
-        <p class="es">Una fase y neutro. Casas y aparatos pequeños.</p><p class="eu">Fase bat eta neutroa. Etxeak eta aparatu txikiak.</p>
-        <div class="formula">P = U · I · cos φ</div></div>
-      <div class="card"><h2 data-es="Trifásica (400 V)" data-eu="Trifasikoa (400 V)"></h2>
-        <p class="es">Tres fases. Talleres, motores y máquinas grandes.</p><p class="eu">Hiru fase. Tailerrak, motorrak eta makina handiak.</p>
-        <div class="formula">P = √3 · U · I · cos φ</div></div>
-    </div>
-    <div class="card">
-      <h2 data-es="¿Qué es el cos φ?" data-eu="Zer da cos φ?"></h2>
-      <p class="es">Es el <b>factor de potencia</b>: un número entre 0 y 1. En bombillas y resistencias vale <b>1</b> (toda la corriente hace trabajo). En los motores vale <b>0,8 – 0,9</b>, porque parte de la corriente solo sirve para crear el campo magnético. Viene en la placa del motor.</p>
-      <p class="eu"><b>Potentzia-faktorea</b> da: 0 eta 1 arteko zenbaki bat. Bonbilletan eta erresistentzietan <b>1</b> balio du (korronte guztiak egiten du lan). Motorretan <b>0,8 – 0,9</b> balio du, korrontearen zati batek eremu magnetikoa sortzeko bakarrik balio duelako. Motorraren plakan dator.</p>
-      <p class="es">√3 ≈ <b>1,73</b>. Es el mismo número que relaciona 400 V y 230 V.</p>
-      <p class="eu">√3 ≈ <b>1,73</b>. 400 V eta 230 V lotzen dituen zenbaki bera da.</p>
-    </div>
-    <div class="card">
-      <p class="es">Misma potencia, dos formas de alimentarla. Mueve la potencia y compara <b>la corriente por cada cable</b>:</p>
-      <p class="eu">Potentzia bera, elikatzeko bi modu. Mugitu potentzia eta konparatu <b>kable bakoitzetik doan korrontea</b>:</p>
-    </div>
-    <figure class="fig"><svg id="comp" viewBox="0 0 340 190" role="img" aria-label="Monofásica frente a trifásica"></svg></figure>
-    <div class="mandos">
-      <div class="deslizador"><label><span data-es="Potencia eléctrica" data-eu="Potentzia elektrikoa"></span><output id="p-t"></output></label><input id="p" type="range" min="0.5" max="15" step="0.5" value="4.5"></div>
-      <div class="chips" id="cos">
-        <button type="button" data-c="1" aria-pressed="false" data-es="Resistencia (cos φ = 1)" data-eu="Erresistentzia (cos φ = 1)"></button>
-        <button type="button" data-c="0.85" aria-pressed="true" data-es="Motor (cos φ = 0,85)" data-eu="Motorra (cos φ = 0,85)"></button>
-      </div>
-    </div>
-    <div class="lectura-g"><div><small data-es="I monofásica" data-eu="I monofasikoa"></small><b id="l-im"></b></div><div><small data-es="I trifásica" data-eu="I trifasikoa"></small><b id="l-it"></b></div></div>
-    <div class="estado" id="comp-exp"></div>
-    <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">En la placa de un motor la potencia es la <b>mecánica</b> (en el eje). De la red absorbe algo más por las pérdidas. Por eso un motor de 4 kW a 400 V consume unos <b>8 A</b>, no 6,8 A.</p>
-      <p class="eu">Motor baten plakan potentzia <b>mekanikoa</b> da (ardatzean). Saretik zertxobait gehiago xurgatzen du galerengatik. Horregatik, 400 V-ko 4 kW-ko motor batek <b>8 A</b> inguru kontsumitzen ditu, ez 6,8 A.</p>
+    <!-- Barra fija abajo: tensión + lecturas -->
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Tensión de la fuente" data-eu="Iturriaren tentsioa"></span><output id="u-t"></output></label><input id="u" type="range" min="0" max="230" step="5" value="230"></div>
+      <div class="lectura-g"><div><small>U</small><b id="l-u"></b></div><div><small>I</small><b id="l-i"></b></div><div><small>P = U · I</small><b id="l-p"></b></div></div>
     </div>
   </section>
 
   <!-- ============ 5. ARIKETAK ============ -->
+  <!-- El enunciado siempre se ve; la solución va dentro del desplegable -->
   <section class="panel" data-tab="ariketak" data-es="Ejercicios" data-eu="Ariketak" hidden>
-    <details class="card">
+    <div class="card ejercicio">
       <p class="enunciado es">1. Una bombilla de 60 W se conecta a 230 V. ¿Qué corriente consume?</p>
       <p class="enunciado eu">1. 60 W-ko bonbilla bat 230 V-ra konektatzen da. Zer korronte kontsumitzen du?</p>
-      <summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
       <p>I = P / U = 60 W / 230 V ≈ <b>0,26 A</b></p>
-    </details>
-    <details class="card">
+      </details>
+    </div>
+    <div class="card ejercicio">
       <p class="enunciado es">2. Con la pinza medimos 8,7 A en un secador enchufado a 230 V. ¿Qué potencia tiene?</p>
       <p class="enunciado eu">2. Pintzarekin 8,7 A neurtzen ditugu 230 V-ra entxufatutako ile-lehorgailu batean. Zer potentzia du?</p>
-      <summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
       <p>P = U · I = 230 V × 8,7 A ≈ <b>2000 W = 2 kW</b></p>
-    </details>
-    <details class="card">
+      </details>
+    </div>
+    <div class="card ejercicio">
       <p class="enunciado es">3. Un circuito de enchufes tiene un magnetotérmico de 16 A (230 V). ¿Cuánta potencia admite como máximo? ¿Puedes enchufar a la vez un radiador de 2000 W y un secador de 1800 W?</p>
       <p class="enunciado eu">3. Entxufe-zirkuitu batek 16 A-ko magnetotermikoa du (230 V). Gehienez zenbat potentzia onartzen du? Aldi berean entxufa ditzakezu 2000 W-ko berogailu bat eta 1800 W-ko ile-lehorgailu bat?</p>
-      <summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
       <p class="es">P máx = 230 V × 16 A = <b>3680 W</b>. Los dos juntos suman 3800 W: <b>no</b>, se pasa y acabará saltando el magnetotérmico.</p>
       <p class="eu">P max = 230 V × 16 A = <b>3680 W</b>. Biak batera 3800 W dira: <b>ez</b>, gainditu egiten du eta magnetotermikoa jauziko da.</p>
-    </details>
-    <details class="card">
+      </details>
+    </div>
+    <div class="card ejercicio">
       <p class="enunciado es">4. La placa de un motor antiguo dice 3 CV. ¿Cuántos kW son?</p>
       <p class="enunciado eu">4. Motor zahar baten plakak 3 ZP dio. Zenbat kW dira?</p>
-      <summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
       <p>3 × 736 W = 2208 W ≈ <b>2,2 kW</b></p>
-    </details>
-    <details class="card">
-      <p class="enunciado es">5. Un horno industrial trifásico de 9 kW (resistencias, cos φ = 1) se conecta a 400 V. ¿Qué corriente circula por cada fase?</p>
-      <p class="enunciado eu">5. 9 kW-ko labe industrial trifasiko bat (erresistentziak, cos φ = 1) 400 V-ra konektatzen da. Zer korronte doa fase bakoitzetik?</p>
-      <summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
-      <p>I = P / (√3 · U · cos φ) = 9000 / (1,73 × 400 × 1) ≈ <b>13 A</b></p>
-    </details>
-    <details class="card">
-      <p class="enunciado es">6. Una bombilla de coche de 12 V consume 0,5 A. ¿Qué potencia tiene? Si la conectas a 6 V (y su resistencia no cambia), ¿qué potencia da?</p>
-      <p class="enunciado eu">6. 12 V-ko autoko bonbilla batek 0,5 A kontsumitzen ditu. Zer potentzia du? 6 V-ra konektatzen baduzu (eta bere erresistentzia aldatzen ez bada), zer potentzia ematen du?</p>
-      <summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      </details>
+    </div>
+    <div class="card ejercicio">
+      <p class="enunciado es">5. Una bombilla de coche de 12 V consume 0,5 A. ¿Qué potencia tiene? Si la conectas a 6 V (y su resistencia no cambia), ¿qué potencia da?</p>
+      <p class="enunciado eu">5. 12 V-ko autoko bonbilla batek 0,5 A kontsumitzen ditu. Zer potentzia du? 6 V-ra konektatzen baduzu (eta bere erresistentzia aldatzen ez bada), zer potentzia ematen du?</p>
+      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
       <p class="es">P = 12 V × 0,5 A = <b>6 W</b>. A 6 V la corriente también baja a la mitad (0,25 A): P = 6 × 0,25 = <b>1,5 W</b>. ¡Con la mitad de tensión da la cuarta parte de potencia!</p>
       <p class="eu">P = 12 V × 0,5 A = <b>6 W</b>. 6 V-an korrontea ere erdira jaisten da (0,25 A): P = 6 × 0,25 = <b>1,5 W</b>. Tentsioaren erdiarekin potentziaren laurdena ematen du!</p>
-    </details>
+      </details>
+    </div>
   </section>
 </main>
 <script src="../comun/ficha.js"></script>
@@ -387,41 +348,8 @@ details.card[open] summary{margin-bottom:6px}
     requestAnimationFrame(bucle);
   }
 
-  /* =====================================================
-     2) MONOFÁSICA FRENTE A TRIFÁSICA
-     ===================================================== */
-  var cosfi = 0.85;
-  function comparar(){
-    var P = +$("p").value * 1000;                      // en vatios
-    var Im = P / (230 * cosfi);                        // monofásica: P = U·I·cos φ
-    var It = P / (Math.sqrt(3) * 400 * cosfi);         // trifásica: P = √3·U·I·cos φ
-    $("p-t").textContent = n(P / 1000, 1) + " kW";
-    $("l-im").textContent = n(Im, 1) + " A"; $("l-it").textContent = n(It, 1) + " A";
-    // dibujo: grosor de los cables proporcional a la corriente
-    function grosor(I){ return Math.max(2, Math.min(22, I / 3)); }
-    var s = '<text class="txt" x="10" y="20">' + T("Monofásica 230 V", "Monofasikoa 230 V") + '</text>';
-    s += '<path d="M20 44H250" stroke="#8b5a2b" stroke-width="' + grosor(Im) + '" stroke-linecap="round"/><path d="M20 76H250" stroke="#2b6cb0" stroke-width="' + grosor(Im) + '" stroke-linecap="round"/>';
-    s += '<text class="txt-s" x="256" y="48">L</text><text class="txt-s" x="256" y="80">N</text>';
-    s += '<text class="med" x="330" y="66" text-anchor="end">' + n(Im, 1) + ' A</text>';
-    s += '<text class="txt" x="10" y="110">' + T("Trifásica 400 V", "Trifasikoa 400 V") + '</text>';
-    ["#8b5a2b", "#222", "#8d95a3"].forEach(function(col, k){
-      s += '<path d="M20 ' + (130 + k * 22) + 'H250" stroke="' + col + '" stroke-width="' + grosor(It) + '" stroke-linecap="round"/><text class="txt-s" x="256" y="' + (134 + k * 22) + '">L' + (k + 1) + '</text>';
-    });
-    s += '<text class="med" x="330" y="156" text-anchor="end">' + n(It, 1) + ' A</text>';
-    $("comp").innerHTML = s;
-    $("comp-exp").textContent = T("Con la misma potencia, en trifásica la corriente por cada cable es unas 3 veces menor (" + n(Im / It, 1) + " veces). Por eso los cables pueden ser más finos y los motores grandes del taller son trifásicos.",
-                                  "Potentzia berarekin, trifasikoan kable bakoitzetik doan korrontea 3 aldiz txikiagoa da gutxi gorabehera (" + n(Im / It, 1) + " aldiz). Horregatik kableak meheagoak izan daitezke eta tailerreko motor handiak trifasikoak dira.");
-  }
-  $("p").addEventListener("input", comparar);
-  $("cos").addEventListener("click", function(ev){
-    var b = ev.target.closest("button"); if (!b) return;
-    cosfi = +b.getAttribute("data-c");
-    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    comparar();
-  });
-
   // Al cambiar de idioma se repintan los textos hechos con T()
-  alCambiarIdioma(function(){ pintarChips(); textos(); comparar(); });
+  alCambiarIdioma(function(){ pintarChips(); textos(); });
   requestAnimationFrame(bucle);
 })();
 </script>

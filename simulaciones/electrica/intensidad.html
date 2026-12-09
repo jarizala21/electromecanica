@@ -15,24 +15,14 @@
 .med{font-size:13px;font-weight:700;fill:var(--marino)}
 .hilo{stroke:#9aa3b2;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .hilo.con{stroke:var(--naranja)}
-/* Ejercicios: enunciado visible y solución desplegable */
-.ejercicio details summary{cursor:pointer;font-weight:600;color:var(--naranja-osc)}
-.ejercicio details[open] summary{margin-bottom:6px}
-.ejercicio details p:last-child{margin-bottom:0}
-.enunciado{font-weight:600;color:var(--marino-txt)}
 /* Tabla de efectos: una banda de color por nivel de peligro */
 .efectos td:first-child{white-space:nowrap;border-left:6px solid}
 .efectos .n1 td:first-child{border-left-color:#9fdcb5}
 .efectos .n2 td:first-child{border-left-color:#ffd257}
 .efectos .n3 td:first-child{border-left-color:#f39200}
 .efectos .n4 td:first-child{border-left-color:#c62f2f}
-/* Pruébalo: mandos pegados abajo para ver el circuito a la vez */
-.intro-s{margin:0;font-size:14px}
+/* Pruébalo (la barra fija abajo está en ficha.css) */
 .formula.centro{justify-self:center;margin:0;font-size:16px}
-.mando-fijo{position:sticky;bottom:0;z-index:4;display:grid;gap:8px;margin:0 -16px;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
-  background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border-top:1px solid var(--line)}
 </style>
 </head>
 <body>

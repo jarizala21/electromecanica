@@ -92,17 +92,18 @@
       <p class="eu"><span class="clave">Garapena</span> moztu behar den txapa lauaren luzera da. <b>Lerro neutroarekin</b> kalkulatzen da: ez luzatzen ez konprimitzen den geruza, barnetik <b>K·e</b>-ra dagoena (K ≈ 0,33 – 0,5).</p>
       <div class="formula">L = (a − R − e) + (b − R − e) + π/2 · (R + K·e)</div>
     </div>
-    <div class="campos">
+    <figure class="fig"><svg id="svg-d" viewBox="0 0 340 210" role="img" aria-label="Pieza y desarrollo"></svg></figure>
+    <div class="formula" id="d-r"></div>
+    <p class="nota es">Las medidas a y b son exteriores, para un pliegue de 90°. Comprueba siempre con una pieza de prueba.</p>
+    <p class="nota eu">a eta b kanpoko neurriak dira, 90°-ko tolestura baterako. Egiaztatu beti proba-pieza batekin.</p>
+    <!-- Barras fijas abajo (en dos columnas para que ocupen poco) -->
+    <div class="mando-fijo" style="grid-template-columns:1fr 1fr;column-gap:14px">
       <div class="deslizador"><label><span>a</span><output id="a-t"></output></label><input id="a" type="range" min="20" max="150" step="5" value="60"></div>
       <div class="deslizador"><label><span>b</span><output id="b-t"></output></label><input id="b" type="range" min="20" max="150" step="5" value="40"></div>
       <div class="deslizador"><label><span data-es="espesor e" data-eu="lodiera e"></span><output id="e-t"></output></label><input id="e" type="range" min="0.5" max="4" step="0.5" value="2"></div>
       <div class="deslizador"><label><span data-es="radio R" data-eu="erradioa R"></span><output id="rd-t"></output></label><input id="rd" type="range" min="0.5" max="8" step="0.5" value="2"></div>
       <div class="deslizador"><label><span>K</span><output id="k-t"></output></label><input id="k" type="range" min="0.3" max="0.5" step="0.01" value="0.4"></div>
     </div>
-    <figure class="fig"><svg id="svg-d" viewBox="0 0 340 210" role="img" aria-label="Pieza y desarrollo"></svg></figure>
-    <div class="formula" id="d-r"></div>
-    <p class="nota es">Las medidas a y b son exteriores, para un pliegue de 90°. Comprueba siempre con una pieza de prueba.</p>
-    <p class="nota eu">a eta b kanpoko neurriak dira, 90°-ko tolestura baterako. Egiaztatu beti proba-pieza batekin.</p>
   </section>
 </main>
 <script src="../comun/ficha.js"></script>

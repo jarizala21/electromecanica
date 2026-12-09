@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limitador de presión</title>
+<meta name="description" content="Válvula limitadora de presión (de seguridad): cómo deja escapar el aire al pasar del tarado, partes, símbolo y simulador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:var(--muted)}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática" data-eu="Pneumatika"></p>
+      <h1 data-es="Limitador de presión" data-eu="Presio-mugatzailea"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">La <span class="clave">válvula limitadora de presión</span> (o <b>de seguridad</b>) <b>no deja que la presión pase de un valor</b>. Si se pasa, se abre y suelta aire a la atmósfera hasta que baja.</p>
+      <p class="eu"><span class="clave">Presio-mugatzaile balbulak</span> (edo <b>segurtasunekoak</b>) <b>ez du uzten presioak balio bat gainditzen</b>. Gainditzen badu, ireki egiten da eta airea atmosferara askatzen du jaisten den arte.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Muelle y tornillo</h3><h3 class="eu">Malgukia eta torlojua</h3>
+        <p class="es">El muelle aprieta el cierre contra su asiento. Con el tornillo se ajusta la fuerza: es el <b>tarado</b>.</p>
+        <p class="eu">Malgukiak itxitura bere eserlekuaren kontra estutzen du. Torlojuarekin indarra doitzen da: <b>taraketa</b> da.</p></div>
+      <div class="card"><h3 class="es">¿Dónde se pone?</h3><h3 class="eu">Non jartzen da?</h3>
+        <p class="es">En el <b>depósito del compresor</b> y donde una sobrepresión pueda romper algo. Es un elemento de <b>seguridad</b>.</p>
+        <p class="eu"><b>Konpresorearen depositoan</b> eta gainpresio batek zerbait apur dezakeen tokietan. <b>Segurtasun</b>-elementua da.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="No confundir" data-eu="Ez nahastu"></h2>
+      <p class="es">El <b>regulador</b> mantiene una presión de salida más baja que la de entrada. El <b>limitador</b> solo actúa cuando la presión se pasa: abre y descarga.</p>
+      <p class="eu"><b>Erregulagailuak</b> sarrerakoa baino irteera-presio baxuagoa mantentzen du. <b>Mugatzaileak</b> presioa pasatzen denean bakarrik jarduten du: ireki eta deskargatzen du.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. PROBATU ============ -->
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <p class="intro-s es">Elige el tarado y sube la presión del depósito. Mira cuándo se levanta el cierre y sale el aire.</p>
+    <p class="intro-s eu">Aukeratu taraketa eta igo depositoaren presioa. Begiratu noiz altxatzen den itxitura eta ateratzen den airea.</p>
+    <div class="chips" id="tarado"></div>
+    <figure class="fig"><svg id="sim" viewBox="0 0 340 200" role="img" aria-label="Válvula limitadora de presión"></svg></figure>
+    <div class="estado" id="estado"></div>
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Presión en el depósito" data-eu="Presioa depositoan"></span><output id="p-t"></output></label><input id="p" type="range" min="0" max="12" step="0.5" value="6"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SINBOLOA ============ -->
+  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M30 14h40v46H30z"/><path class="s-l" d="M50 60v18M50 14V4"/><path class="s-l" d="M42 50l8-26 8 26"/><path class="s-l" d="M30 36h-8M22 30v12"/><path class="s-l" d="M70 30l8 4-8 4 8 4-8 4"/><path class="s-l" d="M66 48l16-20"/></svg><b data-es="Válvula limitadora" data-eu="Balbula mugatzailea"></b><small data-es="normalmente cerrada, muelle regulable" data-eu="normalean itxita, malguki erregulagarria"></small></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var TARADOS = [6, 8, 10], tarado = 8, fase = 0, ult = performance.now();
+  function n(v){ return v.toLocaleString("es-ES", { maximumFractionDigits: 1 }); }
+
+  // Botones de tarado
+  $("tarado").innerHTML = TARADOS.map(function(t){ return '<button type="button" data-t="' + t + '" aria-pressed="' + (t === tarado) + '">' + T("Tarado ", "Taraketa ") + t + ' bar</button>'; }).join("");
+  $("tarado").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    tarado = +b.getAttribute("data-t");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    textos();
+  });
+
+  function pintar(){
+    var p = +$("p").value, abre = Math.max(0, Math.min(1, (p - tarado) / 1.5)), s = "";
+    // depósito
+    s += '<rect x="14" y="70" width="110" height="110" rx="20" fill="#e9eef5" stroke="#242d5f" stroke-width="2.4"/>';
+    s += '<text class="txt" x="69" y="128" text-anchor="middle">' + n(p) + ' bar</text><text class="txt-s" x="69" y="144" text-anchor="middle">' + T("depósito", "depositoa") + '</text>';
+    s += '<path d="M124 120H180" stroke="#242d5f" stroke-width="10"/><path d="M124 120H180" stroke="#bcd4f6" stroke-width="6"/>';
+    // cuerpo de la válvula
+    s += '<rect x="180" y="40" width="70" height="110" rx="6" fill="#fff" stroke="#242d5f" stroke-width="2.4"/>';
+    s += '<path d="M180 116h22M228 116h22" stroke="#242d5f" stroke-width="3"/>';   // asiento
+    var y = 112 - abre * 14;   // el cierre sube al abrir
+    s += '<rect x="200" y="' + (y - 10) + '" width="30" height="10" rx="2" fill="#c62f2f"/>';
+    // muelle (zigzag) entre el cierre y el tornillo
+    var top = 52, bot = y - 10, z = "M215 " + top;
+    for (var i = 1; i <= 8; i++) z += "L" + (i % 2 ? 205 : 225) + " " + (top + (bot - top) * i / 8);
+    s += '<path d="' + z + '" stroke="#242d5f" stroke-width="2" fill="none"/>';
+    s += '<rect x="208" y="26" width="14" height="26" fill="#9aa3b2" stroke="#242d5f"/><text class="txt-s" x="228" y="34">' + T("tornillo", "torlojua") + '</text>';
+    // escape
+    s += '<path d="M250 100h40" stroke="#242d5f" stroke-width="2"/><text class="txt-s" x="292" y="96">' + T("escape", "ihesa") + '</text>';
+    if (abre > 0) for (var k = 0; k < 6; k++) { var f = (fase + k / 6) % 1; s += '<circle cx="' + (232 + f * 90) + '" cy="' + (104 - f * 30 + (k % 2) * 6) + '" r="2.6" fill="#3a7bd5" opacity="' + (1 - f) + '"/>'; }
+    s += '<text class="txt" x="215" y="172" text-anchor="middle">' + T("tarado ", "taraketa ") + tarado + ' bar</text>';
+    $("sim").innerHTML = s;
+  }
+  function textos(){
+    var p = +$("p").value, e = $("estado");
+    $("p-t").textContent = n(p) + " bar";
+    if (p > tarado) { e.className = "estado mal"; e.textContent = T("La presión pasa del tarado: el aire vence al muelle, el cierre se levanta y sale aire. Así la presión no sube más.", "Presioak taraketa gainditzen du: aireak malgukia garaitzen du, itxitura altxatzen da eta airea ateratzen da. Horrela presioa ez da gehiago igotzen."); }
+    else { e.className = "estado ok"; e.textContent = T("Por debajo del tarado el muelle mantiene la válvula cerrada.", "Taraketaren azpitik malgukiak balbula itxita mantentzen du."); }
+  }
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t; fase = (fase + dt * 1.2) % 1;
+    pintar(); requestAnimationFrame(bucle);
+  }
+  $("p").addEventListener("input", textos);
+  alCambiarIdioma(textos);
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

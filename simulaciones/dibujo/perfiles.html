@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Perfiles metálicos normalizados</title>
-<meta name="description" content="IPE, HEB, UPN, angulares, T, tubos, pletinas y redondos: forma, medidas, designación y peso por metro.">
+<meta name="description" content="IPE, HEB, UPN, angulares, T, tubos, pletinas y redondos: forma, medidas, designación y peso por metro. Tipos de chapa: negra, decapada, blanca, galvanizada, inoxidable, aluminio, lagrimada, perforada y cobre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -58,6 +58,36 @@
         <p id="p-uso" style="margin:0"></p>
         <div class="datos" id="datos"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ TXAPAK: tipos de chapa ============ -->
+  <section class="panel" data-tab="txapak" data-es="Chapas" data-eu="Txapak" hidden>
+    <div class="card">
+      <p class="es">La <span class="clave">chapa</span> es acero (u otro metal) laminado en <b>hojas planas</b>. Se pide por <b>material y espesor</b>: por ejemplo, «chapa galvanizada de 1,5 mm».</p>
+      <p class="eu"><span class="clave">Txapa</span> <b>orri lauetan</b> ijeztutako altzairua (edo beste metal bat) da. <b>Materialaren eta lodieraren</b> arabera eskatzen da: adibidez, «1,5 mm-ko txapa galbanizatua».</p>
+    </div>
+    <div class="chips" id="chapas"></div>
+    <div class="dos">
+      <figure class="fig"><svg id="svg-ch" viewBox="0 0 300 170" role="img" aria-label="Aspecto de la chapa"></svg></figure>
+      <div class="card" style="display:grid;gap:10px">
+        <p id="ch-n" style="margin:0;font-weight:600;color:var(--marino-txt);font-size:17px"></p>
+        <p id="ch-d" style="margin:0"></p>
+        <div class="datos" id="ch-datos"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-es="Formatos y peso" data-eu="Formatuak eta pisua"></h2>
+      <p class="es">Se vende en hojas de <b>1000×2000</b>, <b>1250×2500</b> o <b>1500×3000 mm</b>. Peso de 1 m² por cada mm de espesor:</p>
+      <p class="eu"><b>1000×2000</b>, <b>1250×2500</b> edo <b>1500×3000 mm</b>-ko orrietan saltzen da. 1 m²-ren pisua lodierako mm bakoitzeko:</p>
+      <div class="datos">
+        <div class="dato"><small data-es="Acero" data-eu="Altzairua"></small><b>7,85 kg</b></div>
+        <div class="dato"><small data-es="Inoxidable" data-eu="Herdoilgaitza"></small><b>7,9 kg</b></div>
+        <div class="dato"><small data-es="Aluminio" data-eu="Aluminioa"></small><b>2,7 kg</b></div>
+        <div class="dato"><small data-es="Cobre" data-eu="Kobrea"></small><b>8,9 kg</b></div>
+      </div>
+      <p class="nota es">Ejemplo: hoja de acero de 2 mm y 1000×2000 → 2 m² × 2 mm × 7,85 = <b>31,4 kg</b>.</p>
+      <p class="nota eu">Adibidea: 2 mm-ko eta 1000×2000-ko altzairuzko orria → 2 m² × 2 mm × 7,85 = <b>31,4 kg</b>.</p>
     </div>
   </section>
 
@@ -227,6 +257,93 @@
   }
   $("arm").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; resp[+b.getAttribute("data-q")] = b.getAttribute("data-o"); armario(); });
   alCambiarIdioma(armario);
+
+  /* =====================================================
+     TIPOS DE CHAPA
+     Cada chapa: nombre, descripción, datos [etiqueta, valor]
+     y el dibujo de su superficie (función que devuelve SVG)
+     ===================================================== */
+  var CH = [
+    { k: "negra", c: ["Negra", "Beltza"], n: ["Chapa negra (laminada en caliente)", "Txapa beltza (beroan ijeztua)"],
+      d: ["Superficie oscura con cascarilla. Barata y fácil de soldar, pero se oxida: hay que pintarla.", "Gainazal iluna, ezkatarekin. Merkea eta soldatzeko erraza, baina oxidatu egiten da: margotu behar da."],
+      m: "S235JR", e: "2 – 20 mm", o: ["Sí: pintar", "Bai: margotu"], u: ["Bases, soportes, estructuras", "Oinarriak, euskarriak, egiturak"] },
+    { k: "decapada", c: ["Decapada", "Dekapatua"], n: ["Chapa decapada", "Txapa dekapatua"],
+      d: ["Laminada en caliente y limpiada con ácido: sin cascarilla, gris mate. Se pliega y se pinta mejor que la negra.", "Beroan ijeztua eta azidoz garbitua: ezkatarik gabe, gris matea. Beltza baino hobeto tolesten eta margotzen da."],
+      m: "DD11", e: "1,5 – 6 mm", o: ["Sí: pintar", "Bai: margotu"], u: ["Piezas plegadas, soportes de máquina", "Pieza tolestuak, makinen euskarriak"] },
+    { k: "blanca", c: ["Blanca", "Zuria"], n: ["Chapa blanca (laminada en frío)", "Txapa zuria (hotzean ijeztua)"],
+      d: ["Lisa, gris claro y con medidas muy exactas. Se pliega muy bien. También se oxida: se pinta o se laca.", "Leuna, gris argia eta neurri oso zehatzekin. Oso ondo tolesten da. Hau ere oxidatu egiten da: margotu edo lakatu egiten da."],
+      m: "DC01", e: "0,5 – 3 mm", o: ["Sí: pintar", "Bai: margotu"], u: ["Armarios eléctricos, carcasas, cajas", "Armairu elektrikoak, karkasak, kutxak"] },
+    { k: "galva", c: ["Galvanizada", "Galbanizatua"], n: ["Chapa galvanizada", "Txapa galbanizatua"],
+      d: ["Acero con una capa de zinc que lo protege del óxido. Al soldarla salen humos de zinc tóxicos: ventila y usa mascarilla.", "Zink-geruza bat duen altzairua, oxidoaz babesten duena. Soldatzean zink-ke toxikoak ateratzen dira: aireztatu eta erabili maskara."],
+      m: "DX51D+Z", e: "0,5 – 3 mm", o: ["No (zinc)", "Ez (zinka)"], u: ["Bandejas portacables, conductos, cubiertas", "Kable-erretiluak, hodiak, estalkiak"] },
+    { k: "inox", c: ["Inoxidable", "Herdoilgaitza"], n: ["Acero inoxidable", "Altzairu herdoilgaitza"],
+      d: ["Lleva cromo y níquel: no se oxida. Acabado brillante, mate o satinado (cepillado). Más cara y más dura de cortar.", "Kromoa eta nikela ditu: ez da oxidatzen. Akabera distiratsua, matea edo satinatua (eskuilatua). Garestiagoa eta mozteko gogorragoa."],
+      m: "AISI 304 / 316", e: "0,5 – 6 mm", o: ["No", "Ez"], u: ["Alimentación, sitios húmedos y químicos", "Elikagaiak, leku hezeak eta kimikoak"] },
+    { k: "alu", c: ["Aluminio", "Aluminioa"], n: ["Chapa de aluminio", "Aluminiozko txapa"],
+      d: ["Pesa la tercera parte que el acero y no se oxida. Blanda: se corta y se pliega fácil. Para soldarla hace falta TIG.", "Altzairuaren herena pisatzen du eta ez da oxidatzen. Biguna: erraz mozten eta tolesten da. Soldatzeko TIG behar da."],
+      m: "1050 / 5754", e: "0,5 – 10 mm", o: ["No", "Ez"], u: ["Tapas, paneles, piezas ligeras", "Estalkiak, panelak, pieza arinak"] },
+    { k: "lagri", c: ["Lagrimada", "Malkoduna"], n: ["Chapa lagrimada (estriada)", "Txapa malkoduna (ildaskatua)"],
+      d: ["Tiene relieves en una cara para que no resbale. Puede ser de acero o de aluminio.", "Aurpegi batean erliebeak ditu ez irristatzeko. Altzairuzkoa edo aluminiozkoa izan daiteke."],
+      m: ["Acero o aluminio", "Altzairua edo aluminioa"], e: "3 – 8 mm", o: ["Según material", "Materialaren arabera"], u: ["Suelos, escalones, plataformas", "Zoruak, eskailera-mailak, plataformak"] },
+    { k: "perfo", c: ["Perforada", "Zulatua"], n: ["Chapa perforada y metal desplegado", "Txapa zulatua eta metal zabaldua"],
+      d: ["Chapa con agujeros, o cortada y estirada en rombos (desplegado). Deja pasar el aire y se ve a través.", "Zuloak dituen txapa, edo erronboetan moztu eta luzatua (zabaldua). Airea igarotzen uzten du eta zeharretik ikusten da."],
+      m: ["Acero, galva, inox, alu", "Altzairua, galba, herdoilg., alu"], e: "0,8 – 3 mm", o: ["Según material", "Materialaren arabera"], u: ["Resguardos de máquinas, rejillas", "Makinen babesak, saretak"] },
+    { k: "cobre", c: ["Cobre y latón", "Kobrea eta letoia"], n: ["Cobre y latón", "Kobrea eta letoia"],
+      d: ["Conducen muy bien la electricidad. El cobre se usa en pletinas para los embarrados de los cuadros. Son caros.", "Elektrizitatea oso ondo eroaten dute. Kobrea koadroetako barra-multzoetako pletinetan erabiltzen da. Garestiak dira."],
+      m: "Cu-ETP / CuZn37", e: "0,5 – 10 mm", o: ["Se oscurece", "Iluntzen da"], u: ["Embarrados, contactos", "Barra-multzoak, kontaktuak"] }
+  ];
+  var chapa = "negra";
+
+  // Dibujo de la hoja vista en perspectiva: cara superior con su textura + canto (espesor)
+  function dibujoChapa(k){
+    var cara = "M40 40L250 22L270 120L60 140Z", canto = "M60 140L270 120L270 130L60 150Z";
+    var col = { negra: ["#4a4f58", "#2f333a"], decapada: ["#8a9099", "#5f656e"], blanca: ["#d9dde3", "#a9b0ba"], galva: ["#b9c1ca", "#8b939d"],
+                inox: ["#cfd5dc", "#9aa2ac"], alu: ["#e4e8ec", "#b3bac2"], lagri: ["#a9b0b8", "#7d848d"], perfo: ["#b9c1ca", "#8b939d"], cobre: ["#c87533", "#8f4f1f"] }[k];
+    var s = '<defs><clipPath id="cl-ch"><path d="' + cara + '"/></clipPath>' +
+            '<linearGradient id="gr-ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs>';
+    s += '<path d="' + cara + '" fill="' + col[0] + '"/>';
+    var t = '<g clip-path="url(#cl-ch)">', i, j;
+    if (k === "negra") {            // manchas azuladas de cascarilla
+      for (i = 0; i < 18; i++) t += '<ellipse cx="' + (50 + (i * 53) % 220) + '" cy="' + (35 + (i * 37) % 100) + '" rx="' + (10 + i % 4 * 5) + '" ry="5" fill="#5b6a7d" opacity=".45"/>';
+    } else if (k === "galva") {     // «flores» de zinc: polígonos de tonos distintos
+      for (i = 0; i < 9; i++) for (j = 0; j < 4; j++) {
+        var x = 30 + i * 28 + (j % 2) * 14, y = 30 + j * 30, g = 170 + ((i * 7 + j * 13) % 5) * 12;
+        t += '<path d="M' + x + ' ' + y + 'l14 -6l14 8l-4 16l-16 4l-10 -10z" fill="rgb(' + g + ',' + (g + 6) + ',' + (g + 12) + ')" stroke="#9aa3ad" stroke-width=".6"/>';
+      }
+    } else if (k === "inox") {      // satinado: rayas finas del cepillado
+      for (i = 0; i < 60; i++) t += '<path d="M30 ' + (20 + i * 2.2) + 'L280 ' + (2 + i * 2.2) + '" stroke="' + (i % 3 ? "#e9edf1" : "#b5bcc5") + '" stroke-width=".8"/>';
+    } else if (k === "lagri") {     // relieves en forma de lágrima cruzados
+      for (i = 0; i < 12; i++) for (j = 0; j < 7; j++) {
+        var lx = 40 + i * 20 + (j % 2) * 10, ly = 30 + j * 17, a = (i + j) % 2 ? 35 : -35;
+        t += '<ellipse cx="' + lx + '" cy="' + ly + '" rx="7" ry="2.4" transform="rotate(' + a + ' ' + lx + ' ' + ly + ')" fill="#d3d8de" stroke="#6f767f" stroke-width=".8"/>';
+      }
+    } else if (k === "perfo") {     // agujeros redondos al tresbolillo
+      for (i = 0; i < 16; i++) for (j = 0; j < 8; j++) t += '<circle cx="' + (40 + i * 15 + (j % 2) * 7.5) + '" cy="' + (28 + j * 15) + '" r="4.2" fill="#ffffff" stroke="#6f767f" stroke-width=".8"/>';
+    } else if (k === "decapada") {  // gris mate con pequeñas motas
+      for (i = 0; i < 70; i++) t += '<circle cx="' + (40 + (i * 37) % 230) + '" cy="' + (25 + (i * 23) % 115) + '" r="1.1" fill="#6c727b" opacity=".6"/>';
+    }
+    t += '</g>';
+    s += t + '<path d="' + cara + '" fill="url(#gr-ch)"/>';
+    s += '<path d="' + canto + '" fill="' + col[1] + '"/><path d="' + cara + '" fill="none" stroke="var(--marino)" stroke-width="1.5"/>';
+    s += '<path d="M276 120V130" class="fina" marker-start="url(#fl)" marker-end="url(#fl)"/><text class="cifra" x="281" y="129">e</text>';
+    return s;
+  }
+
+  function fichaChapa(){
+    var c = CH.filter(function(x){ return x.k === chapa; })[0];
+    function tx(v){ return typeof v === "string" ? v : T(v[0], v[1]); }
+    $("chapas").innerHTML = CH.map(function(x){ return '<button data-k="' + x.k + '" aria-pressed="' + (x.k === chapa) + '">' + T(x.c[0], x.c[1]) + '</button>'; }).join("");
+    $("ch-n").textContent = T(c.n[0], c.n[1]);
+    $("ch-d").textContent = T(c.d[0], c.d[1]);
+    $("ch-datos").innerHTML = [[T("Material", "Materiala"), tx(c.m)], [T("Espesores", "Lodierak"), c.e], [T("¿Se oxida?", "Oxidatzen da?"), tx(c.o)], [T("Usos", "Erabilerak"), tx(c.u)]]
+      .map(function(x){ return '<div class="dato"><small>' + x[0] + '</small><b style="font-size:14px">' + x[1] + '</b></div>'; }).join("");
+    $("svg-ch").innerHTML = dibujoChapa(chapa);
+  }
+  $("chapas").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    chapa = b.getAttribute("data-k"); fichaChapa();
+  });
+  alCambiarIdioma(fichaChapa);
 })();
 </script>
 </body>
