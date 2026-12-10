@@ -8,90 +8,83 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
 <style>
-:root{
-  --bg:#f5f3ef; --panel:#ffffff; --ink:#1b2147; --marino:#242d5f; --muted:#5d6382;
-  --naranja:#f39200; --naranja-soft:#fff0dc; --naranja-osc:#b45f00;
-  --sombra:0 10px 24px -16px rgba(36,45,95,.4),0 1px 3px rgba(36,45,95,.06);
-  --titulo:#242d5f;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#11142a; --panel:#1c2142; --ink:#e8eaf6; --muted:#a6abca; --titulo:#eef0ff;
-    --naranja-soft:#3b2b14; --naranja-osc:#ffb44d;
-    --sombra:0 10px 24px -16px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.3);
-    color-scheme:dark;
-  }
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6}
-.wrap{max-width:900px;margin:0 auto;padding-block:22px 44px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
-h1{font-weight:700;font-size:clamp(25px,5vw,34px);line-height:1.12;letter-spacing:-.01em;margin:0;color:var(--titulo)}
-h2{font-weight:600;font-size:17px;margin:0 0 10px;color:var(--titulo);display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--naranja);flex:none}
-.lead{margin:8px 0 0;color:var(--muted);max-width:62ch}
-figure{margin:0;background:#f0f2f4;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
-figure.norma{background:#ffffff}
-figure img{display:block;width:100%;height:auto;max-width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.card{background:var(--panel);border-radius:22px;padding:18px 20px;box-shadow:var(--sombra)}
-ul{margin:0;padding-left:20px;display:grid;gap:8px}
-li::marker{color:var(--naranja)}
-.formula{font-weight:600;font-size:20px;color:var(--titulo);
-  background:var(--naranja-soft);border-radius:12px;padding:6px 14px;display:inline-block;margin:2px 0 10px}
+/* el simulador usa --titulo para las cifras */
+.simmec{--titulo:var(--marino-txt)}
+/* Animación (GIF) y dibujo normalizado */
+figure.anim,figure.norma{margin:0;background:#f0f2f4;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+figure.norma{background:#fff}
+figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height:calc(100dvh - 170px);object-fit:contain}
+.pila{display:grid;gap:14px;align-content:start}
+.card ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.card li::marker{color:var(--naranja)}
 .card p{margin:0 0 8px}
 .card p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>Engranajes cónicos</h1>
-    <p class="lead">Las ruedas tienen forma de cono truncado y transmiten el giro entre ejes que se cortan, casi siempre a 90°. Los conos primitivos de las dos ruedas tienen el vértice en el mismo punto.</p>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Engranajes" data-eu="Engranajeak"></p>
+      <h1 data-es="Engranajes cónicos" data-eu="Engranaje konikoak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
   </header>
+  <nav class="pestanas"></nav>
 
-  <figure>
-    <img src="engranajes-conicos.gif" width="800" height="480" alt="Animación: piñón cónico de 12 dientes y rueda de 18 engranando a 90°; a la derecha, el corte axial normalizado de la pareja.">
-  </figure>
-
-  <!-- Simulador interactivo (comun/simmec.js) -->
-  <section class="card simmec" data-sim="conicos"></section>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Qué observar</h2>
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card"><p>Las ruedas tienen forma de cono truncado y transmiten el giro entre ejes que se cortan, casi siempre a 90°. Los conos primitivos de las dos ruedas tienen el vértice en el mismo punto.</p></div>
+    <div class="card">
+      <h2 data-es="Dónde lo encontramos" data-eu="Non aurkitzen dugu"></h2>
       <ul>
-        <li>Los ejes del piñón y de la rueda se cortan.</li>
-        <li>La rueda de 18 dientes gira más despacio que el piñón de 12.</li>
-        <li>Los dientes se estrechan hacia el vértice.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>Cómo se representa</h2>
-      <ul>
-        <li>Normalmente se dibujan en corte axial.</li>
-        <li>Los conos primitivos van con trazo y punto y se cortan en el vértice.</li>
-        <li>El contorno de cabeza y el cuerpo, con línea gruesa; los dientes no se rayan.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>La cuenta</h2>
-      <div class="formula">i = z₂ / z₁</div>
-      <p>Aquí i = 18 / 12 = 1,5.</p>
-    </section>
-  </div>
-
-  <section class="card">
-    <h2>Dónde lo encontramos</h2>
-    <ul>
       <li>Diferencial de los coches.</li>
       <li>Taladros de mano y amoladoras angulares.</li>
       <li>Reenvíos a 90° en maquinaria.</li>
-    </ul>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="nola" data-es="Cómo funciona" data-eu="Nola dabil" hidden>
+    <div class="dos">
+      <figure class="anim">
+      <img src="engranajes-conicos.gif" width="800" height="480" alt="Animación: piñón cónico de 12 dientes y rueda de 18 engranando a 90°; a la derecha, el corte axial normalizado de la pareja.">
+      </figure>
+      <div class="card">
+        <h2 data-es="Qué observar" data-eu="Zer begiratu"></h2>
+        <ul>
+        <li>Los ejes del piñón y de la rueda se cortan.</li>
+        <li>La rueda de 18 dientes gira más despacio que el piñón de 12.</li>
+        <li>Los dientes se estrechan hacia el vértice.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <section class="card simmec" data-sim="conicos"></section>
+  </section>
+
+  <section class="panel" data-tab="irudikapena" data-es="Representación" data-eu="Irudikapena" hidden>
+    <div class="card">
+      <ul>
+      <li>Normalmente se dibujan en corte axial.</li>
+      <li>Los conos primitivos van con trazo y punto y se cortan en el vértice.</li>
+      <li>El contorno de cabeza y el cuerpo, con línea gruesa; los dientes no se rayan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="kalkulua" data-es="La cuenta" data-eu="Kalkulua" hidden>
+    <div class="card">
+      <div class="formula">i = z₂ / z₁</div>
+      <p>Aquí i = 18 / 12 = 1,5.</p>
+    </div>
   </section>
 </main>
+<script src="../comun/ficha.js"></script>
+<script>(function(){ var l0 = idioma(); alCambiarIdioma(function(l){ if (l !== l0) location.reload(); }); })();</script>
 <script src="../comun/simmec.js"></script>
 </body>
 </html>

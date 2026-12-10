@@ -8,95 +8,88 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
 <style>
-:root{
-  --bg:#f5f3ef; --panel:#ffffff; --ink:#1b2147; --marino:#242d5f; --muted:#5d6382;
-  --naranja:#f39200; --naranja-soft:#fff0dc; --naranja-osc:#b45f00;
-  --sombra:0 10px 24px -16px rgba(36,45,95,.4),0 1px 3px rgba(36,45,95,.06);
-  --titulo:#242d5f;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#11142a; --panel:#1c2142; --ink:#e8eaf6; --muted:#a6abca; --titulo:#eef0ff;
-    --naranja-soft:#3b2b14; --naranja-osc:#ffb44d;
-    --sombra:0 10px 24px -16px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.3);
-    color-scheme:dark;
-  }
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6}
-.wrap{max-width:900px;margin:0 auto;padding-block:22px 44px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
-h1{font-weight:700;font-size:clamp(25px,5vw,34px);line-height:1.12;letter-spacing:-.01em;margin:0;color:var(--titulo)}
-h2{font-weight:600;font-size:17px;margin:0 0 10px;color:var(--titulo);display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--naranja);flex:none}
-.lead{margin:8px 0 0;color:var(--muted);max-width:62ch}
-figure{margin:0;background:#f0f2f4;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
-figure.norma{background:#ffffff}
-figure img{display:block;width:100%;height:auto;max-width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.card{background:var(--panel);border-radius:22px;padding:18px 20px;box-shadow:var(--sombra)}
-ul{margin:0;padding-left:20px;display:grid;gap:8px}
-li::marker{color:var(--naranja)}
-.formula{font-weight:600;font-size:20px;color:var(--titulo);
-  background:var(--naranja-soft);border-radius:12px;padding:6px 14px;display:inline-block;margin:2px 0 10px}
+/* el simulador usa --titulo para las cifras */
+.simmec{--titulo:var(--marino-txt)}
+/* Animación (GIF) y dibujo normalizado */
+figure.anim,figure.norma{margin:0;background:#f0f2f4;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+figure.norma{background:#fff}
+figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height:calc(100dvh - 170px);object-fit:contain}
+.pila{display:grid;gap:14px;align-content:start}
+.card ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.card li::marker{color:var(--naranja)}
 .card p{margin:0 0 8px}
 .card p:last-child{margin-bottom:0}
-.foto-real{background:#fff;padding:12px;display:grid;justify-items:center;gap:6px}
-.foto-real img{width:auto;max-height:200px;object-fit:contain}
-.foto-real figcaption{font-size:12.5px;color:#5d6382}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>Cadenas: tipos</h1>
-    <p class="lead">La cadena une un piñón y una corona dentados. Transmite mucha fuerza sin patinar, incluso con los ejes bastante separados.</p>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Poleas, correas y cadenas" data-eu="Poleak, uhalak eta kateak"></p>
+      <h1 data-es="Cadenas: tipos" data-eu="Kateak: motak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
   </header>
-  <figure class="foto-real"><img src="fotos/tipos-cadenas.webp" alt="Cadenas: tipos" loading="lazy"><figcaption>Así es en la realidad</figcaption></figure>
+  <nav class="pestanas"></nav>
 
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="dos">
+      <div class="pila">
+      <div class="card"><p>La cadena une un piñón y una corona dentados. Transmite mucha fuerza sin patinar, incluso con los ejes bastante separados.</p></div>
+      <div class="card">
+        <h2 data-es="Dónde lo encontramos" data-eu="Non aurkitzen dugu"></h2>
+        <ul>
+        <li>Bicicletas y motos.</li>
+        <li>Transportadores y elevadores.</li>
+        <li>Maquinaria agrícola y de obra pública.</li>
+        </ul>
+      </div>
+      </div>
+      <figure class="foto-real"><img src="fotos/tipos-cadenas.webp" alt="Cadenas: tipos" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
+    </div>
+  </section>
 
-  <figure>
-    <img src="tipos-cadenas.gif" width="800" height="480" alt="Animación: transmisión por cadena de rodillos; a la derecha, sus partes; abajo, cadena simple, doble y silenciosa.">
-  </figure>
-
-  <!-- Simulador interactivo (comun/simmec.js) -->
-  <section class="card simmec" data-sim="cadenas"></section>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Qué observar</h2>
-      <ul>
+  <section class="panel" data-tab="nola" data-es="Cómo funciona" data-eu="Nola dabil" hidden>
+    <div class="dos">
+      <figure class="anim">
+      <img src="tipos-cadenas.gif" width="800" height="480" alt="Animación: transmisión por cadena de rodillos; a la derecha, sus partes; abajo, cadena simple, doble y silenciosa.">
+      </figure>
+      <div class="card">
+        <h2 data-es="Qué observar" data-eu="Zer begiratu"></h2>
+        <ul>
         <li>Los rodillos encajan en los huecos de los dientes.</li>
         <li>Las placas interiores y exteriores se alternan.</li>
         <li>El piñón pequeño gira más deprisa que la corona.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>La cuenta</h2>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <section class="card simmec" data-sim="cadenas"></section>
+  </section>
+
+  <section class="panel" data-tab="kalkulua" data-es="La cuenta" data-eu="Kalkulua" hidden>
+    <div class="card">
       <div class="formula">i = z₂ / z₁</div>
       <p>Con un piñón de 12 dientes y una corona de 20, i ≈ 1,67.</p>
-    </section>
-    <section class="card">
-      <h2>Mantenimiento</h2>
-      <ul>
-        <li>Lubricar con regularidad.</li>
-        <li>Ajustar la tensión: debe quedar una pequeña flecha.</li>
-        <li>Cambiar cadena y piñones a la vez cuando están gastados.</li>
-      </ul>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <section class="card">
-    <h2>Dónde lo encontramos</h2>
-    <ul>
-      <li>Bicicletas y motos.</li>
-      <li>Transportadores y elevadores.</li>
-      <li>Maquinaria agrícola y de obra pública.</li>
-    </ul>
+  <section class="panel" data-tab="mantentzea" data-es="Mantenimiento" data-eu="Mantentze-lanak" hidden>
+    <div class="card">
+      <ul>
+      <li>Lubricar con regularidad.</li>
+      <li>Ajustar la tensión: debe quedar una pequeña flecha.</li>
+      <li>Cambiar cadena y piñones a la vez cuando están gastados.</li>
+      </ul>
+    </div>
   </section>
 </main>
+<script src="../comun/ficha.js"></script>
+<script>(function(){ var l0 = idioma(); alCambiarIdioma(function(l){ if (l !== l0) location.reload(); }); })();</script>
 <script src="../comun/simmec.js"></script>
 </body>
 </html>

@@ -8,90 +8,81 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
 <style>
-:root{
-  --bg:#f5f3ef; --panel:#ffffff; --ink:#1b2147; --marino:#242d5f; --muted:#5d6382;
-  --naranja:#f39200; --naranja-soft:#fff0dc; --naranja-osc:#b45f00;
-  --sombra:0 10px 24px -16px rgba(36,45,95,.4),0 1px 3px rgba(36,45,95,.06);
-  --titulo:#242d5f;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#11142a; --panel:#1c2142; --ink:#e8eaf6; --muted:#a6abca; --titulo:#eef0ff;
-    --naranja-soft:#3b2b14; --naranja-osc:#ffb44d;
-    --sombra:0 10px 24px -16px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.3);
-    color-scheme:dark;
-  }
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6}
-.wrap{max-width:900px;margin:0 auto;padding-block:22px 44px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
-h1{font-weight:700;font-size:clamp(25px,5vw,34px);line-height:1.12;letter-spacing:-.01em;margin:0;color:var(--titulo)}
-h2{font-weight:600;font-size:17px;margin:0 0 10px;color:var(--titulo);display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--naranja);flex:none}
-.lead{margin:8px 0 0;color:var(--muted);max-width:62ch}
-figure{margin:0;background:#f0f2f4;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
-figure.norma{background:#ffffff}
-figure img{display:block;width:100%;height:auto;max-width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.card{background:var(--panel);border-radius:22px;padding:18px 20px;box-shadow:var(--sombra)}
-ul{margin:0;padding-left:20px;display:grid;gap:8px}
-li::marker{color:var(--naranja)}
-.formula{font-weight:600;font-size:20px;color:var(--titulo);
-  background:var(--naranja-soft);border-radius:12px;padding:6px 14px;display:inline-block;margin:2px 0 10px}
+/* el simulador usa --titulo para las cifras */
+.simmec{--titulo:var(--marino-txt)}
+/* Animación (GIF) y dibujo normalizado */
+figure.anim,figure.norma{margin:0;background:#f0f2f4;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+figure.norma{background:#fff}
+figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height:calc(100dvh - 170px);object-fit:contain}
+.pila{display:grid;gap:14px;align-content:start}
+.card ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.card li::marker{color:var(--naranja)}
 .card p{margin:0 0 8px}
 .card p:last-child{margin-bottom:0}
-.foto-real{background:#fff;padding:12px;display:grid;justify-items:center;gap:6px}
-.foto-real img{width:auto;max-height:200px;object-fit:contain}
-.foto-real figcaption{font-size:12.5px;color:#5d6382}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>Embrague de disco</h1>
-    <p class="lead">Un disco con forros de fricción queda apretado por los muelles entre el volante del motor y el plato de presión. El giro se transmite por rozamiento.</p>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Embragues" data-eu="Enbrageak"></p>
+      <h1 data-es="Embrague de disco" data-eu="Disko-enbragea"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
   </header>
-  <figure class="foto-real"><img src="fotos/embrague-disco.webp" alt="Embrague de disco" loading="lazy"><figcaption>Así es en la realidad</figcaption></figure>
+  <nav class="pestanas"></nav>
 
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="dos">
+      <div class="pila">
+      <div class="card"><p>Un disco con forros de fricción queda apretado por los muelles entre el volante del motor y el plato de presión. El giro se transmite por rozamiento.</p></div>
+      <div class="card">
+        <h2 data-es="Dónde lo encontramos" data-eu="Non aurkitzen dugu"></h2>
+        <ul>
+        <li>Coches y motos.</li>
+        <li>Prensas mecánicas y máquinas con volante de inercia.</li>
+        <li>Maquinaria agrícola.</li>
+        </ul>
+      </div>
+      </div>
+      <figure class="foto-real"><img src="fotos/embrague-disco.webp" alt="Embrague de disco" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
+    </div>
+  </section>
 
-  <figure>
-    <img src="embrague-disco.gif" width="800" height="480" alt="Animación en sección: al soltar el pedal, el plato aprieta el disco, que patina y coge velocidad hasta girar junto al motor.">
-  </figure>
-
-  <!-- Simulador interactivo (comun/simmec.js) -->
-  <section class="card simmec" data-sim="embrague-disco"></section>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Qué observar</h2>
-      <ul>
+  <section class="panel" data-tab="nola" data-es="Cómo funciona" data-eu="Nola dabil" hidden>
+    <div class="dos">
+      <figure class="anim">
+      <img src="embrague-disco.gif" width="800" height="480" alt="Animación en sección: al soltar el pedal, el plato aprieta el disco, que patina y coge velocidad hasta girar junto al motor.">
+      </figure>
+      <div class="card">
+        <h2 data-es="Qué observar" data-eu="Zer begiratu"></h2>
+        <ul>
         <li>Con el pedal pisado, el plato se separa y el disco gira libre.</li>
         <li>Al soltar el pedal, el disco patina al principio y va cogiendo velocidad.</li>
         <li>Embragado, todo gira junto.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>Características</h2>
-      <ul>
-        <li>Permite arrancar de forma progresiva.</li>
-        <li>Puede embragar con los ejes a distinta velocidad.</li>
-        <li>Los forros se desgastan con el uso.</li>
-      </ul>
-    </section>
-  </div>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <section class="card">
-    <h2>Dónde lo encontramos</h2>
-    <ul>
-      <li>Coches y motos.</li>
-      <li>Prensas mecánicas y máquinas con volante de inercia.</li>
-      <li>Maquinaria agrícola.</li>
-    </ul>
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <section class="card simmec" data-sim="embrague-disco"></section>
+  </section>
+
+  <section class="panel" data-tab="ezaugarriak" data-es="Características" data-eu="Ezaugarriak" hidden>
+    <div class="card">
+      <ul>
+      <li>Permite arrancar de forma progresiva.</li>
+      <li>Puede embragar con los ejes a distinta velocidad.</li>
+      <li>Los forros se desgastan con el uso.</li>
+      </ul>
+    </div>
   </section>
 </main>
+<script src="../comun/ficha.js"></script>
+<script>(function(){ var l0 = idioma(); alCambiarIdioma(function(l){ if (l !== l0) location.reload(); }); })();</script>
 <script src="../comun/simmec.js"></script>
 </body>
 </html>

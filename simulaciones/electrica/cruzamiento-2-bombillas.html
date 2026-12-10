@@ -6,41 +6,21 @@
 <title>Simulador: conmutada con cruzamiento y 2 bombillas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{
+.sim{
   --bg:#e6eaec; --panel:#f7f9fa; --ink:#1c2830; --muted:#5d6b75; --line:#cbd3d8; --dots:#c3ccd2;
   --wire:#8d99a2; --live:#e67700; --flow:#fff3bf; --lamp:#fcc419; --lampfill:#ffe066; --lampsoft:#fff9db;
   --accent:#1864ab; --hover:rgba(24,100,171,.08);
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#11161a; --panel:#1a2127; --ink:#e7edf1; --muted:#96a4ae; --line:#2c363e;
-    --dots:#27313a; --wire:#5a6771; --live:#ff9f1c; --flow:#fff3bf; --lamp:#fcc419; --lampfill:#ffd43b;
-    --lampsoft:rgba(252,196,25,.12); --accent:#74c0fc; --hover:rgba(116,192,252,.08);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#11161a; --panel:#1a2127; --ink:#e7edf1; --muted:#96a4ae; --line:#2c363e;
-  --dots:#27313a; --wire:#5a6771; --live:#ff9f1c; --flow:#fff3bf; --lamp:#fcc419; --lampfill:#ffd43b;
-  --lampsoft:rgba(252,196,25,.12); --accent:#74c0fc; --hover:rgba(116,192,252,.08);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
-h1{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
-.lead{color:var(--muted);margin:0 0 22px;max-width:64ch}
 .board{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 14px 18px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 4px 6px}
 .status{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;transition:background .3s,border-color .3s}
 .status .dot{width:11px;height:11px;border-radius:50%;background:var(--wire);transition:background .3s,box-shadow .3s}
 .status.on{border-color:var(--lamp);background:var(--lampsoft)}
 .status.on .dot{background:var(--lamp);box-shadow:0 0 10px var(--lamp)}
-.hint{font-size:.88rem;color:var(--muted)}
 .svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 svg{display:block;width:100%;min-width:660px;height:auto}
 .perf{fill:var(--dots)}
@@ -79,13 +59,10 @@ svg{display:block;width:100%;min-width:660px;height:auto}
 kbd{font-family:inherit;font-size:.75rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;color:var(--muted);margin-left:6px}
 .path{margin:14px 4px 0;color:var(--muted);max-width:78ch}
 .path strong{color:var(--ink);font-weight:600}
-.lower{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;margin-top:28px}
-h2{font-size:1.15rem;margin:0 0 10px}
-.lower p{margin:0 0 10px;max-width:62ch}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{font-weight:600;color:var(--muted)}
+.sim table{width:100%;border-collapse:collapse;font-size:.95rem}
+.sim th,.sim td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.sim th{font-weight:600;color:var(--muted)}
 tr.current td{background:var(--hover)}
 tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .res-on{color:var(--live);font-weight:700}
@@ -94,17 +71,31 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .flow{animation:none}
   .wire,.flow,.bulb .glow,.bulb .glass,.lever,.link{transition:none}
 }
+/* caja blanca del simulador, con su letra */
+.sim{background:var(--panel);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.5;border-radius:22px;box-shadow:var(--sombra)}
+.board.sim{padding:12px 12px 14px}
+.cuadro.sim{padding:14px 16px}
+.cuadro .nota{margin:10px 0 0}
+.sim .path{margin:12px 4px 0}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <h1>Pila + 2 conmutadores + 1 cruzamiento + 2 bombillas</h1>
-  <p class="lead">Con un cruzamiento entre los dos conmutadores, las bombillas se controlan desde tres puntos. Pulsa sobre cualquier mecanismo del esquema o usa los botones de abajo.</p>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Instalaciones eléctricas" data-eu="Instalazio elektrikoak"></p>
+      <h1 data-es="Conmutada con cruzamiento" data-eu="Konmutatua gurutzagailuarekin"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
 
-  <section class="board">
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu">
+  <p class="intro-s es">Pulsa un mecanismo del esquema o los botones: las bombillas se mandan desde tres puntos.</p>
+  <p class="intro-s eu">Sakatu eskemako mekanismo bat edo botoiak: bonbillak hiru lekutatik agintzen dira.</p>
+  <div class="board sim">
     <div class="topbar">
       <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">Bombillas apagadas</span></div>
-      <span class="hint">Teclas 1, 2 y 3 para accionar los mecanismos</span>
     </div>
 
     <div class="svgwrap">
@@ -134,7 +125,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <!-- Cruzamiento (zona pulsable, debajo de los cables) -->
         <g class="sw" id="swX" tabindex="0" role="button" aria-label="Accionar cruzamiento">
           <rect class="hit xbox" x="402" y="128" width="116" height="144" rx="12"/>
-          <text class="name" x="460" y="118" text-anchor="middle">Cruzamiento</text>
+          <text class="name" x="460" y="118" text-anchor="middle" data-es="Cruzamiento" data-eu="Gurutzagailua"></text>
         </g>
 
         <g id="wires"></g>
@@ -155,7 +146,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <!-- Conmutador 1 -->
         <g class="sw" id="swA" tabindex="0" role="button" aria-label="Accionar conmutador 1">
           <rect class="hit" x="182" y="132" width="116" height="136" rx="12"/>
-          <text class="name" x="240" y="120" text-anchor="middle">Conmutador 1</text>
+          <text class="name" x="240" y="120" text-anchor="middle" data-es="Conmutador 1" data-eu="Konmutadorea 1"></text>
           <g transform="translate(200,200)"><g id="levA" class="levg" transform="rotate(-26.57)"><line class="lever" x1="0" y1="0" x2="89" y2="0"/></g></g>
           <circle class="term" cx="280" cy="160" r="6"/>
           <circle class="term" cx="280" cy="240" r="6"/>
@@ -165,17 +156,17 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <!-- Conmutador 2 -->
         <g class="sw" id="swB" tabindex="0" role="button" aria-label="Accionar conmutador 2">
           <rect class="hit" x="602" y="132" width="116" height="136" rx="12"/>
-          <text class="name" x="660" y="120" text-anchor="middle">Conmutador 2</text>
+          <text class="name" x="660" y="120" text-anchor="middle" data-es="Conmutador 2" data-eu="Konmutadorea 2"></text>
           <g transform="translate(700,200)"><g id="levB" class="levg" transform="rotate(153.43)"><line class="lever" x1="0" y1="0" x2="89" y2="0"/></g></g>
           <circle class="term" cx="620" cy="160" r="6"/>
           <circle class="term" cx="620" cy="240" r="6"/>
           <circle class="pivot" cx="700" cy="200" r="6"/>
         </g>
 
-        <text class="lbl" x="350" y="150" text-anchor="middle">hilo 1</text>
-        <text class="lbl" x="350" y="263" text-anchor="middle">hilo 2</text>
-        <text class="lbl" x="560" y="150" text-anchor="middle">hilo 1</text>
-        <text class="lbl" x="560" y="263" text-anchor="middle">hilo 2</text>
+        <text class="lbl" x="350" y="150" text-anchor="middle" data-es="hilo 1" data-eu="haria 1"></text>
+        <text class="lbl" x="350" y="263" text-anchor="middle" data-es="hilo 2" data-eu="haria 2"></text>
+        <text class="lbl" x="560" y="150" text-anchor="middle" data-es="hilo 1" data-eu="haria 1"></text>
+        <text class="lbl" x="560" y="263" text-anchor="middle" data-es="hilo 2" data-eu="haria 2"></text>
         <text class="name" x="754" y="296" text-anchor="end">B1</text>
         <text class="name" x="916" y="296">B2</text>
         <circle class="node" cx="790" cy="200" r="4.5"/>
@@ -184,32 +175,40 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     </div>
 
     <div class="controls">
-      <button id="btnA" type="button"><span class="bname">Conmutador 1<kbd>1</kbd></span><span class="pos" id="posA">Posición 1</span></button>
-      <button id="btnX" type="button"><span class="bname">Cruzamiento<kbd>2</kbd></span><span class="pos" id="posX">Recto</span></button>
-      <button id="btnB" type="button"><span class="bname">Conmutador 2<kbd>3</kbd></span><span class="pos" id="posB">Posición 2</span></button>
+      <button id="btnA" type="button"><span class="bname"><span data-es="Conmutador 1" data-eu="Konmutadorea 1"></span><kbd>1</kbd></span><span class="pos" id="posA">Posición 1</span></button>
+      <button id="btnX" type="button"><span class="bname"><span data-es="Cruzamiento" data-eu="Gurutzagailua"></span><kbd>2</kbd></span><span class="pos" id="posX">Recto</span></button>
+      <button id="btnB" type="button"><span class="bname"><span data-es="Conmutador 2" data-eu="Konmutadorea 2"></span><kbd>3</kbd></span><span class="pos" id="posB">Posición 2</span></button>
     </div>
     <p class="path" id="path"></p>
+  </div>
   </section>
 
-  <section class="lower">
-    <div>
-      <h2>Tabla de funcionamiento</h2>
+  <section class="panel" data-tab="taula" data-es="Tabla de funcionamiento" data-eu="Funtzionamendu-taula" hidden>
+    <div class="cuadro sim">
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Conmutador 1</th><th>Cruzamiento</th><th>Conmutador 2</th><th>Bombillas</th></tr></thead>
+          <thead><tr><th data-es="Conmutador 1" data-eu="Konmutadorea 1"></th><th data-es="Cruzamiento" data-eu="Gurutzagailua"></th><th data-es="Conmutador 2" data-eu="Konmutadorea 2"></th><th data-es="Bombillas" data-eu="Bonbillak"></th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
+      <p class="nota es">La fila marcada es la posición que tiene ahora el simulador de «Pruébalo».</p>
+      <p class="nota eu">Markatutako lerroa «Probatu» simulagailuak orain duen posizioa da.</p>
     </div>
-    <div>
-      <h2>Cómo funciona</h2>
-      <p>El cruzamiento tiene cuatro bornes y se intercala en los dos hilos puente. En posición recta deja pasar cada hilo por su sitio; en posición cruzada intercambia los hilos, de modo que lo que entraba por el hilo 1 sale por el hilo 2 y viceversa.</p>
-      <p>Las bombillas se encienden cuando el conmutador 2 está conectado al mismo hilo por el que le llega la corriente. Accionar cualquiera de los tres mecanismos siempre cambia el estado de las bombillas.</p>
-      <p>Para más puntos de mando basta con añadir más cruzamientos en serie entre los dos conmutadores. Las bombillas van en paralelo, así que ambas reciben la tensión completa de la pila.</p>
+  </section>
+
+  <section class="panel" data-tab="nola" data-es="Cómo funciona" data-eu="Nola dabil" hidden>
+    <div class="card">
+      <p class="es">El cruzamiento tiene cuatro bornes y se intercala en los dos hilos puente. En posición recta deja pasar cada hilo por su sitio; en posición cruzada intercambia los hilos, de modo que lo que entraba por el hilo 1 sale por el hilo 2 y viceversa.</p>
+      <p class="eu">Gurutzagailuak lau borne ditu eta bi zubi-harien artean tartekatzen da. Posizio zuzenean hari bakoitza bere lekutik pasatzen uzten du; posizio gurutzatuan hariak trukatzen ditu: 1. haritik sartzen dena 2. haritik ateratzen da, eta alderantziz.</p>
+      <p class="es">Las bombillas se encienden cuando el conmutador 2 está conectado al mismo hilo por el que le llega la corriente. Accionar cualquiera de los tres mecanismos siempre cambia el estado de las bombillas.</p>
+      <p class="eu">Bonbillak 2. konmutadorea korrontea iristen zaion hari berari konektatuta dagoenean pizten dira. Hiru mekanismoetako edozein eragiteak beti aldatzen du bonbillen egoera.</p>
+      <p class="es">Para más puntos de mando basta con añadir más cruzamientos en serie entre los dos conmutadores. Las bombillas van en paralelo, así que ambas reciben la tensión completa de la pila.</p>
+      <p class="eu">Agintzeko leku gehiago nahi badira, nahikoa da gurutzagailu gehiago jartzea seriean bi konmutadoreen artean. Bonbillak paraleloan doaz; beraz, biek jasotzen dute pilaren tentsio osoa.</p>
     </div>
   </section>
 </main>
 
+<script src="../comun/ficha.js"></script>
 <script>
 (function(){
   const NS = "http://www.w3.org/2000/svg";
@@ -266,14 +265,20 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     requestAnimationFrame(step);
   }
 
+  const POS = n => T("Posición " + n, n + ". posizioa");
+  const CRZ = c => c ? T("Cruzado", "Gurutzatua") : T("Recto", "Zuzena");
   const tbody = document.getElementById("tbody");
-  const rows = [];
-  for (const ra of [0,1]) for (const rc of [0,1]) for (const rb of [0,1]) {
-    const on = rb === (ra ^ rc);
-    const tr = document.createElement("tr");
-    tr.innerHTML = "<td>Posición " + (ra+1) + "</td><td>" + (rc ? "Cruzado" : "Recto") + "</td><td>Posición " + (rb+1) + "</td><td class='" + (on ? "res-on'>Encendidas" : "res-off'>Apagadas") + "</td>";
-    tbody.append(tr); rows.push({ tr, ra, rc, rb });
+  let rows = [];
+  function tabla(){
+    tbody.innerHTML = ""; rows = [];
+    for (const ra of [0,1]) for (const rc of [0,1]) for (const rb of [0,1]) {
+      const on = rb === (ra ^ rc);
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + POS(ra+1) + "</td><td>" + CRZ(rc) + "</td><td>" + POS(rb+1) + "</td><td class='" + (on ? "res-on'>" + T("Encendidas", "Piztuta") : "res-off'>" + T("Apagadas", "Itzalita")) + "</td>";
+      tbody.append(tr); rows.push({ tr, ra, rc, rb });
+    }
   }
+  tabla();
 
   const statusEl = document.getElementById("status");
   const statusText = document.getElementById("statusText");
@@ -293,17 +298,19 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     document.getElementById("bulb1").classList.toggle("lit", on);
     document.getElementById("bulb2").classList.toggle("lit", on);
     statusEl.classList.toggle("on", on);
-    statusText.textContent = on ? "Bombillas encendidas" : "Bombillas apagadas";
-    document.getElementById("posA").textContent = "Posición " + (a+1);
-    document.getElementById("posX").textContent = c ? "Cruzado" : "Recto";
-    document.getElementById("posB").textContent = "Posición " + (b+1);
+    statusText.textContent = on ? T("Bombillas encendidas", "Bonbillak piztuta") : T("Bombillas apagadas", "Bonbillak itzalita");
+    document.getElementById("posA").textContent = POS(a+1);
+    document.getElementById("posX").textContent = CRZ(c);
+    document.getElementById("posB").textContent = POS(b+1);
     rows.forEach(r => r.tr.classList.toggle("current", r.ra === a && r.rc === c && r.rb === b));
     const xText = c
-      ? "el cruzamiento la pasa del hilo " + (a+1) + " al hilo " + (out+1)
-      : "el cruzamiento la mantiene en el hilo " + (a+1);
+      ? T("el cruzamiento la pasa del hilo " + (a+1) + " al hilo " + (out+1), "gurutzagailuak " + (a+1) + ". haritik " + (out+1) + ". harira pasatzen du")
+      : T("el cruzamiento la mantiene en el hilo " + (a+1), "gurutzagailuak " + (a+1) + ". harian mantentzen du");
     pathEl.innerHTML = on
-      ? "<strong>Circuito cerrado.</strong> Borne + de la pila → conmutador 1 → hilo " + (a+1) + " → " + xText + " → conmutador 2 → B1 y B2 en paralelo → borne − de la pila."
-      : "<strong>Circuito abierto.</strong> La corriente sale del conmutador 1 por el hilo " + (a+1) + ", " + xText + ", pero el conmutador 2 está conectado al hilo " + (b+1) + ".";
+      ? T("<strong>Circuito cerrado.</strong> Borne + de la pila → conmutador 1 → hilo " + (a+1) + " → " + xText + " → conmutador 2 → B1 y B2 en paralelo → borne − de la pila.",
+          "<strong>Zirkuitu itxia.</strong> Pilaren + bornea → 1. konmutadorea → " + (a+1) + ". haria → " + xText + " → 2. konmutadorea → B1 eta B2 paraleloan → pilaren − bornea.")
+      : T("<strong>Circuito abierto.</strong> La corriente sale del conmutador 1 por el hilo " + (a+1) + ", " + xText + ", pero el conmutador 2 está conectado al hilo " + (b+1) + ".",
+          "<strong>Zirkuitu irekia.</strong> Korrontea 1. konmutadoretik " + (a+1) + ". haritik ateratzen da, " + xText + ", baina 2. konmutadorea " + (b+1) + ". hariari konektatuta dago.");
   }
 
   function toggleA(){ a ^= 1; moveLever(levers.A, a); render(); }
@@ -324,6 +331,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     if (e.key === "3") toggleB();
   });
 
+  alCambiarIdioma(function(){ tabla(); render(); });
   render();
 })();
 </script>
