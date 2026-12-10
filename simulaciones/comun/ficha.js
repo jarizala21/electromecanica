@@ -86,6 +86,65 @@
     });
   }
 
+  /* Arrastrar a izquierda o derecha para pasar a la pestaña de al lado.
+     Con el dedo (móvil/tablet) y también con el ratón (PC).
+     No cuenta si el gesto empieza en una barra, un campo, la fila de pestañas,
+     un pulsador que se mantiene apretado o algo que se desplaza de lado (tablas anchas). */
+  function arrastre(){
+    var MIN = 60;          // píxeles mínimos en horizontal
+    var TIEMPO = 800;      // el gesto tiene que ser rápido (ms)
+    var ini = null;
+    function vale(el){
+      if (!el || !el.closest) return false;
+      if (el.closest("input, select, textarea, .pestanas, .pulsador, #cabeza, [data-sin-arrastre]")) return false;
+      for (var e = el; e && e !== document.body; e = e.parentElement) {   // ¿se desplaza de lado?
+        if (e.scrollWidth > e.clientWidth + 2) {
+          var ox = getComputedStyle(e).overflowX;
+          if (ox === "auto" || ox === "scroll") return false;
+        }
+      }
+      return true;
+    }
+    function empieza(x, y, el){ ini = vale(el) ? { x: x, y: y, t: Date.now() } : null; }
+    function acaba(x, y, tiempo){
+      if (!ini) return false;
+      var dx = x - ini.x, dy = y - ini.y, dt = Date.now() - ini.t;
+      ini = null;
+      if (dt > tiempo || Math.abs(dx) < MIN || Math.abs(dx) < 2 * Math.abs(dy)) return false;
+      var i = paneles.findIndex(function(p){ return p.getAttribute("data-tab") === actual; });
+      var j = dx < 0 ? i + 1 : i - 1;              // hacia la izquierda → siguiente
+      if (j < 0 || j >= paneles.length) return false;
+      var p = paneles[j];
+      abrir(p.getAttribute("data-tab"), true);
+      p.classList.remove("desde-der", "desde-izq");
+      void p.offsetWidth;                           // reinicia la animación
+      p.classList.add(dx < 0 ? "desde-der" : "desde-izq");
+      return true;
+    }
+    paneles.forEach(function(p){
+      p.addEventListener("animationend", function(){ p.classList.remove("desde-der", "desde-izq"); });
+    });
+    // dedo
+    document.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1) { ini = null; return; }
+      empieza(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    }, { passive: true });
+    document.addEventListener("touchend", function(e){
+      var t = e.changedTouches[0]; if (t) acaba(t.clientX, t.clientY, TIEMPO);
+    }, { passive: true });
+    document.addEventListener("touchcancel", function(){ ini = null; }, { passive: true });
+    // ratón: un arrastre rápido de lado cambia de pestaña (y quita el texto que se haya seleccionado al pasar)
+    document.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "mouse" && e.button === 0) empieza(e.clientX, e.clientY, e.target);
+    });
+    document.addEventListener("pointerup", function(e){
+      if (e.pointerType !== "mouse") return;
+      if (acaba(e.clientX, e.clientY, 500) && window.getSelection) window.getSelection().removeAllRanges();
+    });
+    // que las imágenes no se «cojan» al arrastrar con el ratón
+    document.addEventListener("dragstart", function(e){ if (e.target.tagName === "IMG" && e.target.closest(".panel")) e.preventDefault(); });
+  }
+
   document.addEventListener("DOMContentLoaded", function(){
     nav = document.querySelector(".pestanas");
     paneles = [].slice.call(document.querySelectorAll(".panel"));
@@ -108,6 +167,7 @@
       if (paneles.some(function(p){ return p.getAttribute("data-tab") === h; }) && h !== actual) abrir(h, true);
     });
     partes();
+    if (nav && paneles.length > 1) arrastre();
     /* Mide la barra de mandos fija de la pestaña abierta (--mando-h) para que el
        dibujo se encoja lo justo y quepan los dos a la vez en pantalla. */
     function medirMandos(){
