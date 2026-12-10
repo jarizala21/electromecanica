@@ -21,8 +21,10 @@
 .status .dot{width:11px;height:11px;border-radius:50%;background:var(--wire);transition:background .3s,box-shadow .3s}
 .status.on{border-color:var(--lamp);background:var(--lampsoft)}
 .status.on .dot{background:var(--lamp);box-shadow:0 0 10px var(--lamp)}
-.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-svg{display:block;width:100%;min-width:660px;height:auto}
+/* El esquema cabe siempre en el ancho: sin barra lateral (así no se cambia de pestaña sin querer) */
+#sch{display:block;width:100%;height:auto;max-height:max(230px, calc(100dvh - 430px))}
+/* En el móvil el dibujo sale pequeño: letras más grandes para que se lean */
+@media (max-width:600px){ #sch .lbl{font-size:22px} #sch .name{font-size:28px} #sch .sign{font-size:30px} }
 .perf{fill:var(--dots)}
 #wires{pointer-events:none}
 .wire{fill:none;stroke:var(--wire);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s,stroke-width .25s}
@@ -77,6 +79,10 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .cuadro.sim{padding:14px 16px}
 .cuadro .nota{margin:10px 0 0}
 .sim .path{margin:12px 4px 0}
+/* Pestaña «¿Por qué en paralelo?» */
+.sp-mandos{display:grid;gap:12px;align-content:start}
+.sp-botones{display:flex;gap:8px;flex-wrap:wrap}
+#fundir{justify-self:start}
 </style>
 </head>
 <body>
@@ -99,7 +105,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     </div>
 
     <div class="svgwrap">
-      <svg id="sch" viewBox="0 0 960 440" role="img" aria-labelledby="svgtitle">
+      <svg id="sch" viewBox="14 92 936 300" role="img" aria-labelledby="svgtitle">
         <title id="svgtitle">Esquema: pila, conmutador, cruzamiento, conmutador y dos bombillas en paralelo</title>
         <defs>
           <pattern id="perfp" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="perf" cx="10" cy="10" r="1.3"/></pattern>
@@ -204,6 +210,30 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       <p class="eu">Bonbillak 2. konmutadorea korrontea iristen zaion hari berari konektatuta dagoenean pizten dira. Hiru mekanismoetako edozein eragiteak beti aldatzen du bonbillen egoera.</p>
       <p class="es">Para más puntos de mando basta con añadir más cruzamientos en serie entre los dos conmutadores. Las bombillas van en paralelo, así que ambas reciben la tensión completa de la pila.</p>
       <p class="eu">Agintzeko leku gehiago nahi badira, nahikoa da gurutzagailu gehiago jartzea seriean bi konmutadoreen artean. Bonbillak paraleloan doaz; beraz, biek jasotzen dute pilaren tentsio osoa.</p>
+    </div>
+  </section>
+  <section class="panel" data-tab="paraleloa" data-es="¿Por qué en paralelo?" data-eu="Zergatik paraleloan?" hidden>
+    <p class="intro-s es">Las dos bombillas están en <b>paralelo</b>. ¿Por qué no en <b>serie</b>? Cambia el montaje y funde una bombilla para ver la diferencia.</p>
+    <p class="intro-s eu">Bi bonbillak <b>paraleloan</b> daude. Zergatik ez <b>seriean</b>? Aldatu muntaketa eta erre bonbilla bat aldea ikusteko.</p>
+    <div class="dos">
+      <figure class="fig"><svg id="sp" viewBox="0 0 360 230" role="img" aria-label="Bombillas en serie o en paralelo"></svg></figure>
+      <div class="sp-mandos">
+        <div class="sp-botones" id="montaje">
+          <button type="button" class="boton claro" data-m="serie" aria-pressed="false" data-es="En serie" data-eu="Seriean"></button>
+          <button type="button" class="boton claro" data-m="paralelo" aria-pressed="true" data-es="En paralelo" data-eu="Paraleloan"></button>
+        </div>
+        <button type="button" class="boton" id="fundir"></button>
+        <div class="lectura-g">
+          <div><small data-es="Bombilla B1" data-eu="B1 bonbilla"></small><b id="v1"></b></div>
+          <div><small data-es="Bombilla B2" data-eu="B2 bonbilla"></small><b id="v2"></b></div>
+        </div>
+        <div class="estado" id="sp-estado"></div>
+      </div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">En <b>serie</b> la tensión se reparte y, si una bombilla se funde, se apagan todas. En <b>paralelo</b> cada bombilla recibe la tensión completa y funciona sola. Por eso en las viviendas todo va en paralelo: cada receptor recibe sus <b>230 V</b>.</p>
+      <p class="eu"><b>Seriean</b> tentsioa banatu egiten da eta, bonbilla bat erretzen bada, guztiak itzaltzen dira. <b>Paraleloan</b> bonbilla bakoitzak tentsio osoa jasotzen du eta bere kabuz dabil. Horregatik etxebizitzetan dena paraleloan doa: hargailu bakoitzak bere <b>230 V</b>-ak jasotzen ditu.</p>
     </div>
   </section>
 </main>
@@ -333,6 +363,88 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
   alCambiarIdioma(function(){ tabla(); render(); });
   render();
+})();
+</script>
+<script>
+// ===== Pestaña «¿Por qué en paralelo?»: dos bombillas iguales con una pila de 4,5 V =====
+(function(){
+  var montaje = "paralelo";   // "serie" o "paralelo"
+  var fundida = false;        // ¿se ha fundido B1?
+  var $ = function(id){ return document.getElementById(id); };
+  var VIVO = "#e67700", MUERTO = "#8d99a2", TINTA = "#1c2830";
+
+  // Cable: naranja y más gordo si pasa corriente
+  function cable(d, vivo){
+    return '<path d="' + d + '" fill="none" stroke="' + (vivo ? VIVO : MUERTO) + '" stroke-width="' + (vivo ? 4.5 : 3) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function texto(x, y, t, ancla, color, tam, negrita){
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + ancla + '" fill="' + (color || TINTA) + '" font-size="' + (tam || 13) + '"' + (negrita ? ' font-weight="700"' : ' font-weight="600"') + ' font-family="Poppins,system-ui,sans-serif">' + t + '</text>';
+  }
+  // Bombilla en (x,y). brillo: 0 apagada, 0.35 poco, 1 a tope. rota = fundida
+  function bombilla(x, y, brillo, rota){
+    var s = "", d = 15.6;
+    if (brillo > 0) s += '<circle cx="' + x + '" cy="' + y + '" r="50" fill="url(#sp-halo)" opacity="' + brillo + '"/>';
+    var vidrio = rota ? "#d0d4d8" : (brillo >= 1 ? "#ffe066" : (brillo > 0 ? "#fff0b0" : "#f7f9fa"));
+    s += '<circle cx="' + x + '" cy="' + y + '" r="22" fill="' + vidrio + '" stroke="' + TINTA + '" stroke-width="2.5"/>';
+    if (rota) // filamento roto: el aspa con un hueco en el centro, en rojo
+      s += '<path d="M' + (x - d) + ' ' + (y - d) + 'L' + (x - 5) + ' ' + (y - 5) + 'M' + (x + 5) + ' ' + (y + 5) + 'L' + (x + d) + ' ' + (y + d) + 'M' + (x + d) + ' ' + (y - d) + 'L' + (x + 5) + ' ' + (y - 5) + 'M' + (x - 5) + ' ' + (y + 5) + 'L' + (x - d) + ' ' + (y + d) + '" stroke="#c62f2f" stroke-width="2.4"/>';
+    else
+      s += '<path d="M' + (x - d) + ' ' + (y - d) + 'L' + (x + d) + ' ' + (y + d) + 'M' + (x + d) + ' ' + (y - d) + 'L' + (x - d) + ' ' + (y + d) + '" stroke="' + TINTA + '" stroke-width="2"/>';
+    return s;
+  }
+
+  function dibujar(){
+    var s = '<defs><radialGradient id="sp-halo"><stop offset="0" stop-color="#ffd43b" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd43b" stop-opacity=".3"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient></defs>';
+    var v1, v2, est, ok;
+    if (montaje === "serie") {
+      // Un solo camino: la corriente atraviesa B1 y después B2
+      var hay = !fundida;
+      s += cable("M50 110V50H128", hay) + cable("M172 50H228", hay) + cable("M272 50H310V206H50V128", hay);
+      s += bombilla(150, 50, hay ? 0.35 : 0, fundida) + bombilla(250, 50, hay ? 0.35 : 0, false);
+      s += texto(150, 20, "B1", "middle") + texto(250, 20, "B2", "middle");
+      if (hay) s += texto(150, 94, "2,25 V", "middle", VIVO, 13, true) + texto(250, 94, "2,25 V", "middle", VIVO, 13, true);
+      v1 = fundida ? T("fundida", "erreta") : "2,25 V · " + T("luce poco", "gutxi argi");
+      v2 = hay ? "2,25 V · " + T("luce poco", "gutxi argi") : "0 V · " + T("apagada", "itzalita");
+      ok = hay;
+      est = hay ? T("En serie la tensión de la pila se reparte: cada bombilla recibe solo 2,25 V y luce poco.", "Seriean pilaren tentsioa banatu egiten da: bonbilla bakoitzak 2,25 V baino ez ditu jasotzen eta gutxi argitzen du.")
+                : T("En serie hay un solo camino: B1 se ha fundido, el circuito se abre y se apagan las dos.", "Seriean bide bakarra dago: B1 erre da, zirkuitua ireki egiten da eta biak itzaltzen dira.");
+    } else {
+      // Dos caminos: cada bombilla va de un cable al otro, con los 4,5 V de la pila
+      var c1 = !fundida;
+      s += cable("M50 110V50H280", true) + cable("M50 128V206H280", true);
+      s += cable("M140 50V106", c1) + cable("M140 150V206", c1);
+      s += cable("M280 50V106", true) + cable("M280 150V206", true);
+      s += '<circle cx="140" cy="50" r="4.5" fill="' + TINTA + '"/><circle cx="140" cy="206" r="4.5" fill="' + TINTA + '"/>';
+      s += bombilla(140, 128, c1 ? 1 : 0, fundida) + bombilla(280, 128, 1, false);
+      s += texto(110, 133, "B1", "end") + texto(250, 133, "B2", "end");
+      if (c1) s += texto(170, 133, "4,5 V", "start", VIVO, 13, true);
+      s += texto(310, 133, "4,5 V", "start", VIVO, 13, true);
+      v1 = fundida ? T("fundida", "erreta") : "4,5 V · " + T("a tope", "guztiz");
+      v2 = "4,5 V · " + T("a tope", "guztiz");
+      ok = true;
+      est = fundida ? T("En paralelo, aunque B1 se funda, B2 sigue encendida: su camino no se ha cortado.", "Paraleloan, B1 erre arren, B2 piztuta dago: bere bidea ez da eten.")
+                    : T("En paralelo cada bombilla tiene su propio camino y recibe los 4,5 V de la pila: lucen a tope.", "Paraleloan bonbilla bakoitzak bere bidea du eta pilaren 4,5 V-ak jasotzen ditu: guztiz argitzen dute.");
+    }
+    // Pila: raya larga (+) arriba y corta (−) abajo
+    s += '<path d="M30 110H70" stroke="' + TINTA + '" stroke-width="3"/><path d="M40 128H60" stroke="' + TINTA + '" stroke-width="7"/>';
+    s += texto(24, 108, "+", "end", TINTA, 16, true) + texto(24, 138, "−", "end", TINTA, 16, true);
+    s += texto(58, 88, "4,5 V", "start", "#5d6b75", 12);
+    $("sp").innerHTML = s;
+    $("v1").textContent = v1; $("v2").textContent = v2;
+    $("sp-estado").className = "estado " + (ok ? "ok" : "mal");
+    $("sp-estado").textContent = est;
+    $("fundir").textContent = fundida ? T("Poner una B1 nueva", "Jarri B1 berria") : T("Fundir B1", "Erre B1");
+    $("fundir").className = fundida ? "boton verde" : "boton rojo";   // rojo: fundir · verde: poner una nueva
+    document.querySelectorAll("#montaje button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-m") === montaje ? "true" : "false"); });
+  }
+
+  $("montaje").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    montaje = b.getAttribute("data-m"); dibujar();
+  });
+  $("fundir").addEventListener("click", function(){ fundida = !fundida; dibujar(); });
+  alCambiarIdioma(dibujar);
+  dibujar();
 })();
 </script>
 </body>

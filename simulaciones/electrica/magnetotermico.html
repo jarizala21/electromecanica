@@ -160,6 +160,12 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
 .modo-func .row{gap:5px;margin-top:6px}
 .modo-func button{font-size:12px;padding:5px 9px}
 .modo-func button.wide{min-width:100px}
+/* Tres casos (normal, sobrecarga, cortocircuito): botones iguales en la misma fila */
+.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+.casos button,.modo-func .casos button{display:grid;gap:2px;justify-items:center;text-align:center;line-height:1.2;
+  padding:9px 4px;font-size:13px;font-weight:600;min-width:0}
+.casos button small{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.85}
+.readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 
 <div class="wrap">
@@ -308,7 +314,7 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
         <g class="badge" data-part="8" tabindex="0" role="button" aria-label="Borne de salida"><circle cx="81" cy="409" r="11"/><text x="81" y="413">8</text></g>
         <g class="badge" data-part="9" tabindex="0" role="button" aria-label="Fijación a carril DIN"><circle cx="352" cy="450" r="11"/><text x="352" y="454">9</text></g>
       </svg>
-      <p class="hint"><span class="solo-partes" data-es="Toca un número para ver qué es cada pieza." data-eu="Ukitu zenbaki bat pieza bakoitza zer den ikusteko."></span><span class="solo-func">La palanca también se acciona a mano.</span></p>
+      <p class="hint"><span class="solo-partes" data-es="Toca un número para ver qué es cada pieza." data-eu="Ukitu zenbaki bat pieza bakoitza zer den ikusteko."></span><span class="solo-func" data-es="La palanca también se acciona a mano." data-eu="Palanka eskuz ere eragin daiteke."></span></p>
     </section>
 
     <section class="panel">
@@ -338,42 +344,33 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
       </div>
 
       <div class="readouts">
-        <div class="ro"><div class="k">Corriente</div><div class="v"><span id="roA">12,0</span> <small>A</small></div></div>
-        <div class="ro"><div class="k">Múltiplo de In</div><div class="v"><span id="roM">0,75</span> <small>× In</small></div></div>
-        <div class="ro"><div class="k">Tiempo simulado</div><div class="v"><span id="roT">0,0</span> <small>s</small></div></div>
-        <div class="ro"><div class="k">Disparo previsto</div><div class="v" id="roTrip"><small>no dispara</small></div></div>
+        <div class="ro"><div class="k" data-es="Corriente" data-eu="Korrontea"></div><div class="v"><span id="roA">12,0</span> <small>A</small></div></div>
+        <div class="ro"><div class="k" data-es="Tiempo simulado" data-eu="Denbora simulatua"></div><div class="v"><span id="roT">0,0</span> <small>s</small></div></div>
+        <div class="ro"><div class="k" data-es="Disparo previsto" data-eu="Jauzia noiz"></div><div class="v" id="roTrip"></div></div>
         <div class="ro" style="grid-column:1/-1">
-          <div class="k">Calentamiento del bimetal</div>
+          <div class="k" data-es="Calentamiento del bimetal" data-eu="Bimetalaren berotzea"></div>
           <div class="v"><span id="roH">0</span> <small>%</small></div>
           <div class="bar"><i id="heatBar"></i></div>
         </div>
       </div>
 
       <div class="card controls">
+        <!-- Tres casos: el alumno solo elige qué le pasa al circuito -->
         <div class="ctl">
-          <div class="lab"><span>Corriente del circuito</span><span class="val" id="curVal">12,0 A</span></div>
-          <input type="range" id="cur" min="0" max="20" step="0.05" value="0.75" aria-label="Corriente en múltiplos de la intensidad nominal">
-          <div class="row">
-            <button type="button" class="wide" data-preset="0.75">Carga normal · 12 A</button>
-            <button type="button" class="wide" data-preset="2">Sobrecarga · 32 A</button>
-            <button type="button" class="wide" data-preset="15">Cortocircuito · 240 A</button>
+          <div class="lab"><span data-es="¿Qué le pasa al circuito?" data-eu="Zer gertatzen zaio zirkuituari?"></span></div>
+          <div class="casos">
+            <button type="button" data-preset="0.75" aria-pressed="true"><span data-es="Carga normal" data-eu="Karga arrunta"></span><small>12 A</small></button>
+            <button type="button" data-preset="2" aria-pressed="false"><span data-es="Sobrecarga" data-eu="Gainkarga"></span><small>32 A</small></button>
+            <button type="button" data-preset="15" aria-pressed="false"><span data-es="Cortocircuito" data-eu="Zirkuitulaburra"></span><small>240 A</small></button>
           </div>
         </div>
         <div class="ctl">
-          <div class="lab"><span>Curva de disparo</span><span class="val" id="curveVal">magnético a 8 × In</span></div>
-          <div class="row">
-            <button type="button" data-curve="B" aria-pressed="false">B · 3–5 In</button>
-            <button type="button" data-curve="C" aria-pressed="true">C · 5–10 In</button>
-            <button type="button" data-curve="D" aria-pressed="false">D · 10–20 In</button>
-          </div>
-        </div>
-        <div class="ctl">
-          <div class="lab"><span>Velocidad del reloj</span><span class="val">tiempo simulado</span></div>
+          <div class="lab"><span data-es="Velocidad del tiempo simulado" data-eu="Denbora simulatuaren abiadura"></span></div>
           <div class="row">
             <button type="button" data-speed="1" aria-pressed="false">× 1</button>
             <button type="button" data-speed="10" aria-pressed="true">× 10</button>
             <button type="button" data-speed="60" aria-pressed="false">× 60</button>
-            <button type="button" class="rearm" id="rearm" disabled>Rearmar</button>
+            <button type="button" class="rearm" id="rearm" disabled data-es="Rearmar" data-eu="Berrarmatu"></button>
           </div>
         </div>
       </div>
@@ -385,7 +382,7 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
 (function(){
   "use strict";
   var IN_A = 16;
-  var CURVES = { B:{lo:3,hi:5,trip:4}, C:{lo:5,hi:10,trip:8}, D:{lo:10,hi:20,trip:12} };
+  var TRIP_M = 8;   // el magnético salta a 8 veces la corriente normal (curva C, la de las viviendas)
   var PARTS = {
     1:["Borne de entrada","Tornillo de conexión por donde entra la fase. Aprieta el conductor con una jaula metálica; un apriete flojo calienta el borne y es una de las averías más repetidas en un cuadro."],
     2:["Contactos (fijo y móvil)","Aquí se corta de verdad la corriente. El contacto móvil va sobre un brazo que el mecanismo mantiene apretado contra el fijo; al disparar se separan en milisegundos."],
@@ -418,11 +415,12 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
   function traducir(){
     var l = lengua();
     Array.prototype.forEach.call(document.querySelectorAll("[data-es]"), function(el){ el.textContent = el.getAttribute("data-" + l) || el.getAttribute("data-es"); });
-    if (typeof S !== "undefined") select(S.sel);
+    if (typeof S !== "undefined") { select(S.sel); status(); readouts(); }
   }
+  function T(es, eu){ return lengua() === "eu" ? eu : es; }
   window.addEventListener("storage", function(e){ if (e.key === "electromecanica:idioma") traducir(); });
 
-  var S = { m:0.75, closed:true, cause:null, heat:0, t:0, speed:10, curve:"C", flash:0, strike:0, sel:5 };
+  var S = { m:0.75, closed:true, cause:null, heat:0, t:0, speed:10, flash:0, strike:0, sel:5 };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var $ = function(id){ return document.getElementById(id); };
@@ -433,11 +431,8 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
       plunger=$("plunger"), tripbar=$("tripbar"), latch=$("latch"), arc=$("arc"),
       liveMain=$("liveMain"), liveOut=$("liveOut"), bladeLive=$("bladeLive"),
       heatBar=$("heatBar"), pill=$("pill"), pillTxt=$("pillTxt"), stMain=$("stMain"), stWhy=$("stWhy"),
-      rearmBtn=$("rearm"), slider=$("cur");
+      rearmBtn=$("rearm");
 
-  /* La gráfica de la curva de disparo se ha quitado para simplificar: solo queda el texto del mando */
-  function drawCurve(){ $("curveVal").textContent="magnético a "+CURVES[S.curve].trip+" × In"; }
-  function updMarker(){}
 
 
   /* ---------- estado visual ---------- */
@@ -461,30 +456,30 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
   }
 
   function status(){
-    var c=CURVES[S.curve], m=S.m, cls, txt, main, why;
+    var m=S.m, cls, txt, main, why;
     if(!S.closed){
-      if(S.cause==="mag"){ cls="state-trip"; txt="Disparado · cortocircuito";
+      if(S.cause==="mag"){ cls="state-trip"; txt=T("Disparado · cortocircuito","Jauzita · zirkuitulaburra");
         main="La bobina atrajo el núcleo y liberó el mecanismo en menos de 10 ms.";
         why="El arco se ha apagado en la cámara apagachispas. Antes de rearmar hay que localizar el defecto."; }
-      else if(S.cause==="term"){ cls="state-trip"; txt="Disparado · sobrecarga";
+      else if(S.cause==="term"){ cls="state-trip"; txt=T("Disparado · sobrecarga","Jauzita · gainkarga");
         main="El bimetal se curvó lo suficiente para empujar el mecanismo después de "+nf(S.t,1)+" s.";
         why="El bimetal sigue caliente ("+Math.round(S.heat*100)+" %): si rearmas ahora, volverá a disparar antes."; }
-      else { cls="state-off"; txt="Abierto a mano";
+      else { cls="state-off"; txt=T("Abierto a mano","Eskuz irekita");
         main="Has bajado la palanca a 0 y los contactos están separados.";
         why="Sin corriente, el bimetal se va enfriando."; }
     } else if(m<=1){
-      cls="state-ok"; txt="Cerrado · servicio normal";
+      cls="state-ok"; txt=T("Cerrado · servicio normal","Itxita · zerbitzu arrunta");
       main="La corriente atraviesa el bimetal y la bobina sin activarlos.";
       why="Por debajo de "+IN_A+" A el aparato no tiene motivo para disparar.";
-    } else if(m<c.trip){
-      cls="state-warn"; txt="Cerrado · sobrecarga";
+    } else if(m<TRIP_M){
+      cls="state-warn"; txt=T("Cerrado · sobrecarga: el bimetal se calienta","Itxita · gainkarga: bimetala berotzen ari da");
       main="El bimetal se está calentando y curvando hacia el mecanismo.";
       var tt=thermalTime(m);
       why=tt>3600? "A esta corriente tardaría más de una hora: una sobrecarga pequeña puede aguantarse mucho tiempo."
                  : "Disparo térmico previsto hacia los "+nf(tt,tt<10?1:0)+" s.";
     } else {
-      cls="state-warn"; txt="Cerrado · cortocircuito";
-      main="La corriente supera "+c.trip+" × In: la bobina está a punto de disparar.";
+      cls="state-warn"; txt=T("Cerrado · cortocircuito","Itxita · zirkuitulaburra");
+      main="La corriente es muchísimo mayor de lo normal: la bobina está a punto de disparar.";
       why="Aquí no interviene el bimetal, no da tiempo a que se caliente.";
     }
     pill.className="pill "+cls; pillTxt.textContent=txt;
@@ -492,16 +487,14 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
   }
 
   function readouts(){
-    var c=CURVES[S.curve], m=S.m;
+    var m=S.m;
     $("roA").textContent=nf(m*IN_A,1);
-    $("roM").textContent=nf(m,2);
     $("roT").textContent=nf(S.t,1);
-    $("curVal").textContent=nf(m*IN_A,1)+" A · "+nf(m,2)+" × In";
     var tr=$("roTrip");
-    if(m>=c.trip) tr.innerHTML='&lt; 0,01 <small>s</small>';
-    else if(m<=1) tr.innerHTML='<small>no dispara</small>';
+    if(m>=TRIP_M) tr.innerHTML='&lt; 0,01 <small>s</small>';
+    else if(m<=1) tr.innerHTML='<small>'+T("no dispara","ez da jauzten")+'</small>';
     else { var tt=thermalTime(m); tr.innerHTML = tt>3600? '<small>&gt; 1 h</small>' : nf(tt,tt<10?1:0)+' <small>s</small>'; }
-    svg.style.setProperty("--mg", Math.min(1, m/c.trip).toFixed(3));
+    svg.style.setProperty("--mg", Math.min(1, m/TRIP_M).toFixed(3));
   }
 
   function trip(cause){
@@ -530,11 +523,11 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
   var last=0, off=0;
   function frame(now){
     var dt=Math.min(0.05,(now-last)/1000)||0; last=now;
-    var c=CURVES[S.curve], m=S.m, sim=dt*S.speed;
+    var m=S.m, sim=dt*S.speed;
 
     if(S.closed){
       S.t+=sim;
-      if(m>=c.trip){ trip("mag"); }
+      if(m>=TRIP_M){ trip("mag"); }
       else {
         if(m>1) S.heat+=sim/thermalTime(m);
         else S.heat-=sim*(S.heat/60+0.0008);
@@ -594,24 +587,15 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
     });
   });
 
-  slider.addEventListener("input", function(){
-    S.m=parseFloat(slider.value);
-    readouts(); updMarker(); status();
-  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
     b.addEventListener("click", function(){
-      S.m=parseFloat(b.dataset.preset); slider.value=S.m;
-      if(!S.closed) rearm();
-      readouts(); updMarker(); status();
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-curve]"), function(b){
-    b.addEventListener("click", function(){
-      S.curve=b.dataset.curve;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-curve]"), function(o){
+      S.m=parseFloat(b.dataset.preset);
+      // marca el botón elegido
+      Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(o){
         o.setAttribute("aria-pressed", o===b?"true":"false");
       });
-      drawCurve(); readouts(); updMarker(); status();
+      if(!S.closed) rearm();
+      readouts(); status();
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function(b){
@@ -628,7 +612,7 @@ td.t{color:var(--heat)}td.m{color:var(--mag)}
     else rearm();
   });
 
-  traducir(); drawCurve(); select(5); setOpen(false); setHeat(0); readouts(); updMarker(); status();
+  traducir(); select(5); setOpen(false); setHeat(0); readouts(); status();
   requestAnimationFrame(function(t){ last=t; requestAnimationFrame(frame); });
 })();
 </script>

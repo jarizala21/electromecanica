@@ -75,6 +75,9 @@ self.CATALOGO = {
         { id: "control", tema: "Elementos de control", imagen: "imagenes/sub-electrica-control.webp", icono: "pulsador",
           descripcion: "Pulsador, contactor, piloto luminoso, bornero y detectores.",
           eu: { nombre: "Kontrol-elementuak", descripcion: "Sakagailua, kontaktorea, seinale-argia, borne-regleta eta detektagailuak." } },
+        { id: "inversor", tema: "Inversor y accesorios", imagen: "imagenes/sub-electrica-inversor.webp", icono: "motor",
+          descripcion: "Inversor de giro, accesorios del contactor y temporizador.",
+          eu: { nombre: "Inbertsorea eta osagarriak", descripcion: "Biraketa-inbertsorea, kontaktorearen osagarriak eta tenporizadorea." } },
         { id: "potencia", tema: "Elementos de potencia", imagen: "imagenes/sub-electrica-potencia.webp", icono: "motor",
           descripcion: "Motores trifásicos y su placa de características.",
           eu: { nombre: "Potentzia-elementuak", descripcion: "Motor trifasikoak eta haien ezaugarri-plaka." } }
@@ -159,8 +162,8 @@ self.CATALOGO = {
           eu: { titulo: "Sakagailua", descripcion: "NA eta NC kontaktuak, kolore normalizatuak eta sinboloa. Sakatu eta begiratu zer aldatzen den." } },
         { archivo: "contactor.html", id: "contactor", tema: "Elementos de control", icono: "simulacion",
           titulo: "Contactor",
-          descripcion: "Partes, tipos, símbolo y marcha-paro con autorretención.",
-          eu: { titulo: "Kontaktorea", descripcion: "Atalak, motak, sinboloa eta martxa-geldialdia autoatxikimenduarekin." } },
+          descripcion: "Electroimán, partes, tipos, símbolo y marcha-paro con autorretención.",
+          eu: { titulo: "Kontaktorea", descripcion: "Elektroimana, atalak, motak, sinboloa eta martxa-geldialdia autoatxikimenduarekin." } },
         { archivo: "piloto-luminoso.html", id: "piloto-luminoso", tema: "Elementos de control", icono: "lampara",
           titulo: "Piloto luminoso",
           descripcion: "Qué significa cada color y cómo se conecta. Cuadro de señalización para probar.",
@@ -174,6 +177,20 @@ self.CATALOGO = {
           titulo: "Detectores",
           descripcion: "Inductivo, capacitivo, fotocélula y magnético: símbolos, hilos y PNP/NPN.",
           eu: { titulo: "Detektagailuak", descripcion: "Induktiboa, kapazitiboa, fotozelula eta magnetikoa: sinboloak, hariak eta PNP/NPN." } },
+
+        /* ---------- Inversor y accesorios ---------- */
+        { archivo: "inversor.html", id: "inversor", tema: "Inversor y accesorios", icono: "motor",
+          titulo: "Inversor de giro",
+          descripcion: "Dos contactores para cambiar el sentido de giro del motor, con enclavamiento.",
+          eu: { titulo: "Biraketa-inbertsorea", descripcion: "Bi kontaktore motorraren biraketa-noranzkoa aldatzeko, blokeoarekin." } },
+        { archivo: "accesorios-contactor.html", id: "accesorios-contactor", tema: "Inversor y accesorios", icono: "simulacion",
+          titulo: "Accesorios del contactor",
+          descripcion: "Bloques auxiliares, relé térmico, enclavamiento mecánico y bloque temporizado.",
+          eu: { titulo: "Kontaktorearen osagarriak", descripcion: "Bloke laguntzaileak, errele termikoa, blokeo mekanikoa eta bloke tenporizatua." } },
+        { archivo: "temporizador.html", id: "temporizador", tema: "Inversor y accesorios", icono: "simulacion",
+          titulo: "Temporizador",
+          descripcion: "A la conexión y a la desconexión: cronogramas, simulador y símbolos.",
+          eu: { titulo: "Tenporizadorea", descripcion: "Konexioan eta deskonexioan: kronogramak, simulagailua eta sinboloak." } },
 
         /* ---------- Elementos de potencia ---------- */
         { archivo: "motor-jaula-ardilla.html", id: "motor-jaula-ardilla", tema: "Elementos de potencia", icono: "motor",

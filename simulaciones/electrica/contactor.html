@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contactor</title>
-<meta name="description" content="Qué es, partes, características, funcionamiento interactivo con autorretención, tipos y símbolo.">
+<meta name="description" content="Qué es, el electroimán, partes, características, funcionamiento interactivo con autorretención, tipos (potencia y auxiliar) y símbolo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -22,6 +22,31 @@
 .quiz{display:grid;gap:8px}
 .quiz .fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .quiz .num{font-weight:700;font-size:18px;color:var(--marino-txt);min-width:62px}
+/* ===== Electroimán: dibujos animados que se repiten solos (como un GIF) =====
+   Un ciclo dura 5 s: sin corriente → se cierra el interruptor → atrae → se abre → suelta. */
+.ea{--ciclo:5s}
+.ea .on{animation:ea-on var(--ciclo) infinite}           /* se ve solo con corriente */
+.ea .off{animation:ea-off var(--ciclo) infinite}         /* se ve solo sin corriente */
+.ea .arm{animation:ea-arm var(--ciclo) infinite}         /* la armadura baja */
+.ea .muelle{transform-box:fill-box;transform-origin:50% 0;animation:ea-muelle var(--ciclo) infinite}
+.ea .llave{transform-box:fill-box;transform-origin:0 50%;animation:ea-llave var(--ciclo) infinite}
+.ea .corr{fill:none;stroke:var(--naranja);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:4 8;
+  animation:ea-on var(--ciclo) infinite,ea-flujo .45s linear infinite}
+.ea .pieza{animation:ea-pieza var(--ciclo) infinite}     /* las piezas de hierro suben */
+.ea-txt{display:grid;text-align:center;font-weight:600;font-size:14px;color:var(--marino);margin:0}
+.ea-txt span{grid-area:1/1}
+@keyframes ea-on{0%,14%{opacity:0}18%,62%{opacity:1}66%,100%{opacity:0}}
+@keyframes ea-off{0%,14%{opacity:1}18%,62%{opacity:0}66%,100%{opacity:1}}
+@keyframes ea-arm{0%,18%{transform:translateY(0)}26%,64%{transform:translateY(24px)}72%,100%{transform:translateY(0)}}
+@keyframes ea-muelle{0%,18%{transform:scaleY(1)}26%,64%{transform:scaleY(1.6)}72%,100%{transform:scaleY(1)}}
+@keyframes ea-llave{0%,14%{transform:rotate(-32deg)}17%,62%{transform:rotate(0)}65%,100%{transform:rotate(-32deg)}}
+@keyframes ea-flujo{to{stroke-dashoffset:-12}}
+@keyframes ea-pieza{0%,18%{transform:translateY(0);animation-timing-function:ease-in}26%,63%{transform:translateY(var(--dy));animation-timing-function:ease-in}70%,100%{transform:translateY(0)}}
+/* Tipos: dibujo de cada contactor */
+.tipo{display:grid;gap:10px;align-content:start}
+.tipo svg{display:block;width:100%;height:auto;background:#fff;border-radius:14px}
+.tipo .foto-mini{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+.tipo .foto-mini img{width:84px;height:auto;border-radius:10px;background:#fff;flex:none}
 </style>
 </head>
 <body>
@@ -39,8 +64,8 @@
   <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
     <figure class="foto-real"><img src="fotos/contactor.webp" alt="Contactor" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
     <div class="card">
-      <p class="es">El <span class="clave">contactor</span> es un <b>interruptor que se maneja a distancia con una bobina</b>. Cuando la bobina recibe corriente, se convierte en un electroimán, atrae la parte móvil y <b>cierra los contactos</b>. Cuando se le quita la corriente, un muelle los vuelve a <b>abrir</b>.</p>
-      <p class="eu"><span class="clave">Kontaktorea</span> <b>bobina baten bidez urrutitik maneiatzen den etengailua</b> da. Bobinak korrontea jasotzen duenean, elektroiman bihurtzen da, zati mugikorra erakartzen du eta <b>kontaktuak ixten</b> ditu. Korrontea kentzen zaionean, malguki batek berriro <b>irekitzen</b> ditu.</p>
+      <p class="es">El <span class="clave">contactor</span> es un <b>interruptor que se maneja a distancia con una bobina</b>. Cuando la bobina recibe corriente, se convierte en un <a href="#elektroimana">electroimán</a>, atrae la parte móvil y <b>cierra los contactos</b>. Cuando se le quita la corriente, un muelle los vuelve a <b>abrir</b>.</p>
+      <p class="eu"><span class="clave">Kontaktorea</span> <b>bobina baten bidez urrutitik maneiatzen den etengailua</b> da. Bobinak korrontea jasotzen duenean, <a href="#elektroimana">elektroiman</a> bihurtzen da, zati mugikorra erakartzen du eta <b>kontaktuak ixten</b> ditu. Korrontea kentzen zaionean, malguki batek berriro <b>irekitzen</b> ditu.</p>
       <p class="es">Así, con una corriente pequeña (la del pulsador y la bobina) <b>mandamos una corriente grande</b> (la del motor). Se usa para arrancar y parar motores, encender alumbrado, resistencias, etc.</p>
       <p class="eu">Horrela, korronte txiki batekin (pultsadorearena eta bobinarena) <b>korronte handi bat agintzen dugu</b> (motorrarena). Motorrak abiarazteko eta gelditzeko, argiztapena, erresistentziak eta abar pizteko erabiltzen da.</p>
     </div>
@@ -57,7 +82,117 @@
     </div>
   </section>
 
-  <!-- ============ 2. DESKRIBAPENA ============ -->
+  <!-- ============ 2. ELEKTROIMANA ============ -->
+  <section class="panel" data-tab="elektroimana" data-es="Electroimán" data-eu="Elektroimana" hidden>
+    <div class="card">
+      <p class="es">Un <span class="clave">electroimán</span> es un imán que se puede <b>encender y apagar</b>. Se fabrica enrollando hilo de cobre (una <b>bobina</b>) alrededor de una pieza de <b>hierro</b> (el <b>núcleo</b>).</p>
+      <p class="eu"><span class="clave">Elektroimana</span> <b>piztu eta itzali</b> daitekeen imana da. Kobrezko haria (<b>bobina</b> bat) <b>burdinazko</b> pieza baten (<b>nukleoaren</b>) inguruan harilkatuz egiten da.</p>
+      <p class="es">Cuando pasa <b>corriente</b> por la bobina, se crea un <b>campo magnético</b> y el núcleo se convierte en un imán: <b>atrae</b> las piezas de hierro. Cuando se <b>corta la corriente</b>, deja de ser un imán y las <b>suelta</b>.</p>
+      <p class="eu">Bobinatik <b>korrontea</b> igarotzen denean, <b>eremu magnetiko</b> bat sortzen da eta nukleoa iman bihurtzen da: burdinazko piezak <b>erakartzen</b> ditu. <b>Korrontea mozten</b> denean, imana izateari uzten dio eta <b>askatu</b> egiten ditu.</p>
+    </div>
+    <div class="dos">
+      <!-- Animación 1: el electroimán del contactor (bobina, núcleo, armadura y muelle) -->
+      <figure class="fig ea">
+        <svg viewBox="0 0 360 250" role="img" aria-label="Electroimán atrayendo la armadura">
+          <!-- circuito: pila de 24 V e interruptor -->
+          <path d="M50 140V60H74M104 60H124V132H172M50 152V228H140V200H172" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-linejoin="round"/>
+          <path class="corr" d="M50 140V60H74M104 60H124V132H172M50 152V228H140V200H172"/>
+          <path d="M36 140h28" stroke="var(--marino)" stroke-width="2.4"/><path d="M43 152h14" stroke="var(--marino)" stroke-width="5"/>
+          <text class="txt-s" x="12" y="150">24 V</text>
+          <circle cx="74" cy="60" r="3.5" fill="var(--marino)"/><circle cx="104" cy="60" r="3.5" fill="var(--marino)"/>
+          <path class="llave" d="M74 60H104" stroke="var(--marino)" stroke-width="3" stroke-linecap="round"/>
+          <!-- soporte fijo y muelle -->
+          <rect x="150" y="26" width="100" height="10" rx="3" fill="#8d95a3"/>
+          <path class="muelle" d="M200 36l-8 5 16 6-16 6 16 6-16 6 16 6-8 5" fill="none" stroke="#2b6cb0" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- armadura (pieza de hierro que se mueve) -->
+          <g class="arm"><rect x="150" y="76" width="100" height="14" rx="3" fill="#5c6575"/>
+            <path d="M250 83H264" stroke="#9aa3b2" stroke-width="1"/>
+            <text class="txt-s" x="268" y="80" data-es="Armadura" data-eu="Armadura"></text><text class="txt-s" x="268" y="92" data-es="(hierro)" data-eu="(burdina)"></text></g>
+          <!-- campo magnético (solo con corriente) -->
+          <g class="on" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5 4">
+            <path d="M188 112C132 100 132 228 188 222"/><path d="M212 112C268 100 268 228 212 222"/>
+          </g>
+          <!-- núcleo de hierro y bobina de cobre -->
+          <rect x="184" y="114" width="32" height="104" rx="2" fill="#5c6575"/>
+          <rect x="172" y="124" width="56" height="86" rx="6" fill="#c46a1b"/>
+          <path d="M172 132h56M172 140h56M172 148h56M172 156h56M172 164h56M172 172h56M172 180h56M172 188h56M172 196h56M172 204h56" stroke="#9a4f12" stroke-width="1.2"/>
+          <rect class="on" x="172" y="124" width="56" height="86" rx="6" fill="#ffb15c" opacity=".55"/>
+          <text class="on txt" x="220" y="123" style="fill:#2b6cb0">N</text><text class="on txt" x="200" y="236" text-anchor="middle" style="fill:#2b6cb0">S</text>
+          <!-- nombres -->
+          <g class="txt-s"><path d="M214 48H264M228 168H272M216 214H272" fill="none" stroke="#9aa3b2" stroke-width="1"/>
+            <text x="268" y="52" data-es="Muelle" data-eu="Malgukia"></text>
+            <text x="276" y="172" data-es="Bobina" data-eu="Bobina"></text>
+            <text x="276" y="212" data-es="Núcleo" data-eu="Nukleoa"></text><text x="276" y="224" data-es="(hierro)" data-eu="(burdina)"></text>
+          </g>
+          <text class="on txt-s" x="262" y="134" style="fill:#2b6cb0" data-es="campo magnético" data-eu="eremu magnetikoa"></text>
+        </svg>
+        <p class="ea-txt"><span class="off" data-es="Sin corriente: el muelle sujeta la armadura" data-eu="Korronterik gabe: malgukiak armadurari eusten dio"></span><span class="on" data-es="Con corriente: el núcleo es un imán y atrae la armadura" data-eu="Korrontearekin: nukleoa iman bat da eta armadura erakartzen du"></span></p>
+      </figure>
+      <!-- Animación 2: electroimán de grúa (solo atrae el hierro) -->
+      <figure class="fig ea">
+        <svg viewBox="0 0 360 250" role="img" aria-label="Electroimán de grúa levantando piezas de hierro">
+          <!-- circuito -->
+          <path d="M50 62V24H70M100 24H172V30M50 82V100H110V56H120" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-linejoin="round"/>
+          <path class="corr" d="M50 62V24H70M100 24H172V30M50 82V100H110V56H120"/>
+          <path d="M36 62h28" stroke="var(--marino)" stroke-width="2.4"/><path d="M43 74h14" stroke="var(--marino)" stroke-width="5"/>
+          <text class="txt-s" x="10" y="72">24 V</text>
+          <circle cx="70" cy="24" r="3.5" fill="var(--marino)"/><circle cx="100" cy="24" r="3.5" fill="var(--marino)"/>
+          <path class="llave" d="M70 24H100" stroke="var(--marino)" stroke-width="3" stroke-linecap="round"/>
+          <!-- cable de la grúa y electroimán -->
+          <path d="M196 0V30" stroke="#6b7280" stroke-width="5"/>
+          <rect x="120" y="30" width="120" height="52" rx="8" fill="#5c6575"/>
+          <rect x="126" y="44" width="108" height="24" rx="4" fill="#c46a1b"/>
+          <path d="M134 44v24M142 44v24M150 44v24M158 44v24M166 44v24M174 44v24M182 44v24M190 44v24M198 44v24M206 44v24M214 44v24M222 44v24" stroke="#9a4f12" stroke-width="1.2"/>
+          <rect class="on" x="126" y="44" width="108" height="24" rx="4" fill="#ffb15c" opacity=".55"/>
+          <rect x="120" y="80" width="120" height="8" rx="2" fill="#3f4654"/>
+          <g class="on" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5 4">
+            <path d="M132 88C132 128 228 128 228 88"/><path d="M150 88C150 110 210 110 210 88"/>
+          </g>
+          <!-- suelo y piezas: tres de hierro (suben) y una de madera (no sube) -->
+          <path d="M14 238H346" stroke="#c9ced6" stroke-width="6" stroke-linecap="round"/>
+          <rect class="pieza" style="--dy:-142px" x="128" y="226" width="26" height="9" rx="2" fill="#7d8697" stroke="#4b5563"/>
+          <rect class="pieza" style="--dy:-142px" x="160" y="226" width="22" height="9" rx="2" fill="#7d8697" stroke="#4b5563"/>
+          <rect x="190" y="219" width="24" height="16" rx="2" fill="#c8995a" stroke="#8a6326"/>
+          <g class="pieza" style="--dy:-142px"><rect x="220" y="226" width="20" height="9" rx="2" fill="#7d8697" stroke="#4b5563"/>
+            <path d="M242 231H254" stroke="#9aa3b2" stroke-width="1"/><text class="txt-s" x="258" y="235" data-es="hierro" data-eu="burdina"></text></g>
+          <!-- nombres -->
+          <g class="txt-s"><path d="M240 56H262M202 219V200H262" fill="none" stroke="#9aa3b2" stroke-width="1"/>
+            <text x="266" y="52" data-es="Electroimán" data-eu="Elektroimana"></text><text x="266" y="64" data-es="(bobina + hierro)" data-eu="(bobina + burdina)"></text>
+            <text x="266" y="204" data-es="madera" data-eu="zura"></text>
+          </g>
+        </svg>
+        <p class="ea-txt"><span class="off" data-es="Sin corriente no atrae nada" data-eu="Korronterik gabe ez du ezer erakartzen"></span><span class="on" data-es="Con corriente atrae el hierro (la madera no)" data-eu="Korrontearekin burdina erakartzen du (zura ez)"></span></p>
+      </figure>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Más fuerza</h3><h3 class="eu">Indar handiagoa</h3>
+        <p class="es">Es más fuerte con <b>más vueltas</b> de hilo (espiras) y con <b>más corriente</b>. El núcleo de hierro concentra el campo y lo hace mucho más fuerte.</p>
+        <p class="eu"><b>Bira gehiagorekin</b> (espirak) eta <b>korronte handiagoarekin</b> indartsuagoa da. Burdinazko nukleoak eremua kontzentratzen du eta askoz indartsuagoa egiten du.</p></div>
+      <div class="card"><h3 class="es">Imán normal y electroimán</h3><h3 class="eu">Iman arrunta eta elektroimana</h3>
+        <p class="es">Un imán normal atrae <b>siempre</b>. El electroimán solo atrae <b>mientras tiene corriente</b>: por eso lo podemos mandar con un pulsador.</p>
+        <p class="eu">Iman arruntak <b>beti</b> erakartzen du. Elektroimanak <b>korrontea duen bitartean</b> bakarrik erakartzen du: horregatik agin dezakegu sakagailu batekin.</p></div>
+      <div class="card"><h3 class="es">¿Dónde se usa?</h3><h3 class="eu">Non erabiltzen da?</h3>
+        <p class="es">Contactores y relés, timbres, cerraduras eléctricas de puertas, electroválvulas y grúas que levantan chatarra.</p>
+        <p class="eu">Kontaktoreak eta erreleak, txirrinak, ateetako sarraila elektrikoak, elektrobalbulak eta txatarra jasotzen duten garabiak.</p></div>
+    </div>
+    <div class="card">
+      <h2 data-es="El electroimán del contactor" data-eu="Kontaktorearen elektroimana"></h2>
+      <div class="tabla"><table>
+        <tr><th><span class="es">Electroimán</span><span class="eu">Elektroimana</span></th><th><span class="es">En el contactor</span><span class="eu">Kontaktorean</span></th></tr>
+        <tr><td><span class="es">Bobina</span><span class="eu">Bobina</span></td><td><span class="es">Bobina A1-A2</span><span class="eu">A1-A2 bobina</span></td></tr>
+        <tr><td><span class="es">Núcleo de hierro</span><span class="eu">Burdinazko nukleoa</span></td><td><span class="es">Núcleo fijo (en forma de E)</span><span class="eu">Nukleo finkoa (E itxurakoa)</span></td></tr>
+        <tr><td><span class="es">Pieza de hierro que se atrae</span><span class="eu">Erakartzen den burdina-pieza</span></td><td><span class="es">Armadura: arrastra los contactos</span><span class="eu">Armadura: kontaktuak eramaten ditu</span></td></tr>
+        <tr><td><span class="es">Muelle</span><span class="eu">Malgukia</span></td><td><span class="es">Muelle de retorno: abre los contactos sin corriente</span><span class="eu">Itzulera-malgukia: kontaktuak irekitzen ditu korronterik gabe</span></td></tr>
+      </table></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">Bobina con corriente → el núcleo se hace imán → atrae la armadura → <b>los contactos cambian</b>. Sin corriente → el muelle separa la armadura → <b>los contactos vuelven</b> a su posición de reposo.</p>
+      <p class="eu">Bobina korrontearekin → nukleoa iman bihurtzen da → armadura erakartzen du → <b>kontaktuak aldatzen dira</b>. Korronterik gabe → malgukiak armadura bereizten du → <b>kontaktuak</b> atseneko posiziora <b>itzultzen dira</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. DESKRIBAPENA ============ -->
   <section class="panel" data-tab="deskribapena" data-es="Descripción" data-eu="Deskribapena" hidden>
     <div class="dos">
       <figure class="fig">
@@ -107,7 +242,7 @@
     </div>
   </section>
 
-  <!-- ============ 3. EZAUGARRIAK ============ -->
+  <!-- ============ 4. EZAUGARRIAK ============ -->
   <section class="panel" data-tab="ezaugarriak" data-es="Características" data-eu="Ezaugarriak" hidden>
     <div class="rejilla">
       <div class="card"><h3 class="es">Tensión de la bobina</h3><h3 class="eu">Bobinaren tentsioa</h3>
@@ -119,9 +254,6 @@
       <div class="card"><h3 class="es">Potencia del motor</h3><h3 class="eu">Motorraren potentzia</h3>
         <p class="es">Potencia máxima del motor que puede mandar, en kW a 400 V (por ejemplo 4 kW).</p>
         <p class="eu">Agin dezakeen motorraren potentzia handiena, kW-tan 400 V-an (adibidez 4 kW).</p></div>
-      <div class="card"><h3 class="es">Categoría de empleo</h3><h3 class="eu">Erabilera-kategoria</h3>
-        <p class="es">El tipo de carga: <b>AC-1</b> resistencias, <b>AC-3</b> motores (la más usada).</p>
-        <p class="eu">Karga mota: <b>AC-1</b> erresistentziak, <b>AC-3</b> motorrak (erabiliena).</p></div>
       <div class="card"><h3 class="es">Número de polos y contactos auxiliares</h3><h3 class="eu">Polo kopurua eta kontaktu laguntzaileak</h3>
         <p class="es">Tripolar o tetrapolar. Suelen traer 1 NA o 1 NC y se pueden añadir bloques de auxiliares.</p>
         <p class="eu">Tripolarra edo tetrapolarra. Normalean NA 1 edo NC 1 dakarte, eta laguntzaile-blokeak gehi daitezke.</p></div>
@@ -131,7 +263,7 @@
     </div>
   </section>
 
-  <!-- ============ 4. FUNTZIONAMENDUA ============ -->
+  <!-- ============ 5. FUNTZIONAMENDUA ============ -->
   <section class="panel" data-tab="funtzionamendua" data-es="Funcionamiento" data-eu="Funtzionamendua" hidden>
     <div class="card">
       <p class="es">Mantén pulsado <b>S2 (marcha)</b> y suelta. Con <b>autorretención</b>, el contacto 13-14 sigue dando corriente a la bobina y el motor no se para hasta que pulses <b>S1 (paro)</b>. Quítala y mira la diferencia.</p>
@@ -177,39 +309,89 @@
         <figcaption data-es="Contactor KM1 por dentro" data-eu="KM1 kontaktorea barrutik"></figcaption>
       </figure>
     </div>
-    <div class="estado" id="estado"></div>
-    <div class="mandos">
-      <button class="boton verde pulsador" id="s2" data-es="S2 marcha (mantén)" data-eu="S2 martxa (eutsi)"></button>
-      <button class="boton rojo pulsador" id="s1" data-es="S1 paro (mantén)" data-eu="S1 geldialdia (eutsi)"></button>
-      <button class="boton claro" id="auto" aria-pressed="true" data-es="Autorretención" data-eu="Autoatxikimendua"></button>
+    <!-- Estado y pulsadores pegados abajo: se puede subir a ver el circuito sin perderlos -->
+    <div class="mando-fijo">
+      <div class="estado" id="estado"></div>
+      <div class="mandos">
+        <button class="boton verde pulsador" id="s2" data-es="S2 marcha (mantén)" data-eu="S2 martxa (eutsi)"></button>
+        <button class="boton rojo pulsador" id="s1" data-es="S1 paro (mantén)" data-eu="S1 geldialdia (eutsi)"></button>
+        <button class="boton claro" id="auto" aria-pressed="true" data-es="Autorretención" data-eu="Autoatxikimendua"></button>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 5. MOTAK ============ -->
+  <!-- ============ 6. MOTAK ============ -->
   <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak" hidden>
-    <div class="rejilla">
-      <div class="card"><h3 class="es">Contactor de potencia</h3><h3 class="eu">Potentzia-kontaktorea</h3>
-        <p class="es">Con contactos principales para mandar motores y otras cargas grandes.</p>
-        <p class="eu">Kontaktu nagusiak ditu, motorrak eta beste karga handi batzuk agintzeko.</p></div>
-      <div class="card"><h3 class="es">Contactor auxiliar (relé)</h3><h3 class="eu">Kontaktore laguntzailea (errelea)</h3>
-        <p class="es">Solo contactos pequeños NA/NC para hacer automatismos en el circuito de mando.</p>
-        <p class="eu">NA/NC kontaktu txikiak bakarrik, agintzeko zirkuituan automatismoak egiteko.</p></div>
-      <div class="card"><h3 class="es">Según la bobina: AC o DC</h3><h3 class="eu">Bobinaren arabera: AC edo DC</h3>
-        <p class="es">Bobina para corriente alterna (con espira de sombra) o para continua (más silenciosa).</p>
-        <p class="eu">Korronte alternorako bobina (itzal-espirarekin) edo zuzenerako (isilagoa).</p></div>
-      <div class="card"><h3 class="es">Según la carga: categorías</h3><h3 class="eu">Kargaren arabera: kategoriak</h3>
-        <p class="es"><b>AC-1</b> cargas resistivas · <b>AC-3</b> motores de jaula (arranque y paro normal) · <b>AC-4</b> motores con arranques y paradas muy frecuentes.</p>
-        <p class="eu"><b>AC-1</b> karga erresistiboak · <b>AC-3</b> kaiola-motorrak (abiarazte eta geldialdi arrunta) · <b>AC-4</b> oso maiz abiarazi eta gelditzen diren motorrak.</p></div>
-      <div class="card"><h3 class="es">Inversor</h3><h3 class="eu">Inbertsorea</h3>
-        <p class="es">Dos contactores con enclavamiento mecánico para cambiar el sentido de giro del motor.</p>
-        <p class="eu">Bi kontaktore blokeo mekanikoarekin, motorraren biraketa-noranzkoa aldatzeko.</p></div>
-      <div class="card"><h3 class="es">Accesorios</h3><h3 class="eu">Osagarriak</h3>
-        <p class="es">Bloques de contactos auxiliares, temporizadores, relé térmico acoplado, enclavamientos.</p>
-        <p class="eu">Kontaktu laguntzaileen blokeak, tenporizadoreak, errele termiko akoplatua, blokeoak.</p></div>
+    <div class="card">
+      <p class="es">Hay dos tipos de contactor: el de <b>potencia</b> y el <b>auxiliar</b>. Por dentro funcionan igual (bobina y electroimán), pero <b>no se usan para lo mismo</b>.</p>
+      <p class="eu">Bi kontaktore mota daude: <b>potentziakoa</b> eta <b>laguntzailea</b>. Barrutik berdin funtzionatzen dute (bobina eta elektroimana), baina <b>ez dira gauza bererako erabiltzen</b>.</p>
     </div>
+    <div class="dos">
+      <div class="card tipo">
+        <h2 data-es="Contactor de potencia (KM)" data-eu="Potentzia-kontaktorea (KM)"></h2>
+        <svg class="papel" viewBox="0 0 260 172" role="img" aria-label="Símbolo del contactor de potencia">
+          <g fill="none" stroke="var(--marino)" stroke-linecap="round">
+            <g stroke-width="2.4"><rect x="14" y="64" width="36" height="36"/><path d="M32 40v24M32 100v24"/></g>
+            <g stroke-width="4.2"><path d="M92 18v38M92 56l-12 32M92 88v42M128 18v38M128 56l-12 32M128 88v42M164 18v38M164 56l-12 32M164 88v42"/></g>
+            <g stroke-width="2.2"><path d="M87 50a5 5 0 0 1 10 0M123 50a5 5 0 0 1 10 0M159 50a5 5 0 0 1 10 0"/></g>
+            <g stroke-width="2.2"><path d="M214 18v38M214 56l-12 32M214 88v42"/></g>
+            <path d="M50 82H210" stroke-width="1.5" stroke-dasharray="5 4"/>
+          </g>
+          <g class="txt-s"><text x="38" y="50">A1</text><text x="38" y="122">A2</text>
+            <text x="97" y="24">1</text><text x="133" y="24">3</text><text x="169" y="24">5</text>
+            <text x="97" y="130">2</text><text x="133" y="130">4</text><text x="169" y="130">6</text>
+            <text x="219" y="24">13</text><text x="219" y="130">14</text></g>
+          <text class="txt" x="10" y="160" font-size="14">KM1</text>
+          <text class="txt-s" x="92" y="160" style="fill:var(--naranja-osc)" data-es="principales: corriente grande" data-eu="nagusiak: korronte handia"></text>
+        </svg>
+        <ul>
+          <li class="es">Tiene <b>3 contactos principales</b> gruesos (1-2, 3-4, 5-6) para la <b>corriente grande</b>.</li>
+          <li class="eu"><b>3 kontaktu nagusi</b> lodi ditu (1-2, 3-4, 5-6) <b>korronte handirako</b>.</li>
+          <li class="es">Manda el <b>motor</b> u otras cargas grandes (resistencias, alumbrado).</li>
+          <li class="eu"><b>Motorra</b> edo beste karga handi batzuk agintzen ditu (erresistentziak, argiztapena).</li>
+          <li class="es">Los principales van en el <b>esquema de potencia</b>. Suele traer también 1 o 2 contactos auxiliares (13-14, 21-22).</li>
+          <li class="eu">Nagusiak <b>potentzia-eskeman</b> doaz. Normalean kontaktu laguntzaile 1 edo 2 ere baditu (13-14, 21-22).</li>
+        </ul>
+      </div>
+      <div class="card tipo">
+        <h2 data-es="Contactor auxiliar (KA)" data-eu="Kontaktore laguntzailea (KA)"></h2>
+        <svg class="papel" viewBox="0 0 260 172" role="img" aria-label="Símbolo del contactor auxiliar">
+          <g fill="none" stroke="var(--marino)" stroke-linecap="round">
+            <g stroke-width="2.4"><rect x="14" y="64" width="36" height="36"/><path d="M32 40v24M32 100v24"/></g>
+            <g stroke-width="2.2"><path d="M92 18v38M92 56l-12 32M92 88v42M134 18v38M134 56l-12 32M134 88v42"/>
+              <path d="M176 18v38M176 56h-12M176 92l-14-44M176 92v38M218 18v38M218 56h-12M218 92l-14-44M218 92v38"/></g>
+            <path d="M50 82H214" stroke-width="1.5" stroke-dasharray="5 4"/>
+          </g>
+          <g class="txt-s"><text x="38" y="50">A1</text><text x="38" y="122">A2</text>
+            <text x="97" y="24">13</text><text x="139" y="24">23</text><text x="181" y="24">31</text><text x="223" y="24">41</text>
+            <text x="97" y="130">14</text><text x="139" y="130">24</text><text x="181" y="130">32</text><text x="223" y="130">42</text></g>
+          <text class="txt" x="10" y="160" font-size="14">KA1</text>
+          <text class="txt-s" x="92" y="160" style="fill:var(--naranja-osc)" data-es="solo auxiliares: corriente pequeña" data-eu="laguntzaileak bakarrik: korronte txikia"></text>
+        </svg>
+        <ul>
+          <li class="es">Solo tiene <b>contactos auxiliares</b> pequeños, <b>NA y NC</b> (pocos amperios).</li>
+          <li class="eu"><b>Kontaktu laguntzaile</b> txikiak bakarrik ditu, <b>NA eta NC</b> (anpere gutxi).</li>
+          <li class="es"><b>No manda motores.</b> Trabaja en el <b>circuito de mando</b> para hacer el automatismo: memorias, enclavamientos, señalización…</li>
+          <li class="eu"><b>Ez ditu motorrak agintzen.</b> <b>Agintzeko zirkuituan</b> lan egiten du automatismoa egiteko: memoriak, blokeoak, seinaleztapena…</li>
+        </ul>
+        <div class="foto-mini"><img src="fotos/contactor.webp" alt="" loading="lazy"><span class="es">El de la foto es un contactor <b>auxiliar</b>: todos sus contactos llevan NO o NC.</span><span class="eu">Argazkikoa kontaktore <b>laguntzailea</b> da: kontaktu guztiek NO edo NC daramate.</span></div>
+      </div>
+    </div>
+    <div class="tabla"><table>
+      <tr><th></th><th><span class="es">De potencia (KM)</span><span class="eu">Potentziakoa (KM)</span></th><th><span class="es">Auxiliar (KA)</span><span class="eu">Laguntzailea (KA)</span></th></tr>
+      <tr><th><span class="es">¿Qué manda?</span><span class="eu">Zer agintzen du?</span></th><td><span class="es">El motor (corriente grande)</span><span class="eu">Motorra (korronte handia)</span></td><td><span class="es">Otras bobinas y pilotos (corriente pequeña)</span><span class="eu">Beste bobina eta pilotu batzuk (korronte txikia)</span></td></tr>
+      <tr><th><span class="es">Contactos</span><span class="eu">Kontaktuak</span></th><td><span class="es">3 principales + algún auxiliar</span><span class="eu">3 nagusi + laguntzaile batzuk</span></td><td><span class="es">Solo auxiliares NA y NC</span><span class="eu">NA eta NC laguntzaileak bakarrik</span></td></tr>
+      <tr><th><span class="es">Esquema</span><span class="eu">Eskema</span></th><td><span class="es">Potencia y mando</span><span class="eu">Potentzia eta agintea</span></td><td><span class="es">Solo mando</span><span class="eu">Agintea bakarrik</span></td></tr>
+      <tr><th><span class="es">Nombre</span><span class="eu">Izena</span></th><td>KM1, KM2…</td><td>KA1, KA2…</td></tr>
+    </table></div>
+    <div class="card"><h3 class="es">Según la bobina: AC o DC</h3><h3 class="eu">Bobinaren arabera: AC edo DC</h3>
+      <p class="es">Los dos tipos pueden llevar bobina para corriente alterna (con espira de sombra) o para continua (más silenciosa).</p>
+      <p class="eu">Bi motek eraman dezakete korronte alternorako bobina (itzal-espirarekin) edo zuzenerako (isilagoa).</p></div>
+    <p class="nota es">El <b>inversor</b> y los <b>accesorios</b> (bloques auxiliares, relé térmico, temporizadores) tienen su propio apartado: «Inversor y accesorios».</p>
+    <p class="nota eu"><b>Inbertsoreak</b> eta <b>osagarriek</b> (bloke laguntzaileak, errele termikoa, tenporizadoreak) beren atala dute: «Inbertsorea eta osagarriak».</p>
   </section>
 
-  <!-- ============ 6. SINBOLOA ============ -->
+  <!-- ============ 7. SINBOLOA ============ -->
   <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
     <div class="dos">
       <figure class="fig">

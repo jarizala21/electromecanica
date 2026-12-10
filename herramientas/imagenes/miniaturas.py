@@ -19,6 +19,9 @@ CAP = {  # simulaciones HTML: centro x, centro y, lado (fracciones del ancho de 
     # fichas: (centro x, centro y, lado, pestaña que se captura)
     'electrica/guardamotor': (0.5, 0.5, 0.62, 'zer-da'),
     'electrica/contactor': (0.5, 0.42, 0.75, 'deskribapena'),
+    'electrica/inversor': (0.6, 0.5, 0.62, 'zer-da'),
+    'electrica/accesorios-contactor': (0.5, 0.66, 0.95, 'termikoa'),
+    'electrica/temporizador': (0.45, 0.5, 0.42, 'kronogramak'),
     'dibujo/hojas-proceso': (0.32, 0.36, 0.42, 'atalak'),
     'dibujo/acotacion': (0.42, 0.5, 0.56, 'zer-da'),
     'dibujo/perfiles': (0.53, 0.5, 0.95, 'motak'),

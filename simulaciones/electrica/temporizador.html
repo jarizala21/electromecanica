@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Temporizador</title>
+<meta name="description" content="Relé temporizado a la conexión y a la desconexión: qué es, cronogramas, simulador y símbolos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:var(--marino);font-weight:600}
+.txt-s{font-size:9.5px;fill:var(--muted)}
+.crono{display:block;width:100%;height:auto;background:#fff;border-radius:14px}
+.tipo{display:grid;gap:8px;align-content:start}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Inversor y accesorios" data-eu="Inbertsorea eta osagarriak"></p>
+      <h1 data-es="Temporizador" data-eu="Tenporizadorea"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">El <span class="clave">temporizador</span> (relé temporizado) es como un contactor auxiliar, pero sus contactos <b>cambian un tiempo después</b>. Ese tiempo se regula con una <b>ruedecilla</b>, desde décimas de segundo hasta minutos.</p>
+      <p class="eu"><span class="clave">Tenporizadorea</span> (errele tenporizatua) kontaktore laguntzaile baten antzekoa da, baina bere kontaktuak <b>denbora bat geroago aldatzen dira</b>. Denbora hori <b>gurpiltxo</b> batekin erregulatzen da, segundo-hamarrenetatik minututara.</p>
+      <p class="es">En los esquemas se llama <b>KT</b> (KT1, KT2…).</p>
+      <p class="eu">Eskemetan <b>KT</b> deitzen zaio (KT1, KT2…).</p>
+    </div>
+    <div class="dos">
+      <div class="card"><h3 class="es">A la conexión</h3><h3 class="eu">Konexioan tenporizatua</h3>
+        <p class="es">Das corriente a la bobina y los contactos <b>esperan el tiempo T</b> antes de cambiar. Al quitar la corriente, vuelven <b>enseguida</b>.</p>
+        <p class="eu">Bobinari korrontea ematen diozu eta kontaktuek <b>T denbora itxaroten dute</b> aldatu aurretik. Korrontea kentzean, <b>berehala</b> itzultzen dira.</p>
+        <p class="nota es">Ejemplo: arranque estrella-triángulo; alarma si una puerta sigue abierta 10 s.</p>
+        <p class="nota eu">Adibidea: izar-triangelu abiaraztea; alarma, ate bat 10 s-z irekita jarraitzen badu.</p></div>
+      <div class="card"><h3 class="es">A la desconexión</h3><h3 class="eu">Deskonexioan tenporizatua</h3>
+        <p class="es">Das corriente y los contactos cambian <b>enseguida</b>. Al quitar la corriente, <b>esperan el tiempo T</b> antes de volver.</p>
+        <p class="eu">Korrontea ematen duzu eta kontaktuak <b>berehala</b> aldatzen dira. Korrontea kentzean, <b>T denbora itxaroten dute</b> itzuli aurretik.</p>
+        <p class="nota es">Ejemplo: el extractor del baño, que sigue funcionando un rato después de apagar la luz.</p>
+        <p class="nota eu">Adibidea: komuneko erauzgailua, argia itzali ondoren denbora batez martxan jarraitzen duena.</p></div>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Electrónico</h3><h3 class="eu">Elektronikoa</h3>
+        <p class="es">Un relé que va en el carril DIN. Bobina A1-A2 y un contacto conmutado <b>15-16-18</b> (15 común, 16 NC, 18 NA).</p>
+        <p class="eu">DIN errailean doan errele bat. A1-A2 bobina eta <b>15-16-18</b> kontaktu konmutatua (15 komuna, 16 NC, 18 NA).</p></div>
+      <div class="card"><h3 class="es">Neumático</h3><h3 class="eu">Pneumatikoa</h3>
+        <p class="es">Un bloque que se engancha delante del contactor (es un <a href="accesorios-contactor.html#tenporizatua">accesorio</a>). Contactos <b>55-56</b> (NC) y <b>67-68</b> (NA).</p>
+        <p class="eu">Kontaktorearen aurrean lotzen den bloke bat (<a href="accesorios-contactor.html#tenporizatua">osagarria</a> da). <b>55-56</b> (NC) eta <b>67-68</b> (NA) kontaktuak.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. KRONOGRAMAK ============ -->
+  <section class="panel" data-tab="kronogramak" data-es="Cronogramas" data-eu="Kronogramak" hidden>
+    <div class="card">
+      <p class="es">Un <b>cronograma</b> dibuja cómo cambia cada cosa con el tiempo: arriba = con corriente / contacto cerrado; abajo = sin corriente / contacto abierto. Aquí se ve el contacto <b>NA</b> temporizado.</p>
+      <p class="eu"><b>Kronograma</b> batek gauza bakoitza denboran zehar nola aldatzen den marrazten du: goian = korrontearekin / kontaktua itxita; behean = korronterik gabe / kontaktua irekita. Hemen <b>NA</b> kontaktu tenporizatua ikusten da.</p>
+    </div>
+    <div class="dos">
+      <div class="card tipo"><h2 data-es="A la conexión" data-eu="Konexioan"></h2>
+        <svg class="crono" viewBox="0 0 320 130" role="img" aria-label="Cronograma a la conexión">
+          <g class="txt-s"><text x="8" y="38" data-es="Bobina" data-eu="Bobina"></text><text x="8" y="96" data-es="Contacto NA" data-eu="NA kontaktua"></text></g>
+          <path d="M84 48H300M84 106H300" stroke="#e7e2d9" stroke-width="1"/>
+          <path d="M84 48H120V24H230V48H300" fill="none" stroke="#242d5f" stroke-width="2.6"/>
+          <path d="M84 106H180V82H230V106H300" fill="none" stroke="#f39200" stroke-width="2.6"/>
+          <path d="M120 24V122M230 24V122" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M122 70H178M172 66l6 4-6 4M128 66l-6 4 6 4" fill="none" stroke="#c62f2f" stroke-width="1.6"/>
+          <text class="txt" x="150" y="64" text-anchor="middle" style="fill:#c62f2f">T</text>
+        </svg>
+        <p class="es">El contacto se cierra <b>T segundos después</b> de dar corriente y se abre a la vez que se quita.</p>
+        <p class="eu">Kontaktua korrontea eman eta <b>T segundo geroago</b> ixten da, eta kentzearekin batera irekitzen da.</p></div>
+      <div class="card tipo"><h2 data-es="A la desconexión" data-eu="Deskonexioan"></h2>
+        <svg class="crono" viewBox="0 0 320 130" role="img" aria-label="Cronograma a la desconexión">
+          <g class="txt-s"><text x="8" y="38" data-es="Bobina" data-eu="Bobina"></text><text x="8" y="96" data-es="Contacto NA" data-eu="NA kontaktua"></text></g>
+          <path d="M84 48H300M84 106H300" stroke="#e7e2d9" stroke-width="1"/>
+          <path d="M84 48H120V24H200V48H300" fill="none" stroke="#242d5f" stroke-width="2.6"/>
+          <path d="M84 106H120V82H260V106H300" fill="none" stroke="#f39200" stroke-width="2.6"/>
+          <path d="M120 24V122M200 24V122" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M202 70H258M252 66l6 4-6 4M208 66l-6 4 6 4" fill="none" stroke="#c62f2f" stroke-width="1.6"/>
+          <text class="txt" x="230" y="64" text-anchor="middle" style="fill:#c62f2f">T</text>
+        </svg>
+        <p class="es">El contacto se cierra <b>enseguida</b> y se abre <b>T segundos después</b> de quitar la corriente.</p>
+        <p class="eu">Kontaktua <b>berehala</b> ixten da, eta korrontea kendu eta <b>T segundo geroago</b> irekitzen da.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es"><b>A la conexión</b>: el retraso está al <b>empezar</b>. <b>A la desconexión</b>: el retraso está al <b>terminar</b>. Los contactos NC hacen lo contrario que los NA, con el mismo retraso.</p>
+      <p class="eu"><b>Konexioan</b>: atzerapena <b>hastean</b> dago. <b>Deskonexioan</b>: atzerapena <b>bukatzean</b> dago. NC kontaktuek NA-en kontrakoa egiten dute, atzerapen berarekin.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. PROBATU ============ -->
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <p class="intro-s es">Elige el tipo, ajusta el tiempo y enciende y apaga <b>S1</b>. Mira cuándo se enciende la lámpara H1 y cómo se dibuja el cronograma.</p>
+    <p class="intro-s eu">Aukeratu mota, doitu denbora eta piztu eta itzali <b>S1</b>. Begiratu noiz pizten den H1 lanpara eta nola marrazten den kronograma.</p>
+    <!-- Primero se elige el tipo y el tiempo -->
+    <div class="card" style="display:grid;gap:10px">
+      <div class="mandos" id="tipos">
+        <button class="boton claro" data-t="on" aria-pressed="true" data-es="A la conexión" data-eu="Konexioan"></button>
+        <button class="boton claro" data-t="off" aria-pressed="false" data-es="A la desconexión" data-eu="Deskonexioan"></button>
+      </div>
+      <div class="deslizador"><label><span data-es="Tiempo T" data-eu="T denbora"></span><output id="t-out"></output></label><input id="t" type="range" min="1" max="10" step="1" value="3"></div>
+    </div>
+    <figure class="fig">
+      <svg id="svg-circ" viewBox="0 0 320 210" role="img" aria-label="Circuito con temporizador y lámpara">
+        <g id="circ"></g>
+      </svg>
+      <svg class="crono" id="svg-crono" viewBox="0 0 320 110" role="img" aria-label="Cronograma en directo">
+        <g id="crono"></g>
+      </svg>
+    </figure>
+    <!-- Abajo, fijos: el estado y el interruptor S1 -->
+    <div class="mando-fijo">
+      <div class="estado" id="estado"></div>
+      <div class="mandos"><button class="boton verde" id="s1" aria-pressed="false" data-es="S1: encender" data-eu="S1: piztu"></button></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SINBOLOAK ============ -->
+  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M50 8v34M50 78v34"/><rect class="s-l" x="32" y="42" width="36" height="36"/><rect class="s-l" x="68" y="50" width="20" height="20"/><path class="s-l" d="M68 50l20 20M88 50L68 70"/><text class="s-t" x="56" y="24" style="font-size:11px">A1</text><text class="s-t" x="56" y="104" style="font-size:11px">A2</text></svg>
+        <b data-es="Bobina KT a la conexión" data-eu="KT bobina, konexioan"></b><small data-es="cuadro con aspa" data-eu="aspa duen laukia"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M50 8v34M50 78v34"/><rect class="s-l" x="32" y="42" width="36" height="36"/><rect class="s-f" x="68" y="50" width="20" height="20"/><text class="s-t" x="56" y="24" style="font-size:11px">A1</text><text class="s-t" x="56" y="104" style="font-size:11px">A2</text></svg>
+        <b data-es="Bobina KT a la desconexión" data-eu="KT bobina, deskonexioan"></b><small data-es="cuadro relleno" data-eu="lauki betea"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 80L56 44M70 80v32"/><path class="s-l" d="M63 62H32M44 50a12 12 0 0 0 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">67</text><text class="s-t" x="80" y="108" style="font-size:11px">68</text></svg>
+        <b data-es="NA a la conexión" data-eu="NA, konexioan"></b><small data-es="se cierra tarde" data-eu="berandu ixten da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-l" d="M62 58H32M44 46a12 12 0 0 0 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">55</text><text class="s-t" x="80" y="108" style="font-size:11px">56</text></svg>
+        <b data-es="NC a la conexión" data-eu="NC, konexioan"></b><small data-es="se abre tarde" data-eu="berandu irekitzen da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 80L56 44M70 80v32"/><path class="s-l" d="M63 62H44M32 50a12 12 0 0 1 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">67</text><text class="s-t" x="80" y="108" style="font-size:11px">68</text></svg>
+        <b data-es="NA a la desconexión" data-eu="NA, deskonexioan"></b><small data-es="se abre tarde" data-eu="berandu irekitzen da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-l" d="M62 58H44M32 46a12 12 0 0 1 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">55</text><text class="s-t" x="80" y="108" style="font-size:11px">56</text></svg>
+        <b data-es="NC a la desconexión" data-eu="NC, deskonexioan"></b><small data-es="se cierra tarde" data-eu="berandu ixten da"></small></div>
+    </div>
+    <div class="card">
+      <h2 data-es="El arco: un paracaídas" data-eu="Arkua: jausgailu bat"></h2>
+      <p class="es">El arco indica que el contacto va <b>con retraso</b>. Funciona como un <b>paracaídas</b>: frena el contacto cuando se mueve hacia el lado <b>abierto</b> del arco. Por eso el arco mira a un lado en los de la conexión y al otro en los de la desconexión.</p>
+      <p class="eu">Arkuak kontaktua <b>atzerapenez</b> doala adierazten du. <b>Jausgailu</b> baten antzera dabil: kontaktua balazten du arkuaren alde <b>irekirantz</b> mugitzen denean. Horregatik, arkuak alde batera begiratzen du konexiokoetan eta bestera deskonexiokoetan.</p>
+      <p class="es">Numeración: en los bloques temporizados, <b>55-56</b> (NC) y <b>67-68</b> (NA); en los relés electrónicos, <b>15-16</b> (NC) y <b>15-18</b> (NA).</p>
+      <p class="eu">Zenbakiak: bloke tenporizatuetan, <b>55-56</b> (NC) eta <b>67-68</b> (NA); errele elektronikoetan, <b>15-16</b> (NC) eta <b>15-18</b> (NA).</p>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MARINO = "#242d5f", NARANJA = "#f39200", GRIS = "#9aa3b2";
+
+  // Estado del simulador
+  var tipo = "on";          // "on" = a la conexión, "off" = a la desconexión
+  var tiempo = 3;           // tiempo T ajustado (s)
+  var bobina = false;       // S1 cerrado → la bobina KT tiene corriente
+  var contacto = false;     // contacto NA temporizado (enciende H1)
+  var cuenta = 0;           // segundos contados
+  var muestras = [];        // historial para el cronograma: {b, c}, una cada 0,1 s
+  var VENTANA = 200;        // 200 muestras = 20 s
+
+  function reiniciar(){ bobina = false; contacto = false; cuenta = 0; muestras = []; $("s1").setAttribute("aria-pressed", "false"); }
+
+  $("tipos").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-t]"); if (!b) return;
+    tipo = b.getAttribute("data-t");
+    [].forEach.call(this.querySelectorAll("[data-t]"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    reiniciar(); dibujar();
+  });
+  $("s1").addEventListener("click", function(){
+    bobina = !bobina; cuenta = 0;
+    this.setAttribute("aria-pressed", bobina ? "true" : "false");
+    dibujar();
+  });
+  $("t").addEventListener("input", function(){ tiempo = +this.value; dibujar(); });
+
+  // ¿Está contando el tiempo ahora mismo?
+  function contando(){ return tipo === "on" ? (bobina && !contacto) : (!bobina && contacto); }
+
+  // Avanza el tiempo dt segundos
+  function paso(dt){
+    if (tipo === "on") {
+      if (bobina) { if (!contacto) { cuenta += dt; if (cuenta >= tiempo) contacto = true; } }
+      else { contacto = false; cuenta = 0; }               // al quitar corriente vuelve enseguida
+    } else {
+      if (bobina) { contacto = true; cuenta = 0; }         // al dar corriente cambia enseguida
+      else if (contacto) { cuenta += dt; if (cuenta >= tiempo) { contacto = false; cuenta = 0; } }
+    }
+  }
+
+  function linea(d, con){ return '<path d="' + d + '" stroke="' + (con ? NARANJA : GRIS) + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function punto(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="3.4" fill="' + MARINO + '"/>'; }
+  function texto(x, y, t, c, extra){ return '<text class="' + (c || "txt") + '" x="' + x + '" y="' + y + '"' + (extra || "") + '>' + t + '</text>'; }
+
+  function dibujarCircuito(){
+    var g = "";
+    g += linea("M20 16H300", true) + texto(6, 20, "L") + linea("M20 196H300", true) + texto(6, 200, "N");
+    // Rama 1: S1 y bobina KT
+    g += linea("M80 16V40", true);
+    g += bobina ? linea("M80 40V70", true) : linea("M80 70L66 43", false);
+    g += punto(80, 40) + punto(80, 70) + texto(90, 54, "S1");
+    g += linea("M80 70V110", bobina) + linea("M80 140V196", bobina);
+    g += '<rect x="64" y="110" width="32" height="30" fill="' + (bobina ? "#fff0dc" : "#fff") + '" stroke="' + MARINO + '" stroke-width="2.4"/>';
+    g += '<rect x="96" y="117" width="16" height="16" fill="' + (tipo === "off" ? MARINO : "#fff") + '" stroke="' + MARINO + '" stroke-width="2.2"/>';
+    if (tipo === "on") g += '<path d="M96 117l16 16M112 117l-16 16" stroke="' + MARINO + '" stroke-width="2"/>';
+    g += texto(118, 124, "KT1") + texto(118, 136, "A1-A2", "txt-s");
+    // Reloj: cuánto lleva contado
+    if (contando()) {
+      var f = Math.min(1, cuenta / tiempo), a = f * 2 * Math.PI;
+      var x = 150 + 14 * Math.sin(a), y = 172 - 14 * Math.cos(a);
+      g += '<circle cx="150" cy="172" r="14" fill="#fff" stroke="' + GRIS + '" stroke-width="2"/>';
+      g += '<path d="M150 158A14 14 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" fill="none" stroke="' + NARANJA + '" stroke-width="4"/>';
+      g += texto(170, 176, String((tiempo - cuenta).toFixed(1)).replace(".", ",") + " s", "txt");
+    }
+    // Rama 2: contacto NA temporizado y lámpara H1
+    g += linea("M230 16V50", true);
+    g += contacto ? linea("M230 50V84", true) : linea("M230 84L216 53", false);
+    var mx = contacto ? 230 : 223, my = 67;                // mitad de la cuchilla
+    g += '<path d="M' + mx + ' ' + my + 'H' + (tipo === "on" ? 196 : 208) + '" stroke="' + MARINO + '" stroke-width="2"/>';
+    g += tipo === "on" ? '<path d="M208 55a12 12 0 0 0 0 24" fill="none" stroke="' + MARINO + '" stroke-width="2.2"/>'
+                       : '<path d="M196 55a12 12 0 0 1 0 24" fill="none" stroke="' + MARINO + '" stroke-width="2.2"/>';
+    g += punto(230, 50) + punto(230, 84) + texto(240, 64, "KT1") + texto(240, 76, "67-68", "txt-s");
+    g += linea("M230 84V126", contacto) + linea("M230 154V196", contacto);
+    g += '<circle cx="230" cy="140" r="14" fill="' + (contacto ? "#ffe066" : "#fff") + '" stroke="' + MARINO + '" stroke-width="2.2"/><path d="M220 130l20 20M240 130l-20 20" stroke="' + MARINO + '" stroke-width="2"/>';
+    if (contacto) g += '<circle cx="230" cy="140" r="22" fill="none" stroke="#ffd257" stroke-width="3" opacity=".7"/>';
+    g += texto(252, 144, "H1");
+    $("circ").innerHTML = g;
+  }
+
+  function dibujarCrono(){
+    var X0 = 84, X1 = 310, ancho = X1 - X0;
+    var g = '<g class="txt-s">' + texto(8, 32, T("Bobina KT1", "KT1 bobina"), "txt-s") + texto(8, 82, T("H1 (67-68)", "H1 (67-68)"), "txt-s") + '</g>';
+    g += '<path d="M' + X0 + ' 40H' + X1 + 'M' + X0 + ' 90H' + X1 + '" stroke="#e7e2d9" stroke-width="1"/>';
+    function traza(clave, alto, bajo, color){
+      if (!muestras.length) return "";
+      var d = "", prev = null;
+      muestras.forEach(function(m, i){
+        var x = X0 + i * ancho / VENTANA, y = m[clave] ? alto : bajo;
+        if (prev === null) d += "M" + x.toFixed(1) + " " + y;
+        else if (y !== prev) d += "H" + x.toFixed(1) + "V" + y;
+        prev = y;
+      });
+      d += "H" + (X0 + muestras.length * ancho / VENTANA).toFixed(1);
+      return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.6"/>';
+    }
+    g += traza("b", 18, 40, MARINO) + traza("c", 68, 90, NARANJA);
+    g += texto(X1, 106, T("últimos 20 s →", "azken 20 s →"), "txt-s", ' text-anchor="end"');
+    $("crono").innerHTML = g;
+  }
+
+  function dibujarEstado(){
+    var e = $("estado"), t = String(tiempo) + " s";
+    if (contando()) { e.className = "estado"; e.textContent = tipo === "on" ? T("Bobina con corriente: el temporizador cuenta… H1 se encenderá a los " + t + ".", "Bobina korrontearekin: tenporizadorea zenbatzen ari da… H1 " + t + " barru piztuko da.") : T("Bobina sin corriente: el temporizador cuenta… H1 se apagará a los " + t + ".", "Bobina korronterik gabe: tenporizadorea zenbatzen ari da… H1 " + t + " barru itzaliko da."); }
+    else if (contacto) { e.className = "estado ok"; e.textContent = tipo === "on" ? T("Ha pasado el tiempo: el 67-68 se ha cerrado y H1 está encendida. Apaga S1.", "Denbora igaro da: 67-68 itxi da eta H1 piztuta dago. Itzali S1.") : T("Al dar corriente, el 67-68 se cierra enseguida: H1 encendida. Ahora apaga S1.", "Korrontea ematean, 67-68 berehala ixten da: H1 piztuta. Orain itzali S1."); }
+    else { e.className = "estado"; e.textContent = tipo === "on" ? T("H1 apagada. Enciende S1 y espera el tiempo T.", "H1 itzalita. Piztu S1 eta itxaron T denbora.") : T("H1 apagada. Enciende S1 y luego apágalo.", "H1 itzalita. Piztu S1 eta gero itzali."); }
+    $("s1").textContent = bobina ? T("S1: apagar", "S1: itzali") : T("S1: encender", "S1: piztu");
+    $("t-out").textContent = t;
+  }
+
+  function dibujar(){ dibujarCircuito(); dibujarCrono(); dibujarEstado(); }
+
+  // Reloj: avanza cada 0,1 s y guarda una muestra para el cronograma
+  var ultimo = null, acum = 0, antes = "";
+  function bucle(ahora){
+    if (ultimo === null) ultimo = ahora;
+    acum += Math.min(1, (ahora - ultimo) / 1000); ultimo = ahora;
+    var cambio = false;
+    while (acum >= 0.1) {
+      acum -= 0.1; paso(0.1);
+      if (bobina || contacto || muestras.length) {                 // empieza a dibujar al primer cambio
+        muestras.push({ b: bobina, c: contacto });
+        if (muestras.length > VENTANA) muestras.shift();
+        cambio = true;
+      }
+    }
+    var ahoraTxt = bobina + "," + contacto + "," + contando();
+    if (cambio || ahoraTxt !== antes) { antes = ahoraTxt; dibujar(); }
+    requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(dibujar);
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

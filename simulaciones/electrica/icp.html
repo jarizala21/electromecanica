@@ -183,7 +183,7 @@
       <p class="es">Elige la <b>potencia contratada</b> y ve encendiendo aparatos. Mira la potencia total: si pasa de la contratada, el ICP empieza a contar y <b>salta</b>. Apaga algo y pulsa <b>Rearmar</b>.</p>
       <p class="eu">Aukeratu <b>kontratatutako potentzia</b> eta piztu aparatuak banan-banan. Begiratu potentzia osoa: kontratatua gainditzen badu, PKEa kontatzen hasten da eta <b>jauzi</b> egiten du. Itzali zerbait eta sakatu <b>Berrarmatu</b>.</p>
     </div>
-    <figure class="fig"><svg id="circ" viewBox="0 0 340 204" role="img" aria-label="ICP y casa"></svg></figure>
+    <figure class="fig"><svg id="circ" viewBox="0 0 340 262" role="img" aria-label="ICP y casa"></svg></figure>
     <div class="mandos">
       <div class="deslizador"><label><span data-es="Potencia contratada" data-eu="Kontratatutako potentzia"></span><output id="pc-t"></output></label><input id="pc" type="range" min="0" max="5" step="1" value="1"></div>
       <button type="button" class="boton naranja" id="rearmar" data-es="Rearmar" data-eu="Berrarmatu"></button>
@@ -213,48 +213,22 @@
     <div class="dos">
       <figure class="fig">
         <svg id="svg-simbolo" viewBox="0 0 300 300" role="img" aria-label="Símbolo del ICP">
-          <g fill="none" stroke="#242d5f" stroke-width="2.4" stroke-linecap="round">
-            <g class="resaltable" data-parte="bornes">
-              <text class="txt" x="120" y="22" text-anchor="middle" stroke="none">L</text><text class="txt" x="190" y="22" text-anchor="middle" stroke="none">N</text>
-              <text class="txt" x="120" y="292" text-anchor="middle" stroke="none">L</text><text class="txt" x="190" y="292" text-anchor="middle" stroke="none">N</text>
-            </g>
-            <g class="resaltable" data-parte="contactos">
-              <path d="M120 30v40M190 30v40"/>
-              <path d="M120 110L106 74M190 110L176 74"/>
-              <path d="M115 64l10 12M125 64l-10 12M185 64l10 12M195 64l-10 12"/>
-              <path d="M120 110v20M190 110v20"/>
-            </g>
-            <g class="resaltable" data-parte="termico">
-              <rect x="108" y="130" width="24" height="40"/><rect x="178" y="130" width="24" height="40"/>
-              <path d="M120 130v12h-6v16h6v12M190 130v12h-6v16h6v12"/>
-            </g>
-            <g class="resaltable" data-parte="magnetico">
-              <path d="M120 170v20M190 170v20"/>
-              <rect x="108" y="190" width="24" height="40"/><rect x="178" y="190" width="24" height="40"/>
-              <text class="txt" x="120" y="215" text-anchor="middle" stroke="none" font-size="10">I&gt;</text><text class="txt" x="190" y="215" text-anchor="middle" stroke="none" font-size="10">I&gt;</text>
-              <path d="M120 230v48M190 230v48"/>
-            </g>
-            <g class="resaltable" data-parte="union">
-              <path d="M60 92H182" stroke-dasharray="6 5"/>
-              <path d="M60 150H108M132 150h46M60 210H108M132 210h46M60 92v118" stroke-dasharray="6 5"/>
-            </g>
-            <g class="resaltable" data-parte="mando">
-              <path d="M60 92H42M42 80v24"/>
-            </g>
-          </g>
-          <g class="resaltable" data-parte="nombre">
-            <text class="txt" x="222" y="150" font-size="16">ICP</text>
-            <text class="txt" x="222" y="170" font-size="12">20 A</text>
-          </g>
+<g class="resaltable" data-parte="contactos"><path class="s-l" d="M125 41 L125 77"/><path class="s-l" d="M93 79 L125 139"/><path class="s-l" d="M125 139 L125 169"/><path class="s-l" d="M185 41 L185 77"/><path class="s-l" d="M153 79 L185 139"/><path class="s-l" d="M185 139 L185 169"/></g>
+<g class="resaltable" data-parte="termico"><path class="s-l" d="M125 169 L125 177 L137 177 L137 191 L125 191 L125 200" style="stroke-width:1.6"/><path class="s-l" d="M185 169 L185 177 L197 177 L197 191 L185 191 L185 200" style="stroke-width:1.6"/><path class="s-l" d="M93 200 L93 169 L213 169 L213 200"/><path class="s-l" d="M153 169 L153 200"/></g>
+<g class="resaltable" data-parte="magnetico"><text class="s-t" x="123" y="222" style="font-size:16px;font-weight:600">I&gt;</text><path class="s-l" d="M125 231 L125 259"/><text class="s-t" x="183" y="222" style="font-size:16px;font-weight:600">I&gt;</text><path class="s-l" d="M185 231 L185 259"/><path class="s-l" d="M93 200 L93 231 L213 231 L213 200"/><path class="s-l" d="M93 200 L213 200"/><path class="s-l" d="M153 200 L153 231"/></g>
+<g class="resaltable" data-parte="union"><path class="s-d" d="M85 109 L177 109"/><path class="s-d" d="M64 129 L64 216 L93 216"/><path class="s-d" d="M64 185 L93 185"/></g>
+<g class="resaltable" data-parte="mando"><path class="s-l" d="M25 89 L25 129"/><path class="s-l" d="M25 109 L43 109"/><rect class="s-l" x="43" y="89" width="42" height="40"/><path class="s-l" d="M64 89 L64 129 M43 109 L85 109" style="stroke-width:1.6"/></g>
+<g class="resaltable" data-parte="bornes"><text class="s-t" x="133" y="63" style="font-size:18px;font-weight:600">L</text><text class="s-t" x="133" y="255" style="font-size:18px;font-weight:600">L</text><text class="s-t" x="193" y="63" style="font-size:18px;font-weight:600">N</text><text class="s-t" x="193" y="255" style="font-size:18px;font-weight:600">N</text></g>
+<g class="resaltable" data-parte="nombre"><text class="s-t" x="226" y="150" style="font-size:18px">ICP</text><text class="s-t" x="226" y="172" style="font-size:14px;font-weight:600">20 A</text></g>
         </svg>
         <figcaption data-es="Símbolo del ICP bipolar (esquema multifilar)" data-eu="PKE bipolarraren sinboloa (hari anitzeko eskema)"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-simbolo">
-        <li><button data-parte="contactos"><span class="n">1</span><span><b class="es">Contactos (fase y neutro)</b><b class="eu">Kontaktuak (fasea eta neutroa)</b><small class="es">Dos contactos que abren a la vez. La «×» indica interruptor automático.</small><small class="eu">Batera irekitzen diren bi kontaktu. «×» ikurrak etengailu automatikoa adierazten du.</small></span></button></li>
-        <li><button data-parte="termico"><span class="n">2</span><span><b class="es">Parte térmica</b><b class="eu">Zati termikoa</b><small class="es">Salta si te pasas de potencia durante un rato.</small><small class="eu">Potentzia denbora batez gainditzen baduzu, jauzi egiten du.</small></span></button></li>
-        <li><button data-parte="magnetico"><span class="n">3</span><span><b class="es">Parte magnética (I&gt;)</b><b class="eu">Zati magnetikoa (I&gt;)</b><small class="es">Salta al instante con corrientes muy grandes.</small><small class="eu">Berehala jauzten da korronte oso handiekin.</small></span></button></li>
+        <li><button data-parte="contactos"><span class="n">1</span><span><b class="es">Contactos (fase y neutro)</b><b class="eu">Kontaktuak (fasea eta neutroa)</b><small class="es">Dos contactos, dibujados abiertos, que abren a la vez.</small><small class="eu">Batera irekitzen diren bi kontaktu, irekita marraztuta.</small></span></button></li>
+        <li><button data-parte="termico"><span class="n">2</span><span><b class="es">Parte térmica</b><b class="eu">Zati termikoa</b><small class="es">La casilla de arriba (bimetal): salta si te pasas de potencia durante un rato.</small><small class="eu">Goiko laukia (bimetala): potentzia denbora batez gainditzen baduzu, jauzi egiten du.</small></span></button></li>
+        <li><button data-parte="magnetico"><span class="n">3</span><span><b class="es">Parte magnética (I&gt;)</b><b class="eu">Zati magnetikoa (I&gt;)</b><small class="es">La casilla de abajo: salta al instante con corrientes muy grandes.</small><small class="eu">Beheko laukia: berehala jauzten da korronte oso handiekin.</small></span></button></li>
         <li><button data-parte="union"><span class="n">4</span><span><b class="es">Unión mecánica (trazos)</b><b class="eu">Lotura mekanikoa (marra etenak)</b><small class="es">Abre los dos polos a la vez.</small><small class="eu">Bi poloak batera irekitzen ditu.</small></span></button></li>
-        <li><button data-parte="mando"><span class="n">5</span><span><b class="es">Mando manual</b><b class="eu">Eskuzko eragingailua</b><small class="es">La palanca para rearmar.</small><small class="eu">Berrarmatzeko palanka.</small></span></button></li>
+        <li><button data-parte="mando"><span class="n">5</span><span><b class="es">Mando manual</b><b class="eu">Eskuzko eragingailua</b><small class="es">El cuadrado con la cruz: la palanca para rearmar.</small><small class="eu">Gurutzedun karratua: berrarmatzeko palanka.</small></span></button></li>
         <li><button data-parte="nombre"><span class="n">6</span><span><b class="es">Nombre y calibre</b><b class="eu">Izena eta kalibrea</b><small class="es">ICP y su intensidad, que depende de la potencia contratada.</small><small class="eu">PKE / ICP eta haren korrontea, kontratatutako potentziaren araberakoa.</small></span></button></li>
         <li><button data-parte="bornes"><span class="n">7</span><span><b class="es">Fase (L) y neutro (N)</b><b class="eu">Fasea (L) eta neutroa (N)</b><small class="es">Entrada arriba, salida abajo hacia el IGA.</small><small class="eu">Sarrera goian, irteera behean EOArantz (IGA).</small></span></button></li>
       </ul>
@@ -302,22 +276,24 @@
   // Potencias contratadas normalizadas (kW) y calibre del ICP (A) en monofásica 230 V
   var CONTRATOS = [[3.45, 15], [4.6, 20], [5.75, 25], [6.9, 30], [8.05, 35], [9.2, 40]];
   // Aparatos de una casa (potencia en W). "on" = encendido al empezar
+  // "c" = nombre corto [es, eu] para la lista que sale dentro de la casa
   var APARATOS = [
-    { id: "luz",   es: "Luces LED", eu: "LED argiak", w: 100, on: true },
-    { id: "frigo", es: "Frigorífico", eu: "Hozkailua", w: 150, on: true },
-    { id: "tv",    es: "Televisión", eu: "Telebista", w: 100, on: true },
-    { id: "pc",    es: "Ordenador", eu: "Ordenagailua", w: 200 },
-    { id: "micro", es: "Microondas", eu: "Mikrouhin-labea", w: 900 },
-    { id: "plan",  es: "Plancha", eu: "Plantxa", w: 1200 },
-    { id: "seca",  es: "Secador de pelo", eu: "Ile-lehorgailua", w: 1500 },
-    { id: "termo", es: "Termo eléctrico", eu: "Termo elektrikoa", w: 1500 },
-    { id: "vitro", es: "Vitrocerámica", eu: "Beirazko plaka", w: 1800 },
-    { id: "lava",  es: "Lavadora", eu: "Garbigailua", w: 2000 },
-    { id: "horno", es: "Horno", eu: "Labea", w: 2000 },
-    { id: "estufa",es: "Estufa", eu: "Berogailua", w: 2000 }
+    { id: "luz",   es: "Luces LED", eu: "LED argiak", c: ["Luces LED", "Argiak"], w: 100, on: true },
+    { id: "frigo", es: "Frigorífico", eu: "Hozkailua", c: ["Frigorífico", "Hozkailua"], w: 150, on: true },
+    { id: "tv",    es: "Televisión", eu: "Telebista", c: ["Televisión", "Telebista"], w: 100, on: true },
+    { id: "pc",    es: "Ordenador", eu: "Ordenagailua", c: ["Ordenador", "Ordenagailua"], w: 200 },
+    { id: "micro", es: "Microondas", eu: "Mikrouhin-labea", c: ["Microondas", "Mikrouhina"], w: 900 },
+    { id: "plan",  es: "Plancha", eu: "Plantxa", c: ["Plancha", "Plantxa"], w: 1200 },
+    { id: "seca",  es: "Secador de pelo", eu: "Ile-lehorgailua", c: ["Secador", "Lehorgailua"], w: 1500 },
+    { id: "termo", es: "Termo eléctrico", eu: "Termo elektrikoa", c: ["Termo", "Termoa"], w: 1500 },
+    { id: "vitro", es: "Vitrocerámica", eu: "Beirazko plaka", c: ["Vitro", "Plaka"], w: 1800 },
+    { id: "lava",  es: "Lavadora", eu: "Garbigailua", c: ["Lavadora", "Garbigailua"], w: 2000 },
+    { id: "horno", es: "Horno", eu: "Labea", c: ["Horno", "Labea"], w: 2000 },
+    { id: "estufa",es: "Estufa", eu: "Berogailua", c: ["Estufa", "Berogailua"], w: 2000 }
   ];
   var encendido = {};
-  APARATOS.forEach(function(a){ encendido[a.id] = !!a.on; });
+  var orden = [];        // aparatos encendidos, en el orden en que se han encendido
+  APARATOS.forEach(function(a){ encendido[a.id] = !!a.on; if (a.on) orden.push(a); });
 
   var saltado = false;   // ¿ha saltado el ICP?
   var cuenta = 0;        // "calentamiento" del ICP: al llegar a 1, salta
@@ -335,8 +311,28 @@
     $("aparatos").innerHTML = html;
   }
 
-  // Camino de la corriente: ida (arriba) y vuelta (abajo), sin pasar por dentro de la casa
-  var TRAMOS = [[[96, 70], [255, 70], [255, 112]], [[255, 152], [255, 178], [56, 178], [56, 150]]];
+  // Camino de la corriente: ida (del ICP al recuadro de la casa) y vuelta (del recuadro al ICP)
+  var TRAMOS = [[[82, 62], [217, 62], [217, 106]], [[136, 120], [82, 120]]];
+
+  // Lista de aparatos encendidos, justo debajo del número de la casa.
+  // Hasta 6 aparatos: una columna. Más de 6: dos columnas.
+  function lista(saltado){
+    var col = saltado ? "#d7dbe8" : "#242d5f", s = "";
+    var txt = function(x, y, t, ancla, negrita){
+      return '<text x="' + x + '" y="' + y + '" font-size="9.5"' + (negrita ? ' font-weight="700"' : "") + ' fill="' + col + '" text-anchor="' + ancla + '" font-family="Poppins,system-ui,sans-serif">' + t + '</text>';
+    };
+    if (!orden.length) return txt(217, 166, T("(nada conectado)", "(ezer ez konektatuta)"), "middle");
+    var filas = orden.length <= 6 ? orden.length : Math.ceil(orden.length / 2);
+    orden.forEach(function(a, i){
+      var c = orden.length <= 6 ? 0 : (i < filas ? 0 : 1);   // columna
+      var f = c === 0 ? i : i - filas;                         // fila
+      var y = 162 + f * 15;
+      var x0 = orden.length <= 6 ? 140 : (c === 0 ? 112 : 222);   // dónde empieza el nombre
+      var x1 = orden.length <= 6 ? 294 : (c === 0 ? 214 : 324);   // dónde acaban los vatios
+      s += txt(x0, y, T(a.c[0], a.c[1]), "start") + txt(x1, y, a.w + " W", "end", true);
+    });
+    return s;
+  }
   function camino(f){
     var segs = [], tot = 0;
     TRAMOS.forEach(function(t){ for (var i = 0; i < t.length - 1; i++) { var d = Math.abs(t[i + 1][0] - t[i][0]) + Math.abs(t[i + 1][1] - t[i][1]); segs.push([t[i], t[i + 1], d]); tot += d; } });
@@ -363,30 +359,33 @@
 
     // ---- dibujo ----
     var hay = I > 0.01, col = hay ? "#f39200" : "#9aa3b2", s = "";
-    s += '<path d="M96 70H255V112M255 152V178H56V150" stroke="' + col + '" stroke-width="4" fill="none" stroke-linejoin="round"/>';
-    s += '<path d="M56 4V30" stroke="#9aa3b2" stroke-width="4"/>';
-    s += '<text class="txt-s" x="64" y="14">' + T("de la red", "saretik") + '</text>';
+    s += '<path d="M82 62H217V106M136 120H82" stroke="' + col + '" stroke-width="4" fill="none" stroke-linejoin="round"/>';
+    s += '<path d="M48 4V26" stroke="#9aa3b2" stroke-width="4"/>';
+    s += '<text class="txt-s" x="56" y="14">' + T("de la red", "saretik") + '</text>';
     // ICP con su palanca: arriba (I) = conectado, abajo (O) = ha saltado
-    s += '<rect x="16" y="30" width="80" height="120" rx="10" fill="#e9ecef" stroke="#8d95a3" stroke-width="1.5"/>';
-    s += '<rect x="42" y="56" width="28" height="64" rx="6" fill="#d7dce3" stroke="#8d95a3"/>';
-    s += '<rect x="47" y="' + (saltado ? 92 : 62) + '" width="18" height="24" rx="4" fill="' + (saltado ? "#c62f2f" : "#1f8a4c") + '"/>';
-    s += '<text x="56" y="' + (saltado ? 108 : 78) + '" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + (saltado ? "O" : "I") + '</text>';
-    s += '<text class="txt" x="56" y="46" text-anchor="middle">ICP ' + cal + ' A</text>';
-    s += '<circle cx="84" cy="138" r="4" fill="#c62f2f"/>';
-    s += '<text class="txt-s" x="56" y="168" text-anchor="middle">' + T("precintado", "zigilatua") + '</text>';
-    // casa
-    s += '<path d="M176 88L255 40L334 88Z" fill="#c9cfd8" stroke="#242d5f" stroke-width="2" stroke-linejoin="round"/>';
-    s += '<rect x="186" y="88" width="138" height="104" fill="' + (saltado ? "#3a3f55" : "none") + '" stroke="#242d5f" stroke-width="2"/>';
+    s += '<rect x="14" y="26" width="68" height="104" rx="10" fill="#e9ecef" stroke="#8d95a3" stroke-width="1.5"/>';
+    s += '<rect x="34" y="50" width="28" height="60" rx="6" fill="#d7dce3" stroke="#8d95a3"/>';
+    s += '<rect x="39" y="' + (saltado ? 82 : 56) + '" width="18" height="24" rx="4" fill="' + (saltado ? "#c62f2f" : "#1f8a4c") + '"/>';
+    s += '<text x="48" y="' + (saltado ? 98 : 72) + '" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + (saltado ? "O" : "I") + '</text>';
+    s += '<text class="txt" x="48" y="42" text-anchor="middle">ICP ' + cal + ' A</text>';
+    s += '<circle cx="72" cy="120" r="4" fill="#c62f2f"/>';
+    s += '<text class="txt-s" x="48" y="146" text-anchor="middle">' + T("precintado", "zigilatua") + '</text>';
+    // casa (más alta, para que quepa la lista de aparatos)
+    s += '<path d="M96 96L217 40L338 96Z" fill="#c9cfd8" stroke="#242d5f" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<rect x="104" y="96" width="226" height="158" fill="' + (saltado ? "#3a3f55" : "none") + '" stroke="#242d5f" stroke-width="2"/>';
     // puntos azules de la corriente (más rápidos con más corriente)
     if (hay) for (var k = 0; k < 10; k++) { var p = camino((fase + k / 10) % 1); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="#2b6cb0"/>'; }
-    // bombilla de la casa: luce si hay corriente
-    s += '<circle cx="216" cy="110" r="9" fill="' + (saltado ? "#5d6382" : "#ffd257") + '" stroke="#242d5f" stroke-width="1.5"/>';
+    // bombilla de la casa (en el tejado): luce si hay corriente
+    s += '<circle cx="165" cy="82" r="8" fill="' + (saltado ? "#5d6382" : "#ffd257") + '" stroke="#242d5f" stroke-width="1.5"/>';
     // recuadro con la potencia
     var pasa = r > 1 && !saltado;
-    s += '<rect x="205" y="112" width="100" height="40" rx="8" fill="' + (saltado ? "#5d6382" : (pasa ? "#fde6e3" : "#fff6d6")) + '" stroke="' + (pasa ? "#c62f2f" : "#242d5f") + '" stroke-width="2"/>';
-    s += '<text x="255" y="131" font-size="13" font-weight="700" fill="' + (saltado ? "#fff" : "#242d5f") + '" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + n(P / 1000, 2) + ' kW</text>';
-    s += '<text x="255" y="145" font-size="9.5" fill="' + (saltado ? "#fff" : "#5d6382") + '" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + n(I, 1) + ' A</text>';
-    if (saltado) s += '<text x="255" y="176" font-size="11" font-weight="700" fill="#ffd257" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + T("¡Sin luz!", "Argirik gabe!") + '</text>';
+    s += '<rect x="136" y="106" width="162" height="36" rx="8" fill="' + (saltado ? "#5d6382" : (pasa ? "#fde6e3" : "#fff6d6")) + '" stroke="' + (pasa ? "#c62f2f" : "#242d5f") + '" stroke-width="2"/>';
+    s += '<text x="217" y="124" font-size="14" font-weight="700" fill="' + (saltado ? "#fff" : "#242d5f") + '" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + n(P / 1000, 2) + ' kW</text>';
+    s += saltado
+      ? '<text x="217" y="137" font-size="9.5" font-weight="700" fill="#ffd257" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + T("¡Sin luz!", "Argirik gabe!") + '</text>'
+      : '<text x="217" y="137" font-size="9.5" fill="#5d6382" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + n(I, 1) + ' A</text>';
+    // lista de lo que hay conectado
+    s += lista(saltado);
     $("circ").innerHTML = s;
 
     // ---- lecturas y barras ----
@@ -422,6 +421,9 @@
     var id = b.getAttribute("data-id");
     encendido[id] = !encendido[id];
     b.setAttribute("aria-pressed", encendido[id] ? "true" : "false");
+    // al encender, se añade al final de la lista; al apagar, se quita
+    orden = orden.filter(function(a){ return a.id !== id; });
+    if (encendido[id]) orden.push(APARATOS.filter(function(a){ return a.id === id; })[0]);
   });
   // Rearmar: vuelve a conectar. Si sigues pasándote, volverá a saltar
   $("rearmar").addEventListener("click", function(){ saltado = false; cuenta = 0; });

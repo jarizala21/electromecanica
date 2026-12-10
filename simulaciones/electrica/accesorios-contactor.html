@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accesorios del contactor</title>
+<meta name="description" content="Bloques de contactos auxiliares, relé térmico, enclavamiento mecánico, bloque temporizado y otros accesorios del contactor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:var(--marino);font-weight:600}
+.txt-s{font-size:9.5px;fill:var(--muted)}
+/* tarjetas del índice: se pueden tocar para ir a cada pestaña */
+.indice a{display:block;text-decoration:none;color:inherit;height:100%}
+.indice a .card{height:100%}
+.indice svg{display:block;width:100%;height:auto;max-width:180px;margin:0 auto 8px;background:#fff;border-radius:12px}
+.indice h3::after{content:" →";color:var(--naranja)}
+/* Enclavamiento mecánico: animación que se repite sola (como un GIF), 8 s por ciclo */
+.em{--ciclo:8s}
+.em .km1{animation:em-km1 var(--ciclo) infinite}
+.em .km2{animation:em-km2 var(--ciclo) infinite}
+.em .palanca{transform-box:view-box;transform-origin:150px 100px;animation:em-palanca var(--ciclo) infinite}
+.em .t1{animation:em-t1 var(--ciclo) infinite}
+.em .t2{animation:em-t2 var(--ciclo) infinite}
+@keyframes em-km1{0%,8%{transform:translateY(0)}18%,40%{transform:translateY(34px)}50%,100%{transform:translateY(0)}}
+@keyframes em-km2{0%,58%{transform:translateY(0)}68%,90%{transform:translateY(34px)}100%{transform:translateY(0)}}
+@keyframes em-palanca{0%,13%{transform:rotate(0)}18%,40%{transform:rotate(-22deg)}45%,63%{transform:rotate(0)}68%,90%{transform:rotate(22deg)}95%,100%{transform:rotate(0)}}
+@keyframes em-t1{0%,18%{opacity:0}22%,40%{opacity:1}44%,100%{opacity:0}}
+@keyframes em-t2{0%,68%{opacity:0}72%,90%{opacity:1}94%,100%{opacity:0}}
+.em-txt{display:grid;text-align:center;font-weight:600;font-size:14px;color:var(--marino);margin:0}
+.em-txt span{grid-area:1/1}
+.em-txt .t0{animation:em-t0 var(--ciclo) infinite}
+@keyframes em-t0{0%,16%{opacity:1}20%,42%{opacity:0}46%,66%{opacity:1}70%,92%{opacity:0}96%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Inversor y accesorios" data-eu="Inbertsorea eta osagarriak"></p>
+      <h1 data-es="Accesorios del contactor" data-eu="Kontaktorearen osagarriak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DIRA? ============ -->
+  <section class="panel" data-tab="zer-dira" data-es="¿Qué son?" data-eu="Zer dira?">
+    <div class="card">
+      <p class="es">Los <span class="clave">accesorios</span> se enganchan al contactor para darle <b>más funciones</b> sin cambiarlo: más contactos, protección del motor, retraso, enclavamiento… Se montan a presión, sin herramientas, y son de la <b>misma marca y serie</b> que el contactor.</p>
+      <p class="eu"><span class="clave">Osagarriak</span> kontaktoreari lotzen zaizkio <b>funtzio gehiago</b> emateko, hura aldatu gabe: kontaktu gehiago, motorraren babesa, atzerapena, blokeoa… Presioz muntatzen dira, tresnarik gabe, eta kontaktorearen <b>marka eta serie berekoak</b> dira.</p>
+    </div>
+    <div class="rejilla indice">
+      <a href="#blokeak"><div class="card">
+        <svg viewBox="0 0 180 110" aria-hidden="true"><rect x="40" y="10" width="100" height="92" rx="8" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/><rect x="52" y="30" width="76" height="46" rx="6" fill="#cfd5de" stroke="#6b7280" stroke-width="1.5"/><g fill="#9aa3b2"><circle cx="66" cy="42" r="4"/><circle cx="82" cy="42" r="4"/><circle cx="98" cy="42" r="4"/><circle cx="114" cy="42" r="4"/><circle cx="66" cy="64" r="4"/><circle cx="82" cy="64" r="4"/><circle cx="98" cy="64" r="4"/><circle cx="114" cy="64" r="4"/></g></svg>
+        <h3 class="es">Bloque de contactos auxiliares</h3><h3 class="eu">Kontaktu laguntzaileen blokea</h3>
+        <p class="es">Más contactos NA y NC para el circuito de mando.</p><p class="eu">NA eta NC kontaktu gehiago agintzeko zirkuiturako.</p></div></a>
+      <a href="#termikoa"><div class="card">
+        <svg viewBox="0 0 180 110" aria-hidden="true"><rect x="40" y="4" width="100" height="50" rx="8" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/><path d="M66 54v8M90 54v8M114 54v8" stroke="#b07d2a" stroke-width="4"/><rect x="40" y="62" width="100" height="44" rx="8" fill="#e3e6ec" stroke="#8d95a3" stroke-width="2"/><circle cx="70" cy="84" r="11" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><path d="M70 84l6-6" stroke="#242d5f" stroke-width="2"/><circle cx="104" cy="80" r="6" fill="#2b6cb0"/><rect x="116" y="76" width="12" height="9" rx="2" fill="#c62f2f"/></svg>
+        <h3 class="es">Relé térmico</h3><h3 class="eu">Errele termikoa</h3>
+        <p class="es">Debajo del contactor. Protege el motor de las sobrecargas.</p><p class="eu">Kontaktorearen azpian. Motorra gainkargetatik babesten du.</p></div></a>
+      <a href="#blokeo-mekanikoa"><div class="card">
+        <svg viewBox="0 0 180 110" aria-hidden="true"><rect x="14" y="10" width="64" height="92" rx="8" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/><rect x="102" y="10" width="64" height="92" rx="8" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/><rect x="80" y="30" width="20" height="52" rx="4" fill="#dfe3ea" stroke="#8d95a3"/><path d="M70 60L110 48" stroke="#c46a1b" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="54" r="3.5" fill="#3f4654"/></svg>
+        <h3 class="es">Enclavamiento mecánico</h3><h3 class="eu">Blokeo mekanikoa</h3>
+        <p class="es">Entre dos contactores: no deja que se cierren a la vez.</p><p class="eu">Bi kontaktoreren artean: ez die batera ixten uzten.</p></div></a>
+      <a href="#tenporizatua"><div class="card">
+        <svg viewBox="0 0 180 110" aria-hidden="true"><rect x="40" y="10" width="100" height="92" rx="8" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/><rect x="52" y="24" width="76" height="60" rx="6" fill="#cfd5de" stroke="#6b7280" stroke-width="1.5"/><circle cx="90" cy="54" r="17" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><path d="M90 54V42M90 54l8 5" stroke="#f39200" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3 class="es">Bloque temporizado</h3><h3 class="eu">Bloke tenporizatua</h3>
+        <p class="es">Contactos que cambian con retraso.</p><p class="eu">Atzerapenez aldatzen diren kontaktuak.</p></div></a>
+    </div>
+    <div class="card">
+      <h2 data-es="Otros accesorios" data-eu="Beste osagarri batzuk"></h2>
+      <ul>
+        <li class="es"><b>Limitador de sobretensiones</b> (RC o varistor): se conecta en A1-A2. Al desconectar, la bobina da un «pico» de tensión; el limitador lo absorbe y protege los pulsadores, los contactos y la electrónica (por ejemplo, un autómata).</li>
+        <li class="eu"><b>Gaintentsio-mugatzailea</b> (RC edo barristorea): A1-A2n konektatzen da. Deskonektatzean, bobinak tentsio-«piko» bat ematen du; mugatzaileak xurgatu egiten du eta sakagailuak, kontaktuak eta elektronika babesten ditu (adibidez, automata bat).</li>
+        <li class="es"><b>Tapa precintable</b>: tapa el contactor para que nadie lo pueda accionar con la mano.</li>
+        <li class="eu"><b>Tapa zigilagarria</b>: kontaktorea estaltzen du, inork eskuz eragin ez dezan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2. BLOKE LAGUNTZAILEAK ============ -->
+  <section class="panel" data-tab="blokeak" data-es="Bloque auxiliar" data-eu="Bloke laguntzailea" hidden>
+    <div class="dos">
+      <figure class="fig">
+        <svg id="svg-bloques" viewBox="0 0 300 260" role="img" aria-label="Contactor con bloque frontal y bloque lateral">
+          <g class="resaltable" data-parte="lateral">
+            <rect x="14" y="44" width="34" height="180" rx="6" fill="#cfd5de" stroke="#6b7280" stroke-width="1.5"/>
+            <g fill="#9aa3b2"><circle cx="31" cy="62" r="5"/><circle cx="31" cy="206" r="5"/></g>
+            <text class="txt-s" x="31" y="80" text-anchor="middle">13</text><text class="txt-s" x="31" y="196" text-anchor="middle">14</text>
+          </g>
+          <g class="resaltable" data-parte="contactor">
+            <rect x="52" y="24" width="214" height="220" rx="14" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/>
+            <g fill="#9aa3b2"><circle cx="96" cy="46" r="7"/><circle cx="148" cy="46" r="7"/><circle cx="200" cy="46" r="7"/><circle cx="246" cy="46" r="5"/>
+              <circle cx="96" cy="222" r="7"/><circle cx="148" cy="222" r="7"/><circle cx="200" cy="222" r="7"/><circle cx="246" cy="222" r="5"/></g>
+            <g class="txt-s" text-anchor="middle"><text x="96" y="68">1</text><text x="148" y="68">3</text><text x="200" y="68">5</text><text x="246" y="66">A1</text>
+              <text x="96" y="208">2</text><text x="148" y="208">4</text><text x="200" y="208">6</text><text x="246" y="208">A2</text></g>
+          </g>
+          <g class="resaltable" data-parte="frontal">
+            <rect x="74" y="86" width="150" height="100" rx="10" fill="#cfd5de" stroke="#6b7280" stroke-width="1.5"/>
+            <g fill="#9aa3b2"><circle cx="98" cy="108" r="6"/><circle cx="132" cy="108" r="6"/><circle cx="166" cy="108" r="6"/><circle cx="200" cy="108" r="6"/>
+              <circle cx="98" cy="164" r="6"/><circle cx="132" cy="164" r="6"/><circle cx="166" cy="164" r="6"/><circle cx="200" cy="164" r="6"/></g>
+            <g class="txt" text-anchor="middle" font-size="10"><text x="98" y="128">53</text><text x="132" y="128">61</text><text x="166" y="128">71</text><text x="200" y="128">83</text>
+              <text x="98" y="152">54</text><text x="132" y="152">62</text><text x="166" y="152">72</text><text x="200" y="152">84</text></g>
+            <g class="txt-s" text-anchor="middle"><text x="98" y="140">NA</text><text x="132" y="140">NC</text><text x="166" y="140">NC</text><text x="200" y="140">NA</text></g>
+          </g>
+        </svg>
+        <figcaption data-es="Contactor con un bloque frontal (2 NA + 2 NC) y uno lateral" data-eu="Kontaktorea, aurreko bloke batekin (2 NA + 2 NC) eta alboko batekin"></figcaption>
+      </figure>
+      <ul class="partes" data-svg="svg-bloques">
+        <li><button data-parte="contactor"><span class="n">1</span><span><b class="es">Contactor</b><b class="eu">Kontaktorea</b><small class="es">Trae sus contactos principales y uno o dos auxiliares. A veces no llegan para el automatismo.</small><small class="eu">Bere kontaktu nagusiak eta laguntzaile bat edo bi dakartza. Batzuetan ez dira nahikoak automatismorako.</small></span></button></li>
+        <li><button data-parte="frontal"><span class="n">2</span><span><b class="es">Bloque frontal</b><b class="eu">Aurreko blokea</b><small class="es">Se encaja delante, sobre la cara del contactor. Suele traer 2 o 4 contactos. Lo mueve la misma armadura.</small><small class="eu">Aurrean txertatzen da, kontaktorearen aurpegiaren gainean. Normalean 2 edo 4 kontaktu dakartza. Armadura berak mugitzen du.</small></span></button></li>
+        <li><button data-parte="lateral"><span class="n">3</span><span><b class="es">Bloque lateral</b><b class="eu">Alboko blokea</b><small class="es">Se engancha en un lado. Más estrecho: 1 o 2 contactos.</small><small class="eu">Alde batean lotzen da. Estuagoa: kontaktu 1 edo 2.</small></span></button></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 data-es="Cómo se numeran" data-eu="Nola zenbakitzen diren"></h2>
+      <p class="es">Igual que los auxiliares del contactor: la <b>segunda cifra</b> dice el tipo (<b>1-2 = NC</b>, <b>3-4 = NA</b>) y la <b>primera</b> es el número de orden. Por eso el bloque sigue contando: 53-54, 61-62, 71-72, 83-84…</p>
+      <p class="eu">Kontaktorearen laguntzaileen berdin: <b>bigarren zifrak</b> mota adierazten du (<b>1-2 = NC</b>, <b>3-4 = NA</b>) eta <b>lehenengoa</b> ordena-zenbakia da. Horregatik, blokeak zenbatzen jarraitzen du: 53-54, 61-62, 71-72, 83-84…</p>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="¿Cuándo se pone?" data-eu="Noiz jartzen da?"></h2>
+      <p class="es">Cuando el automatismo necesita más contactos auxiliares de los que trae el contactor: autorretención, enclavamientos, pilotos de señalización…</p>
+      <p class="eu">Automatismoak kontaktoreak dakartzanak baino kontaktu laguntzaile gehiago behar dituenean: autoatxikimendua, blokeoak, seinale-argiak…</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. ERRELE TERMIKOA ============ -->
+  <section class="panel" data-tab="termikoa" data-es="Relé térmico" data-eu="Errele termikoa" hidden>
+    <div class="card">
+      <p class="es">El <span class="clave">relé térmico</span> se enchufa <b>debajo del contactor</b> y protege el motor de las <b>sobrecargas</b>. Dentro lleva <b>bimetales</b>, como la parte térmica del magnetotérmico: si pasa demasiada corriente durante un tiempo, se calientan, se curvan y el relé <b>dispara</b>.</p>
+      <p class="eu"><span class="clave">Errele termikoa</span> <b>kontaktorearen azpian</b> konektatzen da eta motorra <b>gainkargetatik</b> babesten du. Barruan <b>bimetalak</b> ditu, magnetotermikoaren zati termikoak bezala: denbora batez korronte gehiegi igarotzen bada, berotu, okertu eta erreleak <b>jauzi</b> egiten du.</p>
+    </div>
+    <div class="dos">
+      <figure class="fig">
+        <svg id="svg-termico" viewBox="44 2 212 316" role="img" aria-label="Contactor con relé térmico">
+          <!-- contactor (arriba) -->
+          <rect x="60" y="8" width="180" height="128" rx="12" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/>
+          <g fill="#9aa3b2"><circle cx="100" cy="28" r="7"/><circle cx="150" cy="28" r="7"/><circle cx="200" cy="28" r="7"/></g>
+          <g class="txt-s" text-anchor="middle"><text x="100" y="50">1</text><text x="150" y="50">3</text><text x="200" y="50">5</text><text x="100" y="128">2</text><text x="150" y="128">4</text><text x="200" y="128">6</text></g>
+          <text class="txt" x="150" y="90" text-anchor="middle">KM1</text>
+          <!-- relé térmico (abajo) -->
+          <g class="resaltable" data-parte="pines"><path d="M100 132v32M150 132v32M200 132v32" stroke="#b07d2a" stroke-width="6" stroke-linecap="round"/></g>
+          <rect x="60" y="162" width="180" height="150" rx="10" fill="#e3e6ec" stroke="#8d95a3" stroke-width="2"/>
+          <text class="txt" x="72" y="180">F1</text>
+          <g class="resaltable" data-parte="dial">
+            <circle cx="110" cy="220" r="24" fill="#fff" stroke="#6b7280" stroke-width="2"/>
+            <path d="M110 220l12-14" stroke="var(--marino)" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="220" r="3.5" fill="var(--marino)"/>
+            <text class="txt-s" x="88" y="254" text-anchor="middle">9</text><text class="txt-s" x="134" y="254" text-anchor="middle">13 A</text>
+          </g>
+          <g class="resaltable" data-parte="rearme"><circle cx="170" cy="206" r="12" fill="#2b6cb0"/><text x="170" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">R</text></g>
+          <g class="resaltable" data-parte="test"><rect x="196" y="196" width="26" height="18" rx="3" fill="#c62f2f"/><text x="209" y="209" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">STOP</text></g>
+          <g class="resaltable" data-parte="aux">
+            <g fill="#9aa3b2"><circle cx="170" cy="246" r="5"/><circle cx="190" cy="246" r="5"/><circle cx="210" cy="246" r="5"/><circle cx="228" cy="246" r="5"/></g>
+            <g class="txt-s" text-anchor="middle"><text x="170" y="264">95</text><text x="190" y="264">96</text><text x="210" y="264">97</text><text x="228" y="264">98</text></g>
+          </g>
+          <g class="resaltable" data-parte="salida">
+            <g fill="#9aa3b2"><circle cx="100" cy="292" r="7"/><circle cx="150" cy="292" r="7"/><circle cx="200" cy="292" r="7"/></g>
+            <g class="txt-s" text-anchor="middle"><text x="100" y="280">2</text><text x="150" y="280">4</text><text x="200" y="280">6</text></g>
+          </g>
+        </svg>
+        <figcaption data-es="Contactor KM1 con su relé térmico F1 debajo" data-eu="KM1 kontaktorea, F1 errele termikoa azpian duela"></figcaption>
+      </figure>
+      <ul class="partes" data-svg="svg-termico">
+        <li><button data-parte="pines"><span class="n">1</span><span><b class="es">Pines de conexión</b><b class="eu">Konexio-pinak</b><small class="es">Se enchufan directamente en los bornes 2-4-6 del contactor. No hace falta cablear.</small><small class="eu">Kontaktorearen 2-4-6 borneetan zuzenean konektatzen dira. Ez da kableatu behar.</small></span></button></li>
+        <li><button data-parte="dial"><span class="n">2</span><span><b class="es">Regulación de la corriente</b><b class="eu">Korrontearen erregulazioa</b><small class="es">Se pone en la intensidad nominal del motor (la de su placa de características).</small><small class="eu">Motorraren korronte nominalean jartzen da (bere ezaugarri-plakakoa).</small></span></button></li>
+        <li><button data-parte="rearme"><span class="n">3</span><span><b class="es">Botón de rearme (azul)</b><b class="eu">Berrarmatzeko botoia (urdina)</b><small class="es">Después de un disparo, hay que esperar a que se enfríe y pulsarlo.</small><small class="eu">Jauzi baten ondoren, hoztu arte itxaron eta sakatu behar da.</small></span></button></li>
+        <li><button data-parte="test"><span class="n">4</span><span><b class="es">Botón de paro (rojo)</b><b class="eu">Geldialdi-botoia (gorria)</b><small class="es">Abre a mano el 95-96 para parar el motor o probar que funciona.</small><small class="eu">95-96 eskuz irekitzen du, motorra gelditzeko edo dabilela probatzeko.</small></span></button></li>
+        <li><button data-parte="aux"><span class="n">5</span><span><b class="es">Contactos 95-96 y 97-98</b><b class="eu">95-96 eta 97-98 kontaktuak</b><small class="es">95-96 (NC) va en serie con la bobina del contactor. 97-98 (NA) enciende un piloto de aviso.</small><small class="eu">95-96 (NC) kontaktorearen bobinarekin seriean doa. 97-98 (NA) abisu-argi bat pizten du.</small></span></button></li>
+        <li><button data-parte="salida"><span class="n">6</span><span><b class="es">Bornes al motor 2-4-6</b><b class="eu">Motorrerako borneak 2-4-6</b><small class="es">De aquí salen los cables hacia el motor.</small><small class="eu">Hemendik ateratzen dira kableak motorrera.</small></span></button></li>
+      </ul>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">¿Cómo para el motor?</h3><h3 class="eu">Nola gelditzen du motorra?</h3>
+        <p class="es">El relé térmico <b>no corta</b> él la corriente del motor. Al disparar, abre su <b>95-96</b>; la bobina del contactor se queda sin corriente y es el <b>contactor</b> el que para el motor.</p>
+        <p class="eu">Errele termikoak <b>ez du</b> berak mozten motorraren korrontea. Jauztean, bere <b>95-96</b> irekitzen du; kontaktorearen bobina korronterik gabe geratzen da eta <b>kontaktoreak</b> gelditzen du motorra.</p></div>
+      <div class="card"><h3 class="es">Contactor + térmico</h3><h3 class="eu">Kontaktorea + termikoa</h3>
+        <p class="es">Juntos forman un <b>arrancador</b>. El guardamotor hace de térmico y además de magnético, en un solo aparato.</p>
+        <p class="eu">Elkarrekin <b>abiarazle</b> bat osatzen dute. Disyuntoreak termiko eta magnetiko lana egiten du, aparatu bakar batean.</p></div>
+    </div>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M36 8v38h8v24h-8v42M60 8v38h8v24h-8v42M84 8v38h8v24h-8v42"/><rect class="s-d" x="26" y="40" width="76" height="36"/><text class="s-t" x="6" y="64" style="font-size:12px">F1</text></svg>
+        <b data-es="Relé térmico (potencia)" data-eu="Errele termikoa (potentzia)"></b><small data-es="en el esquema de potencia" data-eu="potentzia-eskeman"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-d" d="M62 58H34"/><path class="s-l" d="M12 58h6V46h10v12h6"/><text class="s-t" x="80" y="22" style="font-size:11px">95</text><text class="s-t" x="80" y="108" style="font-size:11px">96</text></svg>
+        <b data-es="Contacto 95-96 (NC)" data-eu="95-96 kontaktua (NC)"></b><small data-es="para el motor" data-eu="motorra gelditzen du"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 80L56 44M70 80v32"/><path class="s-d" d="M63 62H34"/><path class="s-l" d="M12 62h6V50h10v12h6"/><text class="s-t" x="80" y="22" style="font-size:11px">97</text><text class="s-t" x="80" y="108" style="font-size:11px">98</text></svg>
+        <b data-es="Contacto 97-98 (NA)" data-eu="97-98 kontaktua (NA)"></b><small data-es="piloto de aviso" data-eu="abisu-argia"></small></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. BLOKEO MEKANIKOA ============ -->
+  <section class="panel" data-tab="blokeo-mekanikoa" data-es="Enclavamiento mecánico" data-eu="Blokeo mekanikoa" hidden>
+    <div class="card">
+      <p class="es">El <span class="clave">enclavamiento mecánico</span> se monta <b>entre dos contactores</b>, en el lateral. Dentro tiene una <b>palanca</b>: cuando un contactor se cierra, la palanca <b>no deja bajar</b> al otro.</p>
+      <p class="eu"><span class="clave">Blokeo mekanikoa</span> <b>bi kontaktoreren artean</b> muntatzen da, alboan. Barruan <b>palanka</b> bat du: kontaktore bat ixten denean, palankak <b>ez dio</b> besteari <b>jaisten uzten</b>.</p>
+    </div>
+    <figure class="fig em">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Enclavamiento mecánico entre dos contactores">
+        <rect x="16" y="22" width="104" height="146" rx="10" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/>
+        <rect x="180" y="22" width="104" height="146" rx="10" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/>
+        <rect x="126" y="56" width="48" height="90" rx="6" fill="#dfe3ea" stroke="#8d95a3" stroke-width="1.5"/>
+        <text class="txt" x="68" y="16" text-anchor="middle">KM1</text><text class="txt" x="232" y="16" text-anchor="middle">KM2</text>
+        <g class="km1"><rect x="56" y="30" width="22" height="52" rx="3" fill="#7d8697"/><rect x="78" y="72" width="34" height="9" rx="2" fill="#5c6575"/></g>
+        <g class="km2"><rect x="222" y="30" width="22" height="52" rx="3" fill="#7d8697"/><rect x="188" y="72" width="34" height="9" rx="2" fill="#5c6575"/></g>
+        <g class="palanca"><path d="M104 100H196" stroke="#c46a1b" stroke-width="6" stroke-linecap="round"/></g>
+        <circle cx="150" cy="100" r="5" fill="#3f4654"/>
+        <text class="t1 txt" x="232" y="126" text-anchor="middle" style="fill:var(--rojo)" data-es="bloqueado" data-eu="blokeatuta"></text>
+        <text class="t2 txt" x="68" y="126" text-anchor="middle" style="fill:var(--rojo)" data-es="bloqueado" data-eu="blokeatuta"></text>
+        <text class="txt-s" x="150" y="160" text-anchor="middle" data-es="enclavamiento" data-eu="blokeoa"></text>
+      </svg>
+      <p class="em-txt"><span class="t0" data-es="Una palanca entre los dos contactores" data-eu="Palanka bat bi kontaktoreen artean"></span><span class="t1" data-es="KM1 cierra: la palanca no deja bajar a KM2" data-eu="KM1 ixten da: palankak ez dio KM2-ri jaisten uzten"></span><span class="t2" data-es="KM2 cierra: la palanca no deja bajar a KM1" data-eu="KM2 ixten da: palankak ez dio KM1-i jaisten uzten"></span></p>
+    </figure>
+    <div class="recuerda">
+      <h2 data-es="¿Dónde se usa?" data-eu="Non erabiltzen da?"></h2>
+      <p class="es">En el <a href="inversor.html#blokeoa">inversor de giro</a> (KM1 y KM2 nunca a la vez) y en el arranque estrella-triángulo. Se pone <b>además</b> del enclavamiento eléctrico, para más seguridad.</p>
+      <p class="eu"><a href="inversor.html#blokeoa">Biraketa-inbertsorean</a> (KM1 eta KM2 inoiz ez batera) eta izar-triangelu abiaraztean. Blokeo elektrikoaz <b>gain</b> jartzen da, segurtasun handiagoa izateko.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. BLOKE TENPORIZATUA ============ -->
+  <section class="panel" data-tab="tenporizatua" data-es="Bloque temporizado" data-eu="Bloke tenporizatua" hidden>
+    <div class="dos">
+      <figure class="fig">
+        <svg viewBox="40 6 220 240" role="img" aria-label="Contactor con bloque temporizado neumático">
+          <rect x="52" y="14" width="196" height="224" rx="14" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/>
+          <g fill="#9aa3b2"><circle cx="92" cy="34" r="7"/><circle cx="150" cy="34" r="7"/><circle cx="208" cy="34" r="7"/><circle cx="92" cy="218" r="7"/><circle cx="150" cy="218" r="7"/><circle cx="208" cy="218" r="7"/></g>
+          <rect x="72" y="60" width="156" height="130" rx="10" fill="#cfd5de" stroke="#6b7280" stroke-width="1.5"/>
+          <g fill="#9aa3b2"><circle cx="94" cy="78" r="6"/><circle cx="206" cy="78" r="6"/><circle cx="94" cy="172" r="6"/><circle cx="206" cy="172" r="6"/></g>
+          <g class="txt" font-size="10" text-anchor="middle"><text x="94" y="98">55</text><text x="206" y="98">67</text><text x="94" y="160">56</text><text x="206" y="160">68</text></g>
+          <g class="txt-s" text-anchor="middle"><text x="94" y="110">NC</text><text x="206" y="110">NA</text></g>
+          <!-- ruedecilla para regular el tiempo -->
+          <circle cx="150" cy="125" r="32" fill="#fff" stroke="#6b7280" stroke-width="2"/>
+          <path d="M150 125V100M150 125l14 10" stroke="#f39200" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="125" r="4" fill="var(--marino)"/>
+          <g class="txt-s" text-anchor="middle"><text x="126" y="166">0,1 s</text><text x="176" y="166">30 s</text></g>
+        </svg>
+        <figcaption data-es="Bloque temporizado neumático delante del contactor" data-eu="Bloke tenporizatu pneumatikoa kontaktorearen aurrean"></figcaption>
+      </figure>
+      <div class="card">
+        <p class="es">Es un bloque que se encaja <b>delante del contactor</b>. Sus contactos (<b>55-56</b> NC y <b>67-68</b> NA) no cambian a la vez que el contactor, sino <b>un tiempo después</b>. El tiempo se regula con la <b>ruedecilla</b>.</p>
+        <p class="eu"><b>Kontaktorearen aurrean</b> txertatzen den bloke bat da. Bere kontaktuak (<b>55-56</b> NC eta <b>67-68</b> NA) ez dira kontaktorearekin batera aldatzen, <b>denbora bat geroago</b> baizik. Denbora <b>gurpiltxoarekin</b> erregulatzen da.</p>
+        <p class="es">Los hay <b>a la conexión</b> (retrasan al dar corriente) y <b>a la desconexión</b> (retrasan al quitarla).</p>
+        <p class="eu"><b>Konexioan</b> (korrontea ematean atzeratzen dute) eta <b>deskonexioan</b> (kentzean atzeratzen dute) tenporizatuak daude.</p>
+        <p class="es"><a href="temporizador.html#proba">Pruébalo en la ficha del temporizador →</a></p>
+        <p class="eu"><a href="temporizador.html#proba">Probatu tenporizadorearen fitxan →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+</body>
+</html>

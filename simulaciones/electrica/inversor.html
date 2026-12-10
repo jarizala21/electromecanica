@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inversor de giro</title>
+<meta name="description" content="Dos contactores para cambiar el sentido de giro del motor: esquema de potencia, mando interactivo y enclavamientos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:var(--marino);font-weight:600}
+.txt-s{font-size:9.5px;fill:var(--muted)}
+.pulsador{user-select:none;-webkit-user-select:none;touch-action:none}
+/* motor que gira: a derechas (.der) o a izquierdas (.izq) */
+.rotor{transform-box:fill-box;transform-origin:center}
+.der .rotor{animation:giro .6s linear infinite}
+.izq .rotor{animation:giro .6s linear infinite reverse}
+@keyframes giro{to{transform:rotate(360deg)}}
+.mini{display:grid;gap:8px;align-content:start}
+.mini svg{display:block;width:100%;max-width:260px;margin:0 auto;height:auto;background:#fff;border-radius:14px}
+/* Enclavamiento mecánico: animación que se repite sola (como un GIF), 8 s por ciclo */
+.em{--ciclo:8s}
+.em .km1{animation:em-km1 var(--ciclo) infinite}
+.em .km2{animation:em-km2 var(--ciclo) infinite}
+.em .palanca{transform-box:view-box;transform-origin:150px 100px;animation:em-palanca var(--ciclo) infinite}
+.em .t1{animation:em-t1 var(--ciclo) infinite}
+.em .t2{animation:em-t2 var(--ciclo) infinite}
+@keyframes em-km1{0%,8%{transform:translateY(0)}18%,40%{transform:translateY(34px)}50%,100%{transform:translateY(0)}}
+@keyframes em-km2{0%,58%{transform:translateY(0)}68%,90%{transform:translateY(34px)}100%{transform:translateY(0)}}
+@keyframes em-palanca{0%,13%{transform:rotate(0)}18%,40%{transform:rotate(-22deg)}45%,63%{transform:rotate(0)}68%,90%{transform:rotate(22deg)}95%,100%{transform:rotate(0)}}
+@keyframes em-t1{0%,18%{opacity:0}22%,40%{opacity:1}44%,100%{opacity:0}}
+@keyframes em-t2{0%,68%{opacity:0}72%,90%{opacity:1}94%,100%{opacity:0}}
+.em-txt{display:grid;text-align:center;font-weight:600;font-size:14px;color:var(--marino);margin:0}
+.em-txt span{grid-area:1/1}
+.em-txt .t0{animation:em-t0 var(--ciclo) infinite}
+@keyframes em-t0{0%,16%{opacity:1}20%,42%{opacity:0}46%,66%{opacity:1}70%,92%{opacity:0}96%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Inversor y accesorios" data-eu="Inbertsorea eta osagarriak"></p>
+      <h1 data-es="Inversor de giro" data-eu="Biraketa-inbertsorea"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">El <span class="clave">inversor de giro</span> sirve para que un motor trifásico pueda girar <b>hacia los dos lados</b>: a derechas y a izquierdas. Por ejemplo, una puerta de garaje que sube y baja, una grúa o una cinta transportadora que va y vuelve.</p>
+      <p class="eu"><span class="clave">Biraketa-inbertsoreari</span> esker, motor trifasiko batek <b>bi aldeetara</b> bira dezake: eskuinera eta ezkerrera. Adibidez, igo eta jaisten den garaje-ate bat, garabi bat edo joan-etorrian dabilen zinta garraiatzaile bat.</p>
+      <p class="es">Para cambiar el sentido de giro basta con <b>intercambiar dos fases</b> (por ejemplo L1 y L3). El inversor lo hace con <b>dos contactores</b>:</p>
+      <p class="eu">Biraketa-noranzkoa aldatzeko nahikoa da <b>bi fase trukatzea</b> (adibidez L1 eta L3). Inbertsoreak <b>bi kontaktorerekin</b> egiten du:</p>
+    </div>
+    <div class="dos">
+      <div class="card mini">
+        <h3 class="es">KM1 → a derechas</h3><h3 class="eu">KM1 → eskuinera</h3>
+        <svg class="der" viewBox="0 0 220 130" role="img" aria-label="Motor girando a derechas">
+          <g class="txt" text-anchor="middle"><text x="80" y="14">L1</text><text x="110" y="14">L2</text><text x="140" y="14">L3</text></g>
+          <path d="M80 20V70" stroke="#8b5a2b" stroke-width="3"/>
+          <path d="M110 20V52" stroke="#1f2937" stroke-width="3"/><path d="M140 20V70" stroke="#8a8f98" stroke-width="3"/>
+          <circle cx="110" cy="86" r="34" fill="#fff" stroke="var(--marino)" stroke-width="2.4"/>
+          <path class="rotor" d="M110 64v44M88 86h44" stroke="#c4cad4" stroke-width="4" stroke-linecap="round"/>
+          <text class="txt" x="110" y="90" text-anchor="middle" font-size="13">M</text>
+          <text x="166" y="96" font-size="30" fill="var(--naranja)">↻</text>
+        </svg>
+        <p class="es">Las fases entran tal cual: L1-L2-L3. El motor gira a derechas.</p>
+        <p class="eu">Faseak bere horretan sartzen dira: L1-L2-L3. Motorrak eskuinera biratzen du.</p>
+      </div>
+      <div class="card mini">
+        <h3 class="es">KM2 → a izquierdas</h3><h3 class="eu">KM2 → ezkerrera</h3>
+        <svg class="izq" viewBox="0 0 220 130" role="img" aria-label="Motor girando a izquierdas">
+          <g class="txt" text-anchor="middle"><text x="80" y="14">L3</text><text x="110" y="14">L2</text><text x="140" y="14">L1</text></g>
+          <path d="M80 20V70" stroke="#8a8f98" stroke-width="3"/><path d="M110 20V52" stroke="#1f2937" stroke-width="3"/><path d="M140 20V70" stroke="#8b5a2b" stroke-width="3"/>
+          <circle cx="110" cy="86" r="34" fill="#fff" stroke="var(--marino)" stroke-width="2.4"/>
+          <path class="rotor" d="M110 64v44M88 86h44" stroke="#c4cad4" stroke-width="4" stroke-linecap="round"/>
+          <text class="txt" x="110" y="90" text-anchor="middle" font-size="13">M</text>
+          <text x="166" y="96" font-size="30" fill="var(--naranja)">↺</text>
+        </svg>
+        <p class="es">L1 y L3 llegan cambiadas: L3-L2-L1. El motor gira a izquierdas.</p>
+        <p class="eu">L1 eta L3 trukatuta iristen dira: L3-L2-L1. Motorrak ezkerrera biratzen du.</p>
+      </div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="¡Nunca los dos a la vez!" data-eu="Inoiz ez biak batera!"></h2>
+      <p class="es">Si KM1 y KM2 se cerraran juntos, L1 y L3 se tocarían: <b>cortocircuito</b>. Por eso el inversor lleva <b>enclavamiento</b> (pestaña 4).</p>
+      <p class="eu">KM1 eta KM2 batera itxiko balira, L1 eta L3 ukituko lirateke: <b>zirkuitulaburra</b>. Horregatik, inbertsoreak <b>blokeoa</b> du (4. fitxa).</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. POTENTZIA ============ -->
+  <section class="panel" data-tab="potentzia" data-es="Esquema de potencia" data-eu="Potentzia-eskema" hidden>
+    <p class="intro-s es">Elige qué contactor se cierra y sigue los colores de las fases: <b style="color:#8b5a2b">L1 marrón</b>, <b>L2 negro</b>, <b style="color:#8a8f98">L3 gris</b>.</p>
+    <p class="intro-s eu">Aukeratu zein kontaktore ixten den eta jarraitu faseen koloreei: <b style="color:#8b5a2b">L1 marroia</b>, <b>L2 beltza</b>, <b style="color:#8a8f98">L3 grisa</b>.</p>
+    <figure class="fig">
+      <svg id="svg-pot" viewBox="0 0 330 340" role="img" aria-label="Esquema de potencia del inversor">
+        <g id="pot"></g>
+      </svg>
+      <figcaption data-es="Esquema de potencia: KM1 entra directo y KM2 cruza L1 con L3" data-eu="Potentzia-eskema: KM1 zuzenean sartzen da eta KM2-k L1 eta L3 gurutzatzen ditu"></figcaption>
+    </figure>
+    <div class="mando-fijo">
+      <div class="estado" id="estado-pot"></div>
+      <div class="mandos" id="modos-pot">
+        <button class="boton claro" data-m="paro" aria-pressed="true" data-es="Parado" data-eu="Geldirik"></button>
+        <button class="boton claro" data-m="km1" aria-pressed="false" data-es="KM1 · derechas" data-eu="KM1 · eskuinera"></button>
+        <button class="boton claro" data-m="km2" aria-pressed="false" data-es="KM2 · izquierdas" data-eu="KM2 · ezkerrera"></button>
+        <button class="boton claro" data-m="dos" aria-pressed="false" data-es="Los dos (¡error!)" data-eu="Biak (akatsa!)"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. FUNTZIONAMENDUA ============ -->
+  <section class="panel" data-tab="funtzionamendua" data-es="Funcionamiento" data-eu="Funtzionamendua" hidden>
+    <div class="card">
+      <p class="es">Mantén pulsado <b>S2</b> (derecha) o <b>S3</b> (izquierda) y suelta: el contactor se queda enganchado con su 13-14. Con el motor en marcha, prueba a pulsar el otro sentido. Luego quita el <b>enclavamiento</b> y repite.</p>
+      <p class="eu">Eutsi sakatuta <b>S2</b> (eskuina) edo <b>S3</b> (ezkerra) eta askatu: kontaktorea bere 13-14arekin geratzen da atxikita. Motorra martxan dagoela, saiatu beste noranzkoa sakatzen. Gero kendu <b>blokeoa</b> eta errepikatu.</p>
+    </div>
+    <figure class="fig">
+      <svg id="svg-mando" viewBox="0 0 400 300" role="img" aria-label="Circuito de mando del inversor">
+        <g id="mando"></g>
+      </svg>
+      <figcaption data-es="Circuito de mando con autorretención y enclavamiento eléctrico" data-eu="Agintzeko zirkuitua, autoatxikimenduarekin eta blokeo elektrikoarekin"></figcaption>
+    </figure>
+    <!-- Estado y pulsadores pegados abajo: se puede subir a ver el circuito sin perderlos -->
+    <div class="mando-fijo">
+      <div class="estado" id="estado"></div>
+      <div class="mandos">
+        <button class="boton verde pulsador" id="s2" data-es="S2 derecha" data-eu="S2 eskuina"></button>
+        <button class="boton verde pulsador" id="s3" data-es="S3 izquierda" data-eu="S3 ezkerra"></button>
+        <button class="boton rojo pulsador" id="s1" data-es="S1 paro" data-eu="S1 geldialdia"></button>
+        <button class="boton claro" id="enclav" aria-pressed="true" data-es="Enclavamiento" data-eu="Blokeoa"></button>
+        <button class="boton naranja" id="rearme" hidden data-es="Rearmar Q1" data-eu="Q1 berrarmatu"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. BLOKEOA ============ -->
+  <section class="panel" data-tab="blokeoa" data-es="Enclavamiento" data-eu="Blokeoa" hidden>
+    <div class="card">
+      <p class="es">El <span class="clave">enclavamiento</span> impide que KM1 y KM2 se cierren a la vez. Se ponen <b>dos</b>, uno eléctrico y otro mecánico, para más seguridad.</p>
+      <p class="eu"><span class="clave">Blokeoak</span> KM1 eta KM2 batera ixtea eragozten du. <b>Bi</b> jartzen dira, bat elektrikoa eta bestea mekanikoa, segurtasun handiagoa izateko.</p>
+    </div>
+    <div class="dos">
+      <div class="card mini">
+        <h3 class="es">Enclavamiento eléctrico</h3><h3 class="eu">Blokeo elektrikoa</h3>
+        <svg viewBox="0 0 220 170" role="img" aria-label="Enclavamiento eléctrico">
+          <g fill="none" stroke="var(--marino)" stroke-width="2.2" stroke-linecap="round">
+            <path d="M60 10v26M60 36h-12M60 66L46 28M60 66v30"/><rect x="44" y="96" width="32" height="28"/><path d="M60 124v36"/>
+            <path d="M160 10v26M160 36h-12M160 66L146 28M160 66v30"/><rect x="144" y="96" width="32" height="28"/><path d="M160 124v36"/>
+          </g>
+          <g class="txt-s"><text x="68" y="40">KM2</text><text x="68" y="52">21-22</text><text x="168" y="40">KM1</text><text x="168" y="52">21-22</text></g>
+          <g class="txt"><text x="82" y="114">KM1</text><text x="182" y="114">KM2</text></g>
+          <path d="M84 46C110 30 110 30 134 46" fill="none" stroke="var(--naranja)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        </svg>
+        <p class="es">El contacto <b>NC 21-22 de KM2</b> va en serie con la bobina de KM1, y el de KM1 con la de KM2. Si un contactor está cerrado, su NC se abre y <b>deja sin corriente la bobina del otro</b>.</p>
+        <p class="eu"><b>KM2-ren NC 21-22</b> kontaktua KM1-en bobinarekin seriean doa, eta KM1-ena KM2-renarekin. Kontaktore bat itxita badago, bere NC-a ireki egiten da eta <b>bestearen bobina korronterik gabe uzten du</b>.</p>
+      </div>
+      <figure class="fig em">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Enclavamiento mecánico entre dos contactores">
+          <!-- dos contactores y, en medio, el bloque de enclavamiento -->
+          <rect x="16" y="22" width="104" height="146" rx="10" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/>
+          <rect x="180" y="22" width="104" height="146" rx="10" fill="#eef0f4" stroke="#8d95a3" stroke-width="2"/>
+          <rect x="126" y="56" width="48" height="90" rx="6" fill="#dfe3ea" stroke="#8d95a3" stroke-width="1.5"/>
+          <text class="txt" x="68" y="16" text-anchor="middle">KM1</text><text class="txt" x="232" y="16" text-anchor="middle">KM2</text>
+          <!-- parte móvil de cada contactor (baja al cerrar) -->
+          <g class="km1"><rect x="56" y="30" width="22" height="52" rx="3" fill="#7d8697"/><rect x="78" y="72" width="34" height="9" rx="2" fill="#5c6575"/></g>
+          <g class="km2"><rect x="222" y="30" width="22" height="52" rx="3" fill="#7d8697"/><rect x="188" y="72" width="34" height="9" rx="2" fill="#5c6575"/></g>
+          <!-- palanca (balancín) que gira en el centro -->
+          <g class="palanca"><path d="M104 100H196" stroke="#c46a1b" stroke-width="6" stroke-linecap="round"/></g>
+          <circle cx="150" cy="100" r="5" fill="#3f4654"/>
+          <text class="t1 txt" x="232" y="126" text-anchor="middle" style="fill:var(--rojo)" data-es="bloqueado" data-eu="blokeatuta"></text>
+          <text class="t2 txt" x="68" y="126" text-anchor="middle" style="fill:var(--rojo)" data-es="bloqueado" data-eu="blokeatuta"></text>
+          <text class="txt-s" x="150" y="160" text-anchor="middle" data-es="palanca" data-eu="palanka"></text>
+        </svg>
+        <p class="em-txt"><span class="t0" data-es="Enclavamiento mecánico: una palanca entre los dos" data-eu="Blokeo mekanikoa: palanka bat bien artean"></span><span class="t1" data-es="KM1 cierra: la palanca no deja bajar a KM2" data-eu="KM1 ixten da: palankak ez dio KM2-ri jaisten uzten"></span><span class="t2" data-es="KM2 cierra: la palanca no deja bajar a KM1" data-eu="KM2 ixten da: palankak ez dio KM1-i jaisten uzten"></span></p>
+      </figure>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Paso por paro" data-eu="Geldialditik igarotzea"></h2>
+      <p class="es">Para cambiar de sentido hay que pulsar antes <b>S1 (paro)</b>. Así el motor se para antes de girar al revés y no sufre.</p>
+      <p class="eu">Noranzkoa aldatzeko, lehenago <b>S1 (geldialdia)</b> sakatu behar da. Horrela, motorra gelditu egiten da alderantziz biratu aurretik, eta ez du kalterik jasaten.</p>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  // Colores de las fases (los de los cables reales) y de lo que no tiene corriente
+  var COL = { L1:"#8b5a2b", L2:"#1f2937", L3:"#8a8f98", sin:"#d5d9df", rojo:"#c62f2f", marino:"#242d5f" };
+
+  // Dibuja una línea (cable) con su color
+  function linea(d, color, grueso){
+    return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + (grueso || 3) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function punto(x, y, color){ return '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="' + color + '"/>'; }
+  function texto(x, y, t, clase, extra){ return '<text class="' + (clase || "txt") + '" x="' + x + '" y="' + y + '"' + (extra || "") + '>' + t + '</text>'; }
+
+  /* ================= 2. ESQUEMA DE POTENCIA ================= */
+  var modoPot = "paro";   // "paro", "km1", "km2" o "dos"
+
+  // Contacto principal de contactor (con su semicírculo), de y=144 (arriba) a y=172 (abajo)
+  function contacto(x, cerrado, color){
+    var s = cerrado ? linea("M" + x + " 144V172", color) : linea("M" + x + " 172L" + (x - 12) + " 146", COL.marino, 2.4);
+    return s + '<path d="M' + (x - 5) + ' 144a5 5 0 0 1 10 0" fill="none" stroke="' + COL.marino + '" stroke-width="2"/>';
+  }
+
+  function dibujarPot(){
+    var k1 = modoPot === "km1" || modoPot === "dos";
+    var k2 = modoPot === "km2" || modoPot === "dos";
+    var corto = modoPot === "dos";
+    var g = "";
+    // Entrada: L1, L2, L3 siempre con tensión
+    g += texto(60, 14, "L1", "txt", ' text-anchor="middle"') + texto(90, 14, "L2", "txt", ' text-anchor="middle"') + texto(120, 14, "L3", "txt", ' text-anchor="middle"');
+    g += linea("M60 20V144", COL.L1) + linea("M90 20V144", COL.L2) + linea("M120 20V144", COL.L3);
+    // Q1: protección (guardamotor)
+    g += '<rect x="44" y="40" width="92" height="30" rx="4" fill="none" stroke="#8d95a3" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    g += texto(142, 52, "Q1") + texto(142, 64, T("protección", "babesa"), "txt-s");
+    // Derivación hacia KM2
+    g += linea("M60 104H180V144", COL.L1) + linea("M90 112H210V144", COL.L2) + linea("M120 120H240V144", COL.L3);
+    g += punto(60, 104, COL.L1) + punto(90, 112, COL.L2) + punto(120, 120, COL.L3);
+    // Contactos de KM1 y KM2
+    [60, 90, 120].forEach(function(x, i){ g += contacto(x, k1, [COL.L1, COL.L2, COL.L3][i]); });
+    [180, 210, 240].forEach(function(x, i){ g += contacto(x, k2, [COL.L1, COL.L2, COL.L3][i]); });
+    g += '<path d="M48 158H126M168 158H246" stroke="' + COL.marino + '" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    g += texto(40, 162, "KM1", "txt", ' text-anchor="end"') + texto(252, 162, "KM2");
+    g += texto(40, 174, T("derecha", "eskuina"), "txt-s", ' text-anchor="end"') + texto(252, 174, T("izquierda", "ezkerra"), "txt-s");
+    // Salidas hacia el motor: qué fase llega a U, V y W
+    var U = null, V = null, W = null;
+    if (k1) { U = COL.L1; V = COL.L2; W = COL.L3; }
+    if (k2) { U = COL.L3; V = COL.L2; W = COL.L1; }          // KM2 cruza L1 y L3
+    if (corto) { U = V = W = COL.rojo; }
+    // Salidas de KM2 (cruzadas) y de KM1 (directas)
+    g += linea("M180 172V200H120", k2 ? (corto ? COL.rojo : COL.L1) : COL.sin);
+    g += linea("M210 172V216H90", k2 ? (corto ? COL.rojo : COL.L2) : COL.sin);
+    g += linea("M240 172V232H60", k2 ? (corto ? COL.rojo : COL.L3) : COL.sin);
+    g += linea("M60 172V281", U || COL.sin) + linea("M90 172V260", V || COL.sin) + linea("M120 172V281", W || COL.sin);
+    g += punto(120, 200, W || COL.sin) + punto(90, 216, V || COL.sin) + punto(60, 232, U || COL.sin);
+    if (!corto) g += texto(250, 194, T("aquí se cruzan", "hemen gurutzatzen"), "txt-s") + texto(250, 206, T("L1 y L3", "dira L1 eta L3"), "txt-s");
+    g += texto(52, 258, "U", "txt", ' text-anchor="end"') + texto(96, 252, "V") + texto(128, 258, "W");
+    // Motor
+    var gira = !corto && (k1 || k2);
+    g += '<g class="' + (gira ? (k1 ? "der" : "izq") : "") + '">';
+    g += '<circle cx="90" cy="292" r="32" fill="#fff" stroke="' + COL.marino + '" stroke-width="2.4"/>';
+    g += '<path class="rotor" d="M90 272v40M70 292h40" stroke="#c4cad4" stroke-width="4" stroke-linecap="round"/>';
+    g += texto(90, 297, "M", "txt", ' text-anchor="middle" font-size="14"') + '</g>';
+    if (gira) g += '<text x="134" y="304" font-size="30" fill="#f39200">' + (k1 ? "↻" : "↺") + '</text>' + texto(168, 298, k1 ? T("gira a derechas", "eskuinera biratzen du") : T("gira a izquierdas", "ezkerrera biratzen du"));
+    if (corto) g += '<path d="M120 188l8 8-10 2 12 10" stroke="' + COL.rojo + '" stroke-width="3" fill="none"/>' + texto(150, 298, T("¡cortocircuito!", "zirkuitulaburra!"), "txt", ' style="fill:' + COL.rojo + '"');
+    $("pot").innerHTML = g;
+
+    var e = $("estado-pot");
+    if (corto) { e.className = "estado mal"; e.textContent = T("¡Error! Con KM1 y KM2 cerrados, L1 y L3 se juntan: cortocircuito. Nunca pueden cerrarse los dos.", "Akatsa! KM1 eta KM2 itxita, L1 eta L3 elkartzen dira: zirkuitulaburra. Biak ezin dira inoiz itxi."); }
+    else if (k1) { e.className = "estado ok"; e.textContent = T("KM1 cerrado: U recibe L1 y W recibe L3. El motor gira a derechas.", "KM1 itxita: U-k L1 jasotzen du eta W-k L3. Motorrak eskuinera biratzen du."); }
+    else if (k2) { e.className = "estado ok"; e.textContent = T("KM2 cerrado: ahora U recibe L3 y W recibe L1. El motor gira a izquierdas.", "KM2 itxita: orain U-k L3 jasotzen du eta W-k L1. Motorrak ezkerrera biratzen du."); }
+    else { e.className = "estado"; e.textContent = T("Los dos contactores abiertos: el motor está parado.", "Bi kontaktoreak irekita: motorra geldirik dago."); }
+  }
+  $("modos-pot").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    modoPot = b.getAttribute("data-m");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    dibujarPot();
+  });
+
+  /* ================= 3. CIRCUITO DE MANDO ================= */
+  var s1 = false, s2 = false, s3 = false;   // pulsadores apretados
+  var km1 = false, km2 = false;             // contactores
+  var enclav = true;                        // enclavamiento eléctrico puesto
+  var disparo = false;                      // Q1 ha saltado por cortocircuito
+  var primero = "";                         // qué pulsador de marcha se apretó antes
+
+  function pulsador(b, fn){
+    var on = function(e){ e.preventDefault(); fn(true); b.setAttribute("aria-pressed", "true"); };
+    var off = function(){ fn(false); b.setAttribute("aria-pressed", "false"); };
+    b.addEventListener("pointerdown", on);
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function(ev){ b.addEventListener(ev, off); });
+    b.addEventListener("keydown", function(e){ if (e.key === " " || e.key === "Enter") on(e); });
+    b.addEventListener("keyup", off);
+  }
+  pulsador($("s2"), function(v){ if (v && !s2) primero = "s2"; s2 = v; calcular(); });
+  pulsador($("s3"), function(v){ if (v && !s3) primero = "s3"; s3 = v; calcular(); });
+  pulsador($("s1"), function(v){ s1 = v; calcular(); });
+  $("enclav").addEventListener("click", function(){ enclav = !enclav; this.setAttribute("aria-pressed", enclav ? "true" : "false"); calcular(); });
+  $("rearme").addEventListener("click", function(){ disparo = false; calcular(); });
+
+  function calcular(){
+    if (disparo) { km1 = km2 = false; dibujarMando(); return; }
+    var trasS1 = !s1;
+    // KM1: S1 cerrado, (S2 o su 13-14) y, si hay enclavamiento, el 21-22 de KM2 cerrado (KM2 sin corriente)
+    var n1 = trasS1 && (s2 || km1) && (!enclav || !km2);
+    var n2 = trasS1 && (s3 || km2) && (!enclav || !km1);
+    if (n1 && n2) {
+      if (enclav) {                                     // con enclavamiento solo entra uno: el que ya estaba o el primero
+        if (km1) n2 = false; else if (km2) n1 = false; else if (primero === "s3") n1 = false; else n2 = false;
+      } else {                                          // sin enclavamiento: ¡los dos! → cortocircuito
+        disparo = true; n1 = n2 = false;
+      }
+    }
+    km1 = n1; km2 = n2;
+    dibujarMando();
+  }
+
+  // Cable: naranja si tiene corriente
+  function H(d, con){ return linea(d, con ? "#f39200" : "#9aa3b2", 3); }
+  // Contacto NA entre y1 e y2 (en x)
+  function NA(x, y1, y2, cerrado, vivo){
+    return (cerrado ? H("M" + x + " " + y1 + "V" + y2, vivo) : H("M" + x + " " + y2 + "L" + (x - 13) + " " + (y1 + 3), false)) + punto(x, y1, COL.marino) + punto(x, y2, COL.marino);
+  }
+  // Contacto NC entre y1 e y2 (en x)
+  function NC(x, y1, y2, cerrado, vivo){
+    return (cerrado ? H("M" + x + " " + y1 + "V" + y2, vivo) : H("M" + x + " " + y2 + "L" + (x + 13) + " " + (y1 + 4), false)) +
+      '<path d="M' + x + " " + y1 + "h-10" + '" stroke="' + COL.marino + '" stroke-width="2"/>' + punto(x, y1, COL.marino) + punto(x, y2, COL.marino);
+  }
+  function bobina(x, on, nombre, sub){
+    return '<rect x="' + (x - 16) + '" y="206" width="32" height="28" fill="' + (on ? "#fff0dc" : "#fff") + '" stroke="' + COL.marino + '" stroke-width="2.4"/>' +
+      texto(x + 22, 218, nombre) + texto(x + 22, 230, sub, "txt-s");
+  }
+
+  function dibujarMando(){
+    var g = "";
+    var vS1 = !s1 && !disparo;                     // hay tensión después de S1
+    // rama de KM1: hay corriente tras S2 o 13-14
+    var a1 = vS1 && (s2 || km1), a2 = vS1 && (s3 || km2);
+    var c22de2 = !km2, c22de1 = !km1;             // NC 21-22 cerrados si el otro no tiene corriente
+    var b1 = a1 && (!enclav || c22de2), b2 = a2 && (!enclav || c22de1);
+    g += H("M20 20H300", !disparo) + texto(6, 24, "L") + H("M20 284H300", !disparo) + texto(6, 288, "N");
+    // S1 paro (NC)
+    g += H("M50 20V36", !disparo) + NC(50, 36, 66, !s1, vS1) + texto(60, 52, "S1") + texto(60, 64, T("paro", "geldialdia"), "txt-s");
+    g += H("M50 66V86H210", vS1);
+    // Rama KM1: S2 en paralelo con KM1 13-14
+    g += H("M90 86V96H150V100", vS1) + H("M90 96V100", vS1);
+    g += NA(90, 100, 130, s2, vS1) + NA(150, 100, 130, km1, vS1);
+    g += texto(98, 114, "S2") + texto(98, 126, T("derecha", "eskuina"), "txt-s") + texto(158, 114, "KM1", "txt-s") + texto(158, 126, "13-14", "txt-s");
+    g += H("M90 130V140H150V130", a1) + H("M90 140V156", a1);
+    // enclavamiento: NC 21-22 de KM2 (si está quitado, un puente)
+    g += enclav ? NC(90, 156, 186, c22de2, a1) + texto(98, 170, "KM2", "txt-s") + texto(98, 182, "21-22", "txt-s")
+                : H("M90 156V186", a1) + texto(98, 174, T("(sin enclav.)", "(blokeorik ez)"), "txt-s", ' style="fill:#c62f2f"');
+    g += H("M90 186V206", b1) + bobina(90, km1, "KM1", T("derecha", "eskuina")) + H("M90 234V284", km1);
+    // Rama KM2: S3 en paralelo con KM2 13-14
+    g += H("M210 86V96H270V100", vS1) + H("M210 96V100", vS1);
+    g += NA(210, 100, 130, s3, vS1) + NA(270, 100, 130, km2, vS1);
+    g += texto(218, 114, "S3") + texto(218, 126, T("izquierda", "ezkerra"), "txt-s") + texto(278, 114, "KM2", "txt-s") + texto(278, 126, "13-14", "txt-s");
+    g += H("M210 130V140H270V130", a2) + H("M210 140V156", a2);
+    g += enclav ? NC(210, 156, 186, c22de1, a2) + texto(218, 170, "KM1", "txt-s") + texto(218, 182, "21-22", "txt-s")
+                : H("M210 156V186", a2) + texto(218, 174, T("(sin enclav.)", "(blokeorik ez)"), "txt-s", ' style="fill:#c62f2f"');
+    g += H("M210 186V206", b2) + bobina(210, km2, "KM2", T("izquierda", "ezkerra")) + H("M210 234V284", km2);
+    // Motor a la derecha
+    var gira = km1 ? "der" : (km2 ? "izq" : "");
+    g += '<g class="' + gira + '"><circle cx="356" cy="150" r="30" fill="#fff" stroke="' + COL.marino + '" stroke-width="2.4"/>';
+    g += '<path class="rotor" d="M356 132v36M338 150h36" stroke="#c4cad4" stroke-width="4" stroke-linecap="round"/>';
+    g += texto(356, 155, "M", "txt", ' text-anchor="middle" font-size="13"') + '</g>';
+    if (gira) g += '<text x="356" y="216" font-size="28" text-anchor="middle" fill="#f39200">' + (km1 ? "↻" : "↺") + '</text>';
+    g += texto(356, 236, disparo ? T("Q1 disparado", "Q1 jauzita") : (km1 ? T("derechas", "eskuinera") : (km2 ? T("izquierdas", "ezkerrera") : T("parado", "geldirik"))), "txt", ' text-anchor="middle"' + (disparo ? ' style="fill:#c62f2f"' : ""));
+    $("mando").innerHTML = g;
+
+    $("rearme").hidden = !disparo;
+    var e = $("estado");
+    if (disparo) { e.className = "estado mal"; e.textContent = T("¡Cortocircuito! Sin enclavamiento se han cerrado KM1 y KM2 a la vez: L1 y L3 se tocan y salta Q1. Pon el enclavamiento y rearma.", "Zirkuitulaburra! Blokeorik gabe KM1 eta KM2 batera itxi dira: L1 eta L3 ukitzen dira eta Q1 jauzten da. Jarri blokeoa eta berrarmatu."); }
+    else if (s1) { e.className = "estado"; e.textContent = T("S1 corta la corriente a las dos bobinas: el motor se para.", "S1-ek bi bobinei korrontea mozten die: motorra gelditu egiten da."); }
+    else if (km1 && s3 && enclav) { e.className = "estado"; e.textContent = T("S3 no hace nada: el 21-22 de KM1 está abierto. Para cambiar de sentido, pulsa antes S1 (paro).", "S3-k ez du ezer egiten: KM1-en 21-22 irekita dago. Noranzkoa aldatzeko, sakatu lehenago S1 (geldialdia)."); }
+    else if (km2 && s2 && enclav) { e.className = "estado"; e.textContent = T("S2 no hace nada: el 21-22 de KM2 está abierto. Para cambiar de sentido, pulsa antes S1 (paro).", "S2-k ez du ezer egiten: KM2-ren 21-22 irekita dago. Noranzkoa aldatzeko, sakatu lehenago S1 (geldialdia)."); }
+    else if (km1) { e.className = "estado ok"; e.textContent = enclav ? T("KM1 en marcha: el motor gira a derechas. Su 21-22 está abierto y bloquea a KM2.", "KM1 martxan: motorrak eskuinera biratzen du. Bere 21-22 irekita dago eta KM2 blokeatzen du.") : T("KM1 en marcha. ¡Cuidado! Sin enclavamiento nada impide que entre KM2.", "KM1 martxan. Kontuz! Blokeorik gabe ezerk ez du eragozten KM2 sartzea."); }
+    else if (km2) { e.className = "estado ok"; e.textContent = enclav ? T("KM2 en marcha: el motor gira a izquierdas. Su 21-22 está abierto y bloquea a KM1.", "KM2 martxan: motorrak ezkerrera biratzen du. Bere 21-22 irekita dago eta KM1 blokeatzen du.") : T("KM2 en marcha. ¡Cuidado! Sin enclavamiento nada impide que entre KM1.", "KM2 martxan. Kontuz! Blokeorik gabe ezerk ez du eragozten KM1 sartzea."); }
+    else { e.className = "estado"; e.textContent = T("Motor parado. Pulsa S2 (derecha) o S3 (izquierda).", "Motorra geldirik. Sakatu S2 (eskuina) edo S3 (ezkerra)."); }
+  }
+
+  alCambiarIdioma(function(){ dibujarPot(); dibujarMando(); });
+})();
+</script>
+</body>
+</html>
