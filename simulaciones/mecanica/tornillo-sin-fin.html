@@ -35,13 +35,18 @@ figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height
   <nav class="pestanas"></nav>
 
   <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
-    <div class="card"><p>Un tornillo, llamado sin fin, engrana con una rueda dentada llamada corona. Los ejes se cruzan a 90° sin cortarse y se consigue una gran reducción en muy poco espacio.</p></div>
+    <div class="card"><p class="es">Un tornillo, llamado sin fin, engrana con una rueda dentada llamada corona. Los ejes se cruzan a 90° sin cortarse y se consigue una gran reducción en muy poco espacio.</p><p class="eu">Torloju bat, amaigabea deritzona, koroa izeneko gurpil horzdun batekin engranatzen da. Ardatzak 90°-an gurutzatzen dira elkar ebaki gabe, eta murrizketa handia lortzen da oso leku txikian.</p></div>
     <div class="card">
       <h2 data-es="Dónde lo encontramos" data-eu="Non aurkitzen dugu"></h2>
-      <ul>
-      <li>Reductores de velocidad.</li>
-      <li>Elevadores, polipastos y clavijas de guitarra.</li>
-      <li>Divisores de fresadora y mesas giratorias.</li>
+      <ul class="es">
+        <li>Reductores de velocidad.</li>
+        <li>Elevadores, polipastos y clavijas de guitarra.</li>
+        <li>Divisores de fresadora y mesas giratorias.</li>
+      </ul>
+      <ul class="eu">
+        <li>Abiadura-murrizgailuak.</li>
+        <li>Jasogailuak, polipastoak eta gitarra-giltzak.</li>
+        <li>Fresagailuaren zatitzaileak eta mahai birakariak.</li>
       </ul>
     </div>
   </section>
@@ -53,10 +58,15 @@ figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height
       </figure>
       <div class="card">
         <h2 data-es="Qué observar" data-eu="Zer begiratu"></h2>
-        <ul>
-        <li>Cada vuelta del tornillo hace avanzar la corona un diente (tornillo de una entrada).</li>
-        <li>El tornillo es el elemento motriz.</li>
-        <li>Suele ser irreversible: la corona no puede mover el tornillo, y eso hace de freno.</li>
+        <ul class="es">
+          <li>Cada vuelta del tornillo hace avanzar la corona un diente (tornillo de una entrada).</li>
+          <li>El tornillo es el elemento motriz.</li>
+          <li>Suele ser irreversible: la corona no puede mover el tornillo, y eso hace de freno.</li>
+        </ul>
+        <ul class="eu">
+          <li>Torlojuaren bira bakoitzak koroa hortz bat aurreratzen du (sarrera bakarreko torlojua).</li>
+          <li>Torlojua da elementu eragilea.</li>
+          <li>Itzulezina izan ohi da: koroak ezin du torlojua mugitu, eta horrek balazta lana egiten du.</li>
         </ul>
       </div>
     </div>
@@ -68,19 +78,24 @@ figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height
 
   <section class="panel" data-tab="irudikapena" data-es="Representación" data-eu="Irudikapena" hidden>
     <div class="card">
-      <ul>
-      <li>Corona en vista frontal: cabeza con línea gruesa y primitiva con trazo y punto.</li>
-      <li>Tornillo de lado: líneas de cabeza gruesas y primitiva tangente a la de la corona.</li>
-      <li>La parte de la corona tapada por el tornillo, en discontinua.</li>
+      <ul class="es">
+        <li>Corona en vista frontal: cabeza con línea gruesa y primitiva con trazo y punto.</li>
+        <li>Tornillo de lado: líneas de cabeza gruesas y primitiva tangente a la de la corona.</li>
+        <li>La parte de la corona tapada por el tornillo, en discontinua.</li>
+      </ul>
+      <ul class="eu">
+        <li>Koroa aurrealdeko bistan: burua lerro lodiarekin eta primitiboa marra eta puntuarekin.</li>
+        <li>Torlojua albotik: buru-lerro lodiak eta primitiboa koroarenaren ukitzailea.</li>
+        <li>Torlojuak estaltzen duen koroaren zatia, lerro etenean.</li>
       </ul>
     </div>
   </section>
 
   <section class="panel" data-tab="kalkulua" data-es="La cuenta" data-eu="Kalkulua" hidden>
     <div class="card">
-      <div class="formula">i = z₂ / entradas</div>
-      <p>Con una corona de 24 dientes y un tornillo de una entrada, i = 24:</p>
-      <p>el tornillo da 24 vueltas por cada vuelta de la corona.</p>
+      <div class="formula es">i = z₂ / entradas</div><div class="formula eu">i = z₂ / sarrerak</div>
+      <p class="es">Con una corona de 24 dientes y un tornillo de una entrada, i = 24:</p><p class="eu">24 hortzeko koroa batekin eta sarrera bakarreko torloju batekin, i = 24:</p>
+      <p class="es">el tornillo da 24 vueltas por cada vuelta de la corona.</p><p class="eu">torlojuak 24 bira ematen ditu koroaren bira bakoitzeko.</p>
     </div>
   </section>
 </main>

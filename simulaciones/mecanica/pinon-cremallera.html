@@ -35,13 +35,18 @@ figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height
   <nav class="pestanas"></nav>
 
   <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
-    <div class="card"><p>El piñón es una rueda dentada que engrana con una barra dentada recta, la cremallera. Cuando el piñón gira, la cremallera se desplaza en línea recta. También funciona al revés: si empujas la cremallera, el piñón gira.</p></div>
+    <div class="card"><p class="es">El piñón es una rueda dentada que engrana con una barra dentada recta, la cremallera. Cuando el piñón gira, la cremallera se desplaza en línea recta. También funciona al revés: si empujas la cremallera, el piñón gira.</p><p class="eu">Pinoia barra horzdun zuzen batekin engranatzen den gurpil horzduna da; barra horri kremailera deitzen zaio. Pinoia biratzen denean, kremailera lerro zuzenean mugitzen da. Alderantziz ere funtzionatzen du: kremailera bultzatzen baduzu, pinoia biratu egiten da.</p></div>
     <div class="card">
       <h2 data-es="Dónde lo encontramos" data-eu="Non aurkitzen dugu"></h2>
-      <ul>
-      <li>En el taladro de columna, la palanca de avance hace girar un piñón que baja el husillo con la broca.</li>
-      <li>En la dirección de muchos coches, el volante gira el piñón y la cremallera orienta las ruedas.</li>
-      <li>En puertas correderas automáticas y en ejes lineales de máquinas.</li>
+      <ul class="es">
+        <li>En el taladro de columna, la palanca de avance hace girar un piñón que baja el husillo con la broca.</li>
+        <li>En la dirección de muchos coches, el volante gira el piñón y la cremallera orienta las ruedas.</li>
+        <li>En puertas correderas automáticas y en ejes lineales de máquinas.</li>
+      </ul>
+      <ul class="eu">
+        <li>Zutabe-zulagailuan, aurrerapen-palankak pinoi bat biratzen du eta honek ardatza barauskiarekin jaisten du.</li>
+        <li>Auto askoren direkzioan, bolanteak pinoia biratzen du eta kremailerak gurpilak orientatzen ditu.</li>
+        <li>Ate lerragarri automatikoetan eta makinen ardatz linealetan.</li>
       </ul>
     </div>
   </section>
@@ -53,10 +58,15 @@ figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height
       </figure>
       <div class="card">
         <h2 data-es="Qué observar" data-eu="Zer begiratu"></h2>
-        <ul>
-        <li>Si el piñón cambia de sentido de giro, la cremallera cambia de sentido de avance.</li>
-        <li>La marca roja del piñón y la de la cremallera se encuentran en el punto de contacto: el piñón rueda sobre la cremallera sin deslizar.</li>
-        <li>Cuanto más grande es el piñón, más avanza la cremallera en cada vuelta.</li>
+        <ul class="es">
+          <li>Si el piñón cambia de sentido de giro, la cremallera cambia de sentido de avance.</li>
+          <li>La marca roja del piñón y la de la cremallera se encuentran en el punto de contacto: el piñón rueda sobre la cremallera sin deslizar.</li>
+          <li>Cuanto más grande es el piñón, más avanza la cremallera en cada vuelta.</li>
+        </ul>
+        <ul class="eu">
+          <li>Pinoiak biraketa-noranzkoa aldatzen badu, kremailerak aurrerapen-noranzkoa aldatzen du.</li>
+          <li>Pinoiaren marka gorria eta kremailerarena kontaktu-puntuan elkartzen dira: pinoia kremailera gainean ibiltzen da irristatu gabe.</li>
+          <li>Zenbat eta pinoia handiagoa, orduan eta gehiago aurreratzen du kremailerak bira bakoitzean.</li>
         </ul>
       </div>
     </div>
@@ -68,9 +78,9 @@ figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height
 
   <section class="panel" data-tab="aurrerapena" data-es="Cuánto avanza" data-eu="Zenbat aurreratzen du" hidden>
     <div class="card">
-      <div class="formula">avance por vuelta = π · d</div>
-      <p>d es el diámetro primitivo del piñón. Con un piñón de 12 dientes y módulo 2 mm, d = 24 mm, así que cada vuelta mueve la cremallera π · 24 ≈ 75,4 mm.</p>
-      <p>Media vuelta, como en la animación, son 37,7 mm.</p>
+      <div class="formula es">avance por vuelta = π · d</div><div class="formula eu">aurrerapena bira bakoitzeko = π · d</div>
+      <p class="es">d es el diámetro primitivo del piñón. Con un piñón de 12 dientes y módulo 2 mm, d = 24 mm, así que cada vuelta mueve la cremallera π · 24 ≈ 75,4 mm.</p><p class="eu">d pinoiaren diametro primitiboa da. 12 hortzeko eta 2 mm-ko moduluko pinoi batekin, d = 24 mm; beraz, bira bakoitzak kremailera π · 24 ≈ 75,4 mm mugitzen du.</p>
+      <p class="es">Media vuelta, como en la animación, son 37,7 mm.</p><p class="eu">Bira erdi batek, animazioan bezala, 37,7 mm egiten ditu.</p>
     </div>
   </section>
 
@@ -79,10 +89,15 @@ figure.anim img,figure.norma img{display:block;width:100%;height:auto;max-height
     <img src="pinon-cremallera-normalizada.png" width="800" height="330" alt="Representación normalizada del piñón sobre la cremallera, con la leyenda de tipos de línea.">
   </figure>
     <div class="card">
-      <ul>
-      <li>Piñón: circunferencia de cabeza gruesa y primitiva de trazo y punto.</li>
-      <li>Cremallera: línea de cabeza gruesa y línea primitiva tangente a la circunferencia primitiva del piñón.</li>
-      <li>En la zona de engrane, los dientes de una de las piezas se dibujan ocultos.</li>
+      <ul class="es">
+        <li>Piñón: circunferencia de cabeza gruesa y primitiva de trazo y punto.</li>
+        <li>Cremallera: línea de cabeza gruesa y línea primitiva tangente a la circunferencia primitiva del piñón.</li>
+        <li>En la zona de engrane, los dientes de una de las piezas se dibujan ocultos.</li>
+      </ul>
+      <ul class="eu">
+        <li>Pinoia: buru-zirkunferentzia lodia eta primitiboa marra eta puntuarekin.</li>
+        <li>Kremailera: buru-lerro lodia eta pinoiaren zirkunferentzia primitiboaren ukitzailea den lerro primitiboa.</li>
+        <li>Engrane-eremuan, pieza bateko hortzak ezkutuan marrazten dira.</li>
       </ul>
     </div>
   </section>
