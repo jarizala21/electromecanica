@@ -65,6 +65,19 @@
     });
     return T;
   }
+  // Justo después de publicar, el navegador puede tener todavía en su caché el catalogo.js
+  // anterior (sin textos) junto a este app.js nuevo. En ese caso se pide otra vez sin caché
+  // (con ?r=…) y se vuelve a arrancar app.js; esta copia se para aquí.
+  if (!self.TEXTOS_APP) {
+    if (!self.RECARGANDO_CATALOGO) {
+      self.RECARGANDO_CATALOGO = true;
+      var marca = Date.now(), sCat = document.createElement("script");
+      sCat.src = "catalogo.js?r=" + marca;
+      sCat.onload = function(){ var sApp = document.createElement("script"); sApp.src = "app.js?r=" + marca; document.body.appendChild(sApp); };
+      document.body.appendChild(sCat);
+    }
+    return;
+  }
   var TEXTOS = prepararTextos(self.TEXTOS_APP);
   // Historial de versiones (textos/_versiones.js): la primera de la lista es la actual
   var VERSIONES = self.VERSIONES || [];
