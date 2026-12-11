@@ -165,6 +165,17 @@ app({
     pruebaT:      { es: "Así llegaría el aviso",
                     eu: "Horrela iritsiko litzateke oharra" },
     pruebaP:      { es: "Modo prueba: no se ha enviado nada. Este es el correo que recibiría el profesor:",
-                    eu: "Proba modua: ez da ezer bidali. Hau da irakasleak jasoko lukeen mezua:" }
+                    eu: "Proba modua: ez da ezer bidali. Hau da irakasleak jasoko lukeen mezua:" },
+
+    /* Novedades: historial de versiones ({v} = número de versión).
+       Las versiones y sus novedades están en textos/_versiones.js */
+    novedades:    { es: "Novedades",
+                    eu: "Berrikuntzak" },
+    novIntro:     { es: "Qué ha cambiado en cada versión de la app.",
+                    eu: "Zer aldatu den aplikazioaren bertsio bakoitzean." },
+    version:      { es: "Versión {v}",
+                    eu: "{v} bertsioa" },
+    actual:       { es: "Actual",
+                    eu: "Egungoa" }
   }
 });

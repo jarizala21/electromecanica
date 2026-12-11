@@ -32,6 +32,7 @@ Los textos de los menús están en la carpeta `textos/`, un archivo por cosa:
 ```
 textos/
 ├── _app.js              ← menús, visor, buscador y formulario de avisos; orden de las áreas
+├── _versiones.js        ← historial de versiones (sale en la portada → Novedades)
 ├── electrica/
 │   ├── _area.js         ← nombre, frase y foto del área, apartados del submenú y orden de las fichas
 │   ├── tension.js       ← título y descripción de la ficha tension.html
@@ -61,6 +62,18 @@ Campos de una ficha (`textos/<área>/<ficha>.js`):
 | `archivo` | Solo si la ficha usa un `.html` con otro nombre (por ejemplo, la misma ficha en dos apartados) |
 
 Para añadir una ficha nueva, copia el archivo de otra de la misma área, cámbiale el nombre por el de su `.html` y escribe sus textos. Para elegir su sitio en la lista, añade su nombre en `orden` dentro de `_area.js`; si no, sale al final.
+
+## Versiones y novedades
+
+La portada muestra el número de versión (**Versión 0.3 · Novedades**). Al pulsarlo se abre el historial de versiones, que también tiene enlace directo: `#versiones`. El número también se envía con cada aviso de los alumnos.
+
+El historial está en `textos/_versiones.js`. **La primera versión de la lista es la actual.** Para publicar una nueva:
+
+1. Copia un bloque `{ version: …, fecha: …, es: […], eu: […] }` y ponlo el primero de la lista.
+2. Cambia el número, la fecha y las novedades, en castellano y en euskera.
+3. Publica como siempre.
+
+Numeración: dos números. Cada publicación con novedades sube una décima (0.3 → 0.4…), y cuando la app esté completa pasa a 1.0. Las correcciones pequeñas (una errata) no necesitan versión nueva.
 
 ## Submenú de un área (apartados)
 

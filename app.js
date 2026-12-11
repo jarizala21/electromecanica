@@ -66,6 +66,9 @@
     return T;
   }
   var TEXTOS = prepararTextos(self.TEXTOS_APP);
+  // Historial de versiones (textos/_versiones.js): la primera de la lista es la actual
+  var VERSIONES = self.VERSIONES || [];
+  var VERSION = VERSIONES.length ? VERSIONES[0].version : "";
   var CLAVE_IDIOMA = "electromecanica:idioma";
   var IDIOMA = "es";
   try { IDIOMA = localStorage.getItem(CLAVE_IDIOMA) === "eu" ? "eu" : "es"; } catch (e) {}
@@ -299,9 +302,9 @@
   buscar.addEventListener("keydown", function(ev){ if (ev.key === "Escape") mostrarBuscador(false); });
 
   /* ---------- vistas ---------- */
-  var COLOR_BARRA = { "vista-portada": "#fdb02e", "vista-areas": "#f5f3ef", "vista-sub": "#f5f3ef", "vista-seccion": "#f5f3ef", "vista-avisos": "#f5f3ef" };
+  var COLOR_BARRA = { "vista-portada": "#fdb02e", "vista-areas": "#f5f3ef", "vista-sub": "#f5f3ef", "vista-seccion": "#f5f3ef", "vista-avisos": "#f5f3ef", "vista-versiones": "#f5f3ef" };
   function mostrarVista(id){
-    ["vista-portada", "vista-areas", "vista-sub", "vista-seccion", "vista-avisos"].forEach(function(v){ $(v).hidden = v !== id; });
+    ["vista-portada", "vista-areas", "vista-sub", "vista-seccion", "vista-avisos", "vista-versiones"].forEach(function(v){ $(v).hidden = v !== id; });
     var m = document.querySelector('meta[name="theme-color"]');
     var oscuro = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
     if (m) m.setAttribute("content", id === "vista-portada" ? COLOR_BARRA[id] : (oscuro ? "#11142a" : COLOR_BARRA[id]));
@@ -311,6 +314,21 @@
     mostrarVista("vista-areas"); pintarBusqueda();
     if (mover) window.scrollTo(0, 0);
   }
+  // Novedades: una tarjeta por versión, de la más nueva a la más antigua
+  function verVersiones(mover){
+    $("ver-h").textContent = VERSION ? rellenar(L().version, { v: VERSION }) : L().novedades;
+    $("versiones").innerHTML = VERSIONES.map(function(v, i){
+      var lista = (IDIOMA === "eu" && v.eu && v.eu.length) ? v.eu : (v.es || []);
+      return '<article class="version-card"><header class="version-cab">' +
+        '<h3>' + esc(rellenar(L().version, { v: v.version })) + '</h3>' +
+        (i === 0 ? '<span class="version-actual">' + esc(L().actual) + '</span>' : '') +
+        (v.fecha ? '<span class="version-fecha">' + esc(v.fecha) + '</span>' : '') +
+        '</header><ul>' + lista.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></article>';
+    }).join("");
+    mostrarVista("vista-versiones");
+    if (mover) { window.scrollTo(0, 0); try { $("ver-h").focus({ preventScroll: true }); } catch (e) {} }
+  }
+
   // Submenú de un área: sus apartados en tarjetas grandes
   function verSub(sec, mover){
     $("sub-barra").textContent = nombre(sec);
@@ -461,7 +479,7 @@
       ["pantalla", Math.round(window.innerWidth) + " × " + Math.round(window.innerHeight)],
       ["app", enApp2 ? "si" : "no"],
       ["tema", osc ? "oscuro" : "claro"],
-      ["ver", VERSION_APP]
+      ["ver", VERSION ? VERSION + " (" + VERSION_APP + ")" : VERSION_APP]
     ];
   }
   function valorDato(k, v, T){
@@ -620,6 +638,7 @@
     if (!id || id === "inicio") { cerrarVisor(); verPortada(); return; }
     if (id === "areas") { cerrarVisor(); verAreas(mover); return; }
     if (id === "avisos" || id.indexOf("avisos/") === 0) { cerrarVisor(); verAvisos(id.slice(7)); return; }
+    if (id === "versiones") { cerrarVisor(); verVersiones(mover); return; }
     // #area/apartado = lista de un apartado del submenú
     var partes = id.split("/"), sec = null;
     for (var k = 0; k < SECCIONES.length; k++) if (SECCIONES[k].id === partes[0]) sec = SECCIONES[k];
@@ -643,6 +662,9 @@
   [].forEach.call(document.querySelectorAll("[data-idioma]"), function(a){
     a.addEventListener("click", function(){ ponerIdioma(a.getAttribute("data-idioma")); });
   });
+  // Número de versión en la portada (si hay historial de versiones)
+  [].forEach.call(document.querySelectorAll("[data-version]"), function(el){ el.textContent = VERSION; });
+  $("version-portada").hidden = !VERSION;
   traducirPagina();
   aplicar(construir(CATALOGO, null));
   enrutar(false);

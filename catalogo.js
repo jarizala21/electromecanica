@@ -88,7 +88,11 @@ self.TEXTOS_APP = {
     "colaT": "Guardado: se enviará solo",
     "colaP": "Ahora no hay conexión. Se enviará en cuanto vuelva internet y abras la app.",
     "pruebaT": "Así llegaría el aviso",
-    "pruebaP": "Modo prueba: no se ha enviado nada. Este es el correo que recibiría el profesor:"
+    "pruebaP": "Modo prueba: no se ha enviado nada. Este es el correo que recibiría el profesor:",
+    "novedades": "Novedades",
+    "novIntro": "Qué ha cambiado en cada versión de la app.",
+    "version": "Versión {v}",
+    "actual": "Actual"
   },
   "eu": {
     "app": "Elektromekanika",
@@ -172,7 +176,11 @@ self.TEXTOS_APP = {
     "colaT": "Gordeta: bere kabuz bidaliko da",
     "colaP": "Orain ez dago konexiorik. Interneta itzultzen denean eta aplikazioa irekitzean bidaliko da.",
     "pruebaT": "Horrela iritsiko litzateke oharra",
-    "pruebaP": "Proba modua: ez da ezer bidali. Hau da irakasleak jasoko lukeen mezua:"
+    "pruebaP": "Proba modua: ez da ezer bidali. Hau da irakasleak jasoko lukeen mezua:",
+    "novedades": "Berrikuntzak",
+    "novIntro": "Zer aldatu den aplikazioaren bertsio bakoitzean.",
+    "version": "{v} bertsioa",
+    "actual": "Egungoa"
   }
 };
 
@@ -1585,3 +1593,54 @@ self.CATALOGO = {
     }
   ]
 };
+
+self.VERSIONES = [
+  {
+    "version": "0.3",
+    "fecha": "11/12/2026",
+    "es": [
+      "Número de versión en la portada y esta pantalla de novedades.",
+      "Mejoras internas para mantener los textos de la app más fácilmente."
+    ],
+    "eu": [
+      "Bertsio-zenbakia azalean eta berrikuntzen pantaila hau.",
+      "Barne-hobekuntzak, aplikazioaren testuak errazago mantentzeko."
+    ]
+  },
+  {
+    "version": "0.2",
+    "fecha": "10/12/2026",
+    "es": [
+      "Submenús con apartados en todas las áreas.",
+      "Electricidad: 16 fichas nuevas, símbolos nuevos y el apartado Inversor y accesorios.",
+      "Neumática: 8 fichas nuevas y el apartado Válvulas.",
+      "Mecánica: los textos de las fichas, también en euskera.",
+      "Fotos reales de los elementos en las fichas y en las listas."
+    ],
+    "eu": [
+      "Atalak dituzten azpimenuak arlo guztietan.",
+      "Elektrizitatea: 16 fitxa berri, sinbolo berriak eta Inbertsorea eta osagarriak atala.",
+      "Pneumatika: 8 fitxa berri eta Balbulak atala.",
+      "Mekanika: fitxetako testuak euskaraz ere bai.",
+      "Elementuen benetako argazkiak fitxetan eta zerrendetan."
+    ]
+  },
+  {
+    "version": "0.1",
+    "fecha": "12/11/2026",
+    "es": [
+      "Primera versión: la app se instala en el móvil y funciona sin internet.",
+      "Portada y menús en euskera y castellano.",
+      "Áreas de Electricidad, Neumática, Mecánica, Dibujo técnico, Soldadura y Herramientas.",
+      "Mecánica: 20 animaciones.",
+      "Formulario para avisar de errores y pedir temas nuevos."
+    ],
+    "eu": [
+      "Lehen bertsioa: aplikazioa mugikorrean instalatzen da eta internetik gabe dabil.",
+      "Azala eta menuak euskaraz eta gaztelaniaz.",
+      "Elektrizitatea, Pneumatika, Mekanika, Marrazketa teknikoa, Soldadura eta Erremintak arloak.",
+      "Mekanika: 20 animazio.",
+      "Akatsen berri emateko eta gai berriak eskatzeko formularioa."
+    ]
+  }
+];

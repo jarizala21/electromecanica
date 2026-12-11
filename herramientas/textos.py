@@ -5,6 +5,7 @@ Al publicar en GitHub se ejecuta solo, así que normalmente no hace falta.
 
 Qué hay en textos/
   _app.js                textos generales (menús, visor, buscador, avisos) y orden de las áreas
+  _versiones.js          historial de versiones (la primera es la actual y sale en la portada)
   <área>/_area.js        nombre, frase, foto, apartados y orden de las fichas de un área
   <área>/<ficha>.js      título y descripción de una ficha (castellano y euskera)
 
@@ -144,8 +145,9 @@ class Lector:
         return lista
 
 
-def leer(ruta, funcion):
-    """Lee un archivo de textos que debe ser  funcion({ ... });  y devuelve el objeto."""
+def leer(ruta, funcion, clase=dict):
+    """Lee un archivo de textos que debe ser  funcion({ ... });  (o  funcion([ ... ]);  si
+    clase es list) y devuelve lo que hay dentro."""
     rel = os.path.relpath(ruta, RAIZ).replace("\\", "/")
     try:
         with open(ruta, encoding="utf-8-sig") as f:   # -sig: admite archivos guardados con BOM
@@ -160,8 +162,9 @@ def leer(ruta, funcion):
             lec.tomar()
         if lec.ver()[0] != "fin":
             raise ErrorTexto(lec.ver()[2], "sobra algo después de  });")
-        if not isinstance(datos, dict):
-            raise ErrorTexto(1, f"dentro de {funcion}( … ) tiene que haber un {{ … }}.")
+        if not isinstance(datos, clase):
+            dentro = "{ … }" if clase is dict else "[ … ]"
+            raise ErrorTexto(1, f"dentro de {funcion}( … ) tiene que haber un {dentro}.")
         return datos
     except ErrorTexto as e:
         errores.append(f"{rel}, línea {e.linea}: {e}")
@@ -301,7 +304,24 @@ def construir():
                 if h.endswith(".html") and h not in con_textos:
                     avisos.append(f"simulaciones/{c}/{h}: no tiene archivo de textos (saldrá con el título de su .html).")
 
+    # --- historial de versiones (la primera de la lista es la actual)
+    versiones = []
+    ruta_ver = os.path.join(TEXTOS, "_versiones.js")
+    if os.path.exists(ruta_ver):
+        for i, v in enumerate(leer(ruta_ver, "versiones", list) or []):
+            num = v.get("version") if isinstance(v, dict) else None
+            if not num:
+                avisos.append(f"textos/_versiones.js: el bloque {i + 1} no tiene «version» (no se muestra).")
+                continue
+            if not v.get("eu"):
+                avisos.append(f"textos/_versiones.js: la versión {num} no tiene novedades en euskera (saldrán en castellano).")
+            versiones.append(sin_vacios({"version": str(num), "fecha": v.get("fecha"),
+                                         "es": v.get("es", []), "eu": v.get("eu") or v.get("es", [])}))
+    else:
+        avisos.append("textos/_versiones.js: no existe (la portada no mostrará el número de versión).")
+
     return {
+        "versiones": versiones,
         "avisos": {"clave": app.get("avisos_clave", "")},
         "textos": {"es": textos_es, "eu": textos_eu},
         "catalogo": {"secciones": secciones},
@@ -335,13 +355,15 @@ def main():
         "   solo al publicar, o a mano con:  python herramientas/textos.py */\n"
         f"var AVISOS = {js(datos['avisos'])};\n\n"
         f"self.TEXTOS_APP = {js(datos['textos'])};\n\n"
-        f"self.CATALOGO = {js(datos['catalogo'])};\n"
+        f"self.CATALOGO = {js(datos['catalogo'])};\n\n"
+        f"self.VERSIONES = {js(datos['versiones'])};\n"
     )
     with open(SALIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(contenido)
     secs = datos["catalogo"]["secciones"]
     n = sum(len(s["simulaciones"]) for s in secs)
-    print(f"catalogo.js creado: {len(secs)} áreas y {n} fichas.")
+    ver = datos["versiones"][0]["version"] if datos["versiones"] else "sin número"
+    print(f"catalogo.js creado: versión {ver}, {len(secs)} áreas y {n} fichas.")
     return 0
 
 
