@@ -121,7 +121,7 @@ Los avisos llegan por correo a través de Web3Forms (gratis):
 
 1. Entra en https://web3forms.com, escribe el correo donde quieres recibirlos y
    te llegará una «Access Key».
-2. Pégala en `catalogo.js`, en `AVISOS.clave`, y publica.
+2. Pégala en `textos/_app.js`, en `avisos_clave`, y publica.
 
 Mientras la clave esté vacía, el formulario funciona en **modo prueba**: no envía
 nada y enseña el correo que se recibiría. Sin conexión, el aviso se guarda en el
