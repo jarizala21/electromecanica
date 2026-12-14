@@ -535,10 +535,10 @@ self.CATALOGO = {
           "tema": "Elementos de potencia",
           "icono": "motor",
           "titulo": "Motor de jaula de ardilla",
-          "descripcion": "El motor más usado: partes, campo magnético giratorio, deslizamiento y sentido de giro.",
+          "descripcion": "El motor más usado: partes, cómo gira paso a paso y sentido de giro.",
           "eu": {
             "titulo": "Katagorri-kaiolako motorra",
-            "descripcion": "Motorrik erabiliena: atalak, eremu magnetiko birakaria, labainketa eta biraketa-noranzkoa."
+            "descripcion": "Motorrik erabiliena: atalak, nola biratzen duen urratsez urrats eta biraketa-noranzkoa."
           }
         },
         {
@@ -1595,6 +1595,26 @@ self.CATALOGO = {
 };
 
 self.VERSIONES = [
+  {
+    "version": "0.4",
+    "fecha": "14/12/2026",
+    "es": [
+      "Pulsador: quitado el pulsador con enclavamiento.",
+      "Contactor: arreglados los símbolos de la simulación y de la pestaña «Símbolo».",
+      "Temporizador: arreglado el símbolo de la bobina temporizada y de los contactos NC.",
+      "Detectores: arreglada la animación del contacto en PNP y NPN.",
+      "Motor de jaula de ardilla: nuevo dibujo de las partes, más parecido al real.",
+      "Motor de jaula de ardilla: nueva pestaña «¿Cómo gira?», paso a paso. Quitadas las fórmulas y el simulador."
+    ],
+    "eu": [
+      "Sakagailua: kendu da blokeodun sakagailua.",
+      "Kontaktorea: konpondu dira simulazioko eta «Sinboloa» fitxako ikurrak.",
+      "Tenporizadorea: konpondu da bobina tenporizatuaren eta NC kontaktuen ikurra.",
+      "Detektagailuak: konpondu da kontaktuaren animazioa PNP eta NPN-n.",
+      "Katagorri-kaiolako motorra: atalen marrazki berria, errealitatekoaren antzekoagoa.",
+      "Katagorri-kaiolako motorra: «Nola biratzen du?» fitxa berria, urratsez urrats. Kendu dira formulak eta simulagailua."
+    ]
+  },
   {
     "version": "0.3",
     "fecha": "11/12/2026",

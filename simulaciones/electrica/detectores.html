@@ -228,20 +228,36 @@
 
   /* ================= PNP / NPN ================= */
   var tipo = "pnp", hay = false;
+  var anguloAntes = -24;     // giro de la cuchilla en el dibujo anterior (para animar el cambio)
   function circuito(){
     var A = "#3a7bd5", G = "#9aa3b2", L = hay, sv = "";
     sv += '<path d="M20 20H320" stroke="' + (L ? A : "#8b5a2b") + '" stroke-width="3"/><text class="txt" x="22" y="14">+24 V</text>';
     sv += '<path d="M20 180H320" stroke="' + (L ? A : "#2b6cb0") + '" stroke-width="3"/><text class="txt" x="22" y="196">0 V</text>';
     // detector
     sv += '<rect x="50" y="60" width="110" height="80" rx="8" fill="#fff" stroke="#242d5f" stroke-width="2"/>';
-    sv += '<text class="txt" x="105" y="76" text-anchor="middle">' + tipo.toUpperCase() + '</text>';
+    sv += '<text class="txt" x="58" y="104">' + tipo.toUpperCase() + '</text>';
     sv += '<path d="M80 20V60M80 140V180" stroke="#242d5f" stroke-width="2"/><text class="txt-s" x="84" y="54">BN</text><text class="txt-s" x="84" y="156">BU</text>';
-    // interruptor interno (transistor): PNP entre + y salida, NPN entre salida y 0 V
-    var y1 = tipo === "pnp" ? 88 : 112, yc = 100;
-    sv += '<path d="M120 ' + (tipo === "pnp" ? 64 : 136) + 'V' + y1 + '" stroke="#242d5f" stroke-width="2"/>';
-    sv += '<path d="M120 ' + y1 + 'L' + (L ? 120 : 132) + ' ' + yc + '" stroke="#c62f2f" stroke-width="3"/>';
-    sv += '<path d="M120 ' + yc + 'H160" stroke="#242d5f" stroke-width="2"/>';
-    sv += '<path d="M80 60V64H120M80 140V136H120" stroke="#242d5f" stroke-width="1.5" fill="none"/>';
+    /* Contacto interno (el transistor hace de interruptor):
+       PNP: entre +24 V (arriba) y la salida BK. NPN: entre la salida BK y 0 V (abajo).
+       La cuchilla gira sobre su bisagra: abierta se separa del borne fijo y deja un hueco. */
+    var fijo, bisagra, punta;   // y del extremo del borne fijo, de la bisagra y de la punta (cerrada)
+    if (tipo === "pnp") {
+      sv += '<path d="M80 60V64H115V72" stroke="#242d5f" stroke-width="2" fill="none"/>';      // borne fijo, desde +24 V
+      sv += '<path d="M115 100H160" stroke="#242d5f" stroke-width="2"/>';                      // bisagra → salida BK
+      fijo = 72; bisagra = 100;
+    } else {
+      sv += '<path d="M160 100H115V104" stroke="#242d5f" stroke-width="2" fill="none"/>';      // borne fijo, en la salida BK
+      sv += '<path d="M80 140V136H115V130" stroke="#242d5f" stroke-width="2" fill="none"/>';  // bisagra, desde 0 V
+      fijo = 104; bisagra = 130;
+    }
+    punta = fijo;
+    // hueco del contacto: se marca con un círculo cuando está abierto
+    if (!L) sv += '<circle cx="115" cy="' + fijo + '" r="7" fill="none" stroke="#c62f2f" stroke-width="1.4" stroke-dasharray="2 2"/>';
+    sv += '<circle cx="115" cy="' + fijo + '" r="2.6" fill="#242d5f"/><circle cx="115" cy="' + bisagra + '" r="3" fill="#242d5f"/>';
+    var angulo = L ? 0 : -24;   // cerrada: vertical, tocando el borne fijo. Abierta: girada 24° hacia la izquierda
+    sv += '<path id="cuchilla" d="M115 ' + bisagra + 'V' + punta + '" stroke="' + (L ? A : "#c62f2f") + '" stroke-width="3.5" stroke-linecap="round"' +
+          ' style="transform-box:view-box;transform-origin:115px ' + bisagra + 'px;transform:rotate(' + anguloAntes + 'deg);transition:transform .45s ease"/>';
+    sv += '<text class="txt-s" x="120" y="' + ((fijo + bisagra) / 2 + 3) + '" style="font-size:8.5px">' + (L ? T("cerrado", "itxita") : T("abierto", "irekita")) + '</text>';
     // salida BK hacia la carga
     sv += '<path d="M160 100H240" stroke="' + (L ? A : "#111") + '" stroke-width="3"/><text class="txt-s" x="170" y="94">BK</text>';
     // carga (lámpara/relé)
@@ -250,6 +266,11 @@
     sv += '<circle cx="240" cy="' + yl + '" r="15" fill="' + (L ? "#ffd257" : "#fff") + '" stroke="#242d5f" stroke-width="2"/><path d="M230 ' + (yl - 10) + 'l20 20M250 ' + (yl - 10) + 'l-20 20" stroke="#242d5f" stroke-width="1.5"/>';
     sv += '<text class="txt" x="262" y="' + (yl + 4) + '">' + T("carga", "karga") + '</text>';
     $("circ").innerHTML = sv;
+    // La cuchilla se dibuja en su posición anterior y luego gira a la nueva: así se ve cómo se separa o se junta
+    var cu = $("cuchilla");
+    cu.getBoundingClientRect();
+    cu.style.transform = "rotate(" + angulo + "deg)";
+    anguloAntes = angulo;
     $("pieza").textContent = hay ? T("Quitar la pieza", "Pieza kendu") : T("Poner una pieza delante", "Pieza bat aurrean jarri");
     var e = $("e-pn");
     if (!hay) { e.className = "estado"; e.textContent = T("Sin pieza: el transistor está abierto y la carga apagada.", "Piezarik gabe: transistorea irekita dago eta karga itzalita."); }

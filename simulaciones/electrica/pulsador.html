@@ -44,12 +44,12 @@
       <div class="card"><h3 class="es">Interruptor</h3><h3 class="eu">Etengailua</h3>
         <p class="es">Se queda en la posición en que lo dejas (encendido o apagado).</p>
         <p class="eu">Uzten duzun posizioan geratzen da (piztuta edo itzalita).</p></div>
-      <div class="card"><h3 class="es">Pulsador sin enclavamiento</h3><h3 class="eu">Sakagailua blokeorik gabe</h3>
-        <p class="es">Solo actúa mientras lo pulsas. Al soltar, vuelve a reposo. Es el normal.</p>
-        <p class="eu">Sakatzen duzun bitartean bakarrik jarduten du. Askatzean, atsedenera itzultzen da. Arrunta da.</p></div>
-      <div class="card"><h3 class="es">Pulsador con enclavamiento</h3><h3 class="eu">Sakagailua blokeoarekin</h3>
-        <p class="es">Se queda enclavado al pulsarlo. Se libera pulsando otra vez, girando o con llave (como la seta de emergencia).</p>
-        <p class="eu">Sakatzean blokeatuta geratzen da. Berriz sakatuz, biratuz edo giltzarekin askatzen da (larrialdiko perretxikoa bezala).</p></div>
+      <div class="card"><h3 class="es">Pulsador</h3><h3 class="eu">Sakagailua</h3>
+        <p class="es">Solo actúa mientras lo pulsas. Al soltar, el muelle lo devuelve a reposo.</p>
+        <p class="eu">Sakatzen duzun bitartean bakarrik jarduten du. Askatzean, malgukiak atsedenera itzultzen du.</p></div>
+      <div class="card"><h3 class="es">Seta de emergencia</h3><h3 class="eu">Larrialdiko perretxikoa</h3>
+        <p class="es">Pulsador grande de paro. Se queda enclavada al pulsarla y se libera girándola o con llave.</p>
+        <p class="eu">Geldialdiko sakagailu handia. Sakatzean blokeatuta geratzen da, eta biratuz edo giltzarekin askatzen da.</p></div>
     </div>
     <div class="dos">
       <figure class="fig">
@@ -167,8 +167,8 @@
   <!-- ============ 4. PROBATU ============ -->
   <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
     <div class="card">
-      <p class="es"><b>Mantén pulsado</b> el botón S1 (abajo o en la cabeza verde del dibujo) y suéltalo. Mira qué contacto se cierra, cuál se abre y por dónde van los <b>puntos azules</b> de la corriente. Después prueba <b>con enclavamiento</b>.</p>
-      <p class="eu"><b>Eutsi sakatuta</b> S1 botoiari (behean edo marrazkiko buru berdean) eta askatu. Begiratu zein kontaktu ixten den, zein irekitzen den eta nondik doazen korrontearen <b>puntu urdinak</b>. Gero probatu <b>blokeoarekin</b>.</p>
+      <p class="es"><b>Mantén pulsado</b> el botón S1 (abajo o en la cabeza verde del dibujo) y suéltalo. Mira qué contacto se cierra, cuál se abre y por dónde van los <b>puntos azules</b> de la corriente.</p>
+      <p class="eu"><b>Eutsi sakatuta</b> S1 botoiari (behean edo marrazkiko buru berdean) eta askatu. Begiratu zein kontaktu ixten den, zein irekitzen den eta nondik doazen korrontearen <b>puntu urdinak</b>.</p>
     </div>
     <figure class="fig"><svg id="svg-sim" viewBox="0 0 340 270" role="img" aria-label="Simulador del pulsador">
       <g id="meca"></g>
@@ -177,10 +177,6 @@
     </svg></figure>
     <div class="mandos">
       <button class="boton verde pulsador" id="b-s1" aria-pressed="false" data-es="S1 · mantén pulsado" data-eu="S1 · eutsi sakatuta"></button>
-      <div class="chips" id="c-encl">
-        <button type="button" data-v="0" aria-pressed="true" data-es="Sin enclavamiento" data-eu="Blokeorik gabe"></button>
-        <button type="button" data-v="1" aria-pressed="false" data-es="Con enclavamiento" data-eu="Blokeoarekin"></button>
-      </div>
     </div>
     <div class="lectura-g">
       <div><small data-es="Estado" data-eu="Egoera"></small><b id="l-est">–</b></div>
@@ -201,8 +197,6 @@
         <b data-es="Pulsador NC (paro)" data-eu="NC sakagailua (geldialdia)"></b><small data-es="se abre al pulsar" data-eu="sakatzean irekitzen da"></small></div>
       <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-d" d="M62 60H34"/><path class="s-l" d="M34 46a14 14 0 0 0 0 28z"/></svg>
         <b data-es="Seta de emergencia (NC)" data-eu="Larrialdiko perretxikoa (NC)"></b><small data-es="cabeza en forma de seta" data-eu="perretxiko itxurako burua"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 80L56 44M70 80v32"/><path class="s-d" d="M62 62H30"/><path class="s-l" d="M30 52h-6v20h6M24 62h6"/><path class="s-l" d="M40 54l6 8-6 8"/></svg>
-        <b data-es="Pulsador con enclavamiento" data-eu="Sakagailua blokeoarekin"></b><small data-es="el triángulo = se queda enclavado" data-eu="triangelua = blokeatuta geratzen da"></small></div>
       <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M60 8v26M60 86v26"/><circle class="s-l" cx="60" cy="60" r="26"/><path class="s-l" d="M41.6 41.6l36.8 36.8M78.4 41.6L41.6 78.4"/></svg>
         <b data-es="Lámpara de señalización H" data-eu="Seinaleztapen-lanpara H"></b><small data-es="piloto del cuadro" data-eu="koadroko pilotua"></small></div>
     </div>
@@ -234,7 +228,6 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var pulsado = false;      // true = contactos en posición de «pulsado»
-  var enclav = false;       // true = pulsador con enclavamiento (se queda pulsado)
 
   // Cable del circuito: naranja si hay corriente
   function H(d, con){ return '<path class="hilo' + (con ? " con" : "") + '" d="' + d + '"/>'; }
@@ -297,7 +290,7 @@
     $("circ").innerHTML = c;
 
     /* ---- lecturas ---- */
-    $("l-est").textContent = pulsado ? (enclav ? T("Enclavado", "Blokeatuta") : T("Pulsado", "Sakatuta")) : T("Reposo", "Atsedena");
+    $("l-est").textContent = pulsado ? T("Pulsado", "Sakatuta") : T("Reposo", "Atsedena");
     $("l-na").textContent = na ? T("Cerrado", "Itxita") : T("Abierto", "Irekita");
     $("l-nc").textContent = nc ? T("Cerrado", "Itxita") : T("Abierto", "Irekita");
     $("l-h1").textContent = na ? T("Encendida", "Piztuta") : T("Apagada", "Itzalita");
@@ -306,8 +299,7 @@
 
     var e = $("estado");
     if (!pulsado) { e.className = "estado"; e.textContent = T("En reposo: 13-14 (NA) abierto y H1 apagada; 21-22 (NC) cerrado y H2 encendida.", "Atsedenean: 13-14 (NA) irekita eta H1 itzalita; 21-22 (NC) itxita eta H2 piztuta."); }
-    else if (!enclav) { e.className = "estado ok"; e.textContent = T("Pulsado: 13-14 se cierra (H1 se enciende) y 21-22 se abre (H2 se apaga). Suelta y todo vuelve a reposo.", "Sakatuta: 13-14 ixten da (H1 pizten da) eta 21-22 irekitzen da (H2 itzaltzen da). Askatu eta dena atsedenera itzultzen da."); }
-    else { e.className = "estado ok"; e.textContent = T("Enclavado: aunque sueltes, sigue pulsado. Vuelve a pulsar para liberarlo.", "Blokeatuta: askatu arren, sakatuta jarraitzen du. Sakatu berriz askatzeko."); }
+    else { e.className = "estado ok"; e.textContent = T("Pulsado: 13-14 se cierra (H1 se enciende) y 21-22 se abre (H2 se apaga). Suelta y todo vuelve a reposo.", "Sakatuta: 13-14 ixten da (H1 pizten da) eta 21-22 irekitzen da (H2 itzaltzen da). Askatu eta dena atsedenera itzultzen da."); }
   }
 
   /* ---- puntos azules de la corriente (como en «Magnitudes eléctricas») ---- */
@@ -336,12 +328,11 @@
   /* ---- pulsar y soltar ---- */
   function bajar(e){
     if (e) e.preventDefault();
-    if (enclav) pulsado = !pulsado;   // con enclavamiento: cada pulsación cambia (se queda o se libera)
-    else pulsado = true;              // sin enclavamiento: pulsado mientras se mantiene
+    pulsado = true;                   // pulsado mientras se mantiene
     dibujar();
   }
   function soltar(){
-    if (!enclav && pulsado) { pulsado = false; dibujar(); }
+    if (pulsado) { pulsado = false; dibujar(); }   // al soltar, el muelle lo devuelve a reposo
   }
   var b = $("b-s1"), apretando = false;
   b.addEventListener("pointerdown", bajar);
@@ -351,17 +342,6 @@
   // también se puede pulsar la cabeza verde del dibujo
   $("svg-sim").addEventListener("pointerdown", function(e){ if (e.target.closest("#cabeza")) bajar(e); });
   ["pointerup", "pointerleave", "pointercancel"].forEach(function(ev){ $("svg-sim").addEventListener(ev, soltar); });
-
-  /* ---- con / sin enclavamiento ---- */
-  $("c-encl").addEventListener("click", function(ev){
-    var x = ev.target.closest("button"); if (!x) return;
-    [].forEach.call(this.querySelectorAll("button"), function(y){ y.setAttribute("aria-pressed", y === x ? "true" : "false"); });
-    enclav = x.getAttribute("data-v") === "1";
-    b.setAttribute("data-es", enclav ? "S1 · pulsa" : "S1 · mantén pulsado");
-    b.setAttribute("data-eu", enclav ? "S1 · sakatu" : "S1 · eutsi sakatuta");
-    b.textContent = b.getAttribute("data-" + idioma());
-    pulsado = false; dibujar();
-  });
 
   alCambiarIdioma(dibujar);
   requestAnimationFrame(bucle);

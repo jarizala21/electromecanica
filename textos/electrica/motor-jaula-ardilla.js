@@ -6,7 +6,7 @@ elemento({
   tema: "Elementos de potencia",
   icono: "motor",
   es: { titulo: "Motor de jaula de ardilla",
-        descripcion: "El motor más usado: partes, campo magnético giratorio, deslizamiento y sentido de giro." },
+        descripcion: "El motor más usado: partes, cómo gira paso a paso y sentido de giro." },
   eu: { titulo: "Katagorri-kaiolako motorra",
-        descripcion: "Motorrik erabiliena: atalak, eremu magnetiko birakaria, labainketa eta biraketa-noranzkoa." }
+        descripcion: "Motorrik erabiliena: atalak, nola biratzen duen urratsez urrats eta biraketa-noranzkoa." }
 });

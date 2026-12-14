@@ -330,12 +330,12 @@
       <div class="card tipo">
         <h2 data-es="Contactor de potencia (KM)" data-eu="Potentzia-kontaktorea (KM)"></h2>
         <svg class="papel" viewBox="0 0 260 172" role="img" aria-label="Símbolo del contactor de potencia">
+          <!-- Bobina: rectángulo. Contactos: la cuchilla sale del borne de abajo (2, 4, 6, 14) -->
           <g fill="none" stroke="var(--marino)" stroke-linecap="round">
-            <g stroke-width="2.4"><rect x="14" y="64" width="36" height="36"/><path d="M32 40v24M32 100v24"/></g>
-            <g stroke-width="4.2"><path d="M92 18v38M92 56l-12 32M92 88v42M128 18v38M128 56l-12 32M128 88v42M164 18v38M164 56l-12 32M164 88v42"/></g>
-            <g stroke-width="2.2"><path d="M87 50a5 5 0 0 1 10 0M123 50a5 5 0 0 1 10 0M159 50a5 5 0 0 1 10 0"/></g>
-            <g stroke-width="2.2"><path d="M214 18v38M214 56l-12 32M214 88v42"/></g>
-            <path d="M50 82H210" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <g stroke-width="2.4"><rect x="8" y="62" width="48" height="22"/><path d="M32 40v22M32 84v40"/></g>
+            <g stroke-width="4.2"><path d="M92 18v38M92 88L79 58M92 88v42M128 18v38M128 88L115 58M128 88v42M164 18v38M164 88L151 58M164 88v42"/></g>
+            <g stroke-width="2.2"><path d="M214 18v38M214 88L201 58M214 88v42"/></g>
+            <path d="M56 73H208" stroke-width="1.5" stroke-dasharray="5 4"/>
           </g>
           <g class="txt-s"><text x="38" y="50">A1</text><text x="38" y="122">A2</text>
             <text x="97" y="24">1</text><text x="133" y="24">3</text><text x="169" y="24">5</text>
@@ -356,11 +356,12 @@
       <div class="card tipo">
         <h2 data-es="Contactor auxiliar (KA)" data-eu="Kontaktore laguntzailea (KA)"></h2>
         <svg class="papel" viewBox="0 0 260 172" role="img" aria-label="Símbolo del contactor auxiliar">
+          <!-- NA: cuchilla hacia arriba a la izquierda. NC: tope a la derecha y cuchilla que lo cruza -->
           <g fill="none" stroke="var(--marino)" stroke-linecap="round">
-            <g stroke-width="2.4"><rect x="14" y="64" width="36" height="36"/><path d="M32 40v24M32 100v24"/></g>
-            <g stroke-width="2.2"><path d="M92 18v38M92 56l-12 32M92 88v42M134 18v38M134 56l-12 32M134 88v42"/>
-              <path d="M176 18v38M176 56h-12M176 92l-14-44M176 92v38M218 18v38M218 56h-12M218 92l-14-44M218 92v38"/></g>
-            <path d="M50 82H214" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <g stroke-width="2.4"><rect x="8" y="62" width="48" height="22"/><path d="M32 40v22M32 84v40"/></g>
+            <g stroke-width="2.2"><path d="M92 18v38M92 88L79 58M92 88v42M134 18v38M134 88L121 58M134 88v42"/>
+              <path d="M176 18v38h14M176 88L191 53M176 88v42M218 18v38h14M218 88L233 53M218 88v42"/></g>
+            <path d="M56 73H224" stroke-width="1.5" stroke-dasharray="5 4"/>
           </g>
           <g class="txt-s"><text x="38" y="50">A1</text><text x="38" y="122">A2</text>
             <text x="97" y="24">13</text><text x="139" y="24">23</text><text x="181" y="24">31</text><text x="223" y="24">41</text>
@@ -397,36 +398,38 @@
       <figure class="fig">
         <svg id="svg-simbolo" viewBox="0 0 330 250" role="img" aria-label="Símbolo">
           <g fill="none" stroke="var(--marino)" stroke-width="2.4" stroke-linecap="round">
+            <!-- Bobina: rectángulo más ancho que alto, con A1 arriba y A2 abajo -->
             <g class="resaltable" data-parte="bobina">
-              <rect x="20" y="78" width="44" height="44"/>
-              <path d="M42 43v35M42 122v35"/>
+              <rect x="12" y="86" width="60" height="28"/>
+              <path d="M42 43v43M42 114v43"/>
               <text class="txt" x="50" y="52" stroke="none">A1</text><text class="txt" x="50" y="155" stroke="none">A2</text>
             </g>
+            <!-- Contacto NA: la cuchilla sale del borne de abajo y queda separada del de arriba -->
             <g class="resaltable" data-parte="principales">
-              <path d="M110 30v50M160 30v50M210 30v50M110 80l-14 38M160 80l-14 38M210 80l-14 38M110 118v100M160 118v100M210 118v100"/>
-              <path d="M104 86a6 6 0 0 1 12 0M154 86a6 6 0 0 1 12 0M204 86a6 6 0 0 1 12 0" transform="translate(0 -6)"/>
+              <path d="M110 30v50M160 30v50M210 30v50M110 118L94 82M160 118L144 82M210 118L194 82M110 118v100M160 118v100M210 118v100"/>
               <text class="txt" x="118" y="38" stroke="none">1</text><text class="txt" x="168" y="38" stroke="none">3</text><text class="txt" x="218" y="38" stroke="none">5</text>
               <text class="txt" x="118" y="214" stroke="none">2</text><text class="txt" x="168" y="214" stroke="none">4</text><text class="txt" x="218" y="214" stroke="none">6</text>
             </g>
             <g class="resaltable" data-parte="na">
-              <path d="M262 30v50M262 80l-14 38M262 118v40"/>
+              <path d="M262 30v50M262 118L246 82M262 118v40"/>
               <text class="txt" x="266" y="38" stroke="none" font-size="10">13</text><text class="txt" x="266" y="156" stroke="none" font-size="10">14</text>
             </g>
+            <!-- Contacto NC: tope a la derecha del borne de arriba y cuchilla que lo cruza -->
             <g class="resaltable" data-parte="nc">
-              <path d="M300 30v50M300 80h-12M300 118L286 74M300 118v40"/>
-              <text class="txt" x="280" y="38" stroke="none" font-size="10" text-anchor="end">21</text><text class="txt" x="280" y="156" stroke="none" font-size="10" text-anchor="end">22</text>
+              <path d="M300 30v50h16M300 118L318 77M300 118v40"/>
+              <text class="txt" x="304" y="38" stroke="none" font-size="10">21</text><text class="txt" x="304" y="156" stroke="none" font-size="10">22</text>
             </g>
-            <g class="resaltable" data-parte="union"><path d="M64 100H294" stroke-dasharray="6 5" stroke-width="1.6"/></g>
+            <g class="resaltable" data-parte="union"><path d="M72 100H308" stroke-dasharray="6 5" stroke-width="1.6"/></g>
           </g>
           <text class="txt" x="10" y="230" font-size="15">KM1</text>
         </svg>
         <figcaption data-es="Símbolo del contactor KM1" data-eu="KM1 kontaktorearen sinboloa"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-simbolo">
-        <li><button data-parte="bobina"><span class="n">1</span><span><b class="es">Bobina A1-A2</b><b class="eu">A1-A2 bobina</b><small class="es">Un rectángulo. Se dibuja en el esquema de mando.</small><small class="eu">Laukizuzen bat. Agintzeko eskeman marrazten da.</small></span></button></li>
-        <li><button data-parte="principales"><span class="n">2</span><span><b class="es">Contactos principales 1-2, 3-4, 5-6</b><b class="eu">Kontaktu nagusiak 1-2, 3-4, 5-6</b><small class="es">El semicírculo indica función de contactor. Van en el esquema de potencia.</small><small class="eu">Erdizirkuluak kontaktore-funtzioa adierazten du. Potentzia-eskeman joaten dira.</small></span></button></li>
-        <li><button data-parte="na"><span class="n">3</span><span><b class="es">Auxiliar NA 13-14</b><b class="eu">NA laguntzailea 13-14</b><small class="es">Normalmente abierto: se cierra cuando la bobina tiene corriente.</small><small class="eu">Normalean irekia: bobinak korrontea duenean ixten da.</small></span></button></li>
-        <li><button data-parte="nc"><span class="n">4</span><span><b class="es">Auxiliar NC 21-22</b><b class="eu">NC laguntzailea 21-22</b><small class="es">Normalmente cerrado: se abre cuando la bobina tiene corriente.</small><small class="eu">Normalean itxia: bobinak korrontea duenean irekitzen da.</small></span></button></li>
+        <li><button data-parte="bobina"><span class="n">1</span><span><b class="es">Bobina A1-A2</b><b class="eu">A1-A2 bobina</b><small class="es">Un rectángulo, más ancho que alto. Se dibuja en el esquema de mando.</small><small class="eu">Laukizuzen bat, altua baino zabalagoa. Agintzeko eskeman marrazten da.</small></span></button></li>
+        <li><button data-parte="principales"><span class="n">2</span><span><b class="es">Contactos principales 1-2, 3-4, 5-6</b><b class="eu">Kontaktu nagusiak 1-2, 3-4, 5-6</b><small class="es">Por ellos pasa la corriente del motor. Van en el esquema de potencia.</small><small class="eu">Motorraren korrontea haietatik igarotzen da. Potentzia-eskeman joaten dira.</small></span></button></li>
+        <li><button data-parte="na"><span class="n">3</span><span><b class="es">Auxiliar NA 13-14</b><b class="eu">NA laguntzailea 13-14</b><small class="es">Normalmente abierto: el contacto móvil (la cuchilla) no toca el borne de arriba. Se cierra cuando la bobina tiene corriente.</small><small class="eu">Normalean irekia: kontaktu mugikorrak ez du goiko bornea ukitzen. Bobinak korrontea duenean ixten da.</small></span></button></li>
+        <li><button data-parte="nc"><span class="n">4</span><span><b class="es">Auxiliar NC 21-22</b><b class="eu">NC laguntzailea 21-22</b><small class="es">Normalmente cerrado: la cuchilla cruza la rayita horizontal del borne de arriba. Se abre cuando la bobina tiene corriente.</small><small class="eu">Normalean itxia: kontaktu mugikorrak goiko bornearen marra horizontal txikia gurutzatzen du. Bobinak korrontea duenean irekitzen da.</small></span></button></li>
         <li><button data-parte="union"><span class="n">5</span><span><b class="es">Unión mecánica</b><b class="eu">Lotura mekanikoa</b><small class="es">Todos los contactos cambian a la vez. En los esquemas se separan, pero todos llevan el nombre KM1.</small><small class="eu">Kontaktu guztiak batera aldatzen dira. Eskemetan bereizita marrazten dira, baina guztiek KM1 izena dute.</small></span></button></li>
       </ul>
     </div>
@@ -465,38 +468,59 @@
   }
 
   function H(d, con){ return '<path class="hilo' + (con ? " con" : "") + '" d="' + d + '"/>'; }
+
+  /* Contacto dibujado como en los esquemas (en vertical):
+     x = columna; y1 = donde acaba el borne de arriba; y2 = donde empieza el de abajo.
+     La cuchilla sale siempre del borne de abajo.
+       NA en reposo: cuchilla inclinada hacia arriba a la izquierda, sin tocar el borne de arriba.
+       NC en reposo: el borne de arriba tiene una rayita a la derecha y la cuchilla la cruza.
+     cerrado = si deja pasar la corriente; con = si le llega corriente (cable naranja).
+     Devuelve el dibujo y el punto de la cuchilla a media altura (para la línea de trazos). */
+  function contacto(x, y1, y2, tipo, cerrado, con){
+    var g = y2 - y1, punta, s = "";
+    if (tipo === "NC") s += '<path d="M' + x + ' ' + y1 + 'h' + (0.45 * g).toFixed(1) + '" stroke="var(--marino)" stroke-width="2.4" stroke-linecap="round"/>';
+    if (!cerrado) punta = [x - 0.42 * g, y1 + 0.05 * g];          // abierto: separada del borne de arriba
+    else if (tipo === "NC") punta = [x + 0.5 * g, y1 - 0.1 * g];  // NC cerrado: cruza la rayita
+    else punta = [x, y1];                                          // NA cerrado: toca el borne de arriba
+    s += H("M" + x + " " + y2 + "L" + punta[0].toFixed(1) + " " + punta[1].toFixed(1), cerrado && con);
+    var ym = (y1 + y2) / 2, t = (y2 - ym) / (y2 - punta[1]);
+    return { svg: s, xm: x + (punta[0] - x) * t, ym: ym };
+  }
+  // Pulsador: línea de trazos desde la cuchilla hasta el botón (dibujado a la izquierda, en xb)
+  function boton(c, xb){
+    return '<path d="M' + c.xm.toFixed(1) + ' ' + c.ym + 'H' + (xb + 6) + '" stroke="var(--marino)" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+           '<path d="M' + (xb + 6) + ' ' + (c.ym - 10) + 'h-6v20h6M' + xb + ' ' + c.ym + 'h6" fill="none" stroke="var(--marino)" stroke-width="2.2" stroke-linecap="round"/>';
+  }
+
   function dibujar(){
     var trasS1 = !s1, rama2 = trasS1 && s2, rama3 = trasS1 && auto && km;
-    var g = "";
+    var g = "", c;
     g += H("M30 20H260", true) + H("M30 250H260", true);
-    // S1 (NC)
+    // S1: pulsador de paro (NC). En reposo está cerrado; al pulsarlo se abre.
     g += H("M80 20V50", true);
-    g += s1 ? H("M80 50L94 78", false) + '<path d="M86 64h-14" stroke="var(--marino)" stroke-width="2"/>' : H("M80 50V80", true);
-    g += '<circle cx="80" cy="50" r="3" fill="var(--marino)"/><circle cx="80" cy="80" r="3" fill="var(--marino)"/><path d="M80 80l12 0" stroke="var(--marino)" stroke-width="2"/>';
-    g += '<text class="txt" x="46" y="70">S1</text>';
+    c = contacto(80, 50, 80, "NC", !s1, true);
+    g += c.svg + boton(c, 50) + '<text class="txt" x="22" y="69">S1</text>';
     g += H("M80 80V100", trasS1) + H("M80 100H150", trasS1);
-    // S2 (NA)
+    // S2: pulsador de marcha (NA). Se cierra solo mientras se pulsa.
     g += H("M80 100V120", trasS1);
-    g += s2 ? H("M80 120V150", trasS1) : H("M80 150L66 122", false);
-    g += '<circle cx="80" cy="120" r="3" fill="var(--marino)"/><circle cx="80" cy="150" r="3" fill="var(--marino)"/>';
-    g += '<text class="txt" x="46" y="140">S2</text>';
-    // KM1 13-14
+    c = contacto(80, 120, 150, "NA", s2, trasS1);
+    g += c.svg + boton(c, 50) + '<text class="txt" x="22" y="139">S2</text>';
+    // KM1 13-14 (NA del contactor): autorretención
     g += H("M150 100V120", trasS1);
     var c13 = auto && km;
-    g += c13 ? H("M150 120V150", trasS1) : H("M150 150L136 122", false);
-    g += '<circle cx="150" cy="120" r="3" fill="var(--marino)"/><circle cx="150" cy="150" r="3" fill="var(--marino)"/>';
-    g += '<text class="txt-s" x="158" y="128">KM1</text><text class="txt-s" x="158" y="140">13-14</text>';
-    if (!auto) g += '<path d="M140 132l20 6" stroke="var(--rojo)" stroke-width="3"/>';
+    g += contacto(150, 120, 150, "NA", c13, trasS1).svg;
+    g += '<text class="txt-s" x="158" y="132">KM1</text><text class="txt-s" x="158" y="144">13-14</text>';
+    if (!auto) g += '<path d="M134 130l22 8" stroke="var(--rojo)" stroke-width="3"/>';
     var bob = km;
-    g += H("M80 150V160", rama2 || rama3) + H("M150 150V160H80", rama3) + H("M80 160V180", bob);
-    g += '<rect x="62" y="180" width="36" height="34" fill="' + (bob ? "var(--naranja-soft)" : "#fff") + '" stroke="var(--marino)" stroke-width="2.4"/>';
-    g += '<text class="txt" x="104" y="196">KM1</text><text class="txt-s" x="104" y="208">A1-A2</text>';
-    g += H("M80 214V250", bob);
-    // lámpara por 21-22
+    g += H("M80 150V160", rama2 || rama3) + H("M150 150V160H80", rama3) + H("M80 160V182", bob);
+    // Bobina KM1: rectángulo más ancho que alto
+    g += '<rect x="54" y="182" width="52" height="24" fill="' + (bob ? "var(--naranja-soft)" : "#fff") + '" stroke="var(--marino)" stroke-width="2.4"/>';
+    g += '<text class="txt" x="112" y="192">KM1</text><text class="txt-s" x="112" y="204">A1-A2</text>';
+    g += H("M80 206V250", bob);
+    // Lámpara H1 por el 21-22 (NC del contactor): se apaga cuando el contactor se activa
     g += H("M230 20V110", true);
-    g += km ? H("M230 140L216 112", false) : H("M230 110V140", true);
-    g += '<circle cx="230" cy="110" r="3" fill="var(--marino)"/><circle cx="230" cy="140" r="3" fill="var(--marino)"/>';
-    g += '<text class="txt-s" x="238" y="128">21-22</text>';
+    g += contacto(230, 110, 140, "NC", !km, true).svg;
+    g += '<text class="txt-s" x="250" y="124">KM1</text><text class="txt-s" x="250" y="136">21-22</text>';
     g += H("M230 140V180", !km);
     g += '<circle cx="230" cy="194" r="13" fill="' + (!km ? "#ff8a80" : "#fff") + '" stroke="var(--marino)" stroke-width="2.2"/><path d="M221 185l18 18M239 185l-18 18" stroke="var(--marino)" stroke-width="2"/>';
     g += '<text class="txt-s" x="248" y="198">H1</text>';

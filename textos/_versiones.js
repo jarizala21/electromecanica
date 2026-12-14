@@ -3,8 +3,29 @@
    Para publicar una versión nueva: copia un bloque { … }, ponlo el primero de la lista
    y cambia el número, la fecha y las novedades, en castellano (es) y en euskera (eu).
    Números: 0.4, 0.5… para cada publicación con novedades; 1.0 cuando la app esté completa.
+   Cada novedad, breve y concreta: qué se ha arreglado o añadido y dónde
+   (por ejemplo «Temporizador: arreglado el símbolo de la bobina»), no «corrección de fallos».
    Cambia solo lo que hay entre comillas "…". Si necesitas comillas dentro de un texto, usa «». */
 versiones([
+  { version: "0.4",
+    fecha: "14/12/2026",
+    es: [
+      "Pulsador: quitado el pulsador con enclavamiento.",
+      "Contactor: arreglados los símbolos de la simulación y de la pestaña «Símbolo».",
+      "Temporizador: arreglado el símbolo de la bobina temporizada y de los contactos NC.",
+      "Detectores: arreglada la animación del contacto en PNP y NPN.",
+      "Motor de jaula de ardilla: nuevo dibujo de las partes, más parecido al real.",
+      "Motor de jaula de ardilla: nueva pestaña «¿Cómo gira?», paso a paso. Quitadas las fórmulas y el simulador."
+    ],
+    eu: [
+      "Sakagailua: kendu da blokeodun sakagailua.",
+      "Kontaktorea: konpondu dira simulazioko eta «Sinboloa» fitxako ikurrak.",
+      "Tenporizadorea: konpondu da bobina tenporizatuaren eta NC kontaktuen ikurra.",
+      "Detektagailuak: konpondu da kontaktuaren animazioa PNP eta NPN-n.",
+      "Katagorri-kaiolako motorra: atalen marrazki berria, errealitatekoaren antzekoagoa.",
+      "Katagorri-kaiolako motorra: «Nola biratzen du?» fitxa berria, urratsez urrats. Kendu dira formulak eta simulagailua."
+    ] },
+
   { version: "0.3",
     fecha: "11/12/2026",
     es: [

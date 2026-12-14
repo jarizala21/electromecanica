@@ -4,24 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Motor asíncrono de jaula de ardilla</title>
-<meta name="description" content="Partes, campo magnético giratorio, velocidad de sincronismo, deslizamiento, arranque y cambio de sentido de giro del motor de jaula de ardilla.">
+<meta name="description" content="Partes, cómo gira paso a paso, arranque y cambio de sentido de giro del motor de jaula de ardilla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../comun/ficha.css">
 <style>
-.pieza{fill:#e9ecef;stroke:#8d95a3;stroke-width:1.5}
-.chapa{fill:#b9c0cc;stroke:#6b7280;stroke-width:1.2}
-.cobre{fill:#e08a3c;stroke:#9a5214;stroke-width:1.2}
-.alu{fill:#d9dde3;stroke:#7b8494;stroke-width:1.2}
-.eje{fill:#9aa3b2;stroke:#5d6576;stroke-width:1.2}
 .txt{font-size:11px;fill:var(--marino);font-weight:600}
 .txt-s{font-size:9.5px;fill:var(--muted)}
 .num{fill:var(--naranja);stroke:#fff;stroke-width:1.5}
 .num-t{font-size:10px;font-weight:700;fill:var(--marino);text-anchor:middle}
 .eje-f{stroke:#c4cad4;stroke-width:1.2;stroke-dasharray:4 4}
-.cable{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.apagado .cable{opacity:.35}
+/* pestaña «¿Cómo gira?» */
+.cadena{align-items:center}
+.cadena span{color:var(--muted);font-weight:700}
+.pasos-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+/* corriente que circula por la jaula: trazos que avanzan */
+.fluye{stroke-dasharray:5 6;animation:fluir .7s linear infinite}
+.fluye.al-reves{animation-direction:reverse}
+@keyframes fluir{to{stroke-dashoffset:-11}}
+.quieto .fluye{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){ .fluye{animation:none} }
 </style>
 </head>
 <body>
@@ -46,66 +49,320 @@
     </div>
     <div class="dos">
       <figure class="fig">
-        <svg id="svg-despiece" viewBox="0 0 360 260" role="img" aria-label="Despiece del motor">
-          <!-- fila de arriba: carcasa con el estátor dentro y la caja de bornes -->
+        <svg id="svg-despiece" viewBox="0 0 370 292" role="img" aria-label="Despiece del motor">
+          <defs>
+            <linearGradient id="mj-pintura" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4767"/><stop offset=".22" stop-color="#6f93ba"/><stop offset=".42" stop-color="#9dbbd9"/><stop offset=".62" stop-color="#5b7ea5"/><stop offset="1" stop-color="#1f3350"/></linearGradient>
+            <linearGradient id="mj-cara" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5878"/><stop offset=".4" stop-color="#7fa1c6"/><stop offset="1" stop-color="#2a4260"/></linearGradient>
+            <linearGradient id="mj-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6877"/><stop offset=".3" stop-color="#e9edf1"/><stop offset=".5" stop-color="#b7bec8"/><stop offset="1" stop-color="#4f5866"/></linearGradient>
+            <linearGradient id="mj-chapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f5664"/><stop offset=".3" stop-color="#b8bfca"/><stop offset=".55" stop-color="#8b94a2"/><stop offset="1" stop-color="#3e4552"/></linearGradient>
+            <linearGradient id="mj-alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b94a2"/><stop offset=".3" stop-color="#f6f8fa"/><stop offset=".55" stop-color="#cdd3da"/><stop offset="1" stop-color="#77808f"/></linearGradient>
+          </defs>
+          <!-- líneas de despiece: arriba las piezas fijas, abajo las que giran -->
+          <path class="eje-f" d="M6 95H364M6 228H340"/>
+          <!-- 1. carcasa: tapa delantera, carcasa con aletas, patas y cáncamo -->
           <g class="resaltable" data-parte="carcasa">
-            <rect class="pieza" x="92" y="52" width="176" height="96" rx="12"/>
-            <path d="M100 58h160M100 64h160M100 70h160M100 130h160M100 136h160M100 142h160" stroke="#a7afbc" stroke-width="1.4"/>
-            <rect class="pieza" x="104" y="148" width="26" height="10" rx="2"/><rect class="pieza" x="230" y="148" width="26" height="10" rx="2"/>
+            <path d="M40 45H50A19 50 0 0 1 50 145H40Z" fill="url(#mj-pintura)" stroke="#22364f" stroke-width="1.2"/>
+            <ellipse cx="40" cy="95" rx="19" ry="50" fill="url(#mj-cara)" stroke="#22364f" stroke-width="1.2"/>
+            <ellipse cx="40" cy="95" rx="16.5" ry="44" fill="none" stroke="#2d4560" stroke-width="1"/>
+            <path d="M46.8 95L56 95" stroke="#24394f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M43.4 110.6L48 131.4" stroke="#24394f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M36.6 110.6L32 131.4" stroke="#24394f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M33.2 95L24 95" stroke="#24394f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M36.6 79.4L32 58.6" stroke="#24394f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M43.4 79.4L48 58.6" stroke="#24394f" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="52.1" cy="126.8" rx="1.8" ry="4" fill="#1b2a3c"/>
+            <ellipse cx="27.9" cy="126.8" rx="1.8" ry="4" fill="#1b2a3c"/>
+            <ellipse cx="27.9" cy="63.2" rx="1.8" ry="4" fill="#1b2a3c"/>
+            <ellipse cx="52.1" cy="63.2" rx="1.8" ry="4" fill="#1b2a3c"/>
+            <ellipse cx="40" cy="95" rx="6.5" ry="17" fill="#3d5a7c" stroke="#1f3350" stroke-width="1.2"/>
+            <ellipse cx="40" cy="95" rx="3.4" ry="8.8" fill="#1b2330"/>
+            <path d="M128 140L123 164H171L166 140Z" fill="#3f5f82" stroke="#22364f" stroke-width="1.2"/>
+            <rect x="119" y="163" width="52" height="7" rx="1.5" fill="#4d6b8c" stroke="#22364f" stroke-width="1.2"/>
+            <ellipse cx="130" cy="166.5" rx="3.5" ry="1.8" fill="#1b2a3c"/>
+            <path d="M208 140L203 164H251L246 140Z" fill="#3f5f82" stroke="#22364f" stroke-width="1.2"/>
+            <rect x="199" y="163" width="52" height="7" rx="1.5" fill="#4d6b8c" stroke="#22364f" stroke-width="1.2"/>
+            <ellipse cx="210" cy="166.5" rx="3.5" ry="1.8" fill="#1b2a3c"/>
+            <rect x="132" y="31" width="4" height="9" fill="#6b7483"/>
+            <ellipse cx="134" cy="25" rx="5" ry="6.5" fill="none" stroke="#6b7483" stroke-width="2.6"/>
+            <path d="M110 39H250A21 56 0 0 1 250 151H110Z" fill="url(#mj-pintura)" stroke="#22364f" stroke-width="1.4"/>
+            <path d="M110 40.2H254.4" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 38.6H253.8" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 43.8H258.5" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 42.2H257.9" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 49.7H262.3" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 48.1H261.7" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 57.5H265.6" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 55.9H265" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 67H268.2" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 65.4H267.6" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 77.7H270" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 76.1H269.4" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 89.1H270.9" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 87.5H270.3" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 100.9H270.9" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 99.3H270.3" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 112.3H270" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 110.7H269.4" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 123H268.2" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 121.4H267.6" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 132.5H265.6" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 130.9H265" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 140.3H262.3" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 138.7H261.7" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 146.2H258.5" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 144.6H257.9" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <path d="M110 149.8H254.4" stroke="#1f3350" stroke-width="1.6" opacity=".55"/>
+            <path d="M110 148.2H253.8" stroke="#b7cde4" stroke-width="1" opacity=".6"/>
+            <ellipse cx="110" cy="95" rx="21" ry="56" fill="#3a5778" stroke="#22364f" stroke-width="1.4"/>
+            <path d="M129.5 95L131 95" stroke="#1f3350" stroke-width="2"/>
+            <path d="M128.9 108.5L130.3 109.5" stroke="#1f3350" stroke-width="2"/>
+            <path d="M126.9 121L128.2 123" stroke="#1f3350" stroke-width="2"/>
+            <path d="M123.8 131.8L124.8 134.6" stroke="#1f3350" stroke-width="2"/>
+            <path d="M119.8 140.1L120.5 143.5" stroke="#1f3350" stroke-width="2"/>
+            <path d="M115.1 145.3L115.4 149.1" stroke="#1f3350" stroke-width="2"/>
+            <path d="M110 147.1L110 151" stroke="#1f3350" stroke-width="2"/>
+            <path d="M104.9 145.3L104.6 149.1" stroke="#1f3350" stroke-width="2"/>
+            <path d="M100.2 140.1L99.5 143.5" stroke="#1f3350" stroke-width="2"/>
+            <path d="M96.2 131.8L95.2 134.6" stroke="#1f3350" stroke-width="2"/>
+            <path d="M93.1 121L91.8 123" stroke="#1f3350" stroke-width="2"/>
+            <path d="M91.1 108.5L89.7 109.5" stroke="#1f3350" stroke-width="2"/>
+            <path d="M90.5 95L89 95" stroke="#1f3350" stroke-width="2"/>
+            <path d="M91.1 81.5L89.7 80.5" stroke="#1f3350" stroke-width="2"/>
+            <path d="M93.1 69L91.8 67" stroke="#1f3350" stroke-width="2"/>
+            <path d="M96.2 58.2L95.2 55.4" stroke="#1f3350" stroke-width="2"/>
+            <path d="M100.2 49.9L99.5 46.5" stroke="#1f3350" stroke-width="2"/>
+            <path d="M104.9 44.7L104.6 40.9" stroke="#1f3350" stroke-width="2"/>
+            <path d="M110 42.9L110 39" stroke="#1f3350" stroke-width="2"/>
+            <path d="M115.1 44.7L115.4 40.9" stroke="#1f3350" stroke-width="2"/>
+            <path d="M119.8 49.9L120.5 46.5" stroke="#1f3350" stroke-width="2"/>
+            <path d="M123.8 58.2L124.8 55.4" stroke="#1f3350" stroke-width="2"/>
+            <path d="M126.9 69L128.2 67" stroke="#1f3350" stroke-width="2"/>
+            <path d="M128.9 81.5L130.3 80.5" stroke="#1f3350" stroke-width="2"/>
+            <ellipse cx="111" cy="95" rx="18.5" ry="49" fill="#263b54"/>
           </g>
+          <!-- 2. estátor: chapas con ranuras y cabezas de las bobinas de cobre -->
           <g class="resaltable" data-parte="estator">
-            <rect class="chapa" x="118" y="76" width="124" height="48" rx="3"/>
-            <path d="M126 76v48M134 76v48M142 76v48M150 76v48M158 76v48M166 76v48M174 76v48M182 76v48M190 76v48M198 76v48M206 76v48M214 76v48M222 76v48M230 76v48" stroke="#8d95a3" stroke-width="1"/>
-            <ellipse class="cobre" cx="114" cy="100" rx="8" ry="22"/><ellipse class="cobre" cx="246" cy="100" rx="8" ry="22"/>
+            <ellipse cx="112" cy="95" rx="17" ry="46" fill="#aab2bf" stroke="#4b5563" stroke-width="1"/>
+            <path d="M121.5 95L123.9 95" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M121.2 101.7L123.5 103.3" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M120.2 107.9L122.3 111.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M118.7 113.2L120.4 117.8" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M116.8 117.3L118 122.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M114.5 119.9L115.1 126.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M112 120.8L112 127.2" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M109.5 119.9L108.9 126.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M107.2 117.3L106 122.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M105.3 113.2L103.6 117.8" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M103.8 107.9L101.7 111.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M102.8 101.7L100.5 103.3" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M102.5 95L100.1 95" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M102.8 88.3L100.5 86.7" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M103.8 82.1L101.7 78.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M105.3 76.8L103.6 72.2" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M107.2 72.7L106 67.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M109.5 70.1L108.9 63.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M112 69.2L112 62.8" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M114.5 70.1L115.1 63.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M116.8 72.7L118 67.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M118.7 76.8L120.4 72.2" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M120.2 82.1L122.3 78.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M121.2 88.3L123.5 86.7" stroke="#5d6576" stroke-width="2.2"/>
+            <ellipse cx="112" cy="95" rx="9" ry="24.5" fill="#20252d"/>
+            <ellipse cx="106" cy="95" rx="12.5" ry="34" fill="none" stroke="#8a4a17" stroke-width="10"/>
+            <ellipse cx="106" cy="95" rx="12.5" ry="34" fill="none" stroke="#d4782f" stroke-width="7.5"/>
+            <path d="M117 95L120 95" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M116.3 105.2L119.2 108" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M114.4 114.2L116.7 119.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M111.5 120.9L113 128" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M107.9 124.5L108.4 132.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M104.1 124.5L103.6 132.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M100.5 120.9L99 128" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M97.6 114.2L95.3 119.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M95.7 105.2L92.8 108" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M95 95L92 95" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M95.7 84.8L92.8 82" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M97.6 75.8L95.3 70.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M100.5 69.1L99 62" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M104.1 65.5L103.6 57.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M107.9 65.5L108.4 57.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M111.5 69.1L113 62" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M114.4 75.8L116.7 70.5" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M116.3 84.8L119.2 82" stroke="#7a3f12" stroke-width="1"/>
+            <ellipse cx="105" cy="95" rx="11.5" ry="31" fill="none" stroke="#f2b27a" stroke-width="1.6"/>
           </g>
+          <!-- 7. caja de bornes (sin tapa: se ven los 6 bornes) -->
           <g class="resaltable" data-parte="bornes">
-            <rect class="pieza" x="152" y="14" width="56" height="32" rx="5"/>
-            <circle cx="164" cy="24" r="3.5" fill="#c9a227"/><circle cx="180" cy="24" r="3.5" fill="#c9a227"/><circle cx="196" cy="24" r="3.5" fill="#c9a227"/>
-            <circle cx="164" cy="37" r="3.5" fill="#c9a227"/><circle cx="180" cy="37" r="3.5" fill="#c9a227"/><circle cx="196" cy="37" r="3.5" fill="#c9a227"/>
-            <path d="M180 46v6" stroke="#8d95a3" stroke-width="3"/>
+            <rect x="168" y="33" width="34" height="8" fill="#3f5f82" stroke="#22364f" stroke-width="1"/>
+            <rect x="160" y="14" width="48" height="21" rx="2" fill="#5577a0" stroke="#22364f" stroke-width="1.2"/>
+            <path d="M208 14L218 6V27L208 35Z" fill="#34506e" stroke="#22364f" stroke-width="1.2"/>
+            <path d="M160 14L170 6H218L208 14Z" fill="#e9ecef" stroke="#22364f" stroke-width="1.2"/>
+            <ellipse cx="176.5" cy="8.6" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="190.5" cy="8.6" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="204.5" cy="8.6" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="172" cy="11.6" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="186" cy="11.6" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="200" cy="11.6" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="213" cy="21" rx="2.4" ry="4" fill="#2d3340"/>
           </g>
-          <!-- línea de despiece -->
-          <path class="eje-f" d="M12 205H350"/>
-          <!-- fila de abajo: ventilador, rodamientos, rotor y eje -->
-          <g class="resaltable" data-parte="eje">
-            <rect class="eje" x="40" y="200" width="306" height="10" rx="3"/>
-            <rect x="318" y="197" width="18" height="4" fill="#5d6576"/>
-          </g>
+          <!-- 6. tapa del ventilador (rejilla) -->
           <g class="resaltable" data-parte="ventilador">
-            <ellipse cx="46" cy="205" rx="9" ry="34" fill="#4a5568" stroke="#2d3340" stroke-width="1.2"/>
-            <path d="M40 178l12 6M40 192l12 6M40 206l12 6M40 220l12 6" stroke="#9aa3b2" stroke-width="2"/>
+            <path d="M292 47H336A18 48 0 0 1 336 143H292Z" fill="url(#mj-pintura)" stroke="#22364f" stroke-width="1.2"/>
+            <path d="M322 47A18 48 0 0 1 322 143" fill="none" stroke="#22364f" stroke-width="1" opacity=".5"/>
+            <ellipse cx="292" cy="95" rx="18" ry="48" fill="#1f2a38" stroke="#22364f" stroke-width="1.2"/>
+            <ellipse cx="292" cy="95" rx="15.5" ry="42" fill="none" stroke="#4d6b8c" stroke-width="2"/>
+            <ellipse cx="300" cy="95" rx="11.5" ry="31" fill="none" stroke="#7d8ea3" stroke-width="2"/>
+            <ellipse cx="300" cy="95" rx="7.5" ry="20" fill="none" stroke="#7d8ea3" stroke-width="2"/>
+            <ellipse cx="300" cy="95" rx="3.5" ry="9.5" fill="none" stroke="#7d8ea3" stroke-width="2"/>
+            <path d="M303.4 95L311.5 95" stroke="#7d8ea3" stroke-width="1.6"/>
+            <path d="M302.4 101.6L308.1 116.9" stroke="#7d8ea3" stroke-width="1.6"/>
+            <path d="M300 104.3L300 126" stroke="#7d8ea3" stroke-width="1.6"/>
+            <path d="M297.6 101.6L291.9 116.9" stroke="#7d8ea3" stroke-width="1.6"/>
+            <path d="M296.6 95L288.5 95" stroke="#7d8ea3" stroke-width="1.6"/>
+            <path d="M297.6 88.4L291.9 73.1" stroke="#7d8ea3" stroke-width="1.6"/>
+            <path d="M300 85.7L300 64" stroke="#7d8ea3" stroke-width="1.6"/>
+            <path d="M302.4 88.4L308.1 73.1" stroke="#7d8ea3" stroke-width="1.6"/>
           </g>
+          <!-- 4. eje (pasa por dentro del rotor) -->
+          <g class="resaltable" data-parte="eje">
+            <path d="M14 221H300A2.7 7 0 0 1 300 235H14Z" fill="url(#mj-metal)" stroke="#4b5563" stroke-width="1"/>
+          </g>
+          <!-- 6. ventilador, al final del eje -->
+          <g class="resaltable" data-parte="ventilador">
+            <path d="M284.1 228L294.5 228L303.5 228L293.1 228Z" fill="#3f4652" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M283.5 233.3L292.6 247L301.6 247L292.5 233.3Z" fill="#3f4652" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M283.5 222.7L292.6 209L301.6 209L292.5 222.7Z" fill="#3f4652" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M282 237.2L287.2 260.9L296.2 260.9L291 237.2Z" fill="#3f4652" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M282 218.8L287.2 195.1L296.2 195.1L291 218.8Z" fill="#3f4652" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M280 238.6L280 266L289 266L289 238.6Z" fill="#3f4652" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M280 217.4L280 190L289 190L289 217.4Z" fill="#5a6372" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M278 237.2L272.8 260.9L281.8 260.9L287 237.2Z" fill="#5a6372" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M278 218.8L272.8 195.1L281.8 195.1L287 218.8Z" fill="#5a6372" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M276.5 222.7L267.4 209L276.4 209L285.5 222.7Z" fill="#5a6372" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M276.5 233.3L267.4 247L276.4 247L285.5 233.3Z" fill="#5a6372" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M275.9 228L265.5 228L274.5 228L284.9 228Z" fill="#5a6372" stroke="#2a2f38" stroke-width=".8"/>
+            <path d="M276 217H286A4.2 11 0 0 1 286 239H276Z" fill="#2d3340" stroke="#1f242c" stroke-width="1"/>
+            <ellipse cx="276" cy="228" rx="4.2" ry="11" fill="#4a5262" stroke="#1f242c" stroke-width="1"/>
+            <ellipse cx="276" cy="228" rx="2.7" ry="7" fill="#9aa3b2"/>
+          </g>
+          <!-- 5. rodamiento de atrás -->
           <g class="resaltable" data-parte="rodamientos">
-            <rect x="84" y="190" width="14" height="30" rx="3" fill="#cfd4db" stroke="#5d6576" stroke-width="1.2"/>
-            <circle cx="91" cy="195" r="2.6" fill="#5d6576"/><circle cx="91" cy="215" r="2.6" fill="#5d6576"/>
-            <rect x="280" y="190" width="14" height="30" rx="3" fill="#cfd4db" stroke="#5d6576" stroke-width="1.2"/>
-            <circle cx="287" cy="195" r="2.6" fill="#5d6576"/><circle cx="287" cy="215" r="2.6" fill="#5d6576"/>
+            <path d="M244 213H252A5.7 15 0 0 1 252 243H244Z" fill="url(#mj-metal)" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="244" cy="228" rx="5.7" ry="15" fill="#d5dae1" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="244" cy="228" rx="3.6" ry="9.5" fill="#b9c0ca" stroke="#4b5563" stroke-width="0.8"/>
+            <circle cx="248.7" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="247.3" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="244" cy="240.2" r="1.5" fill="#6b7483"/>
+            <circle cx="240.7" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="239.3" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="240.7" cy="219.4" r="1.5" fill="#6b7483"/>
+            <circle cx="244" cy="215.8" r="1.5" fill="#6b7483"/>
+            <circle cx="247.3" cy="219.4" r="1.5" fill="#6b7483"/>
           </g>
+          <g class="resaltable" data-parte="eje"><rect x="228" y="221" width="16" height="14" fill="url(#mj-metal)"/></g>
+          <!-- 3. rotor: chapas con barras inclinadas y anillos de cortocircuito -->
           <g class="resaltable" data-parte="rotor">
-            <rect class="chapa" x="130" y="178" width="120" height="54" rx="3"/>
-            <path d="M140 178l6 54M156 178l6 54M172 178l6 54M188 178l6 54M204 178l6 54M220 178l6 54M236 178l6 54" stroke="#eef1f4" stroke-width="4"/>
-            <rect class="alu" x="122" y="174" width="10" height="62" rx="3"/><rect class="alu" x="248" y="174" width="10" height="62" rx="3"/>
+            <path d="M218 195H228A12.6 33 0 0 1 228 261H218Z" fill="url(#mj-alu)" stroke="#7b8494" stroke-width="1"/>
+            <path d="M118 192H218A13.7 36 0 0 1 218 264H118Z" fill="url(#mj-chapa)" stroke="#4b5563" stroke-width="1.2"/>
+            <path d="M128 192A13.7 36 0 0 1 128 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M138 192A13.7 36 0 0 1 138 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M148 192A13.7 36 0 0 1 148 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M158 192A13.7 36 0 0 1 158 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M168 192A13.7 36 0 0 1 168 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M178 192A13.7 36 0 0 1 178 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M188 192A13.7 36 0 0 1 188 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M198 192A13.7 36 0 0 1 198 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M208 192A13.7 36 0 0 1 208 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <polyline points="119,192.1 124.2,192.1 129.5,192.2 134.7,192.3 140,192.4 145.3,192.5 150.5,192.6 155.8,192.7 161,192.9 166.3,193.1 171.5,193.2 176.8,193.4 182.1,193.6 187.3,193.8 192.6,194 197.8,194.3 203,194.5 208.3,194.8 213.5,195.1 218.8,195.3 224,195.6" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="121.4,192.1 126.6,192.1 131.9,192.2 137.1,192.3 142.4,192.4 147.7,192.5 152.9,192.6 158.2,192.7 163.4,192.9 168.7,193.1 173.9,193.2 179.2,193.4 184.5,193.6 189.7,193.8 195,194 200.2,194.3 205.4,194.5 210.7,194.8 215.9,195.1 221.2,195.3 226.4,195.6" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="121.8,193.4 127,193.6 132.3,193.8 137.5,194 142.8,194.3 148,194.5 153.3,194.8 158.5,195 163.7,195.3 169,195.6 174.2,195.9 179.5,196.2 184.7,196.6 189.9,196.9 195.1,197.3 200.4,197.6 205.6,198 210.8,198.4 216,198.8 221.2,199.2 226.4,199.6" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="124.2,193.4 129.4,193.6 134.7,193.8 139.9,194 145.2,194.3 150.4,194.5 155.7,194.8 160.9,195 166.1,195.3 171.4,195.6 176.6,195.9 181.9,196.2 187.1,196.6 192.3,196.9 197.5,197.3 202.8,197.6 208,198 213.2,198.4 218.4,198.8 223.6,199.2 228.8,199.6" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="124.4,196.2 129.7,196.5 134.9,196.9 140.1,197.2 145.3,197.6 150.6,198 155.8,198.4 161,198.8 166.2,199.2 171.4,199.6 176.6,200 181.8,200.5 187,200.9 192.2,201.4 197.4,201.8 202.6,202.3 207.8,202.8 213,203.3 218.1,203.8 223.3,204.3 228.5,204.9" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="126.8,196.2 132.1,196.5 137.3,196.9 142.5,197.2 147.7,197.6 153,198 158.2,198.4 163.4,198.8 168.6,199.2 173.8,199.6 179,200 184.2,200.5 189.4,200.9 194.6,201.4 199.8,201.8 205,202.3 210.2,202.8 215.4,203.3 220.5,203.8 225.7,204.3 230.9,204.9" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="126.8,200.4 132,200.9 137.2,201.3 142.4,201.8 147.6,202.3 152.8,202.8 158,203.3 163.1,203.8 168.3,204.3 173.5,204.8 178.6,205.3 183.8,205.9 189,206.4 194.1,207 199.3,207.6 204.4,208.1 209.6,208.7 214.7,209.3 219.8,209.9 225,210.5 230.1,211.1" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="129.2,200.4 134.4,200.9 139.6,201.3 144.8,201.8 150,202.3 155.2,202.8 160.4,203.3 165.5,203.8 170.7,204.3 175.9,204.8 181,205.3 186.2,205.9 191.4,206.4 196.5,207 201.7,207.6 206.8,208.1 212,208.7 217.1,209.3 222.2,209.9 227.4,210.5 232.5,211.1" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="128.8,205.8 134,206.4 139.1,206.9 144.3,207.5 149.4,208.1 154.6,208.7 159.7,209.2 164.8,209.8 170,210.4 175.1,211 180.2,211.7 185.3,212.3 190.4,212.9 195.5,213.5 200.6,214.2 205.7,214.8 210.8,215.5 215.9,216.1 221,216.8 226.1,217.4 231.2,218.1" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="131.2,205.8 136.4,206.4 141.5,206.9 146.7,207.5 151.8,208.1 157,208.7 162.1,209.2 167.2,209.8 172.4,210.4 177.5,211 182.6,211.7 187.7,212.3 192.8,212.9 197.9,213.5 203,214.2 208.1,214.8 213.2,215.5 218.3,216.1 223.4,216.8 228.5,217.4 233.6,218.1" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="130.3,212.2 135.4,212.8 140.5,213.5 145.6,214.1 150.7,214.7 155.8,215.4 160.9,216 166,216.7 171.1,217.4 176.2,218 181.2,218.7 186.3,219.4 191.4,220 196.4,220.7 201.5,221.4 206.5,222.1 211.6,222.7 216.6,223.4 221.6,224.1 226.6,224.8 231.7,225.5" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="132.7,212.2 137.8,212.8 142.9,213.5 148,214.1 153.1,214.7 158.2,215.4 163.3,216 168.4,216.7 173.5,217.4 178.6,218 183.6,218.7 188.7,219.4 193.8,220 198.8,220.7 203.9,221.4 208.9,222.1 214,222.7 219,223.4 224,224.1 229,224.8 234.1,225.5" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="131.3,219.3 136.4,220 141.4,220.6 146.5,221.3 151.5,222 156.5,222.7 161.6,223.4 166.6,224 171.6,224.7 176.7,225.4 181.7,226.1 186.7,226.8 191.7,227.5 196.7,228.2 201.7,228.9 206.7,229.6 211.7,230.3 216.7,230.9 221.6,231.6 226.6,232.3 231.6,233" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="133.7,219.3 138.8,220 143.8,220.6 148.9,221.3 153.9,222 158.9,222.7 164,223.4 169,224 174,224.7 179.1,225.4 184.1,226.1 189.1,226.8 194.1,227.5 199.1,228.2 204.1,228.9 209.1,229.6 214.1,230.3 219.1,230.9 224,231.6 229,232.3 234,233" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="131.7,226.7 136.7,227.4 141.7,228.1 146.7,228.8 151.7,229.5 156.7,230.2 161.7,230.9 166.6,231.6 171.6,232.3 176.6,232.9 181.5,233.6 186.5,234.3 191.4,235 196.4,235.7 201.3,236.3 206.3,237 211.2,237.7 216.1,238.3 221,239 226,239.7 230.9,240.3" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="134.1,226.7 139.1,227.4 144.1,228.1 149.1,228.8 154.1,229.5 159.1,230.2 164.1,230.9 169,231.6 174,232.3 179,232.9 183.9,233.6 188.9,234.3 193.8,235 198.8,235.7 203.7,236.3 208.7,237 213.6,237.7 218.5,238.3 223.4,239 228.4,239.7 233.3,240.3" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="131.5,234.3 136.4,234.9 141.4,235.6 146.3,236.3 151.3,237 156.2,237.6 161.1,238.3 166.1,238.9 171,239.6 175.9,240.3 180.8,240.9 185.7,241.5 190.6,242.2 195.5,242.8 200.4,243.4 205.3,244.1 210.1,244.7 215,245.3 219.9,245.9 224.8,246.5 229.6,247.1" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="133.9,234.3 138.8,234.9 143.8,235.6 148.7,236.3 153.7,237 158.6,237.6 163.5,238.3 168.5,238.9 173.4,239.6 178.3,240.3 183.2,240.9 188.1,241.5 193,242.2 197.9,242.8 202.8,243.4 207.7,244.1 212.5,244.7 217.4,245.3 222.3,245.9 227.2,246.5 232,247.1" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="130.7,241.5 135.6,242.1 140.5,242.8 145.4,243.4 150.3,244 155.2,244.6 160,245.2 164.9,245.8 169.8,246.4 174.6,247 179.5,247.6 184.3,248.2 189.2,248.8 194,249.3 198.9,249.9 203.7,250.4 208.6,250.9 213.4,251.5 218.2,252 223,252.5 227.9,253" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="133.1,241.5 138,242.1 142.9,242.8 147.8,243.4 152.7,244 157.6,244.6 162.4,245.2 167.3,245.8 172.2,246.4 177,247 181.9,247.6 186.7,248.2 191.6,248.8 196.4,249.3 201.3,249.9 206.1,250.4 211,250.9 215.8,251.5 220.6,252 225.4,252.5 230.3,253" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="129.4,248.1 134.2,248.7 139.1,249.3 143.9,249.8 148.7,250.4 153.6,250.9 158.4,251.4 163.2,251.9 168.1,252.5 172.9,253 177.7,253.5 182.5,253.9 187.3,254.4 192.1,254.9 196.9,255.3 201.7,255.8 206.5,256.2 211.3,256.6 216.1,257.1 220.9,257.5 225.7,257.8" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="131.8,248.1 136.6,248.7 141.5,249.3 146.3,249.8 151.1,250.4 156,250.9 160.8,251.4 165.6,251.9 170.5,252.5 175.3,253 180.1,253.5 184.9,253.9 189.7,254.4 194.5,254.9 199.3,255.3 204.1,255.8 208.9,256.2 213.7,256.6 218.5,257.1 223.3,257.5 228.1,257.8" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="127.5,253.9 132.3,254.4 137.1,254.8 141.9,255.3 146.7,255.7 151.5,256.2 156.3,256.6 161.1,257 165.9,257.4 170.7,257.8 175.5,258.2 180.2,258.6 185,258.9 189.8,259.3 194.6,259.6 199.3,259.9 204.1,260.2 208.9,260.5 213.6,260.8 218.4,261.1 223.1,261.4" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="129.9,253.9 134.7,254.4 139.5,254.8 144.3,255.3 149.1,255.7 153.9,256.2 158.7,256.6 163.5,257 168.3,257.4 173.1,257.8 177.9,258.2 182.6,258.6 187.4,258.9 192.2,259.3 197,259.6 201.7,259.9 206.5,260.2 211.3,260.5 216,260.8 220.8,261.1 225.5,261.4" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="125.3,258.5 130,258.9 134.8,259.2 139.6,259.6 144.3,259.9 149.1,260.2 153.9,260.5 158.6,260.8 163.4,261.1 168.2,261.4 172.9,261.6 177.7,261.9 182.4,262.1 187.2,262.3 191.9,262.5 196.7,262.7 201.4,262.9 206.2,263 210.9,263.2 215.6,263.3 220.4,263.5" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="127.7,258.5 132.4,258.9 137.2,259.2 142,259.6 146.7,259.9 151.5,260.2 156.3,260.5 161,260.8 165.8,261.1 170.6,261.4 175.3,261.6 180.1,261.9 184.8,262.1 189.6,262.3 194.3,262.5 199.1,262.7 203.8,262.9 208.6,263 213.3,263.2 218,263.3 222.8,263.5" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="122.7,261.8 127.4,262.1 132.2,262.3 136.9,262.5 141.7,262.7 146.4,262.9 151.2,263 155.9,263.2 160.7,263.3 165.4,263.4 170.1,263.6 174.9,263.7 179.6,263.7 184.4,263.8 189.1,263.9 193.8,263.9 198.6,264" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="125.1,261.8 129.8,262.1 134.6,262.3 139.3,262.5 144.1,262.7 148.8,262.9 153.6,263 158.3,263.2 163.1,263.3 167.8,263.4 172.5,263.6 177.3,263.7 182,263.7 186.8,263.8 191.5,263.9 196.2,263.9 201,264" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <polyline points="119.9,263.6 124.6,263.7 129.4,263.8 134.1,263.9 138.9,263.9 143.6,264" fill="none" stroke="#e3e7ec" stroke-width="2.2" opacity=".9"/>
+            <polyline points="122.3,263.6 127,263.7 131.8,263.8 136.5,263.9 141.3,263.9 146,264" fill="none" stroke="#3e4552" stroke-width=".8" opacity=".6"/>
+            <ellipse cx="118" cy="228" rx="13.7" ry="36" fill="#9aa3b2" stroke="#4b5563" stroke-width="1"/>
+            <path d="M108 195H118A12.6 33 0 0 1 118 261H108Z" fill="url(#mj-alu)" stroke="#7b8494" stroke-width="1"/>
+            <ellipse cx="108" cy="228" rx="12.6" ry="33" fill="#dfe3e8" stroke="#7b8494" stroke-width="1"/>
+            <path d="M114.9 228L119.6 228" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M114 237.1L118 243.2" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M111.5 243.7L113.8 254.3" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M108 246.2L108 258.4" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M104.5 243.7L102.2 254.3" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M102 237.1L98 243.2" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M101.1 228L96.4 228" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M102 218.9L98 212.8" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M104.5 212.3L102.2 201.7" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M108 209.8L108 197.6" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M111.5 212.3L113.8 201.7" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M114 218.9L118 212.8" stroke="#9aa3b2" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="108" cy="228" rx="5" ry="13" fill="#c4cad4" stroke="#7b8494" stroke-width="1"/>
           </g>
-          <!-- números -->
+          <g class="resaltable" data-parte="eje"><rect x="78" y="221" width="30" height="14" fill="url(#mj-metal)"/></g>
+          <!-- 5. rodamiento de delante -->
+          <g class="resaltable" data-parte="rodamientos">
+            <path d="M74 213H82A5.7 15 0 0 1 82 243H74Z" fill="url(#mj-metal)" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="74" cy="228" rx="5.7" ry="15" fill="#d5dae1" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="74" cy="228" rx="3.6" ry="9.5" fill="#b9c0ca" stroke="#4b5563" stroke-width="0.8"/>
+            <circle cx="78.7" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="77.3" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="74" cy="240.2" r="1.5" fill="#6b7483"/>
+            <circle cx="70.7" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="69.3" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="70.7" cy="219.4" r="1.5" fill="#6b7483"/>
+            <circle cx="74" cy="215.8" r="1.5" fill="#6b7483"/>
+            <circle cx="77.3" cy="219.4" r="1.5" fill="#6b7483"/>
+          </g>
+          <!-- 4. punta del eje con la chaveta -->
+          <g class="resaltable" data-parte="eje">
+            <rect x="14" y="221" width="60" height="14" fill="url(#mj-metal)"/>
+            <path d="M14 221H74M14 235H74" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="14" cy="228" rx="2.7" ry="7" fill="#cfd4db" stroke="#4b5563" stroke-width="1"/>
+            <rect x="22" y="218.2" width="26" height="4.6" rx="2.3" fill="#8a93a3" stroke="#4b5563" stroke-width=".9"/>
+          </g>
+          <!-- números (los mismos que la lista) -->
           <g>
-            <circle class="num" cx="82" cy="60" r="9"/><text class="num-t" x="82" y="64">1</text>
-            <circle class="num" cx="258" cy="92" r="9"/><text class="num-t" x="258" y="96">2</text>
-            <circle class="num" cx="190" cy="168" r="9"/><text class="num-t" x="190" y="172">3</text>
-            <circle class="num" cx="330" cy="222" r="9"/><text class="num-t" x="330" y="226">4</text>
-            <circle class="num" cx="91" cy="238" r="9"/><text class="num-t" x="91" y="242">5</text>
-            <circle class="num" cx="46" cy="252" r="7.5"/><text class="num-t" x="46" y="256">6</text>
-            <circle class="num" cx="222" cy="22" r="9"/><text class="num-t" x="222" y="26">7</text>
+            <path d="M254 34L242 44M152 15L160 19M86 144L104 124M168 271V265M30 241V236M74 249V244M244 249V244" stroke="#8d95a3" stroke-width="1"/>
+            <circle class="num" cx="260" cy="30" r="9"/><text class="num-t" x="260" y="34">1</text>
+            <circle class="num" cx="146" cy="12" r="9"/><text class="num-t" x="146" y="16">7</text>
+            <circle class="num" cx="80" cy="150" r="9"/><text class="num-t" x="80" y="154">2</text>
+            <circle class="num" cx="168" cy="280" r="9"/><text class="num-t" x="168" y="284">3</text>
+            <circle class="num" cx="30" cy="250" r="9"/><text class="num-t" x="30" y="254">4</text>
+            <circle class="num" cx="74" cy="258" r="9"/><text class="num-t" x="74" y="262">5</text>
+            <circle class="num" cx="244" cy="258" r="9"/><text class="num-t" x="244" y="262">5</text>
+            <circle class="num" cx="322" cy="228" r="9"/><text class="num-t" x="322" y="232">6</text>
           </g>
         </svg>
         <figcaption data-es="Despiece. Toca una parte para verla" data-eu="Pieza bereizitako ikuspegia. Ukitu atal bat ikusteko"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-despiece">
-        <li><button data-parte="carcasa"><span class="n">1</span><span><b class="es">Carcasa con aletas y patas</b><b class="eu">Karkasa, hegatsekin eta hankekin</b><small class="es">Protege el motor. Las aletas ayudan a sacar el calor. Las patas sirven para fijarlo.</small><small class="eu">Motorra babesten du. Hegatsek beroa ateratzen laguntzen dute. Hankak motorra finkatzeko dira.</small></span></button></li>
+        <li><button data-parte="carcasa"><span class="n">1</span><span><b class="es">Carcasa con aletas y patas</b><b class="eu">Karkasa, hegatsekin eta hankekin</b><small class="es">Protege el motor. Las aletas ayudan a sacar el calor. Las patas sirven para fijarlo. Las tapas lo cierran por delante y por detrás.</small><small class="eu">Motorra babesten du. Hegatsek beroa ateratzen laguntzen dute. Hankak motorra finkatzeko dira. Tapek aurretik eta atzetik ixten dute.</small></span></button></li>
         <li><button data-parte="estator"><span class="n">2</span><span><b class="es">Estátor con devanado</b><b class="eu">Estatorea, harilkadurarekin</b><small class="es">Parte fija: chapas de hierro con ranuras donde van las bobinas de cobre de las tres fases.</small><small class="eu">Atal finkoa: burdinazko xaflak, hiru faseetako kobrezko harilak dauzkaten artekekin.</small></span></button></li>
         <li><button data-parte="rotor"><span class="n">3</span><span><b class="es">Rotor de jaula de ardilla</b><b class="eu">Katagorri-kaiolako errotorea</b><small class="es">Chapas de hierro con barras de aluminio (o cobre) unidas en los extremos por dos anillos de cortocircuito.</small><small class="eu">Burdinazko xaflak, muturretan bi zirkuitulabur-eraztunek lotutako aluminiozko (edo kobrezko) barrekin.</small></span></button></li>
         <li><button data-parte="eje"><span class="n">4</span><span><b class="es">Eje</b><b class="eu">Ardatza</b><small class="es">Va unido al rotor y saca el giro hacia la máquina. La chaveta sujeta la polea o el acoplamiento.</small><small class="eu">Errotoreari lotuta dago eta biraketa makinara eramaten du. Kuñak poleari edo akoplamenduari eusten dio.</small></span></button></li>
         <li><button data-parte="rodamientos"><span class="n">5</span><span><b class="es">Rodamientos</b><b class="eu">Errodamenduak</b><small class="es">Dos, uno en cada tapa. Sujetan el eje y le dejan girar con poco rozamiento.</small><small class="eu">Bi, tapa bakoitzean bat. Ardatzari eusten diote eta marruskadura txikiarekin biratzen uzten dute.</small></span></button></li>
-        <li><button data-parte="ventilador"><span class="n">6</span><span><b class="es">Ventilador</b><b class="eu">Haizagailua</b><small class="es">Va en el eje, detrás, tapado por una rejilla. Sopla aire sobre las aletas para enfriar.</small><small class="eu">Ardatzean dago, atzean, sareta batek estalita. Hegatsen gainera airea botatzen du hozteko.</small></span></button></li>
+        <li><button data-parte="ventilador"><span class="n">6</span><span><b class="es">Ventilador</b><b class="eu">Haizagailua</b><small class="es">Va en el eje, detrás, tapado por una tapa con rejilla. Sopla aire sobre las aletas para enfriar.</small><small class="eu">Ardatzean dago, atzean, saretadun tapa batek estalita. Hegatsen gainera airea botatzen du hozteko.</small></span></button></li>
         <li><button data-parte="bornes"><span class="n">7</span><span><b class="es">Caja de bornes</b><b class="eu">Borne-kaxa</b><small class="es">Seis bornes (U1 V1 W1 y W2 U2 V2) para conectar la red en estrella o en triángulo.</small><small class="eu">Sei borne (U1 V1 W1 eta W2 U2 V2) sarea izarrean edo triangeluan konektatzeko.</small></span></button></li>
       </ul>
     </div>
@@ -113,65 +370,60 @@
     <p class="nota eu">Motorraren datuak (potentzia, tentsioa, korrontea, abiadura…) ezaugarri-plakan daude: begiratu haren fitxa.</p>
   </section>
 
-  <!-- ============ 2. CAMPO GIRATORIO / EREMU BIRAKARIA ============ -->
-  <section class="panel" data-tab="eremua" data-es="Campo giratorio" data-eu="Eremu birakaria" hidden>
+  <!-- ============ 2. ¿CÓMO GIRA? / NOLA BIRATZEN DU? ============ -->
+  <section class="panel" data-tab="nola-biratzen" data-es="¿Cómo gira?" data-eu="Nola biratzen du?" hidden>
     <div class="card">
-      <p class="es">Las tres bobinas del estátor están colocadas a <b>120°</b> entre sí y reciben tres corrientes <b>desfasadas 120°</b> (L1, L2, L3). Cada bobina crea un campo que sube y baja, pero <b>la suma de los tres</b> es un campo de tamaño fijo que <b>gira</b>: el <span class="clave">campo magnético giratorio</span>.</p>
-      <p class="eu">Estatoreko hiru harilak elkarren artean <b>120°-ra</b> daude eta <b>120° desfasatuta</b> dauden hiru korronte jasotzen dituzte (L1, L2, L3). Haril bakoitzak igo eta jaisten den eremu bat sortzen du, baina <b>hiruren batura</b> tamaina finkoko eta <b>biratzen duen</b> eremu bat da: <span class="clave">eremu magnetiko birakaria</span>.</p>
-      <p class="es">Ese campo «arrastra» al rotor: induce corrientes en las barras de la jaula y el rotor gira detrás del campo.</p>
-      <p class="eu">Eremu horrek errotorea «arrastatzen» du: kaiolako barretan korronteak induzitzen ditu eta errotoreak eremuaren atzetik biratzen du.</p>
+      <p class="es">¿Cómo puede girar el rotor si no le llega ningún cable? Gracias a una <b>cadena de efectos</b>, uno detrás de otro. Pulsa <b>«Siguiente»</b> para verlos paso a paso.</p>
+      <p class="eu">Nola bira dezake errotoreak, kablerik iristen ez bazaio? <b>Efektu-kate</b> bati esker, bata bestearen atzetik. Sakatu <b>«Hurrengoa»</b> urratsez urrats ikusteko.</p>
+    </div>
+    <!-- la cadena: se puede tocar cualquier paso -->
+    <div class="chips cadena" id="cadena">
+      <button type="button" data-paso="1" aria-pressed="true" data-es="1 · Tensión en el estátor" data-eu="1 · Tentsioa estatorean"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="2" aria-pressed="false" data-es="2 · Campo giratorio" data-eu="2 · Eremu birakaria"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="3" aria-pressed="false" data-es="3 · Inducción" data-eu="3 · Indukzioa"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="4" aria-pressed="false" data-es="4 · Cortocircuito en el rotor" data-eu="4 · Zirkuitulaburra errotorean"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="5" aria-pressed="false" data-es="5 · Campo del rotor" data-eu="5 · Errotorearen eremua"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="6" aria-pressed="false" data-es="6 · Giro" data-eu="6 · Biraketa"></button>
     </div>
     <figure class="fig">
-      <svg id="svg-campo" viewBox="0 0 360 220" role="img" aria-label="Campo magnético giratorio">
-        <!-- estátor -->
-        <circle cx="110" cy="110" r="92" fill="#f1f3f6" stroke="#8d95a3" stroke-width="8"/>
-        <g id="ejes-fase"></g>
-        <g id="rotor-campo">
-          <circle cx="110" cy="110" r="28" fill="#c4cad4" stroke="#6b7280" stroke-width="1.5"/>
-          <path id="rotor-marca" d="M110 110V84" stroke="#2d3340" stroke-width="5" stroke-linecap="round"/>
+      <svg id="svg-giro" viewBox="0 0 360 250" role="img" aria-label="Cómo gira el motor">
+        <!-- red trifásica y cables hasta el estátor -->
+        <rect x="256" y="6" width="98" height="38" rx="8" fill="#fff" stroke="#c4cad4" stroke-width="1.5"/>
+        <text class="txt" x="305" y="21" text-anchor="middle" data-es="Red 400 V" data-eu="Sarea 400 V"></text>
+        <text class="txt-s" x="278" y="38" text-anchor="middle">L1</text><text class="txt-s" x="305" y="38" text-anchor="middle">L2</text><text class="txt-s" x="332" y="38" text-anchor="middle">L3</text>
+        <g fill="none" stroke-width="3" stroke-linecap="round">
+          <path id="cable-0" d="M278 44C278 62 220 44 198.4 51.6" stroke="#8b5a2b"/>
+          <path id="cable-1" d="M305 44C305 72 236 58 210.5 66.1" stroke="#2d3340"/>
+          <path id="cable-2" d="M332 44C332 88 248 80 219.9 82.4" stroke="#8d95a3"/>
         </g>
-        <g id="vectores"></g>
-        <!-- ondas de las tres fases -->
-        <rect x="222" y="30" width="130" height="160" rx="10" fill="#fff" stroke="#e7e2d9"/>
-        <path d="M228 110H346" stroke="#c4cad4" stroke-width="1"/>
-        <g id="ondas"></g>
-        <path id="cursor" d="M228 36V184" stroke="var(--naranja)" stroke-width="2"/>
-        <g id="puntos"></g>
-        <text class="txt-s" x="287" y="204" text-anchor="middle" data-es="una vuelta = un periodo (20 ms)" data-eu="bira bat = periodo bat (20 ms)"></text>
+        <g id="g-puntos"></g>
+        <!-- carcasa con aletas, estátor con ranuras y hueco del rotor -->
+        <g id="g-aletas"></g>
+        <circle cx="122" cy="128" r="104" fill="none" stroke="#5b7ea5" stroke-width="8"/>
+        <circle cx="122" cy="128" r="100" fill="#c4cad4" stroke="#8d95a3" stroke-width="1"/>
+        <g id="g-ranuras"></g>
+        <circle cx="122" cy="128" r="62" fill="#fff" stroke="#8d95a3" stroke-width="1"/>
+        <g id="g-polos-est"></g>
+        <g id="g-bobinas"></g>
+        <!-- rotor (chapas, barras y eje) -->
+        <circle cx="122" cy="128" r="52" fill="#b9c0cc" stroke="#6b7280" stroke-width="1.5"/>
+        <g id="g-rotor"></g>
+        <g id="g-lineas"></g>
+        <g id="g-polos-rot"></g>
+        <g id="g-flecha"></g>
+        <!-- la jaula del rotor vista de lado -->
+        <g id="g-jaula"></g>
       </svg>
-      <figcaption data-es="Fases L1 (marrón), L2 (negro), L3 (gris) y campo resultante (naranja)" data-eu="L1 (marroia), L2 (beltza), L3 (grisa) faseak eta eremu erresultantea (laranja)"></figcaption>
+      <figcaption data-es="Corte del motor visto de frente. ⊙ = la corriente viene hacia ti · ⊗ = la corriente se aleja" data-eu="Motorraren ebakidura, aurretik ikusita. ⊙ = korrontea zuregana dator · ⊗ = korrontea urruntzen da"></figcaption>
     </figure>
-    <div class="mandos">
-      <div class="deslizador"><label><span data-es="Velocidad de la animación" data-eu="Animazioaren abiadura"></span><output id="vel-t">3</output></label><input id="vel" type="range" min="1" max="10" step="1" value="3"></div>
+    <div class="pasos-nav">
+      <button class="boton claro" id="b-ant" data-es="← Anterior" data-eu="← Aurrekoa"></button>
       <button class="boton claro" id="b-pausa" aria-pressed="false" data-es="Pausa" data-eu="Pausa"></button>
-      <button class="boton claro" id="b-rotor" aria-pressed="false" data-es="Ver el rotor" data-eu="Errotorea ikusi"></button>
-    </div>
-    <div class="estado" id="estado-campo"></div>
-
-    <div class="card">
-      <h2 data-es="Velocidad de sincronismo" data-eu="Sinkronismo-abiadura"></h2>
-      <p class="es">Es la velocidad a la que gira el campo. Depende de la <b>frecuencia</b> de la red (f = 50 Hz) y del número de <b>pares de polos</b> (p) del motor:</p>
-      <p class="eu">Eremuak biratzen duen abiadura da. Sarearen <b>maiztasunaren</b> (f = 50 Hz) eta motorraren <b>polo-pare</b> kopuruaren (p) araberakoa da:</p>
-      <p><span class="formula">n<sub>s</sub> = 60 · f / p</span></p>
-      <div class="chips" id="chips-p">
-        <button type="button" data-p="1" aria-pressed="false">p = 1</button>
-        <button type="button" data-p="2" aria-pressed="true">p = 2</button>
-        <button type="button" data-p="3" aria-pressed="false">p = 3</button>
-        <button type="button" data-p="4" aria-pressed="false">p = 4</button>
-      </div>
-      <div class="lectura-g" style="margin-top:10px">
-        <div><small data-es="Sincronismo ns" data-eu="Sinkronismoa ns"></small><b id="ns">1500 rpm</b></div>
-        <div><small data-es="Rotor n (típico)" data-eu="Errotorea n (ohikoa)"></small><b id="nr">1450 rpm</b></div>
-        <div><small data-es="Deslizamiento s" data-eu="Labainketa s"></small><b id="sl">3,3 %</b></div>
-      </div>
-      <p class="nota" id="calculo" style="margin-top:8px"></p>
+      <button class="boton" id="b-sig" data-es="Siguiente →" data-eu="Hurrengoa →"></button>
     </div>
     <div class="card">
-      <h2 data-es="Deslizamiento: ¿por qué «asíncrono»?" data-eu="Labainketa: zergatik «asinkronoa»?"></h2>
-      <p class="es">El rotor <b>siempre gira un poco más lento</b> que el campo. Si girara igual de rápido, las barras no «verían» cambiar el campo, no habría corriente en ellas y no habría fuerza. Esa pequeña diferencia es el <span class="clave">deslizamiento</span> (normalmente entre un 2 y un 6 %).</p>
-      <p class="eu">Errotoreak <b>beti biratzen du eremuak baino pixka bat motelago</b>. Abiadura berean biratuko balu, barrek ez lukete eremua aldatzen «ikusiko», ez litzateke korronterik egongo haietan eta ez legoke indarrik. Alde txiki hori da <span class="clave">labainketa</span> (normalean % 2 eta % 6 artean).</p>
-      <p class="es">Pulsa «Ver el rotor» en la animación: la marca negra se va quedando atrás del campo naranja.</p>
-      <p class="eu">Sakatu «Errotorea ikusi» animazioan: marka beltza eremu laranjaren atzean geratzen joaten da.</p>
+      <h2 id="paso-tit"></h2>
+      <p id="paso-txt"></p>
     </div>
   </section>
 
@@ -194,67 +446,9 @@
         <p class="es">Se intercambian <b>dos fases</b> (por ejemplo L1 y L2). Se hace con dos contactores (inversor) con <b>enclavamiento</b>, y siempre con el motor parado.</p>
         <p class="eu"><b>Bi fase</b> trukatzen dira (adibidez L1 eta L2). Bi kontaktorerekin egiten da (alderantzikagailua) <b>blokeoarekin</b>, eta beti motorra geldirik dagoela.</p></div>
     </div>
-    <p class="nota es">Pruébalo en la pestaña «Pruébalo».</p>
-    <p class="nota eu">Probatu «Probatu» fitxan.</p>
   </section>
 
-  <!-- ============ 4. PRUÉBALO / PROBATU ============ -->
-  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
-    <div class="card">
-      <p class="es">Elige el arranque y pulsa <b>Marcha</b>. Mira la <b>corriente</b> al arrancar, cambia la <b>carga</b> y observa el <b>deslizamiento</b>. Prueba también a <b>intercambiar L1 y L2</b>.</p>
-      <p class="eu">Aukeratu abiaraztea eta sakatu <b>Martxa</b>. Begiratu <b>korrontea</b> abiaraztean, aldatu <b>karga</b> eta begiratu <b>labainketa</b>. Probatu <b>L1 eta L2 trukatzen</b> ere.</p>
-    </div>
-    <figure class="fig" id="fig-arr">
-      <svg id="svg-arr" class="apagado" viewBox="0 0 360 250" role="img" aria-label="Simulador de arranque">
-        <text class="txt" x="50" y="14" text-anchor="middle">L1</text><text class="txt" x="90" y="14" text-anchor="middle">L2</text><text class="txt" x="130" y="14" text-anchor="middle">L3</text>
-        <g id="lineas"></g>
-        <rect x="30" y="112" width="120" height="22" rx="6" fill="#d7dce3" stroke="#8d95a3"/>
-        <text class="txt-s" x="50" y="127" text-anchor="middle">U1</text><text class="txt-s" x="90" y="127" text-anchor="middle">V1</text><text class="txt-s" x="130" y="127" text-anchor="middle">W1</text>
-        <text id="conex" class="txt" x="160" y="128">–</text>
-        <!-- motor visto de frente -->
-        <circle cx="90" cy="192" r="46" fill="#fff" stroke="var(--marino)" stroke-width="2.5"/>
-        <g id="aspas"><path d="M90 152v80M50 192h80M62 164l56 56M118 164l-56 56" stroke="#c4cad4" stroke-width="5" stroke-linecap="round"/></g>
-        <circle cx="90" cy="192" r="18" fill="#fff" stroke="var(--marino)" stroke-width="1.5"/>
-        <text class="txt" x="90" y="190" text-anchor="middle" font-size="13">M</text>
-        <text class="txt" x="90" y="203" text-anchor="middle" font-size="10">3~</text>
-        <path id="flecha-giro" d="" fill="none" stroke="var(--naranja)" stroke-width="3" stroke-linecap="round"/>
-        <polygon id="punta-giro" points="" fill="var(--naranja)"/>
-        <!-- gráfica de corriente -->
-        <rect x="196" y="24" width="156" height="200" rx="10" fill="#fff" stroke="#e7e2d9"/>
-        <text class="txt-s" x="274" y="18" text-anchor="middle" data-es="Corriente en el tiempo" data-eu="Korrontea denboran"></text>
-        <path d="M200 194H348" stroke="var(--verde)" stroke-width="1" stroke-dasharray="4 3"/>
-        <text class="txt-s" x="202" y="190">In</text>
-        <path d="M200 84H348" stroke="var(--rojo)" stroke-width="1" stroke-dasharray="4 3"/>
-        <text class="txt-s" x="202" y="80">6·In</text>
-        <path d="M200 216H348" stroke="#c4cad4" stroke-width="1"/>
-        <polyline id="graf" fill="none" stroke="var(--naranja)" stroke-width="2.5" stroke-linejoin="round" points=""/>
-      </svg>
-    </figure>
-    <div class="mandos">
-      <button class="boton verde" id="b-marcha" data-es="Marcha" data-eu="Martxa"></button>
-      <button class="boton claro" id="b-paro" data-es="Paro" data-eu="Geldialdia"></button>
-      <button class="boton claro" id="b-cambio" aria-pressed="false" data-es="Intercambiar L1 y L2" data-eu="L1 eta L2 trukatu"></button>
-    </div>
-    <div class="mandos">
-      <div class="deslizador"><label><span data-es="Carga del motor" data-eu="Motorraren karga"></span><output id="carga-t">100 %</output></label><input id="carga" type="range" min="0" max="120" step="5" value="100"></div>
-      <div class="chips" id="chips-arr">
-        <button type="button" data-modo="directo" aria-pressed="true" data-es="Arranque directo" data-eu="Zuzeneko abiaraztea"></button>
-        <button type="button" data-modo="yd" aria-pressed="false" data-es="Estrella-triángulo" data-eu="Izar-triangelua"></button>
-      </div>
-    </div>
-    <div class="lectura-g">
-      <div><small data-es="Velocidad" data-eu="Abiadura"></small><b id="r-n">0 rpm</b></div>
-      <div><small data-es="Deslizamiento" data-eu="Labainketa"></small><b id="r-sl">–</b></div>
-      <div><small data-es="Corriente" data-eu="Korrontea"></small><b id="r-i">0 A</b></div>
-      <div><small data-es="Corriente / In" data-eu="Korrontea / In"></small><b id="r-x">0</b></div>
-      <div><small data-es="Sentido" data-eu="Noranzkoa"></small><b id="r-s">–</b></div>
-    </div>
-    <div class="estado" id="estado-arr"></div>
-    <p class="nota es">Motor de ejemplo: 4 kW, 400 V, In = 8 A, 1450 rpm. El tiempo está acelerado. En la realidad, antes de invertir el giro hay que <b>parar el motor</b> (inversor con enclavamiento).</p>
-    <p class="nota eu">Adibideko motorra: 4 kW, 400 V, In = 8 A, 1450 rpm. Denbora azkartuta dago. Errealitatean, biraketa alderantzikatu aurretik <b>motorra gelditu</b> behar da (blokeodun alderantzikagailua).</p>
-  </section>
-
-  <!-- ============ 5. USOS / ERABILERAK ============ -->
+  <!-- ============ 4. USOS / ERABILERAK ============ -->
   <section class="panel" data-tab="erabilerak" data-es="Usos y ventajas" data-eu="Erabilerak eta abantailak" hidden>
     <div class="rejilla">
       <div class="card"><h3 class="es">Robusto</h3><h3 class="eu">Sendoa</h3>
@@ -282,8 +476,8 @@
     </div>
     <div class="recuerda">
       <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">Tres fases a 120° → <b>campo giratorio</b>. n<sub>s</sub> = 60·f/p. El rotor gira algo más lento (<b>deslizamiento</b>). Arranque: <b>5-7·In</b>. Para invertir el giro: <b>intercambiar dos fases</b>.</p>
-      <p class="eu">120°-ko hiru fase → <b>eremu birakaria</b>. n<sub>s</sub> = 60·f/p. Errotoreak zertxobait motelago biratzen du (<b>labainketa</b>). Abiaraztea: <b>5-7·In</b>. Biraketa alderantzikatzeko: <b>bi fase trukatu</b>.</p>
+      <p class="es">Tensión en el estátor → <b>campo magnético giratorio</b> → <b>inducción</b> en las barras → corriente por la jaula (<b>cortocircuito</b>) → <b>campo magnético del rotor</b> → <b>giro</b>. El rotor va un poco más lento que el campo: por eso es <b>asíncrono</b>. Arranque: <b>5-7·In</b>. Para invertir el giro: <b>intercambiar dos fases</b>.</p>
+      <p class="eu">Tentsioa estatorean → <b>eremu magnetiko birakaria</b> → <b>indukzioa</b> barretan → korrontea kaiolan (<b>zirkuitulaburra</b>) → <b>errotorearen eremu magnetikoa</b> → <b>biraketa</b>. Errotoreak eremuak baino pixka bat motelago biratzen du: horregatik da <b>asinkronoa</b>. Abiaraztea: <b>5-7·In</b>. Biraketa alderantzikatzeko: <b>bi fase trukatu</b>.</p>
     </div>
   </section>
 </main>
@@ -291,8 +485,6 @@
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  // Coma decimal en los dos idiomas
-  function f1(n){ return n.toFixed(1).replace(".", ","); }
   // Colores normalizados de las fases: L1 marrón, L2 negro, L3 gris
   var COLOR = ["#8b5a2b", "#2d3340", "#8d95a3"];
 
@@ -314,218 +506,225 @@
     document.addEventListener("pestana", arrancar);
   }
 
-  /* ================= 2. CAMPO GIRATORIO ================= */
-  var CX = 110, CY = 110;
-  // Ejes de las bobinas: L1 arriba y las otras dos a 120° (en grados, sentido de las agujas del reloj)
-  var EJE = [-90, 30, 150];
-  var th = 0;            // ángulo eléctrico (radianes) = momento de la onda
-  var rotorAng = 0;      // ángulo de la marca del rotor
-  var pausa = false, verRotor = false;
-  var rad = function(g){ return g * Math.PI / 180; };
+  /* ================= 2. ¿CÓMO GIRA? =================
+     Corte del motor visto de frente. Los ángulos van en radianes y se miden como en el SVG:
+     0 = a la derecha, y crecen en el sentido de las agujas del reloj (que es hacia donde gira el campo).
+     La cadena: tensión en el estátor → campo giratorio → inducción → cortocircuito en el rotor
+     → campo del rotor → giro. Cada paso añade algo al dibujo. */
+  var GX = 122, GY = 128;            // centro del motor en el dibujo
+  var W = 1.2;                       // velocidad del campo en la animación (rad/s): muy lenta para poder verla
+  var ROJO = "#d64545", AZUL = "#3a7bd5";
+  var paso = 1, pausa = false;
+  var th = 0;                        // momento de la corriente alterna (avanza con el tiempo)
+  var angRotor = 0, velRotor = 0;    // posición y velocidad del rotor (parado hasta el paso 6)
+  var desp = [0, 0, 0];              // avance de los puntos azules en el cable de cada fase
+  var cables = [$("cable-0"), $("cable-1"), $("cable-2")];
 
-  // Dibuja los ejes de las tres bobinas (fijos)
+  // Lados de las bobinas en las ranuras: [ángulo en grados, fase (0 = L1, 1 = L2, 2 = L3), lado (+1 / -1)].
+  // Cada bobina tiene dos lados enfrentados: por uno la corriente viene hacia ti y por el otro se aleja.
+  var LADOS = [[180, 0, 1], [0, 0, -1], [300, 1, 1], [120, 1, -1], [60, 2, 1], [240, 2, -1]];
+
+  var PASOS = [
+    { es: "Tensión en el estátor", eu: "Tentsioa estatorean",
+      tes: "Conectamos las tres bobinas del estátor a la red trifásica (L1, L2, L3). Por cada bobina pasa una corriente alterna, que cambia de sentido todo el rato. Las tres no van a la vez: cada una va un poco retrasada respecto a la anterior. Mira los puntos azules en los cables y los símbolos ⊙ ⊗ en las bobinas.",
+      teu: "Estatoreko hiru harilak sare trifasikora konektatzen ditugu (L1, L2, L3). Haril bakoitzetik korronte alternoa igarotzen da, eta etengabe aldatzen du noranzkoa. Hirurak ez doaz batera: bakoitza aurrekoarekiko pixka bat atzeratuta doa. Begiratu kableetako puntu urdinak eta harilen ⊙ ⊗ ikurrak." },
+    { es: "Campo magnético giratorio", eu: "Eremu magnetiko birakaria",
+      tes: "Cada bobina con corriente es un electroimán. Las tres juntas crean un campo magnético con un polo norte (N, rojo) y un polo sur (S, azul) que da vueltas dentro del estátor, como si un imán estuviera girando. ¡Y el estátor no se mueve: lo único que gira es el campo!",
+      teu: "Korrontea duen haril bakoitza elektroiman bat da. Hirurek batera eremu magnetiko bat sortzen dute, ipar polo (N, gorria) eta hego polo (S, urdina) batekin, estatorearen barruan bueltaka dabilena, iman bat biratzen ariko balitz bezala. Eta estatorea ez da mugitzen: eremua bakarrik biratzen da!" },
+    { es: "Inducción", eu: "Indukzioa",
+      tes: "El rotor todavía está parado. El campo que gira pasa por encima de sus barras, y un campo magnético que se mueve sobre un conductor induce en él una tensión. Mira cómo se «encienden» las barras que están debajo de los polos.",
+      teu: "Errotorea oraindik geldirik dago. Biratzen ari den eremua haren barren gainetik pasatzen da, eta eroale baten gainean mugitzen den eremu magnetikoak tentsio bat induzitzen du hartan. Begiratu nola «pizten» diren poloen azpian dauden barrak." },
+    { es: "Cortocircuito en el rotor", eu: "Zirkuitulaburra errotorean",
+      tes: "Las barras están unidas en sus extremos por dos anillos: la jaula está en cortocircuito. Por eso la tensión inducida hace circular una corriente grande: va por unas barras y vuelve por otras, pasando por los anillos (mira la jaula de la derecha).",
+      teu: "Barrak muturretan bi eraztunek lotzen dituzte: kaiola zirkuitulaburrean dago. Horregatik, induzitutako tentsioak korronte handi bat eragiten du: barra batzuetatik joan eta beste batzuetatik itzultzen da, eraztunetatik pasatuz (begiratu eskuineko kaiola)." },
+    { es: "Campo magnético del rotor", eu: "Errotorearen eremu magnetikoa",
+      tes: "Una corriente siempre crea un campo magnético. Las corrientes de la jaula convierten el rotor en otro imán, con su propio norte y su propio sur. Polos distintos se atraen: el N del estátor tira del S del rotor, y el S del estátor tira del N del rotor.",
+      teu: "Korronte batek beti sortzen du eremu magnetiko bat. Kaiolako korronteek errotorea beste iman bat bihurtzen dute, bere ipar eta hegoarekin. Polo desberdinek elkar erakartzen dute: estatorearen N-k errotorearen S-ari tiratzen dio, eta estatorearen S-k errotorearen N-ari." },
+    { es: "Giro", eu: "Biraketa",
+      tes: "Como el campo del estátor no para de girar, arrastra al rotor detrás de él: el motor gira. El rotor siempre va un poco más lento que el campo; si lo alcanzara, las barras ya no notarían el campo moverse, no habría inducción y perdería la fuerza. Por eso se llama motor asíncrono.",
+      teu: "Estatorearen eremuak biratzeari uzten ez dionez, errotorea bere atzetik arrastatzen du: motorrak biratzen du. Errotoreak beti eremuak baino pixka bat motelago biratzen du; harrapatuko balu, barrek ez lukete eremua mugitzen nabarituko, ez litzateke indukziorik egongo eta indarra galduko luke. Horregatik deitzen zaio motor asinkronoa." }
+  ];
+
+  function n1(x){ return x.toFixed(1); }
+  // Punto a una distancia r del centro, en el ángulo a
+  function pt(r, a){ return [GX + r * Math.cos(a), GY + r * Math.sin(a)]; }
+  function raya(p, q, color, ancho){ return '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'L' + n1(q[0]) + ' ' + n1(q[1]) + '" stroke="' + color + '" stroke-width="' + ancho + '" stroke-linecap="round"/>'; }
+
+  // ⊙ (la corriente viene hacia ti) o ⊗ (la corriente se aleja), dibujado en (x, y) con radio r
+  function simbolo(x, y, r, viene, color){
+    var s = '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="1.4"/>';
+    if (viene) return s + '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + n1(r * 0.32) + '" fill="' + color + '"/>';
+    var d = r * 0.68;
+    return s + '<path d="M' + n1(x - d) + ' ' + n1(y - d) + 'L' + n1(x + d) + ' ' + n1(y + d) + 'M' + n1(x + d) + ' ' + n1(y - d) + 'L' + n1(x - d) + ' ' + n1(y + d) + '" stroke="' + color + '" stroke-width="1.4"/>';
+  }
+  // Etiqueta de polo: círculo de color con la letra N o S
+  function polo(r, a, letra, color, tam){
+    var p = pt(r, a);
+    return '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + tam + '" fill="' + color + '" stroke="#fff" stroke-width="1.5"/>' +
+           '<text x="' + n1(p[0]) + '" y="' + n1(p[1] + tam * 0.42) + '" text-anchor="middle" font-size="' + n1(tam * 1.2) + '" font-weight="700" fill="#fff">' + letra + '</text>';
+  }
+  // Trozo de corona (para marcar los polos en el borde del estátor)
+  function sector(r1, r2, a1, a2, color){
+    var p1 = pt(r2, a1), p2 = pt(r2, a2), p3 = pt(r1, a2), p4 = pt(r1, a1);
+    return '<path d="M' + n1(p1[0]) + ' ' + n1(p1[1]) + 'A' + r2 + ' ' + r2 + ' 0 0 1 ' + n1(p2[0]) + ' ' + n1(p2[1]) +
+           'L' + n1(p3[0]) + ' ' + n1(p3[1]) + 'A' + r1 + ' ' + r1 + ' 0 0 0 ' + n1(p4[0]) + ' ' + n1(p4[1]) + 'Z" fill="' + color + '"/>';
+  }
+
+  // Partes fijas del dibujo: aletas de la carcasa y ranuras del estátor
   (function(){
-    var g = "";
-    EJE.forEach(function(a, k){
-      var c = Math.cos(rad(a)), s = Math.sin(rad(a));
-      g += '<path d="M' + (CX - 84 * c) + ' ' + (CY - 84 * s) + 'L' + (CX + 84 * c) + ' ' + (CY + 84 * s) + '" stroke="' + COLOR[k] + '" stroke-width="1.2" stroke-dasharray="4 4" opacity=".6"/>';
-      // bobina dibujada en el borde del estátor
-      g += '<rect x="' + (CX + 80 * c - 9) + '" y="' + (CY + 80 * s - 9) + '" width="18" height="18" rx="4" fill="' + COLOR[k] + '"/>';
-      g += '<text x="' + (CX + 80 * c) + '" y="' + (CY + 80 * s + 3.5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">L' + (k + 1) + '</text>';
-    });
-    $("ejes-fase").innerHTML = g;
-    // Ondas senoidales de las tres fases (un periodo)
-    var o = "";
-    for (var k = 0; k < 3; k++) {
-      var pts = [];
-      for (var i = 0; i <= 60; i++) {
-        var x = 228 + i * 118 / 60, ang = i / 60 * 2 * Math.PI;
-        pts.push(x.toFixed(1) + "," + (110 - 60 * Math.cos(ang - k * 2 * Math.PI / 3)).toFixed(1));
-      }
-      o += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + COLOR[k] + '" stroke-width="2"/>';
-    }
-    $("ondas").innerHTML = o;
+    var g = "", i, a;
+    for (i = 0; i < 36; i++) { a = i * Math.PI / 18; g += raya(pt(108, a), pt(113, a), "#5b7ea5", 4); }
+    $("g-aletas").innerHTML = g;
+    g = "";
+    for (i = 0; i < 24; i++) { a = i * Math.PI / 12; g += raya(pt(67, a), pt(81, a), "#9aa3b2", 9); }
+    $("g-ranuras").innerHTML = g;
   })();
 
-  // Flecha con punta desde el centro hasta (x, y)
-  function flecha(x, y, color, ancho){
-    var dx = x - CX, dy = y - CY, l = Math.sqrt(dx * dx + dy * dy);
-    if (l < 3) return "";
-    var ux = dx / l, uy = dy / l, p = 9;
-    return '<path d="M' + CX + ' ' + CY + 'L' + (x - ux * p).toFixed(1) + ' ' + (y - uy * p).toFixed(1) + '" stroke="' + color + '" stroke-width="' + ancho + '" stroke-linecap="round"/>' +
-      '<polygon points="' + x.toFixed(1) + ',' + y.toFixed(1) + ' ' + (x - ux * p - uy * p * 0.6).toFixed(1) + ',' + (y - uy * p + ux * p * 0.6).toFixed(1) + ' ' + (x - ux * p + uy * p * 0.6).toFixed(1) + ',' + (y - uy * p - ux * p * 0.6).toFixed(1) + '" fill="' + color + '"/>';
-  }
-
-  function dibujarCampo(){
-    var g = "", sx = 0, sy = 0, pt = "";
-    for (var k = 0; k < 3; k++) {
-      var i = Math.cos(th - k * 2 * Math.PI / 3);   // corriente de la fase k (de -1 a +1)
-      var c = Math.cos(rad(EJE[k])), s = Math.sin(rad(EJE[k]));
-      var vx = 46 * i * c, vy = 46 * i * s;            // campo de esa bobina: siempre sobre su eje
-      sx += vx; sy += vy;
-      g += flecha(CX + vx, CY + vy, COLOR[k], 3);
-      pt += '<circle cx="' + (228 + (th % (2 * Math.PI)) / (2 * Math.PI) * 118).toFixed(1) + '" cy="' + (110 - 60 * i).toFixed(1) + '" r="4" fill="' + COLOR[k] + '"/>';
+  // La jaula del rotor vista de lado (a la derecha). Desde el paso 3.
+  function dibujarJaula(){
+    var g = "";
+    if (paso >= 3) {
+      var X1 = 272, X2 = 340, CYJ = 180, RX = 9, RY = 32, j, f, y, xo, atras;
+      g += '<text class="txt" x="306" y="136" text-anchor="middle">' + T("Jaula del rotor", "Errotorearen kaiola") + '</text>';
+      // barras: 8 alrededor; las de atrás, más claras
+      for (j = 0; j < 8; j++) {
+        f = j * Math.PI / 4 + Math.PI / 8;
+        y = CYJ + RY * Math.sin(f); xo = RX * Math.cos(f); atras = Math.cos(f) > 0;
+        g += '<path d="M' + n1(X1 + xo) + ' ' + n1(y) + 'H' + n1(X2 + xo) + '" stroke="' + (atras ? "#c4cad4" : "#9aa3b2") + '" stroke-width="' + (atras ? 3 : 4.5) + '" stroke-linecap="round"/>';
+        if (paso === 3 && !atras) g += '<path d="M' + n1(X1 + xo) + ' ' + n1(y) + 'H' + n1(X2 + xo) + '" stroke="#ffd43b" stroke-width="7" opacity=".55" stroke-linecap="round"/>';
+        // desde el paso 4, la corriente circula: por las barras de arriba hacia un lado y por las de abajo hacia el otro
+        if (paso >= 4) g += '<path class="fluye' + (Math.sin(f) > 0 ? " al-reves" : "") + '" d="M' + n1(X1 + xo) + ' ' + n1(y) + 'H' + n1(X2 + xo) + '" stroke="' + AZUL + '" stroke-width="2.2" fill="none"' + (atras ? ' opacity=".45"' : "") + '/>';
+      }
+      // los dos anillos de cortocircuito
+      [X1, X2].forEach(function(x, k){
+        g += '<ellipse cx="' + x + '" cy="' + CYJ + '" rx="' + RX + '" ry="' + RY + '" fill="none" stroke="#7b8494" stroke-width="5"/>';
+        if (paso >= 4) g += '<ellipse class="fluye' + (k ? " al-reves" : "") + '" cx="' + x + '" cy="' + CYJ + '" rx="' + RX + '" ry="' + RY + '" fill="none" stroke="' + AZUL + '" stroke-width="2.2"/>';
+      });
+      g += '<text class="txt-s" x="' + X1 + '" y="226" text-anchor="middle">' + T("anillo", "eraztuna") + '</text>';
+      g += '<text class="txt-s" x="306" y="226" text-anchor="middle">' + T("barras", "barrak") + '</text>';
+      g += '<text class="txt-s" x="' + X2 + '" y="226" text-anchor="middle">' + T("anillo", "eraztuna") + '</text>';
     }
-    // Campo resultante = suma de los tres (tamaño fijo, 1,5 veces uno solo)
-    g += flecha(CX + sx, CY + sy, "var(--naranja)", 6);
-    var l = Math.sqrt(sx * sx + sy * sy) || 1;
-    g += '<text x="' + (CX + sx / l * 62) + '" y="' + (CY + sy / l * 62 + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--naranja-osc)">N</text>';
-    g += '<text x="' + (CX - sx / l * 60) + '" y="' + (CY - sy / l * 60 + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--naranja-osc)">S</text>';
-    $("vectores").innerHTML = g;
-    $("puntos").innerHTML = pt;
-    var xc = 228 + (th % (2 * Math.PI)) / (2 * Math.PI) * 118;
-    $("cursor").setAttribute("d", "M" + xc.toFixed(1) + " 36V184");
-    $("rotor-campo").style.display = verRotor ? "" : "none";
-    $("rotor-marca").setAttribute("transform", "rotate(" + (rotorAng * 180 / Math.PI) + " " + CX + " " + CY + ")");
-  }
-
-  function mensajeCampo(){
-    $("estado-campo").textContent = verRotor
-      ? T("El rotor (marca negra) gira un 5 % más lento que el campo: se va quedando atrás. Eso es el deslizamiento.", "Errotoreak (marka beltza) eremuak baino % 5 motelago biratzen du: atzean geratzen joaten da. Hori da labainketa.")
-      : T("Mira: cada flecha de color crece y decrece sobre su eje, pero la naranja (la suma) siempre mide lo mismo y gira.", "Begira: kolorezko gezi bakoitza bere ardatzean handitu eta txikitzen da, baina laranjak (baturak) beti neurri bera du eta biratu egiten du.");
-  }
-
-  bucle("eremua", function(dt){
-    if (!pausa) {
-      var w = +$("vel").value * 0.35;   // velocidad angular de la animación (rad/s), muy ralentizada
-      th += w * dt;
-      rotorAng += w * 0.95 * dt;         // el rotor va un 5 % más lento (deslizamiento exagerado)
-    }
-    dibujarCampo();
-  });
-  dibujarCampo();
-
-  $("vel").addEventListener("input", function(){ $("vel-t").textContent = this.value; });
-  $("b-pausa").addEventListener("click", function(){ pausa = !pausa; this.setAttribute("aria-pressed", pausa ? "true" : "false"); });
-  $("b-rotor").addEventListener("click", function(){
-    verRotor = !verRotor; rotorAng = th;  // el rotor empieza alineado con el campo
-    this.setAttribute("aria-pressed", verRotor ? "true" : "false"); mensajeCampo();
-  });
-
-  // Calculadora de velocidad de sincronismo
-  var NREAL = { 1: 2900, 2: 1450, 3: 960, 4: 720 };  // velocidades típicas de placa a 50 Hz
-  var pSel = 2;
-  function calcular(){
-    var ns = 60 * 50 / pSel, n = NREAL[pSel], s = (ns - n) / ns * 100;
-    $("ns").textContent = ns + " rpm";
-    $("nr").textContent = n + " rpm";
-    $("sl").textContent = f1(s) + " %";
-    $("calculo").textContent = "ns = 60 · 50 / " + pSel + " = " + ns + " rpm  ·  s = (" + ns + " − " + n + ") / " + ns + " = " + f1(s) + " %. " +
-      T("Polos: " + (2 * pSel) + ".", "Poloak: " + (2 * pSel) + ".");
-  }
-  $("chips-p").addEventListener("click", function(ev){
-    var b = ev.target.closest("button"); if (!b) return;
-    pSel = +b.getAttribute("data-p");
-    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    calcular();
-  });
-
-  /* ================= 3. ARRANQUE Y SENTIDO DE GIRO ================= */
-  var IN = 8, NNOM = 1450, NS = 1500;   // motor de 4 polos (p = 2) a 50 Hz
-  var marcha = false, cambiado = false, modo = "directo";
-  var etapa = "D";       // conexión actual: "Y" estrella, "D" triángulo
-  var tY = 0;            // tiempo en estrella (temporizador del estrella-triángulo)
-  var n = 0;             // velocidad con signo (rpm): + horario, − antihorario
-  var I = 0, angAspas = 0, hist = [], tHist = 0;
-
-  function sentido(){ return cambiado ? -1 : 1; }
-
-  function dibujarLineas(){
-    // L1-L2-L3 bajan hacia U1-V1-W1; si están cambiadas, L1 va a V1 y L2 a U1
-    var dest = cambiado ? [90, 50, 130] : [50, 90, 130], g = "";
-    [50, 90, 130].forEach(function(x, k){
-      g += '<path class="cable" stroke="' + COLOR[k] + '" d="M' + x + ' 20V58C' + x + ' 82 ' + dest[k] + ' 78 ' + dest[k] + ' 100V112"/>';
-    });
-    $("lineas").innerHTML = g;
+    $("g-jaula").innerHTML = g;
   }
 
   function dibujarGiro(){
-    // flecha curva alrededor del motor, según el sentido real de giro
-    var d = n > 1 ? 1 : (n < -1 ? -1 : 0);
-    if (!d) { $("flecha-giro").setAttribute("d", ""); $("punta-giro").setAttribute("points", ""); return; }
-    var r = 54, cx = 90, cy = 192, a0 = rad(-140), a1 = rad(-40);
-    var ini = d > 0 ? a0 : a1, fin = d > 0 ? a1 : a0;
-    $("flecha-giro").setAttribute("d", "M" + (cx + r * Math.cos(ini)).toFixed(1) + " " + (cy + r * Math.sin(ini)).toFixed(1) +
-      "A" + r + " " + r + " 0 0 " + (d > 0 ? 1 : 0) + " " + (cx + r * Math.cos(fin)).toFixed(1) + " " + (cy + r * Math.sin(fin)).toFixed(1));
-    var px = cx + r * Math.cos(fin), py = cy + r * Math.sin(fin), tx = -Math.sin(fin) * d, ty = Math.cos(fin) * d;
-    $("punta-giro").setAttribute("points", (px + tx * 8).toFixed(1) + "," + (py + ty * 8).toFixed(1) + " " + (px - ty * 6).toFixed(1) + "," + (py + tx * 6).toFixed(1) + " " + (px + ty * 6).toFixed(1) + "," + (py - tx * 6).toFixed(1));
+    var i3 = [0, 1, 2].map(function(k){ return Math.cos(th - k * 2 * Math.PI / 3); });  // corriente de cada fase (-1 a +1)
+    var tf = th + Math.PI / 2;     // ángulo donde está el polo N del campo del estátor
+    var g = "", k, j, a, p, q, v;
+
+    // Puntos azules: avanzan y retroceden porque la corriente es alterna
+    for (k = 0; k < 3; k++) {
+      var L = cables[k].getTotalLength();
+      for (j = 0; j < 4; j++) {
+        q = cables[k].getPointAtLength((((desp[k] + j / 4) % 1) + 1) % 1 * L);
+        g += '<circle cx="' + n1(q.x) + '" cy="' + n1(q.y) + '" r="2.8" fill="' + AZUL + '" stroke="#fff" stroke-width="1"/>';
+      }
+    }
+    $("g-puntos").innerHTML = g;
+
+    // Paso 1: lados de las bobinas con el color de su fase. Más fuerte cuanta más corriente.
+    g = "";
+    LADOS.forEach(function(l){
+      a = l[0] * Math.PI / 180; v = l[2] * i3[l[1]]; p = pt(74, a);
+      g += '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="8" fill="' + COLOR[l[1]] + '" opacity="' + (0.3 + 0.7 * Math.abs(v)).toFixed(2) + '"/>';
+      if (Math.abs(v) > 0.2) g += simbolo(p[0], p[1], 5, v > 0, "#fff");
+    });
+    $("g-bobinas").innerHTML = g;
+
+    // Paso 2: polos N y S del campo del estátor (giran)
+    g = "";
+    if (paso >= 2) {
+      g += sector(62, 68, tf - 0.6, tf + 0.6, ROJO) + sector(62, 68, tf + Math.PI - 0.6, tf + Math.PI + 0.6, AZUL);
+      g += polo(91, tf, "N", ROJO, 9) + polo(91, tf + Math.PI, "S", AZUL, 9);
+    }
+    $("g-polos-est").innerHTML = g;
+
+    // Rotor: 16 barras, el eje y una marca blanca para ver si gira
+    g = "";
+    for (j = 0; j < 16; j++) {
+      a = angRotor + j * Math.PI / 8; p = pt(44, a);
+      v = Math.cos(a - tf);     // tensión inducida en la barra: máxima debajo de los polos
+      if (paso >= 3) g += '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="8" fill="#ffd43b" opacity="' + (v * v * 0.85).toFixed(2) + '"/>';
+      g += '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="5" fill="#e3e7ec" stroke="#7b8494" stroke-width="1"/>';
+      if (paso >= 4 && Math.abs(v) > 0.35) g += simbolo(p[0], p[1], 3.6, v > 0, "#242d5f");   // paso 4: ya hay corriente
+    }
+    g += '<circle cx="' + GX + '" cy="' + GY + '" r="10" fill="#5d6576" stroke="#3e4552" stroke-width="1"/>';
+    g += raya(pt(13, angRotor), pt(34, angRotor), "#fff", 3);
+    $("g-rotor").innerHTML = g;
+
+    // Paso 2: líneas del campo, de N a S, atravesando el rotor
+    g = "";
+    if (paso >= 2) {
+      g += '<g transform="rotate(' + n1(tf * 180 / Math.PI) + ' ' + GX + ' ' + GY + ')" opacity="' + (paso >= 4 ? 0.4 : 0.8) + '">';
+      [-36, -13, 13, 36].forEach(function(o){
+        var y0 = GY + o * 0.8, x0 = Math.sqrt(60 * 60 - o * o * 0.64), ym = GY + o * 1.07;
+        g += '<path d="M' + n1(GX + x0) + ' ' + n1(y0) + 'Q' + GX + ' ' + n1(GY + o * 1.35) + ' ' + n1(GX - x0) + ' ' + n1(y0) + '" fill="none" stroke="#e8590c" stroke-width="1.6"/>';
+        g += '<path d="M' + (GX - 5) + ' ' + n1(ym) + 'L' + (GX + 3) + ' ' + n1(ym - 4) + 'L' + (GX + 3) + ' ' + n1(ym + 4) + 'Z" fill="#e8590c"/>';
+      });
+      g += '</g>';
+    }
+    $("g-lineas").innerHTML = g;
+
+    // Paso 5: el rotor es otro imán. Su S va detrás del N del estátor, y su N detrás del S.
+    g = "";
+    if (paso >= 5) {
+      var nE = pt(82, tf), sE = pt(82, tf + Math.PI), sR = pt(27, tf - Math.PI / 2), nR = pt(27, tf + Math.PI / 2);
+      g += '<g stroke="#242d5f" stroke-width="1.5" stroke-dasharray="3 3" opacity=".75">' + raya(nE, sR, "#242d5f", 1.5) + raya(sE, nR, "#242d5f", 1.5) + '</g>';
+      g += polo(27, tf + Math.PI / 2, "N", ROJO, 7) + polo(27, tf - Math.PI / 2, "S", AZUL, 7);
+    }
+    $("g-polos-rot").innerHTML = g;
+
+    // Paso 6: flecha de giro alrededor del motor
+    g = "";
+    if (paso === 6) {
+      var a1 = 1.75, a2 = 2.6, r = 118, p1 = pt(r, a1), p2 = pt(r, a2), t = [-Math.sin(a2), Math.cos(a2)];
+      g += '<path d="M' + n1(p1[0]) + ' ' + n1(p1[1]) + 'A' + r + ' ' + r + ' 0 0 1 ' + n1(p2[0]) + ' ' + n1(p2[1]) + '" fill="none" stroke="var(--naranja)" stroke-width="4" stroke-linecap="round"/>';
+      g += '<path d="M' + n1(p2[0] + t[0] * 10) + ' ' + n1(p2[1] + t[1] * 10) + 'L' + n1(p2[0] - t[1] * 7) + ' ' + n1(p2[1] + t[0] * 7) + 'L' + n1(p2[0] + t[1] * 7) + ' ' + n1(p2[1] - t[0] * 7) + 'Z" fill="var(--naranja)"/>';
+    }
+    $("g-flecha").innerHTML = g;
   }
 
-  function mensajeArr(){
-    var e = $("estado-arr"), x = I / IN;
-    e.className = "estado";
-    if (!marcha) { e.textContent = Math.abs(n) > 5 ? T("Motor desconectado: se va parando por inercia.", "Motorra deskonektatuta: inertziaz gelditzen ari da.") : T("Motor parado. Elige el tipo de arranque y pulsa «Marcha».", "Motorra geldirik. Aukeratu abiarazte mota eta sakatu «Martxa»."); return; }
-    if (n * sentido() < 0) { e.className = "estado mal"; e.textContent = T("¡Has invertido el giro en marcha! El motor frena a contracorriente: corriente muy alta.", "Biraketa martxan alderantzikatu duzu! Motorrak kontrakorrontez balaztatzen du: korronte oso handia."); return; }
-    if (x > 2.5) { e.className = "estado mal"; e.textContent = T("Arrancando: la corriente es " + f1(x) + " veces la nominal.", "Abiarazten: korrontea nominala baino " + f1(x) + " aldiz handiagoa da."); return; }
-    if (etapa === "Y") { e.textContent = T("Arranque en ESTRELLA: la corriente es mucho menor, pero el motor tiene menos fuerza.", "IZARREAN abiaraztea: korrontea askoz txikiagoa da, baina motorrak indar gutxiago du."); return; }
-    e.className = "estado ok";
-    e.textContent = x > 1.3 ? T("Acelerando: la corriente baja según el motor coge velocidad.", "Azeleratzen: korrontea jaisten da motorrak abiadura hartu ahala.")
-      : T("En marcha a " + Math.round(Math.abs(n)) + " rpm, un poco por debajo de 1500 rpm (deslizamiento). Más carga → más deslizamiento y más corriente. Gira " + (sentido() > 0 ? "en sentido horario." : "en sentido antihorario."),
-          Math.round(Math.abs(n)) + " rpm-tan martxan, 1500 rpm-tik pixka bat behera (labainketa). Karga handiagoa → labainketa eta korronte handiagoa. " + (sentido() > 0 ? "Erlojuaren noranzkoan" : "Erlojuaren aurkako noranzkoan") + " biratzen du.");
+  function textoPaso(){
+    var d = PASOS[paso - 1];
+    $("paso-tit").textContent = T("Paso " + paso + " · " + d.es, paso + ". urratsa · " + d.eu);
+    $("paso-txt").textContent = T(d.tes, d.teu);
   }
 
-  bucle("proba", function(dt){
-    var dir = sentido(), objetivo = 0, k = 0.6;
-    var c = +$("carga").value / 100;               // carga: 1 = nominal
-    // Deslizamiento en marcha estable: proporcional a la carga (3,3 % a plena carga)
-    var sEq = 0.033 * c;
-    if (marcha) {
-      if (etapa === "Y") {
-        tY += dt;
-        sEq = Math.min(0.033 * c * 3, 0.3);        // en estrella tiene 1/3 del par: desliza el triple
-        k = 0.9;
-        if (tY > 3) etapa = "D";                   // el temporizador pasa a triángulo a los 3 s
-      } else k = 1.5;
-      objetivo = dir * NS * (1 - sEq);
+  function irA(p){
+    paso = Math.max(1, Math.min(6, p));
+    [].forEach.call($("cadena").querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", +b.getAttribute("data-paso") === paso ? "true" : "false");
+    });
+    $("b-ant").disabled = paso === 1;
+    $("b-sig").disabled = paso === 6;
+    if (paso < 6) velRotor = 0;    // antes del paso 6 el rotor está parado
+    textoPaso(); dibujarJaula(); dibujarGiro();
+  }
+
+  bucle("nola-biratzen", function(dt){
+    if (!pausa) {
+      th += W * dt;
+      for (var k = 0; k < 3; k++) desp[k] += Math.cos(th - k * 2 * Math.PI / 3) * 0.35 * dt;
+      if (paso === 6) {
+        velRotor += (0.88 * W - velRotor) * 0.7 * dt;   // arranca y se acerca a la velocidad del campo, sin llegar
+        angRotor += velRotor * dt;
+      }
     }
-    n += (objetivo - n) * k * dt;                  // la velocidad se acerca poco a poco a la de equilibrio
-
-    // Corriente: muy alta con el rotor lento y baja cuando se acerca a la velocidad de marcha
-    if (!marcha) I = 0;
-    else {
-      var nEq = NS * (1 - sEq);
-      var r = n * dir / nEq, g = r < 0 ? 1.1 : Math.max(0, 1 - Math.pow(Math.min(r, 1), 3));
-      var Iarr = etapa === "Y" ? 2 : 6;            // en estrella la corriente de arranque es 1/3
-      var Imarcha = IN * (0.35 + 0.65 * c);        // en vacío consume ~35 % de In
-      if (etapa === "Y") Imarcha = Imarcha * 1.15;
-      I = Imarcha + (IN * Iarr - Imarcha) * g;
-    }
-    var desl = marcha ? (NS - n * dir) / NS * 100 : null;  // deslizamiento en %
-    // Giro del dibujo (ralentizado) y gráfica
-    angAspas += n / NNOM * 400 * dt;
-    $("aspas").setAttribute("transform", "rotate(" + angAspas.toFixed(1) + " 90 192)");
-    tHist += dt;
-    if (tHist > 0.05) { tHist = 0; hist.push(I); if (hist.length > 120) hist.shift(); }
-    var pts = hist.map(function(v, i){ return (200 + i * 148 / 119).toFixed(1) + "," + (216 - Math.min(v / IN, 7) * 22).toFixed(1); });
-    $("graf").setAttribute("points", pts.join(" "));
-    $("svg-arr").classList.toggle("apagado", !marcha);
-    $("conex").textContent = marcha ? (etapa === "Y" ? "Y" : "Δ") : "–";
-    $("r-n").textContent = Math.round(Math.abs(n)) + " rpm";
-    $("r-sl").textContent = desl === null ? "–" : f1(desl) + " %";
-    $("r-i").textContent = f1(I) + " A";
-    $("r-x").textContent = f1(I / IN);
-    $("r-s").textContent = Math.abs(n) < 5 ? "–" : (n > 0 ? "↻" : "↺");
-    dibujarGiro(); mensajeArr();
+    dibujarGiro();
   });
 
-  $("b-marcha").addEventListener("click", function(){
-    if (marcha) return;
-    marcha = true;
-    etapa = modo === "yd" ? "Y" : "D"; tY = 0;
+  $("cadena").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (b) irA(+b.getAttribute("data-paso"));
   });
-  $("b-paro").addEventListener("click", function(){ marcha = false; });
-  $("carga").addEventListener("input", function(){ $("carga-t").textContent = this.value + " %"; });
-  $("b-cambio").addEventListener("click", function(){
-    cambiado = !cambiado; this.setAttribute("aria-pressed", cambiado ? "true" : "false"); dibujarLineas();
-  });
-  $("chips-arr").addEventListener("click", function(ev){
-    var b = ev.target.closest("button"); if (!b) return;
-    modo = b.getAttribute("data-modo");
-    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  $("b-ant").addEventListener("click", function(){ irA(paso - 1); });
+  $("b-sig").addEventListener("click", function(){ irA(paso + 1); });
+  $("b-pausa").addEventListener("click", function(){
+    pausa = !pausa; this.setAttribute("aria-pressed", pausa ? "true" : "false");
+    $("svg-giro").classList.toggle("quieto", pausa);
   });
 
-  dibujarLineas();
-  alCambiarIdioma(function(){ mensajeCampo(); calcular(); mensajeArr(); });
+  irA(1);
+  alCambiarIdioma(function(){ textoPaso(); dibujarJaula(); });
 })();
 </script>
 </body>

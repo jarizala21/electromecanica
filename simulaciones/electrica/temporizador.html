@@ -126,17 +126,20 @@
   <!-- ============ 4. SINBOLOAK ============ -->
   <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
     <div class="simbolos">
-      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M50 8v34M50 78v34"/><rect class="s-l" x="32" y="42" width="36" height="36"/><rect class="s-l" x="68" y="50" width="20" height="20"/><path class="s-l" d="M68 50l20 20M88 50L68 70"/><text class="s-t" x="56" y="24" style="font-size:11px">A1</text><text class="s-t" x="56" y="104" style="font-size:11px">A2</text></svg>
-        <b data-es="Bobina KT a la conexión" data-eu="KT bobina, konexioan"></b><small data-es="cuadro con aspa" data-eu="aspa duen laukia"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M50 8v34M50 78v34"/><rect class="s-l" x="32" y="42" width="36" height="36"/><rect class="s-f" x="68" y="50" width="20" height="20"/><text class="s-t" x="56" y="24" style="font-size:11px">A1</text><text class="s-t" x="56" y="104" style="font-size:11px">A2</text></svg>
-        <b data-es="Bobina KT a la desconexión" data-eu="KT bobina, deskonexioan"></b><small data-es="cuadro relleno" data-eu="lauki betea"></small></div>
+      <!-- Bobina temporizada: el cuadro va a la IZQUIERDA del rectángulo, pegado a él.
+           A1 y A2 salen del centro del conjunto (cuadro + rectángulo). -->
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M60 8v40M60 72v40"/><rect class="s-l" x="26" y="48" width="24" height="24"/><path class="s-l" d="M26 48l24 24M50 48L26 72"/><rect class="s-l" x="50" y="48" width="44" height="24"/><text class="s-t" x="66" y="24" style="font-size:11px">A1</text><text class="s-t" x="66" y="104" style="font-size:11px">A2</text></svg>
+        <b data-es="Bobina KT a la conexión" data-eu="KT bobina, konexioan"></b><small data-es="cuadro con aspa, a la izquierda" data-eu="aspa duen laukia, ezkerrean"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M60 8v40M60 72v40"/><rect class="s-l s-f" x="26" y="48" width="24" height="24"/><rect class="s-l" x="50" y="48" width="44" height="24"/><text class="s-t" x="66" y="24" style="font-size:11px">A1</text><text class="s-t" x="66" y="104" style="font-size:11px">A2</text></svg>
+        <b data-es="Bobina KT a la desconexión" data-eu="KT bobina, deskonexioan"></b><small data-es="cuadro relleno, a la izquierda" data-eu="lauki betea, ezkerrean"></small></div>
+      <!-- Contactos: la cuchilla sale del borne de abajo. El arco (retardo) va a la izquierda. -->
       <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 80L56 44M70 80v32"/><path class="s-l" d="M63 62H32M44 50a12 12 0 0 0 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">67</text><text class="s-t" x="80" y="108" style="font-size:11px">68</text></svg>
         <b data-es="NA a la conexión" data-eu="NA, konexioan"></b><small data-es="se cierra tarde" data-eu="berandu ixten da"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-l" d="M62 58H32M44 46a12 12 0 0 0 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">55</text><text class="s-t" x="80" y="108" style="font-size:11px">56</text></svg>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32h16M70 80L88 37M70 80v32"/><path class="s-l" d="M40 48a12 12 0 0 0 0 24"/><path class="s-d" d="M28 60H78"/><text class="s-t" x="80" y="22" style="font-size:11px">55</text><text class="s-t" x="80" y="108" style="font-size:11px">56</text></svg>
         <b data-es="NC a la conexión" data-eu="NC, konexioan"></b><small data-es="se abre tarde" data-eu="berandu irekitzen da"></small></div>
       <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 80L56 44M70 80v32"/><path class="s-l" d="M63 62H44M32 50a12 12 0 0 1 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">67</text><text class="s-t" x="80" y="108" style="font-size:11px">68</text></svg>
         <b data-es="NA a la desconexión" data-eu="NA, deskonexioan"></b><small data-es="se abre tarde" data-eu="berandu irekitzen da"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-l" d="M62 58H44M32 46a12 12 0 0 1 0 24"/><text class="s-t" x="80" y="22" style="font-size:11px">55</text><text class="s-t" x="80" y="108" style="font-size:11px">56</text></svg>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32h16M70 80L88 37M70 80v32"/><path class="s-l" d="M28 48a12 12 0 0 1 0 24"/><path class="s-d" d="M40 60H78"/><text class="s-t" x="80" y="22" style="font-size:11px">55</text><text class="s-t" x="80" y="108" style="font-size:11px">56</text></svg>
         <b data-es="NC a la desconexión" data-eu="NC, deskonexioan"></b><small data-es="se cierra tarde" data-eu="berandu ixten da"></small></div>
     </div>
     <div class="card">
@@ -203,10 +206,12 @@
     g += linea("M80 16V40", true);
     g += bobina ? linea("M80 40V70", true) : linea("M80 70L66 43", false);
     g += punto(80, 40) + punto(80, 70) + texto(90, 54, "S1");
-    g += linea("M80 70V110", bobina) + linea("M80 140V196", bobina);
-    g += '<rect x="64" y="110" width="32" height="30" fill="' + (bobina ? "#fff0dc" : "#fff") + '" stroke="' + MARINO + '" stroke-width="2.4"/>';
-    g += '<rect x="96" y="117" width="16" height="16" fill="' + (tipo === "off" ? MARINO : "#fff") + '" stroke="' + MARINO + '" stroke-width="2.2"/>';
-    if (tipo === "on") g += '<path d="M96 117l16 16M112 117l-16 16" stroke="' + MARINO + '" stroke-width="2"/>';
+    // Bobina temporizada: cuadro (con aspa o relleno) a la IZQUIERDA del rectángulo.
+    // A1 y A2 salen del centro del conjunto (x = 80).
+    g += linea("M80 70V114", bobina) + linea("M80 136V196", bobina);
+    g += '<rect x="72" y="114" width="40" height="22" fill="' + (bobina ? "#fff0dc" : "#fff") + '" stroke="' + MARINO + '" stroke-width="2.4"/>';
+    g += '<rect x="50" y="114" width="22" height="22" fill="' + (tipo === "off" ? MARINO : "#fff") + '" stroke="' + MARINO + '" stroke-width="2.4"/>';
+    if (tipo === "on") g += '<path d="M50 114l22 22M72 114l-22 22" stroke="' + MARINO + '" stroke-width="2"/>';
     g += texto(118, 124, "KT1") + texto(118, 136, "A1-A2", "txt-s");
     // Reloj: cuánto lleva contado
     if (contando()) {
