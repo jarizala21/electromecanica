@@ -4,23 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Motor síncrono de imanes permanentes</title>
-<meta name="description" content="Partes del motor de imanes permanentes (PMSM / brushless), por qué necesita variador, simulador de sincronismo, usos, comparación y seguridad.">
+<meta name="description" content="Despiece del motor de imanes permanentes (PMSM / brushless), cómo gira paso a paso, simulador, por qué necesita variador, usos y seguridad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../comun/ficha.css">
 <style>
-.pieza{fill:#e9ecef;stroke:#8d95a3;stroke-width:1.5}
-.chapa{fill:#b9c0cc;stroke:#6b7280;stroke-width:1.2}
-.cobre{fill:#e08a3c;stroke:#9a5214;stroke-width:1.2}
 .iman-n{fill:#d94848;stroke:#8f1f1f;stroke-width:1.2}
 .iman-s{fill:#3b74c4;stroke:#1d4a85;stroke-width:1.2}
 .txt{font-size:11px;fill:var(--marino);font-weight:600}
 .txt-s{font-size:9.5px;fill:var(--muted)}
+/* círculos con el número de cada pieza del despiece */
 .num{fill:var(--naranja);stroke:#fff;stroke-width:1.5}
 .num-t{font-size:10px;font-weight:700;fill:var(--marino);text-anchor:middle}
+/* líneas de trazos del despiece (por dónde encajan las piezas) */
+.eje-f{stroke:#c4cad4;stroke-width:1.2;stroke-dasharray:4 4}
 .bloque{fill:#f1f3f6;stroke:#8d95a3;stroke-width:1.5}
 .flecha{fill:none;stroke:var(--naranja);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* cadena de pasos de «¿Cómo gira?» */
+.cadena{align-items:center}
+.cadena span{color:var(--muted);font-weight:700}
+.pasos-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -45,106 +49,407 @@
     </div>
     <div class="dos">
       <figure class="fig">
-        <svg id="svg-partes" viewBox="0 0 360 260" role="img" aria-label="Corte del motor de imanes permanentes">
+        <svg id="svg-partes" viewBox="0 0 370 292" role="img" aria-label="Despiece del motor de imanes permanentes">
+          <defs>
+            <linearGradient id="pm-alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7380"/><stop offset=".22" stop-color="#c9cfd8"/><stop offset=".42" stop-color="#eef1f4"/><stop offset=".65" stop-color="#a9b1bc"/><stop offset="1" stop-color="#555d6a"/></linearGradient>
+            <linearGradient id="pm-cara" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b939f"/><stop offset=".4" stop-color="#dde2e8"/><stop offset="1" stop-color="#7a828e"/></linearGradient>
+            <linearGradient id="pm-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6877"/><stop offset=".3" stop-color="#e9edf1"/><stop offset=".5" stop-color="#b7bec8"/><stop offset="1" stop-color="#4f5866"/></linearGradient>
+            <linearGradient id="pm-chapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f5664"/><stop offset=".3" stop-color="#b8bfca"/><stop offset=".55" stop-color="#8b94a2"/><stop offset="1" stop-color="#3e4552"/></linearGradient>
+            <linearGradient id="pm-caja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5262"/><stop offset="1" stop-color="#2d3340"/></linearGradient>
+          </defs>
+          <!-- líneas de despiece: arriba las piezas fijas, abajo las que giran -->
+          <path class="eje-f" d="M6 95H350M6 228H330"/>
+          <!-- 6. tapa de delante (brida con agujeros para los tornillos) -->
+          <g class="resaltable" data-parte="tapas">
+            <path d="M40 45H50A19 50 0 0 1 50 145H40Z" fill="url(#pm-alu)" stroke="#4b5563" stroke-width="1.2"/>
+            <ellipse cx="40" cy="95" rx="19" ry="50" fill="url(#pm-cara)" stroke="#4b5563" stroke-width="1.2"/>
+            <ellipse cx="40" cy="95" rx="15" ry="39" fill="none" stroke="#8b939f" stroke-width="1"/>
+            <ellipse cx="51.3" cy="124.7" rx="2.2" ry="5.5" fill="#3e4552"/>
+            <ellipse cx="28.7" cy="124.7" rx="2.2" ry="5.5" fill="#3e4552"/>
+            <ellipse cx="28.7" cy="65.3" rx="2.2" ry="5.5" fill="#3e4552"/>
+            <ellipse cx="51.3" cy="65.3" rx="2.2" ry="5.5" fill="#3e4552"/>
+            <ellipse cx="40" cy="95" rx="6.5" ry="17" fill="#b7bec8" stroke="#5d6576" stroke-width="1.2"/>
+            <ellipse cx="40" cy="95" rx="3.4" ry="8.8" fill="#2d3340"/>
+          </g>
+          <!-- 1. carcasa con la camisa de refrigeración (ranuras por donde pasa el agua) y sus tomas -->
           <g class="resaltable" data-parte="carcasa">
-            <circle cx="130" cy="130" r="112" fill="#e9ecef" stroke="#8d95a3" stroke-width="2"/>
-            <path d="M40 238h180" stroke="#8d95a3" stroke-width="8" stroke-linecap="round"/>
+            <rect x="126" y="28" width="7" height="13" fill="url(#pm-metal)" stroke="#4b5563" stroke-width=".8"/>
+            <rect x="124.5" y="24" width="10" height="6" rx="1.5" fill="#2b6cb0" stroke="#1d4a85" stroke-width=".8"/>
+            <rect x="142" y="28" width="7" height="13" fill="url(#pm-metal)" stroke="#4b5563" stroke-width=".8"/>
+            <rect x="140.5" y="24" width="10" height="6" rx="1.5" fill="#2b6cb0" stroke="#1d4a85" stroke-width=".8"/>
+            <path d="M110 39H250A21 56 0 0 1 250 151H110Z" fill="url(#pm-alu)" stroke="#4b5563" stroke-width="1.4"/>
+            <path d="M128 39A21 56 0 0 1 128 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M130 39A21 56 0 0 1 130 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M141 39A21 56 0 0 1 141 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M143 39A21 56 0 0 1 143 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M154 39A21 56 0 0 1 154 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M156 39A21 56 0 0 1 156 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M167 39A21 56 0 0 1 167 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M169 39A21 56 0 0 1 169 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M180 39A21 56 0 0 1 180 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M182 39A21 56 0 0 1 182 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M193 39A21 56 0 0 1 193 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M195 39A21 56 0 0 1 195 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M206 39A21 56 0 0 1 206 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M208 39A21 56 0 0 1 208 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M219 39A21 56 0 0 1 219 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M221 39A21 56 0 0 1 221 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M232 39A21 56 0 0 1 232 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M234 39A21 56 0 0 1 234 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <path d="M245 39A21 56 0 0 1 245 151" fill="none" stroke="#7a828e" stroke-width="2.2" opacity=".55"/>
+            <path d="M247 39A21 56 0 0 1 247 151" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <ellipse cx="110" cy="95" rx="21" ry="56" fill="#9aa2ad" stroke="#4b5563" stroke-width="1.4"/>
+            <ellipse cx="111" cy="95" rx="18.5" ry="49" fill="#4b5262"/>
           </g>
+          <!-- 2. estátor: chapas con ranuras y las cabezas de las bobinas de cobre -->
           <g class="resaltable" data-parte="estator">
-            <circle cx="130" cy="130" r="100" fill="#b9c0cc" stroke="#6b7280" stroke-width="1.5"/>
-            <circle cx="130" cy="130" r="64" fill="#fff" stroke="#6b7280" stroke-width="1.2"/>
+            <ellipse cx="112" cy="95" rx="17" ry="46" fill="#aab2bf" stroke="#4b5563" stroke-width="1"/>
+            <path d="M121.5 95L123.9 95" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M121.2 101.7L123.5 103.3" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M120.2 107.9L122.3 111.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M118.7 113.2L120.4 117.8" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M116.8 117.3L118 122.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M114.5 119.9L115.1 126.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M112 120.8L112 127.2" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M109.5 119.9L108.9 126.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M107.2 117.3L106 122.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M105.3 113.2L103.6 117.8" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M103.8 107.9L101.7 111.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M102.8 101.7L100.5 103.3" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M102.5 95L100.1 95" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M102.8 88.3L100.5 86.7" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M103.8 82.1L101.7 78.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M105.3 76.8L103.6 72.2" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M107.2 72.7L106 67.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M109.5 70.1L108.9 63.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M112 69.2L112 62.8" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M114.5 70.1L115.1 63.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M116.8 72.7L118 67.1" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M118.7 76.8L120.4 72.2" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M120.2 82.1L122.3 78.9" stroke="#5d6576" stroke-width="2.2"/>
+            <path d="M121.2 88.3L123.5 86.7" stroke="#5d6576" stroke-width="2.2"/>
+            <ellipse cx="112" cy="95" rx="9" ry="24.5" fill="#20252d"/>
+            <ellipse cx="106" cy="95" rx="12.5" ry="34" fill="none" stroke="#8a4a17" stroke-width="10"/>
+            <ellipse cx="106" cy="95" rx="12.5" ry="34" fill="none" stroke="#d4782f" stroke-width="7.5"/>
+            <path d="M117 95L120 95" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M116.6 102.7L119.5 104.9" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M115.5 110L118.1 114" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M113.8 116.2L115.9 121.9" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M111.5 120.9L113 128" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M108.8 123.9L109.6 131.8" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M106 124.9L106 133.1" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M103.2 123.9L102.4 131.8" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M100.5 120.9L99 128" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M98.2 116.2L96.1 121.9" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M96.5 110L93.9 114" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M95.4 102.7L92.5 104.9" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M95 95L92 95" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M95.4 87.3L92.5 85.1" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M96.5 80L93.9 76" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M98.2 73.8L96.1 68.1" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M100.5 69.1L99 62" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M103.2 66.1L102.4 58.2" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M106 65.1L106 56.9" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M108.8 66.1L109.6 58.2" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M111.5 69.1L113 62" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M113.8 73.8L115.9 68.1" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M115.5 80L118.1 76" stroke="#7a3f12" stroke-width="1"/>
+            <path d="M116.6 87.3L119.5 85.1" stroke="#7a3f12" stroke-width="1"/>
+            <ellipse cx="105" cy="95" rx="11.5" ry="31" fill="none" stroke="#f2b27a" stroke-width="1.6"/>
           </g>
-          <g class="resaltable" data-parte="devanado" id="bobinas-fijas"></g>
-          <g class="resaltable" data-parte="iman" id="rotor-fijo"></g>
+          <!-- 8. variador (electrónica de potencia): no es parte del motor, pero siempre va con él -->
+          <g class="resaltable" data-parte="variador">
+            <rect x="268" y="13" width="68" height="31" rx="2" fill="url(#pm-caja)" stroke="#1f242c" stroke-width="1.2"/>
+            <path d="M268 13L277 5H345L336 13Z" fill="#8b939f" stroke="#1f242c" stroke-width="1.2"/>
+            <path d="M336 13L345 5V36L336 44Z" fill="#232831" stroke="#1f242c" stroke-width="1.2"/>
+            <path d="M281 12L287 7" stroke="#5d6576" stroke-width="1.6"/>
+            <path d="M290 12L296 7" stroke="#5d6576" stroke-width="1.6"/>
+            <path d="M299 12L305 7" stroke="#5d6576" stroke-width="1.6"/>
+            <path d="M308 12L314 7" stroke="#5d6576" stroke-width="1.6"/>
+            <path d="M317 12L323 7" stroke="#5d6576" stroke-width="1.6"/>
+            <path d="M326 12L332 7" stroke="#5d6576" stroke-width="1.6"/>
+            <path d="M335 12L341 7" stroke="#5d6576" stroke-width="1.6"/>
+            <rect x="276" y="19" width="22" height="12" rx="1.5" fill="#9fe0b4" stroke="#1f242c" stroke-width=".8"/>
+            <circle cx="327" cy="22" r="2" fill="#4ade80"/>
+            <path d="M306 37h24" stroke="#5d6576" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <!-- 7. conexiones: potencia U-V-W (cables de colores, al variador) y conector del encoder (cable azul) -->
+          <g class="resaltable" data-parte="conexiones">
+            <path d="M222 12.5C246 12.5 246 20 268 20" fill="none" stroke="#8b5a2b" stroke-width="2.4"/>
+            <path d="M222 17.5C246 17.5 246 25 268 25" fill="none" stroke="#2d3340" stroke-width="2.4"/>
+            <path d="M222 22.5C246 22.5 246 30 268 30" fill="none" stroke="#8d95a3" stroke-width="2.4"/>
+            <path d="M222 27C248 27 250 40 268 39" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
+            <rect x="178" y="33" width="28" height="8" fill="#8b939f" stroke="#4b5563" stroke-width="1"/>
+            <rect x="166" y="16" width="48" height="20" rx="2" fill="url(#pm-caja)" stroke="#1f242c" stroke-width="1.2"/>
+            <path d="M214 16L222 9V29L214 36Z" fill="#232831" stroke="#1f242c" stroke-width="1.2"/>
+            <path d="M166 16L174 9H222L214 16Z" fill="#8b939f" stroke="#1f242c" stroke-width="1.2"/>
+            <ellipse cx="180" cy="12.5" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="191" cy="12.5" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="202" cy="12.5" rx="3" ry="1.5" fill="#c9a227" stroke="#8a6d12" stroke-width="0.8"/>
+            <ellipse cx="190" cy="26" rx="5" ry="5" fill="#2d3340" stroke="#f39200" stroke-width="1.6"/>
+            <circle cx="192.6" cy="26" r=".8" fill="#c9a227"/>
+            <circle cx="191.3" cy="28.3" r=".8" fill="#c9a227"/>
+            <circle cx="188.7" cy="28.3" r=".8" fill="#c9a227"/>
+            <circle cx="187.4" cy="26" r=".8" fill="#c9a227"/>
+            <circle cx="188.7" cy="23.7" r=".8" fill="#c9a227"/>
+            <circle cx="191.3" cy="23.7" r=".8" fill="#c9a227"/>
+          </g>
+          <!-- 6. tapa de atrás -->
+          <g class="resaltable" data-parte="tapas">
+            <path d="M296 51H320A16 44 0 0 1 320 139H296Z" fill="url(#pm-alu)" stroke="#4b5563" stroke-width="1.2"/>
+            <ellipse cx="296" cy="95" rx="16" ry="44" fill="url(#pm-cara)" stroke="#4b5563" stroke-width="1.2"/>
+            <ellipse cx="296" cy="95" rx="13" ry="36" fill="none" stroke="#8b939f" stroke-width="1"/>
+            <ellipse cx="296" cy="95" rx="6" ry="16" fill="#b7bec8" stroke="#5d6576" stroke-width="1.2"/>
+            <ellipse cx="296" cy="95" rx="3.2" ry="8.5" fill="#2d3340"/>
+          </g>
+          <!-- 4. eje (pasa por dentro del rotor) -->
           <g class="resaltable" data-parte="eje">
-            <circle cx="130" cy="130" r="12" fill="#9aa3b2" stroke="#5d6576" stroke-width="1.5"/>
-            <rect x="126" y="116" width="8" height="5" fill="#5d6576"/>
+            <path d="M14 221H318A2.7 7 0 0 1 318 235H14Z" fill="url(#pm-metal)" stroke="#4b5563" stroke-width="1"/>
           </g>
+          <!-- 5. encoder: disco con rayas que gira con el eje y cabeza lectora (con luz) -->
           <g class="resaltable" data-parte="encoder">
-            <path d="M242 130H270" stroke="#9aa3b2" stroke-width="8"/>
-            <circle cx="300" cy="130" r="34" fill="#f1f3f6" stroke="#8d95a3" stroke-width="1.5"/>
-            <circle cx="300" cy="130" r="26" fill="none" stroke="#2d3340" stroke-width="6" stroke-dasharray="3 3"/>
-            <circle cx="300" cy="130" r="6" fill="#9aa3b2"/>
-            <rect x="322" y="96" width="22" height="20" rx="4" fill="#2d3340"/>
-            <text class="txt-s" x="300" y="184" text-anchor="middle" data-es="encoder (detrás)" data-eu="enkoderra (atzean)"></text>
+            <path d="M296 206H300A8.4 22 0 0 1 300 250H296Z" fill="#2d3340" stroke="#1f242c" stroke-width="1"/>
+            <ellipse cx="296" cy="228" rx="8.4" ry="22" fill="#e9edf1" stroke="#4b5563" stroke-width="1"/>
+            <path d="M302 228L303.8 228" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M301.9 231.3L303.6 232.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M301.5 234.4L303.1 236.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M300.9 237.3L302.3 240" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M300 239.8L301.2 243.2" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M299 241.7L299.9 245.7" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M297.9 243.1L298.4 247.5" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M296.6 243.8L296.8 248.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M295.4 243.8L295.2 248.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M294.1 243.1L293.6 247.5" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M293 241.7L292.1 245.7" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M292 239.8L290.8 243.2" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M291.1 237.3L289.7 240" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M290.5 234.4L288.9 236.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M290.1 231.3L288.4 232.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M290 228L288.2 228" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M290.1 224.7L288.4 223.7" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M290.5 221.6L288.9 219.7" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M291.1 218.7L289.7 216" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M292 216.2L290.8 212.8" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M293 214.3L292.1 210.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M294.1 212.9L293.6 208.5" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M295.4 212.2L295.2 207.7" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M296.6 212.2L296.8 207.7" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M297.9 212.9L298.4 208.5" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M299 214.3L299.9 210.3" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M300 216.2L301.2 212.8" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M300.9 218.7L302.3 216" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M301.5 221.6L303.1 219.7" stroke="#2d3340" stroke-width="1.6"/>
+            <path d="M301.9 224.7L303.6 223.7" stroke="#2d3340" stroke-width="1.6"/>
+            <ellipse cx="296" cy="228" rx="3" ry="8" fill="#9aa3b2" stroke="#4b5563" stroke-width="0.8"/>
+            <rect x="289" y="194" width="16" height="13" rx="2" fill="#2d3340" stroke="#1f242c" stroke-width="1"/>
+            <circle cx="297" cy="204" r="1.8" fill="#ef4444"/>
+            <path d="M305 199C316 199 316 186 322 180" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
           </g>
-          <circle class="num" cx="30" cy="40" r="9"/><text class="num-t" x="30" y="44">1</text>
-          <circle class="num" cx="226" cy="64" r="9"/><text class="num-t" x="226" y="68">2</text>
-          <circle class="num" cx="226" cy="196" r="9"/><text class="num-t" x="226" y="200">3</text>
-          <circle class="num" cx="163" cy="97" r="8"/><text class="num-t" x="163" y="101">4</text>
-          <circle class="num" cx="148" cy="148" r="8"/><text class="num-t" x="148" y="152">5</text>
-          <circle class="num" cx="340" cy="164" r="9"/><text class="num-t" x="340" y="168">6</text>
+          <!-- 4. rodamiento de atrás -->
+          <g class="resaltable" data-parte="eje">
+            <path d="M262 213H270A5.7 15 0 0 1 270 243H262Z" fill="url(#pm-metal)" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="262" cy="228" rx="5.7" ry="15" fill="#d5dae1" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="262" cy="228" rx="3.6" ry="9.5" fill="#b9c0ca" stroke="#4b5563" stroke-width="0.8"/>
+            <circle cx="266.6" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="265.3" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="262" cy="240.2" r="1.5" fill="#6b7483"/>
+            <circle cx="258.7" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="257.4" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="258.7" cy="219.4" r="1.5" fill="#6b7483"/>
+            <circle cx="262" cy="215.8" r="1.5" fill="#6b7483"/>
+            <circle cx="265.3" cy="219.4" r="1.5" fill="#6b7483"/>
+          </g>
+          <!-- 3. rotor: chapas con imanes de neodimio (rojo = polo N, azul = polo S) -->
+          <g class="resaltable" data-parte="iman">
+            <path d="M118 192H218A13.7 36 0 0 1 218 264H118Z" fill="url(#pm-chapa)" stroke="#4b5563" stroke-width="1.2"/>
+            <path d="M128 192A13.7 36 0 0 1 128 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M138 192A13.7 36 0 0 1 138 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M148 192A13.7 36 0 0 1 148 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M158 192A13.7 36 0 0 1 158 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M168 192A13.7 36 0 0 1 168 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M178 192A13.7 36 0 0 1 178 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M188 192A13.7 36 0 0 1 188 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M198 192A13.7 36 0 0 1 198 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M208 192A13.7 36 0 0 1 208 264" fill="none" stroke="#3e4552" stroke-width=".6" opacity=".35"/>
+            <path d="M129.6 208.9L229.6 208.9A13.7 36 0 0 1 229.6 247.1L129.6 247.1A13.7 36 0 0 0 129.6 208.9Z" fill="#d94848" stroke="#fff" stroke-width=".6"/>
+            <path d="M125.3 258.5L225.3 258.5A13.7 36 0 0 1 218.2 264L118.2 264A13.7 36 0 0 0 125.3 258.5Z" fill="#3b74c4" stroke="#fff" stroke-width=".6"/>
+            <path d="M118.2 192L218.2 192A13.7 36 0 0 1 225.3 197.5L125.3 197.5A13.7 36 0 0 0 118.2 192Z" fill="#3b74c4" stroke="#fff" stroke-width=".6"/>
+            <path d="M131.3 219.3H231.3" stroke="#fff" stroke-width="1.4" opacity=".45"/>
+            <ellipse cx="118" cy="228" rx="13.7" ry="36" fill="#9aa3b2" stroke="#4b5563" stroke-width="1"/>
+            <path d="M128.8 210.3L129.6 214.4L130.2 218.8L130.6 223.3L130.7 228L130.6 232.7L130.2 237.2L129.6 241.6L128.8 245.7L123.8 237.5L124.3 235.3L124.6 233L124.8 230.5L124.8 228L124.8 225.5L124.6 223L124.3 220.7L123.8 218.5Z" fill="#d94848" stroke="#fff" stroke-width=".6"/>
+            <text x="127.9" y="231" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">N</text>
+            <path d="M124.8 256.4L123.2 258.6L121.5 260.2L119.8 261.2L118 261.5L116.2 261.2L114.5 260.2L112.8 258.6L111.2 256.4L114.4 243.3L115.2 244.4L116.1 245.3L117 245.8L118 246L119 245.8L119.9 245.3L120.8 244.4L121.6 243.3Z" fill="#3b74c4" stroke="#fff" stroke-width=".6"/>
+            <text x="118" y="256.9" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">S</text>
+            <path d="M107.2 245.7L106.4 241.6L105.8 237.2L105.4 232.7L105.3 228L105.4 223.3L105.8 218.8L106.4 214.4L107.2 210.3L112.2 218.5L111.7 220.7L111.4 223L111.2 225.5L111.2 228L111.2 230.5L111.4 233L111.7 235.3L112.2 237.5Z" fill="#d94848" stroke="#fff" stroke-width=".6"/>
+            <text x="108.1" y="231" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">N</text>
+            <path d="M111.2 199.6L112.8 197.4L114.5 195.8L116.2 194.8L118 194.5L119.8 194.8L121.5 195.8L123.2 197.4L124.8 199.6L121.6 212.7L120.8 211.6L119.9 210.7L119 210.2L118 210L117 210.2L116.1 210.7L115.2 211.6L114.4 212.7Z" fill="#3b74c4" stroke="#fff" stroke-width=".6"/>
+            <text x="118" y="205.1" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">S</text>
+            <ellipse cx="118" cy="228" rx="4.5" ry="12" fill="#c4cad4" stroke="#7b8494" stroke-width="1"/>
+          </g>
+          <g class="resaltable" data-parte="eje"><rect x="82" y="221" width="36" height="14" fill="url(#pm-metal)"/></g>
+          <!-- 4. rodamiento de delante -->
+          <g class="resaltable" data-parte="eje">
+            <path d="M74 213H82A5.7 15 0 0 1 82 243H74Z" fill="url(#pm-metal)" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="74" cy="228" rx="5.7" ry="15" fill="#d5dae1" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="74" cy="228" rx="3.6" ry="9.5" fill="#b9c0ca" stroke="#4b5563" stroke-width="0.8"/>
+            <circle cx="78.7" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="77.3" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="74" cy="240.2" r="1.5" fill="#6b7483"/>
+            <circle cx="70.7" cy="236.6" r="1.5" fill="#6b7483"/>
+            <circle cx="69.3" cy="228" r="1.5" fill="#6b7483"/>
+            <circle cx="70.7" cy="219.4" r="1.5" fill="#6b7483"/>
+            <circle cx="74" cy="215.8" r="1.5" fill="#6b7483"/>
+            <circle cx="77.3" cy="219.4" r="1.5" fill="#6b7483"/>
+          </g>
+          <!-- 4. punta del eje con la chaveta -->
+          <g class="resaltable" data-parte="eje">
+            <rect x="14" y="221" width="60" height="14" fill="url(#pm-metal)"/>
+            <path d="M14 221H74M14 235H74" stroke="#4b5563" stroke-width="1"/>
+            <ellipse cx="14" cy="228" rx="2.7" ry="7" fill="#cfd4db" stroke="#4b5563" stroke-width="1"/>
+            <rect x="22" y="218.2" width="26" height="4.6" rx="2.3" fill="#8a93a3" stroke="#4b5563" stroke-width=".9"/>
+          </g>
+          <!-- números (los mismos que la lista) -->
+          <g>
+            <path d="M256 156L244 146M86 144L104 124M168 272V265M30 241V236M266 262V244M300 262V251M22 40L28 52M343 74L332 82M152 18L166 22M351 26H346" stroke="#8d95a3" stroke-width="1"/>
+            <circle class="num" cx="262" cy="162" r="9"/><text class="num-t" x="262" y="166">1</text>
+            <circle class="num" cx="80" cy="150" r="9"/><text class="num-t" x="80" y="154">2</text>
+            <circle class="num" cx="168" cy="281" r="9"/><text class="num-t" x="168" y="285">3</text>
+            <circle class="num" cx="30" cy="250" r="9"/><text class="num-t" x="30" y="254">4</text>
+            <circle class="num" cx="266" cy="271" r="9"/><text class="num-t" x="266" y="275">4</text>
+            <circle class="num" cx="300" cy="271" r="9"/><text class="num-t" x="300" y="275">5</text>
+            <circle class="num" cx="18" cy="32" r="9"/><text class="num-t" x="18" y="36">6</text>
+            <circle class="num" cx="350" cy="68" r="9"/><text class="num-t" x="350" y="72">6</text>
+            <circle class="num" cx="150" cy="9" r="9"/><text class="num-t" x="150" y="13">7</text>
+            <circle class="num" cx="360" cy="22" r="9"/><text class="num-t" x="360" y="26">8</text>
+          </g>
         </svg>
-        <figcaption data-es="Corte del motor. Rojo = polo N, azul = polo S. Toca una parte" data-eu="Motorraren ebakidura. Gorria = N poloa, urdina = S poloa. Ukitu atal bat"></figcaption>
+        <figcaption data-es="Despiece: arriba, las piezas que están quietas; abajo, las que giran. Toca una parte para verla" data-eu="Pieza bereizitako ikuspegia: goian, geldirik daudenak; behean, biratzen dutenak. Ukitu atal bat ikusteko"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-partes">
-        <li><button data-parte="carcasa"><span class="n">1</span><span><b class="es">Carcasa</b><b class="eu">Karkasa</b><small class="es">Protege el motor y saca el calor. Muchas veces es más pequeña que la de un asíncrono de la misma potencia.</small><small class="eu">Motorra babesten du eta beroa ateratzen du. Askotan potentzia bereko asinkrono batena baino txikiagoa da.</small></span></button></li>
-        <li><button data-parte="estator"><span class="n">2</span><span><b class="es">Estátor</b><b class="eu">Estatorea</b><small class="es">Chapas de hierro con ranuras, como en el motor asíncrono.</small><small class="eu">Artekak dituzten burdinazko xaflak, motor asinkronoan bezala.</small></span></button></li>
-        <li><button data-parte="devanado"><span class="n">3</span><span><b class="es">Devanado del estátor</b><b class="eu">Estatorearen harilkadura</b><small class="es">Bobinas de cobre de las tres fases. El variador les da corriente para crear el campo giratorio.</small><small class="eu">Hiru faseetako kobrezko harilak. Aldagailuak korrontea ematen die eremu birakaria sortzeko.</small></span></button></li>
-        <li><button data-parte="iman"><span class="n">4</span><span><b class="es">Rotor con imanes de neodimio</b><b class="eu">Errotorea, neodimiozko imanekin</b><small class="es">Imanes N y S alternados pegados o metidos en el rotor. Aquí hay 4 polos (p = 2 pares).</small><small class="eu">N eta S iman txandakatuak, errotorean itsatsita edo sartuta. Hemen 4 polo daude (p = 2 pare).</small></span></button></li>
-        <li><button data-parte="eje"><span class="n">5</span><span><b class="es">Eje y rodamientos</b><b class="eu">Ardatza eta errodamenduak</b><small class="es">Sacan el giro hacia la máquina. No hay escobillas ni anillos.</small><small class="eu">Biraketa makinara ateratzen dute. Ez dago eskobillarik ezta eraztunik ere.</small></span></button></li>
-        <li><button data-parte="encoder"><span class="n">6</span><span><b class="es">Sensor de posición (encoder)</b><b class="eu">Posizio-sentsorea (enkoderra)</b><small class="es">Dice al variador dónde están los imanes en cada momento (encoder, resolver o sensores Hall).</small><small class="eu">Imanak une bakoitzean non dauden esaten dio aldagailuari (enkoderra, resolver-a edo Hall sentsoreak).</small></span></button></li>
+        <li><button data-parte="carcasa"><span class="n">1</span><span><b class="es">Carcasa</b><b class="eu">Karkasa</b><small class="es">Protege el motor y saca el calor. En los grandes (coches eléctricos) lleva una camisa por la que pasa agua para enfriarlo.</small><small class="eu">Motorra babesten du eta beroa ateratzen du. Handietan (auto elektrikoak) ur-zorro bat du, ura igarotzen dena hozteko.</small></span></button></li>
+        <li><button data-parte="estator"><span class="n">2</span><span><b class="es">Estátor con bobinas</b><b class="eu">Estatorea harilekin</b><small class="es">Chapas de hierro con ranuras y bobinas de cobre de las tres fases, como en el motor asíncrono. El variador les da corriente para crear el campo giratorio.</small><small class="eu">Artekak dituzten burdinazko xaflak eta hiru faseetako kobrezko harilak, motor asinkronoan bezala. Aldagailuak korrontea ematen die eremu birakaria sortzeko.</small></span></button></li>
+        <li><button data-parte="iman"><span class="n">3</span><span><b class="es">Rotor con imanes de neodimio</b><b class="eu">Errotorea, neodimiozko imanekin</b><small class="es">Imanes N (rojo) y S (azul) alternados, pegados o metidos en las chapas del rotor. No necesita corriente ni escobillas.</small><small class="eu">N (gorria) eta S (urdina) iman txandakatuak, errotoreko xafletan itsatsita edo sartuta. Ez du korronterik ezta eskobillarik behar.</small></span></button></li>
+        <li><button data-parte="eje"><span class="n">4</span><span><b class="es">Eje y rodamientos</b><b class="eu">Ardatza eta errodamenduak</b><small class="es">El eje lleva el rotor y el disco del encoder. Los rodamientos, uno en cada tapa, lo sujetan y lo dejan girar.</small><small class="eu">Ardatzak errotorea eta enkoderraren diskoa daramatza. Errodamenduek, tapa bakoitzean bat, eusten diote eta biratzen uzten dute.</small></span></button></li>
+        <li><button data-parte="encoder"><span class="n">5</span><span><b class="es">Encoder (sensor de posición)</b><b class="eu">Enkoderra (posizio-sentsorea)</b><small class="es">Un disco con rayas gira con el eje y una cabeza con luz las cuenta. Así el variador sabe dónde están los imanes en cada momento.</small><small class="eu">Marradun disko batek ardatzarekin biratzen du eta argidun buru batek marrak zenbatzen ditu. Horrela, aldagailuak badaki une bakoitzean non dauden imanak.</small></span></button></li>
+        <li><button data-parte="tapas"><span class="n">6</span><span><b class="es">Tapas</b><b class="eu">Tapak</b><small class="es">Cierran el motor y sujetan los rodamientos. La de delante (brida) tiene agujeros para atornillar el motor a la máquina.</small><small class="eu">Motorra ixten dute eta errodamenduei eusten diete. Aurrekoak (bridak) zuloak ditu motorra makinari torlojuz lotzeko.</small></span></button></li>
+        <li><button data-parte="conexiones"><span class="n">7</span><span><b class="es">Conexiones</b><b class="eu">Konexioak</b><small class="es">Bornes de potencia U-V-W (tres cables al variador) y conector del encoder (cable de señal, azul).</small><small class="eu">U-V-W potentzia-borneak (hiru kable aldagailura) eta enkoderraren konektorea (seinale-kablea, urdina).</small></span></button></li>
+        <li><button data-parte="variador"><span class="n">8</span><span><b class="es">Variador</b><b class="eu">Aldagailua</b><small class="es">No es una pieza del motor, pero siempre va con él: le da la corriente justa en cada momento. En los coches eléctricos va atornillado al motor.</small><small class="eu">Ez da motorraren pieza bat, baina beti doa harekin: une bakoitzean behar duen korrontea ematen dio. Auto elektrikoetan motorrari torlojuz lotuta doa.</small></span></button></li>
       </ul>
+    </div>
+    <div class="card">
+      <h3 class="es">¡No lo confundas!</h3><h3 class="eu">Ez nahastu!</h3>
+      <p class="es">Los motores pequeños de <b>corriente continua</b> (juguetes, limpiaparabrisas, ventiladores del coche) también tienen imanes permanentes, pero <b>en el estátor</b>, y su rotor bobinado recibe la corriente por <b>escobillas y colector</b>. Este motor es al revés: <b>imanes en el rotor y sin escobillas</b>.</p>
+      <p class="eu"><b>Korronte zuzeneko</b> motor txikiek (jostailuak, garbigailuak, autoko haizagailuak) ere iman iraunkorrak dituzte, baina <b>estatorean</b>, eta haien errotore harilkatuak <b>eskobillen eta kolektorearen</b> bidez jasotzen du korrontea. Motor hau alderantziz da: <b>imanak errotorean eta eskobillarik gabe</b>.</p>
     </div>
   </section>
 
-  <!-- ============ 2. FUNCIONAMIENTO / FUNTZIONAMENDUA ============ -->
-  <section class="panel" data-tab="funtzionamendua" data-es="Funcionamiento" data-eu="Funtzionamendua" hidden>
+  <!-- ============ 2. ¿CÓMO GIRA? / NOLA BIRATZEN DU? ============ -->
+  <section class="panel" data-tab="funtzionamendua" data-es="¿Cómo gira?" data-eu="Nola biratzen du?" hidden>
     <div class="card">
-      <h2 data-es="Los imanes siguen al campo" data-eu="Imanek eremuari jarraitzen diote"></h2>
-      <ol>
-        <li><span class="es">Las bobinas del estátor crean un <b>campo magnético giratorio</b>, igual que en el motor asíncrono.</span><span class="eu">Estatoreko harilek <b>eremu magnetiko birakaria</b> sortzen dute, motor asinkronoan bezala.</span></li>
-        <li><span class="es">Los polos del campo <b>atraen a los imanes</b> del rotor (N atrae a S).</span><span class="eu">Eremuaren poloek errotoreko <b>imanak erakartzen dituzte</b> (N-k S erakartzen du).</span></li>
-        <li><span class="es">El rotor gira <b>enganchado</b> al campo, a su misma velocidad: por eso es <b>síncrono</b>.</span><span class="eu">Errotoreak eremuari <b>lotuta</b> biratzen du, abiadura berean: horregatik da <b>sinkronoa</b>.</span></li>
-      </ol>
+      <p class="es">Aquí la cadena es más corta que en el motor de jaula: <b>el rotor ya es un imán</b>, no hace falta inducir nada. Pulsa <b>«Siguiente»</b> para verlo paso a paso.</p>
+      <p class="eu">Hemen katea kaiola-motorrean baino laburragoa da: <b>errotorea dagoeneko iman bat da</b>, ez da ezer induzitu behar. Sakatu <b>«Hurrengoa»</b> urratsez urrats ikusteko.</p>
+    </div>
+    <!-- la cadena: se puede tocar cualquier paso -->
+    <div class="chips cadena" id="cadena">
+      <button type="button" data-paso="1" aria-pressed="true" data-es="1 · Corriente del variador" data-eu="1 · Aldagailuaren korrontea"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="2" aria-pressed="false" data-es="2 · Campo giratorio" data-eu="2 · Eremu birakaria"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="3" aria-pressed="false" data-es="3 · Los imanes tiran" data-eu="3 · Imanek tiratzen dute"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="4" aria-pressed="false" data-es="4 · Giro síncrono" data-eu="4 · Biraketa sinkronoa"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="5" aria-pressed="false" data-es="5 · El encoder avisa" data-eu="5 · Enkoderrak abisatzen du"></button>
+    </div>
+    <figure class="fig">
+      <svg id="svg-giro" viewBox="0 0 360 250" role="img" aria-label="Cómo gira el motor de imanes permanentes">
+        <!-- variador y cables U, V, W hasta el estátor -->
+        <rect x="256" y="6" width="98" height="38" rx="8" fill="#2d3340" stroke="#1f242c" stroke-width="1.5"/>
+        <rect x="262" y="11" width="40" height="12" rx="2" fill="#9fe0b4"/>
+        <text x="306" y="21" font-size="10" font-weight="700" fill="#fff" data-es="Variador" data-eu="Aldagailua"></text>
+        <text x="278" y="38" text-anchor="middle" font-size="9" fill="#c4cad4">U</text><text x="305" y="38" text-anchor="middle" font-size="9" fill="#c4cad4">V</text><text x="332" y="38" text-anchor="middle" font-size="9" fill="#c4cad4">W</text>
+        <g fill="none" stroke-width="3" stroke-linecap="round">
+          <path id="cable-0" d="M278 44C278 62 220 44 198.4 51.6" stroke="#8b5a2b"/>
+          <path id="cable-1" d="M305 44C305 72 236 58 210.5 66.1" stroke="#2d3340"/>
+          <path id="cable-2" d="M332 44C332 88 248 80 219.9 82.4" stroke="#8d95a3"/>
+        </g>
+        <g id="g-puntos"></g>
+        <!-- carcasa, estátor con ranuras y hueco del rotor -->
+        <circle cx="122" cy="128" r="104" fill="none" stroke="#a9b1bc" stroke-width="8"/>
+        <circle cx="122" cy="128" r="100" fill="#c4cad4" stroke="#8d95a3" stroke-width="1"/>
+        <g id="g-ranuras"></g>
+        <circle cx="122" cy="128" r="62" fill="#fff" stroke="#8d95a3" stroke-width="1"/>
+        <g id="g-polos-est"></g>
+        <g id="g-bobinas"></g>
+        <g id="g-lineas"></g>
+        <!-- rotor: chapas con imanes (se dibujan con JS) y eje -->
+        <circle cx="122" cy="128" r="52" fill="#b9c0cc" stroke="#6b7280" stroke-width="1.5"/>
+        <g id="g-rotor"></g>
+        <g id="g-tiran"></g>
+        <g id="g-flecha"></g>
+        <!-- encoder (paso 5) -->
+        <g id="g-encoder"></g>
+      </svg>
+      <figcaption data-es="Corte del motor visto de frente. Rojo = polo N, azul = polo S. ⊙ = la corriente viene hacia ti · ⊗ = se aleja" data-eu="Motorraren ebakidura, aurretik ikusita. Gorria = N poloa, urdina = S poloa. ⊙ = korrontea zuregana dator · ⊗ = urruntzen da"></figcaption>
+    </figure>
+    <div class="pasos-nav">
+      <button class="boton claro" id="b-ant" data-es="← Anterior" data-eu="← Aurrekoa"></button>
+      <button class="boton claro" id="b-pausa" aria-pressed="false" data-es="Pausa" data-eu="Pausa"></button>
+      <button class="boton" id="b-sig" data-es="Siguiente →" data-eu="Hurrengoa →"></button>
+    </div>
+    <div class="card">
+      <h2 id="paso-tit"></h2>
+      <p id="paso-txt"></p>
     </div>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Sin deslizamiento</h3><h3 class="eu">Labainketarik gabe</h3>
-        <p class="es">Gira justo a la velocidad de sincronismo:</p><p class="eu">Sinkronismo-abiaduran biratzen du, zehazki:</p>
-        <p><span class="formula">n = 60 · f / p</span></p>
-        <p class="es">Con p = 2 y f = 50 Hz → <b>1500 rpm exactas</b> (un asíncrono iría a unas 1450 rpm).</p>
-        <p class="eu">p = 2 eta f = 50 Hz-ekin → <b>1500 rpm zehatz</b> (asinkrono bat 1450 rpm inguruan joango litzateke).</p></div>
+      <div class="card"><h3 class="es">La misma velocidad que el campo</h3><h3 class="eu">Eremuaren abiadura bera</h3>
+        <p class="es">Gira justo a la velocidad del campo, ni más ni menos: por eso es <b>síncrono</b>. Un motor de 4 polos a 50 Hz da <b>1500 rpm exactas</b>; uno de jaula iría a unas 1450 rpm.</p>
+        <p class="eu">Eremuaren abiaduran biratzen du, ez gehiago ez gutxiago: horregatik da <b>sinkronoa</b>. 4 poloko motor batek 50 Hz-tan <b>1500 rpm zehatz</b> ematen ditu; kaiolako batek 1450 rpm inguru.</p></div>
       <div class="card"><h3 class="es">Velocidad = frecuencia</h3><h3 class="eu">Abiadura = maiztasuna</h3>
-        <p class="es">Para cambiar la velocidad, el variador cambia la <b>frecuencia</b>: 25 Hz → 750 rpm; 100 Hz → 3000 rpm.</p>
-        <p class="eu">Abiadura aldatzeko, aldagailuak <b>maiztasuna</b> aldatzen du: 25 Hz → 750 rpm; 100 Hz → 3000 rpm.</p></div>
+        <p class="es">Para cambiar la velocidad, el variador cambia la <b>frecuencia</b>: a la mitad de frecuencia, la mitad de velocidad; al doble, el doble.</p>
+        <p class="eu">Abiadura aldatzeko, aldagailuak <b>maiztasuna</b> aldatzen du: maiztasun erdiarekin, abiadura erdia; bikoitzarekin, bikoitza.</p></div>
       <div class="card"><h3 class="es">Alto rendimiento</h3><h3 class="eu">Errendimendu handia</h3>
         <p class="es">El rotor no tiene corriente ni pérdidas en las barras. Llega a clases de eficiencia <b>IE4 e IE5</b>.</p>
         <p class="eu">Errotoreak ez du korronterik, ezta galerarik barretan ere. <b>IE4 eta IE5</b> efizientzia-klaseetara iristen da.</p></div>
       <div class="card"><h3 class="es">Si la carga es excesiva</h3><h3 class="eu">Karga gehiegizkoa bada</h3>
-        <p class="es">Los imanes se quedan cada vez más atrás del campo. Si la carga es demasiado grande, se <b>«desenganchan»</b> (pérdida de sincronismo) y el variador da fallo.</p>
+        <p class="es">Los imanes se quedan cada vez más atrás del campo. Si la carga es demasiado grande, se <b>«sueltan»</b> (pérdida de sincronismo) y el variador da fallo.</p>
         <p class="eu">Imanak gero eta atzerago geratzen dira eremuarekiko. Karga handiegia bada, <b>«askatu»</b> egiten dira (sinkronismo-galera) eta aldagailuak akatsa ematen du.</p></div>
     </div>
-    <p class="nota es">Míralo en la pestaña «Pruébalo».</p>
-    <p class="nota eu">Ikusi «Probatu» fitxan.</p>
+    <p class="nota es">Pruébalo tú mismo en la pestaña «Pruébalo».</p>
+    <p class="nota eu">Probatu zuk zeuk «Probatu» fitxan.</p>
   </section>
 
   <!-- ============ 3. PRUÉBALO / PROBATU ============ -->
   <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
     <div class="card">
-      <p class="es">Con el <b>variador</b>: pulsa Marcha y sube la <b>frecuencia</b>. Mira cómo los imanes siguen al campo y el deslizamiento es 0. Sube la <b>carga</b>. Después prueba a <b>conectarlo directo a la red</b> (50 Hz).</p>
-      <p class="eu"><b>Aldagailuarekin</b>: sakatu Martxa eta igo <b>maiztasuna</b>. Begiratu nola imanek eremuari jarraitzen dioten eta labainketa 0 den. Igo <b>karga</b>. Gero probatu <b>sarera zuzenean konektatzen</b> (50 Hz).</p>
+      <p class="es">Con el <b>variador</b>: pulsa Marcha y sube la <b>frecuencia</b>. Mira cómo los imanes siguen al campo a su misma velocidad. Sube la <b>carga</b> y fíjate en el ángulo naranja. Después prueba a <b>conectarlo directo a la red</b>.</p>
+      <p class="eu"><b>Aldagailuarekin</b>: sakatu Martxa eta igo <b>maiztasuna</b>. Begiratu nola imanek eremuari jarraitzen dioten, abiadura berean. Igo <b>karga</b> eta begiratu angelu laranja. Gero probatu <b>sarera zuzenean konektatzen</b>.</p>
     </div>
     <figure class="fig">
       <svg id="svg-sim" viewBox="0 0 360 250" role="img" aria-label="Simulador del motor de imanes permanentes">
-        <!-- estátor -->
-        <circle cx="130" cy="125" r="108" fill="#b9c0cc" stroke="#6b7280" stroke-width="1.5"/>
-        <g id="polos-campo"></g>
-        <g id="bobinas-sim"></g>
-        <circle cx="130" cy="125" r="64" fill="#fff" stroke="#6b7280" stroke-width="1.2"/>
-        <!-- rotor con imanes (gira) -->
-        <g id="rotor-sim"></g>
-        <circle cx="130" cy="125" r="11" fill="#9aa3b2" stroke="#5d6576" stroke-width="1.5"/>
-        <!-- encoder -->
+        <!-- el motor (se mueve un poco si vibra) -->
+        <g id="motor-sim">
+          <circle cx="130" cy="125" r="111" fill="none" stroke="#a9b1bc" stroke-width="6"/>
+          <circle cx="130" cy="125" r="108" fill="#b9c0cc" stroke="#6b7280" stroke-width="1.5"/>
+          <g id="polos-campo"></g>
+          <g id="bobinas-sim"></g>
+          <circle cx="130" cy="125" r="64" fill="#fff" stroke="#6b7280" stroke-width="1.2"/>
+          <g id="rotor-sim"></g>
+          <g id="retraso"></g>
+          <circle cx="130" cy="125" r="11" fill="#9aa3b2" stroke="#5d6576" stroke-width="1.5"/>
+        </g>
+        <!-- encoder: disco con rayas que gira y cabeza lectora con luz -->
         <circle cx="300" cy="70" r="30" fill="#f1f3f6" stroke="#8d95a3" stroke-width="1.5"/>
-        <circle cx="300" cy="70" r="22" fill="none" stroke="#2d3340" stroke-width="5" stroke-dasharray="3 3"/>
-        <path id="enc-marca" d="M300 70V48" stroke="var(--naranja)" stroke-width="4" stroke-linecap="round"/>
+        <g id="enc-disco">
+          <circle cx="300" cy="70" r="22" fill="none" stroke="#2d3340" stroke-width="6" stroke-dasharray="3 3"/>
+          <path d="M300 70V50" stroke="var(--naranja)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <circle cx="300" cy="70" r="5" fill="#9aa3b2"/>
+        <rect x="292" y="32" width="16" height="10" rx="2" fill="#2d3340"/>
+        <circle id="enc-led" cx="300" cy="37" r="2.2" fill="#ef4444"/>
         <text class="txt-s" x="300" y="116" text-anchor="middle" data-es="encoder" data-eu="enkoderra"></text>
-        <text id="enc-txt" class="txt" x="300" y="132" text-anchor="middle">0°</text>
         <!-- leyenda -->
-        <rect x="262" y="160" width="12" height="12" rx="3" fill="#d94848" opacity=".45"/><text class="txt-s" x="280" y="170" data-es="campo N" data-eu="N eremua"></text>
-        <rect x="262" y="178" width="12" height="12" rx="3" fill="#3b74c4" opacity=".45"/><text class="txt-s" x="280" y="188" data-es="campo S" data-eu="S eremua"></text>
-        <rect x="262" y="196" width="12" height="12" rx="3" fill="#d94848"/><text class="txt-s" x="280" y="206" data-es="imán N" data-eu="N imana"></text>
-        <rect x="262" y="214" width="12" height="12" rx="3" fill="#3b74c4"/><text class="txt-s" x="280" y="224" data-es="imán S" data-eu="S imana"></text>
+        <rect x="262" y="146" width="12" height="12" rx="3" fill="#d94848" opacity=".45"/><text class="txt-s" x="280" y="156" data-es="campo N" data-eu="N eremua"></text>
+        <rect x="262" y="164" width="12" height="12" rx="3" fill="#3b74c4" opacity=".45"/><text class="txt-s" x="280" y="174" data-es="campo S" data-eu="S eremua"></text>
+        <rect x="262" y="182" width="12" height="12" rx="3" fill="#d94848"/><text class="txt-s" x="280" y="192" data-es="imán N" data-eu="N imana"></text>
+        <rect x="262" y="200" width="12" height="12" rx="3" fill="#3b74c4"/><text class="txt-s" x="280" y="210" data-es="imán S" data-eu="S imana"></text>
+        <path d="M262 226h12" stroke="var(--naranja)" stroke-width="4" stroke-linecap="round"/><text class="txt-s" x="280" y="229" data-es="retraso" data-eu="atzerapena"></text>
       </svg>
       <figcaption data-es="Animación a cámara lenta (50 veces más lenta)" data-eu="Kamera geldoko animazioa (50 aldiz motelago)"></figcaption>
     </figure>
@@ -162,14 +467,12 @@
     </div>
     <div class="lectura-g">
       <div><small data-es="Frecuencia" data-eu="Maiztasuna"></small><b id="r-f">0 Hz</b></div>
-      <div><small data-es="Sincronismo ns" data-eu="Sinkronismoa ns"></small><b id="r-ns">0 rpm</b></div>
-      <div><small data-es="Rotor n" data-eu="Errotorea n"></small><b id="r-n">0 rpm</b></div>
-      <div><small data-es="Deslizamiento" data-eu="Labainketa"></small><b id="r-s">–</b></div>
-      <div><small data-es="Retraso imanes" data-eu="Imanen atzerapena"></small><b id="r-d">–</b></div>
+      <div><small data-es="Velocidad del campo" data-eu="Eremuaren abiadura"></small><b id="r-ns">0 rpm</b></div>
+      <div><small data-es="Velocidad del rotor" data-eu="Errotorearen abiadura"></small><b id="r-n">0 rpm</b></div>
     </div>
     <div class="estado" id="estado"></div>
-    <p class="nota es">Motor de ejemplo: 4 polos (p = 2). «Retraso imanes» es lo que los imanes van por detrás del campo (en grados eléctricos): crece con la carga.</p>
-    <p class="nota eu">Adibideko motorra: 4 polo (p = 2). «Imanen atzerapena» imanak eremuaren atzetik zenbat doazen da (gradu elektrikotan): kargarekin handitzen da.</p>
+    <p class="nota es">El ángulo naranja es lo que los imanes van por detrás del campo: crece con la carga. Si se hace demasiado grande, los imanes se sueltan.</p>
+    <p class="nota eu">Angelu laranja imanak eremuaren atzetik zenbat doazen da: kargarekin handitzen da. Handiegia egiten bada, imanak askatu egiten dira.</p>
   </section>
 
   <!-- ============ 4. ¿POR QUÉ VARIADOR? / ZERGATIK ALDAGAILUA? ============ -->
@@ -235,7 +538,7 @@
         <thead><tr><th></th><th data-es="Jaula de ardilla" data-eu="Katagorri-kaiola"></th><th data-es="Imanes permanentes" data-eu="Iman iraunkorrak"></th></tr></thead>
         <tbody>
           <tr><th data-es="Rotor" data-eu="Errotorea"></th><td data-es="Barras de aluminio" data-eu="Aluminiozko barrak"></td><td data-es="Imanes de neodimio" data-eu="Neodimiozko imanak"></td></tr>
-          <tr><th data-es="Velocidad" data-eu="Abiadura"></th><td data-es="Algo menor que ns (deslizamiento)" data-eu="ns baino zertxobait txikiagoa (labainketa)"></td><td data-es="Igual a ns (sin deslizamiento)" data-eu="ns-ren berdina (labainketarik gabe)"></td></tr>
+          <tr><th data-es="Velocidad" data-eu="Abiadura"></th><td data-es="Algo menor que la del campo" data-eu="Eremuarena baino zertxobait txikiagoa"></td><td data-es="Igual que la del campo" data-eu="Eremuaren berdina"></td></tr>
           <tr><th data-es="Conexión" data-eu="Konexioa"></th><td data-es="Directo a la red o con variador" data-eu="Zuzenean sarera edo aldagailuarekin"></td><td data-es="Siempre con variador" data-eu="Beti aldagailuarekin"></td></tr>
           <tr><th data-es="Rendimiento" data-eu="Errendimendua"></th><td data-es="Bueno (IE2-IE3, algunos IE4)" data-eu="Ona (IE2-IE3, batzuk IE4)"></td><td data-es="Muy alto (IE4-IE5)" data-eu="Oso handia (IE4-IE5)"></td></tr>
           <tr><th data-es="Tamaño y peso" data-eu="Tamaina eta pisua"></th><td data-es="Mayor" data-eu="Handiagoa"></td><td data-es="Menor para la misma potencia" data-eu="Txikiagoa potentzia berarentzat"></td></tr>
@@ -256,47 +559,21 @@
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  function f1(n){ return n.toFixed(1).replace(".", ","); }
-  var CX = 130, CY = 125;
+  var COLOR = ["#8b5a2b", "#2d3340", "#8d95a3"];   // fases U, V, W: marrón, negro y gris
+  var ROJO = "#d94848", AZUL = "#3b74c4";           // polo N rojo, polo S azul
+  var CABLE = "#2b6cb0";                            // puntos de corriente en los cables
+  function n1(x){ return x.toFixed(1); }
+  // Ángulo entre -π y π (para saber cuánto falta de un ángulo a otro)
+  function envolver(a){ a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; }
 
-  // Trozo de anillo (sector) entre los radios r1 y r2 y los ángulos a0 y a1 (radianes)
-  function sector(cx, cy, r1, r2, a0, a1){
-    function p(r, a){ return (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1); }
-    var g = a1 - a0 > Math.PI ? 1 : 0;
-    return "M" + p(r2, a0) + "A" + r2 + " " + r2 + " 0 " + g + " 1 " + p(r2, a1) + "L" + p(r1, a1) + "A" + r1 + " " + r1 + " 0 " + g + " 0 " + p(r1, a0) + "Z";
-  }
-  // Cuatro imanes alternados N-S-N-S girados un ángulo a
-  function imanes(cx, cy, r1, r2, a){
-    var g = "";
-    for (var k = 0; k < 4; k++) {
-      var c = a + k * Math.PI / 2;
-      g += '<path class="' + (k % 2 ? "iman-s" : "iman-n") + '" d="' + sector(cx, cy, r1, r2, c - 0.6, c + 0.6) + '"/>';
-      g += '<text x="' + (cx + (r1 + r2) / 2 * Math.cos(c)).toFixed(1) + '" y="' + (cy + (r1 + r2) / 2 * Math.sin(c) + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + (k % 2 ? "S" : "N") + '</text>';
-    }
-    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r1 + '" fill="#b9c0cc" stroke="#6b7280"/>' + g;
-  }
-  // Seis bobinas del estátor (dos por fase)
-  function bobinas(cx, cy, r){
-    var g = "";
-    for (var k = 0; k < 6; k++) {
-      var a = k * Math.PI / 3 - Math.PI / 2, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-      g += '<rect class="cobre" x="' + (x - 11).toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" width="22" height="18" rx="4" transform="rotate(' + (a * 180 / Math.PI + 90).toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
-    }
-    return g;
-  }
-
-  // Dibujos fijos de la pestaña 1
-  $("bobinas-fijas").innerHTML = bobinas(130, 130, 78);
-  $("rotor-fijo").innerHTML = imanes(130, 130, 34, 58, -Math.PI / 2);
-  $("bobinas-sim").innerHTML = bobinas(CX, CY, 84);
-
-  /* Bucle de animación que solo corre mientras su pestaña está visible. */
+  /* Bucle de animación que solo corre mientras su pestaña está visible.
+     ficha.js lanza el evento "pestana" cada vez que se cambia de pestaña. */
   function bucle(tab, paso){
     var panel = document.querySelector('.panel[data-tab="' + tab + '"]');
     var activo = false, ult = 0;
     function f(t){
-      if (panel.hidden) { activo = false; return; }
-      var dt = Math.min((t - ult) / 1000, 0.1); ult = t;
+      if (panel.hidden) { activo = false; return; }      // pestaña oculta: se para
+      var dt = Math.min((t - ult) / 1000, 0.1); ult = t;  // segundos desde el último cuadro
       paso(dt);
       requestAnimationFrame(f);
     }
@@ -306,22 +583,222 @@
     });
   }
 
-  /* ============ SIMULADOR ============
+  /* Herramientas de dibujo. Los ángulos van en radianes y se miden como en el SVG:
+     0 = a la derecha, y crecen en el sentido de las agujas del reloj. */
+  function pt(cx, cy, r, a){ return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+  function raya(p, q, color, ancho){ return '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'L' + n1(q[0]) + ' ' + n1(q[1]) + '" stroke="' + color + '" stroke-width="' + ancho + '" stroke-linecap="round"/>'; }
+  // Trozo de corona entre los radios r1 y r2 y los ángulos a1 y a2
+  function sector(cx, cy, r1, r2, a1, a2, color, extra){
+    var p1 = pt(cx, cy, r2, a1), p2 = pt(cx, cy, r2, a2), p3 = pt(cx, cy, r1, a2), p4 = pt(cx, cy, r1, a1);
+    var g = a2 - a1 > Math.PI ? 1 : 0;
+    return '<path d="M' + n1(p1[0]) + ' ' + n1(p1[1]) + 'A' + r2 + ' ' + r2 + ' 0 ' + g + ' 1 ' + n1(p2[0]) + ' ' + n1(p2[1]) +
+           'L' + n1(p3[0]) + ' ' + n1(p3[1]) + 'A' + r1 + ' ' + r1 + ' 0 ' + g + ' 0 ' + n1(p4[0]) + ' ' + n1(p4[1]) + 'Z" fill="' + color + '"' + (extra || "") + '/>';
+  }
+  // ⊙ (la corriente viene hacia ti) o ⊗ (la corriente se aleja)
+  function simbolo(x, y, r, viene, color){
+    var s = '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="1.4"/>';
+    if (viene) return s + '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + n1(r * 0.32) + '" fill="' + color + '"/>';
+    var d = r * 0.68;
+    return s + '<path d="M' + n1(x - d) + ' ' + n1(y - d) + 'L' + n1(x + d) + ' ' + n1(y + d) + 'M' + n1(x + d) + ' ' + n1(y - d) + 'L' + n1(x - d) + ' ' + n1(y + d) + '" stroke="' + color + '" stroke-width="1.4"/>';
+  }
+  // Letra de un polo: círculo de color con N o S
+  function polo(p, letra, color, tam){
+    return '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + tam + '" fill="' + color + '" stroke="#fff" stroke-width="1.5"/>' +
+           '<text x="' + n1(p[0]) + '" y="' + n1(p[1] + tam * 0.42) + '" text-anchor="middle" font-size="' + n1(tam * 1.2) + '" font-weight="700" fill="#fff">' + letra + '</text>';
+  }
+  // Flecha curva de giro (en el sentido de las agujas del reloj) de a1 a a2, a una distancia r
+  function flechaGiro(cx, cy, r, a1, a2, color){
+    var p1 = pt(cx, cy, r, a1), p2 = pt(cx, cy, r, a2), t = [-Math.sin(a2), Math.cos(a2)];
+    return '<path d="M' + n1(p1[0]) + ' ' + n1(p1[1]) + 'A' + r + ' ' + r + ' 0 0 1 ' + n1(p2[0]) + ' ' + n1(p2[1]) + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round"/>' +
+           '<path d="M' + n1(p2[0] + t[0] * 10) + ' ' + n1(p2[1] + t[1] * 10) + 'L' + n1(p2[0] - t[1] * 7) + ' ' + n1(p2[1] + t[0] * 7) + 'L' + n1(p2[0] + t[1] * 7) + ' ' + n1(p2[1] - t[0] * 7) + 'Z" fill="' + color + '"/>';
+  }
+
+  /* ================= 2. ¿CÓMO GIRA? =================
+     Corte del motor visto de frente, con un campo de 2 polos para verlo fácil.
+     La cadena: corriente del variador → campo giratorio → los imanes tiran → giro síncrono → el encoder avisa. */
+  var GX = 122, GY = 128;            // centro del motor en el dibujo
+  var W = 1.2;                       // velocidad del campo en la animación (rad/s): muy lenta para poder verla
+  var RETRASO = 0.3;                 // lo que el imán va por detrás del campo cuando gira con carga (rad)
+  var paso = 1, pausa = false;
+  var th = 0;                        // momento de la corriente alterna (avanza con el tiempo)
+  var angS = -Math.PI / 2;           // dónde está el polo S del rotor (empieza arriba)
+  var velRotor = 0;                  // velocidad del rotor (parado hasta el paso 4)
+  var desp = [0, 0, 0];              // avance de los puntos en el cable de cada fase
+  var senal = 0;                     // avance de las rayitas en el cable del encoder
+  var cables = [$("cable-0"), $("cable-1"), $("cable-2")];
+  // Lados de las bobinas: [ángulo en grados, fase (0 = U, 1 = V, 2 = W), lado (+1 / -1)]
+  var LADOS = [[180, 0, 1], [0, 0, -1], [300, 1, 1], [120, 1, -1], [60, 2, 1], [240, 2, -1]];
+
+  var PASOS = [
+    { es: "Corriente del variador", eu: "Aldagailuaren korrontea",
+      tes: "El variador da corriente alterna a las tres bobinas del estátor (U, V, W). Cada una va un poco retrasada respecto a la anterior. Mira los puntos azules en los cables y los símbolos ⊙ ⊗ en las bobinas. El rotor, de momento, está quieto.",
+      teu: "Aldagailuak korronte alternoa ematen die estatoreko hiru harilei (U, V, W). Bakoitza aurrekoarekiko pixka bat atzeratuta doa. Begiratu kableetako puntu urdinak eta harilen ⊙ ⊗ ikurrak. Errotorea, oraingoz, geldirik dago." },
+    { es: "Campo magnético giratorio", eu: "Eremu magnetiko birakaria",
+      tes: "Las tres bobinas juntas crean un campo magnético con un polo N (rojo) y un polo S (azul) que da vueltas dentro del estátor. Es igual que en el motor de jaula: el estátor no se mueve, solo gira el campo.",
+      teu: "Hiru harilek batera eremu magnetiko bat sortzen dute, N polo (gorria) eta S polo (urdina) dituena, estatorearen barruan bueltaka dabilena. Kaiola-motorrean bezala: estatorea ez da mugitzen, eremua bakarrik biratzen da." },
+    { es: "Los imanes tiran", eu: "Imanek tiratzen dute",
+      tes: "El rotor ya es un imán: no hace falta inducir nada. Polos distintos se atraen: el N del campo tira del S del rotor, y el S del campo tira del N (líneas de puntos). Ahora imagina que sujetas el eje con la mano: notas cómo tiran los imanes.",
+      teu: "Errotorea dagoeneko iman bat da: ez da ezer induzitu behar. Polo desberdinek elkar erakartzen dute: eremuaren N-k errotorearen S-ari tiratzen dio, eta eremuaren S-k N-ari (puntu-lerroak). Orain pentsatu ardatza eskuarekin heltzen duzula: imanek nola tiratzen duten nabaritzen duzu." },
+    { es: "Giro síncrono", eu: "Biraketa sinkronoa",
+      tes: "Soltamos el eje: los imanes se enganchan al campo y giran con él, a su misma velocidad. Por eso se llama motor síncrono. Con carga, los imanes van un poquito por detrás del campo, pero no se sueltan.",
+      teu: "Ardatza askatzen dugu: imanak eremuari lotzen zaizkio eta harekin biratzen dute, abiadura berean. Horregatik deitzen zaio motor sinkronoa. Kargarekin, imanak eremuaren atzetik doaz pixka bat, baina ez dira askatzen." },
+    { es: "El encoder avisa al variador", eu: "Enkoderrak aldagailuari abisatzen dio",
+      tes: "El encoder cuenta las rayas de su disco y dice al variador dónde están los imanes en cada momento (cable azul). Con ese dato, el variador da corriente justo a las bobinas que mejor tiran: arranca suave, con fuerza, y sin que los imanes se suelten.",
+      teu: "Enkoderrak bere diskoaren marrak zenbatzen ditu eta aldagailuari esaten dio une bakoitzean non dauden imanak (kable urdina). Datu horrekin, aldagailuak hobekien tiratzen duten harilei ematen die korrontea: leun abiarazten du, indarrez, eta imanak askatu gabe." }
+  ];
+
+  // Ranuras del estátor (fijas)
+  (function(){
+    var g = "", i, a;
+    for (i = 0; i < 24; i++) { a = i * Math.PI / 12; g += raya(pt(GX, GY, 67, a), pt(GX, GY, 81, a), "#9aa3b2", 9); }
+    $("g-ranuras").innerHTML = g;
+  })();
+
+  function dibujarGiro(){
+    var i3 = [0, 1, 2].map(function(k){ return Math.cos(th - k * 2 * Math.PI / 3); });  // corriente de cada fase (-1 a +1)
+    var tf = th + Math.PI / 2;     // ángulo donde está el polo N del campo
+    var g = "", k, j, a, p, q, v;
+
+    // Puntos de corriente en los cables: avanzan y retroceden porque la corriente es alterna
+    for (k = 0; k < 3; k++) {
+      var L = cables[k].getTotalLength();
+      for (j = 0; j < 4; j++) {
+        q = cables[k].getPointAtLength((((desp[k] + j / 4) % 1) + 1) % 1 * L);
+        g += '<circle cx="' + n1(q.x) + '" cy="' + n1(q.y) + '" r="2.8" fill="' + CABLE + '" stroke="#fff" stroke-width="1"/>';
+      }
+    }
+    $("g-puntos").innerHTML = g;
+
+    // Lados de las bobinas con el color de su fase: más fuerte cuanta más corriente
+    g = "";
+    LADOS.forEach(function(l){
+      a = l[0] * Math.PI / 180; v = l[2] * i3[l[1]]; p = pt(GX, GY, 74, a);
+      g += '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="8" fill="' + COLOR[l[1]] + '" opacity="' + (0.3 + 0.7 * Math.abs(v)).toFixed(2) + '"/>';
+      if (Math.abs(v) > 0.2) g += simbolo(p[0], p[1], 5, v > 0, "#fff");
+    });
+    $("g-bobinas").innerHTML = g;
+
+    // Paso 2: polos del campo en el borde del estátor y líneas del campo (de N a S)
+    g = "";
+    if (paso >= 2) {
+      g += sector(GX, GY, 62, 68, tf - 0.6, tf + 0.6, ROJO) + sector(GX, GY, 62, 68, tf + Math.PI - 0.6, tf + Math.PI + 0.6, AZUL);
+      g += polo(pt(GX, GY, 91, tf), "N", ROJO, 9) + polo(pt(GX, GY, 91, tf + Math.PI), "S", AZUL, 9);
+    }
+    $("g-polos-est").innerHTML = g;
+    g = "";
+    if (paso === 2) {
+      g += '<g transform="rotate(' + n1(tf * 180 / Math.PI) + ' ' + GX + ' ' + GY + ')" opacity=".8">';
+      [-36, -13, 13, 36].forEach(function(o){
+        var y0 = GY + o * 0.8, x0 = Math.sqrt(60 * 60 - o * o * 0.64), ym = GY + o * 1.07;
+        g += '<path d="M' + n1(GX + x0) + ' ' + n1(y0) + 'Q' + GX + ' ' + n1(GY + o * 1.35) + ' ' + n1(GX - x0) + ' ' + n1(y0) + '" fill="none" stroke="#e8590c" stroke-width="1.6"/>';
+        g += '<path d="M' + (GX - 5) + ' ' + n1(ym) + 'L' + (GX + 3) + ' ' + n1(ym - 4) + 'L' + (GX + 3) + ' ' + n1(ym + 4) + 'Z" fill="#e8590c"/>';
+      });
+      g += '</g>';
+    }
+    $("g-lineas").innerHTML = g;
+
+    // Rotor: dos imanes (S donde dice angS, N enfrente). En los pasos 1 y 2 se ven apagados.
+    var op = paso >= 3 ? 1 : 0.3;
+    g = sector(GX, GY, 30, 50, angS - 1.35, angS + 1.35, AZUL, ' opacity="' + op + '"') +
+        sector(GX, GY, 30, 50, angS + Math.PI - 1.35, angS + Math.PI + 1.35, ROJO, ' opacity="' + op + '"');
+    if (paso >= 3) {
+      p = pt(GX, GY, 40, angS); g += '<text x="' + n1(p[0]) + '" y="' + n1(p[1] + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">S</text>';
+      p = pt(GX, GY, 40, angS + Math.PI); g += '<text x="' + n1(p[0]) + '" y="' + n1(p[1] + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">N</text>';
+    }
+    g += '<circle cx="' + GX + '" cy="' + GY + '" r="10" fill="#5d6576" stroke="#3e4552" stroke-width="1"/>';
+    g += raya(pt(GX, GY, 13, angS + Math.PI / 2), pt(GX, GY, 27, angS + Math.PI / 2), "#fff", 3);   // marca para ver si gira
+    $("g-rotor").innerHTML = g;
+
+    // Paso 3 en adelante: los polos distintos se atraen (líneas de puntos)
+    g = "";
+    if (paso >= 3) {
+      g += '<g stroke-dasharray="3 3" opacity=".8">' +
+           raya(pt(GX, GY, 82, tf), pt(GX, GY, 50, angS), "#242d5f", 1.6) +
+           raya(pt(GX, GY, 82, tf + Math.PI), pt(GX, GY, 50, angS + Math.PI), "#242d5f", 1.6) + '</g>';
+    }
+    $("g-tiran").innerHTML = g;
+
+    // Paso 4 en adelante: flecha de giro
+    $("g-flecha").innerHTML = paso >= 4 ? flechaGiro(GX, GY, 118, 1.75, 2.6, "var(--naranja)") : "";
+
+    // Paso 5: encoder (disco con rayas que gira con el eje) y su cable hasta el variador
+    g = "";
+    if (paso === 5) {
+      var EX = 312, EY = 196;
+      // cable del encoder al variador: las rayitas avanzan hacia el variador
+      g += '<path d="M320 165H346V44" fill="none" stroke="' + CABLE + '" stroke-width="2.2" stroke-dasharray="5 6" stroke-dashoffset="' + n1(-senal) + '"/>';
+      g += '<circle cx="' + EX + '" cy="' + EY + '" r="28" fill="#f1f3f6" stroke="#8d95a3" stroke-width="1.5"/>';
+      for (j = 0; j < 16; j++) {
+        a = angS + j * Math.PI / 8;
+        g += raya(pt(EX, EY, 15, a), pt(EX, EY, 23, a), "#2d3340", 3);
+      }
+      g += '<circle cx="' + EX + '" cy="' + EY + '" r="6" fill="#9aa3b2"/>';
+      g += '<rect x="' + (EX - 8) + '" y="160" width="16" height="11" rx="2" fill="#2d3340"/>';
+      // la luz parpadea cada vez que pasa una raya por debajo de la cabeza
+      var rayita = Math.cos(16 * (angS + Math.PI / 2)) > 0;
+      g += '<circle cx="' + EX + '" cy="165.5" r="2.4" fill="' + (rayita ? "#ef4444" : "#7f1d1d") + '"/>';
+      g += '<text class="txt-s" x="' + EX + '" y="236" text-anchor="middle">' + T("encoder", "enkoderra") + '</text>';
+    }
+    $("g-encoder").innerHTML = g;
+  }
+
+  function textoPaso(){
+    var d = PASOS[paso - 1];
+    $("paso-tit").textContent = T("Paso " + paso + " · " + d.es, paso + ". urratsa · " + d.eu);
+    $("paso-txt").textContent = T(d.tes, d.teu);
+  }
+
+  function irA(p){
+    paso = Math.max(1, Math.min(5, p));
+    [].forEach.call($("cadena").querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", +b.getAttribute("data-paso") === paso ? "true" : "false");
+    });
+    $("b-ant").disabled = paso === 1;
+    $("b-sig").disabled = paso === 5;
+    if (paso < 4) velRotor = 0;    // hasta el paso 4 el eje está sujeto
+    textoPaso(); dibujarGiro();
+  }
+
+  bucle("funtzionamendua", function(dt){
+    if (!pausa) {
+      th += W * dt;
+      for (var k = 0; k < 3; k++) desp[k] += Math.cos(th - k * 2 * Math.PI / 3) * 0.35 * dt;
+      senal = (senal + 18 * dt) % 11;
+      if (paso >= 4) {
+        // el imán S persigue al polo N del campo, que va delante: muelle + freno (se engancha y gira con él)
+        var error = envolver(th + Math.PI / 2 - RETRASO - angS);
+        velRotor += (25 * error - 7 * (velRotor - W)) * dt;
+        angS += velRotor * dt;
+      }
+    }
+    dibujarGiro();
+  });
+
+  $("cadena").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (b) irA(+b.getAttribute("data-paso"));
+  });
+  $("b-ant").addEventListener("click", function(){ irA(paso - 1); });
+  $("b-sig").addEventListener("click", function(){ irA(paso + 1); });
+  $("b-pausa").addEventListener("click", function(){
+    pausa = !pausa; this.setAttribute("aria-pressed", pausa ? "true" : "false");
+  });
+
+  /* ================= 3. PRUÉBALO (SIMULADOR) =================
      Todo va a cámara lenta: a 50 Hz el campo da media vuelta por segundo en pantalla.
-     Ángulos en radianes. p = 2 pares de polos.
-     El rotor se mueve por la atracción de los imanes: par = A · sen(retraso eléctrico). */
-  var P = 2, A = 4;
+     Motor de 4 polos (2 imanes N y 2 S). El rotor se mueve porque el campo tira de los imanes:
+     cuanto más atrás se quedan los imanes, más tira (hasta un máximo: si se pasan, se sueltan). */
+  var CX = 130, CY = 125, P = 2, A = 4;
   var modo = "var", marcha = false, fallo = false;
   var f = 0;                 // frecuencia que da el variador en este momento (Hz)
   var thF = 0;               // ángulo del campo
   var thR = 0, wR = 0;       // ángulo y velocidad del rotor
-  var wFilt = 0;             // velocidad del rotor filtrada (para las lecturas)
+  var wFilt = 0;             // velocidad del rotor suavizada (para las lecturas)
   var tMal = 0;              // tiempo que lleva el rotor sin seguir al campo
 
-  function wCampo(){ return 2 * Math.PI * f / 100; }   // velocidad del campo en pantalla
-  function rpm(w){ return w * 100 / (2 * Math.PI) * 30; } // pasa a rpm reales (n = 30·f con p = 2)
+  function wCampo(){ return 2 * Math.PI * f / 100; }       // velocidad del campo en pantalla
+  function rpm(w){ return w * 100 / (2 * Math.PI) * 30; }  // la pasa a rpm reales (a 50 Hz, 1500 rpm)
 
-  function paso(h){
+  function pasoFisica(h){
     var carga = +$("carga").value / 100;
     // 1) Frecuencia: el variador sube o baja con rampa; directo a la red son 50 Hz de golpe
     if (!marcha) f = 0;
@@ -331,68 +808,102 @@
       f += Math.max(-10 * h, Math.min(10 * h, obj - f));   // rampa de 10 Hz por segundo
     }
     thF += wCampo() * h;
-    // 2) Par sobre el rotor
-    var d = P * (thF - thR);                               // retraso eléctrico de los imanes
-    // Con variador el par máximo es mayor: el variador ajusta la corriente mirando el encoder
-    var a = modo === "var" ? 2 * A : A;
+    // 2) Fuerza sobre el rotor: crece cuanto más atrás van los imanes
+    var d = P * (thF - thR);
+    var a = modo === "var" ? 2 * A : A;                    // con variador tira más: ajusta la corriente mirando el encoder
     var par = marcha ? a * Math.sin(d) : 0;
-    var amort = marcha && modo === "var" ? 1.5 * (wCampo() - wR) : 0;  // el variador usa el encoder para amortiguar
+    var amort = marcha && modo === "var" ? 1.5 * (wCampo() - wR) : 0;  // el variador usa el encoder para frenar las oscilaciones
     var resist = carga * 0.85 * a * Math.tanh(wR * 5) + (marcha ? 0.05 : 0.8) * wR;  // carga + rozamiento
     wR += (par + amort - resist) * h;
     thR += wR * h;
   }
 
-  function dibujar(){
-    // Polos del campo del estátor: S donde está thF (atrae al N del imán), N a 90°
-    var g = "";
-    if (marcha) for (var k = 0; k < 4; k++) {
-      var c = thF + k * Math.PI / 2;
-      g += '<path d="' + sector(CX, CY, 66, 106, c - 0.55, c + 0.55) + '" fill="' + (k % 2 ? "#d94848" : "#3b74c4") + '" opacity=".45"/>';
+  function dibujarSim(retraso, vibra){
+    var g = "", k, c, i3, the, p, v;
+    // Polos del campo: S (azul) donde está thF, N (rojo) a 90°
+    if (marcha) for (k = 0; k < 4; k++) {
+      c = thF + k * Math.PI / 2;
+      g += sector(CX, CY, 66, 106, c - 0.55, c + 0.55, k % 2 ? ROJO : AZUL, ' opacity=".4"');
     }
     $("polos-campo").innerHTML = g;
-    $("rotor-sim").innerHTML = imanes(CX, CY, 22, 60, thR);
+    // Bobinas: 12 lados, con el color de su fase y más fuertes cuanta más corriente
+    g = "";
+    the = P * thF + Math.PI / 2;
+    i3 = [0, 1, 2].map(function(k){ return marcha ? Math.cos(the - k * 2 * Math.PI / 3) : 0; });
+    LADOS.forEach(function(l){
+      [0, Math.PI].forEach(function(extra){
+        var a = l[0] * Math.PI / 360 + extra;
+        v = l[2] * i3[l[1]]; p = pt(CX, CY, 86, a);
+        g += '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="8" fill="' + COLOR[l[1]] + '" opacity="' + (0.3 + 0.7 * Math.abs(v)).toFixed(2) + '"/>';
+        if (Math.abs(v) > 0.2) g += simbolo(p[0], p[1], 5, v > 0, "#fff");
+      });
+    });
+    $("bobinas-sim").innerHTML = g;
+    // Rotor: 4 imanes N-S-N-S que giran con thR
+    g = '<circle cx="' + CX + '" cy="' + CY + '" r="56" fill="#b9c0cc" stroke="#6b7280"/>';
+    for (k = 0; k < 4; k++) {
+      c = thR + k * Math.PI / 2;
+      g += sector(CX, CY, 34, 56, c - 0.6, c + 0.6, k % 2 ? AZUL : ROJO, ' stroke="#fff" stroke-width="1"');
+      p = pt(CX, CY, 45, c);
+      g += '<text x="' + n1(p[0]) + '" y="' + n1(p[1] + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + (k % 2 ? "S" : "N") + '</text>';
+    }
+    $("rotor-sim").innerHTML = g;
+    // Retraso: arco naranja desde el imán N hasta el polo S del campo que tira de él
+    g = "";
+    if (retraso !== null && Math.abs(retraso) > 0.03) {
+      var a1 = thR, a2 = thR + retraso;
+      if (a2 < a1) { var t = a1; a1 = a2; a2 = t; }
+      var q1 = pt(CX, CY, 60, a1), q2 = pt(CX, CY, 60, a2);
+      g += raya(pt(CX, CY, 34, thR), pt(CX, CY, 62, thR), "#fff", 2);
+      g += raya(pt(CX, CY, 62, thR + retraso), pt(CX, CY, 104, thR + retraso), "var(--naranja)", 2);
+      g += '<path d="M' + n1(q1[0]) + ' ' + n1(q1[1]) + 'A60 60 0 0 1 ' + n1(q2[0]) + ' ' + n1(q2[1]) + '" fill="none" stroke="var(--naranja)" stroke-width="4" stroke-linecap="round"/>';
+    }
+    $("retraso").innerHTML = g;
+    // Si vibra, todo el motor tiembla un poco
+    $("motor-sim").setAttribute("transform", vibra ? "translate(" + n1(Math.random() * 3 - 1.5) + " " + n1(Math.random() * 3 - 1.5) + ")" : "");
+    // Encoder: el disco gira con el eje y la luz parpadea al pasar cada raya
     var gEnc = (thR * 180 / Math.PI) % 360; if (gEnc < 0) gEnc += 360;
-    $("enc-marca").setAttribute("transform", "rotate(" + gEnc.toFixed(1) + " 300 70)");
-    $("enc-txt").textContent = Math.round(gEnc) + "°";
+    $("enc-disco").setAttribute("transform", "rotate(" + gEnc.toFixed(1) + " 300 70)");
+    $("enc-led").setAttribute("fill", Math.floor(gEnc / 6) % 2 ? "#ef4444" : "#7f1d1d");
   }
 
-  function mensaje(dEl){
+  function mensaje(){
     var e = $("estado"), carga = +$("carga").value / 100;
     e.className = "estado";
-    if (fallo) { e.className = "estado mal"; e.textContent = T("FALLO del variador: carga excesiva, los imanes se han desenganchado del campo. Baja la carga y pulsa Marcha.", "Aldagailuaren AKATSA: karga gehiegi, imanak eremutik askatu dira. Jaitsi karga eta sakatu Martxa."); return; }
+    if (fallo) { e.className = "estado mal"; e.textContent = T("FALLO del variador: carga excesiva, los imanes se han soltado del campo. Baja la carga y pulsa Marcha.", "Aldagailuaren AKATSA: karga gehiegi, imanak eremutik askatu dira. Jaitsi karga eta sakatu Martxa."); return; }
     if (!marcha) { e.textContent = Math.abs(wR) > 0.05 ? T("Parando…", "Gelditzen…") : T("Parado. Elige el modo y pulsa Marcha.", "Geldirik. Aukeratu modua eta sakatu Martxa."); return; }
     if (modo === "red") {
       e.className = "estado mal";
-      e.textContent = tMal > 0.5 ? T("Directo a la red: el campo gira de golpe a 1500 rpm y el rotor no puede seguirlo. Solo vibra.", "Zuzenean sarera: eremua bat-batean 1500 rpm-tan hasten da eta errotoreak ezin dio jarraitu. Dardara besterik ez.")
+      e.textContent = tMal > 0.5 ? T("Directo a la red: el campo gira de golpe a toda velocidad y el rotor no puede seguirlo. Solo vibra.", "Zuzenean sarera: eremua bat-batean abiadura osoan hasten da eta errotoreak ezin dio jarraitu. Dardara besterik ez.")
         : T("Conectando directo a la red…", "Zuzenean sarera konektatzen…");
       return;
     }
     if (f < 0.5) { e.textContent = T("Variador en marcha a 0 Hz: el campo está quieto y sujeta los imanes. Sube la frecuencia.", "Aldagailua martxan 0 Hz-tan: eremua geldirik dago eta imanei eusten die. Igo maiztasuna."); return; }
     if (Math.abs(f - +$("f").value) > 0.5) { e.textContent = T("Rampa: el variador cambia la frecuencia poco a poco y el rotor la sigue.", "Arrapala: aldagailuak maiztasuna pixkanaka aldatzen du eta errotoreak jarraitzen dio."); return; }
     e.className = carga > 0.85 ? "estado mal" : "estado ok";
-    e.textContent = carga > 0.85 ? T("Mucha carga: los imanes van muy retrasados (" + Math.round(dEl) + "°). Cerca de desengancharse.", "Karga handia: imanak oso atzeratuta doaz (" + Math.round(dEl) + "°). Askatzeko zorian.")
-      : T("Síncrono: el rotor gira exactamente a " + Math.round(rpm(wCampo())) + " rpm, sin deslizamiento.", "Sinkronoa: errotoreak " + Math.round(rpm(wCampo())) + " rpm-tan biratzen du zehazki, labainketarik gabe.");
+    e.textContent = carga > 0.85 ? T("Mucha carga: los imanes van muy retrasados (mira el ángulo naranja). Están a punto de soltarse.", "Karga handia: imanak oso atzeratuta doaz (begiratu angelu laranja). Askatzeko zorian daude.")
+      : T("Síncrono: el rotor gira a " + Math.round(rpm(wCampo())) + " rpm, igual que el campo.", "Sinkronoa: errotoreak " + Math.round(rpm(wCampo())) + " rpm-tan biratzen du, eremuak bezala.");
   }
 
   bucle("proba", function(dt){
     // pasos pequeños para que el cálculo sea estable
     var n = Math.ceil(dt / 0.01);
-    for (var i = 0; i < n; i++) paso(dt / n);
+    for (var i = 0; i < n; i++) pasoFisica(dt / n);
     wFilt += (wR - wFilt) * Math.min(dt / 0.4, 1);
-    // El variador detecta (con el encoder) que los imanes se han quedado demasiado atrás (> 126° eléctricos)
+    // El variador ve con el encoder que los imanes se han quedado demasiado atrás
     var mal = marcha && f > 1 && Math.abs(P * (thF - thR)) > 2.2;
     tMal = mal ? tMal + dt : 0;
     if (modo === "var" && tMal > 0.8) { marcha = false; fallo = true; tMal = 0; }
-    // Retraso eléctrico de los imanes, entre -180° y 180°
-    var dEl = ((P * (thF - thR)) * 180 / Math.PI) % 360;
-    if (dEl > 180) dEl -= 360; if (dEl < -180) dEl += 360;
+    // Retraso de los imanes respecto al polo del campo que tira de ellos (en grados de giro, entre -45° y 45°)
     var sinc = marcha && f > 0.5 && tMal === 0;
+    var ret = null;
+    if (sinc) { ret = envolver(P * (thF - thR)) / P; }
     $("r-f").textContent = Math.round(f) + " Hz";
     $("r-ns").textContent = Math.round(30 * f) + " rpm";
-    $("r-n").textContent = Math.round(Math.abs(rpm(wFilt))) + " rpm";
-    $("r-s").textContent = !marcha || f < 0.5 ? "–" : (sinc ? "0,0 %" : f1(Math.max(0, (wCampo() - wFilt) / wCampo() * 100)) + " %");
-    $("r-d").textContent = sinc ? Math.round(dEl) + "°" : "–";
-    dibujar(); mensaje(dEl);
+    // directo a la red el rotor solo se balancea adelante y atrás: no tiene sentido dar sus rpm
+    $("r-n").textContent = marcha && modo === "red" && tMal > 0.5 ? T("vibra", "dardara") : Math.round(Math.abs(rpm(wFilt))) + " rpm";
+    dibujarSim(ret, marcha && modo === "red");
+    mensaje();
   });
 
   $("b-marcha").addEventListener("click", function(){
@@ -412,8 +923,9 @@
   $("f").addEventListener("input", function(){ $("f-t").textContent = this.value + " Hz"; });
   $("carga").addEventListener("input", function(){ $("carga-t").textContent = this.value + " %"; });
 
-  dibujar();
-  alCambiarIdioma(function(){ mensaje(0); });
+  irA(1);
+  dibujarSim(null, false);
+  alCambiarIdioma(function(){ textoPaso(); dibujarGiro(); mensaje(); });
 })();
 </script>
 </body>

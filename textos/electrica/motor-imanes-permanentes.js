@@ -6,7 +6,7 @@ elemento({
   tema: "Elementos de potencia",
   icono: "motor",
   es: { titulo: "Motor de imanes permanentes",
-        descripcion: "Síncrono y de alto rendimiento: rotor con imanes, variador y usos." },
+        descripcion: "Sus piezas, cómo gira paso a paso, por qué necesita variador y usos." },
   eu: { titulo: "Iman iraunkorreko motorra",
-        descripcion: "Sinkronoa eta errendimendu handikoa: imandun errotorea, abiadura-aldagailua eta erabilerak." }
+        descripcion: "Bere piezak, nola biratzen duen urratsez urrats, zergatik behar duen aldagailua eta erabilerak." }
 });

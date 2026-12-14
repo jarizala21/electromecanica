@@ -193,9 +193,9 @@
     <div class="simbolos">
       <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 80L56 44M70 80v32"/><path class="s-d" d="M62 62H30"/><path class="s-l" d="M30 52h-6v20h6M24 62h6"/><text class="s-t" x="80" y="22" style="font-size:11px">13</text><text class="s-t" x="80" y="108" style="font-size:11px">14</text></svg>
         <b data-es="Pulsador NA (marcha)" data-eu="NA sakagailua (martxa)"></b><small data-es="se cierra al pulsar" data-eu="sakatzean ixten da"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-d" d="M62 60H30"/><path class="s-l" d="M30 50h-6v20h6M24 60h6"/><text class="s-t" x="80" y="22" style="font-size:11px">21</text><text class="s-t" x="80" y="108" style="font-size:11px">22</text></svg>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40h18M70 80L88 36M70 80v32"/><path class="s-d" d="M78 60H30"/><path class="s-l" d="M30 50h-6v20h6M24 60h6"/><text class="s-t" x="80" y="22" style="font-size:11px">21</text><text class="s-t" x="80" y="108" style="font-size:11px">22</text></svg>
         <b data-es="Pulsador NC (paro)" data-eu="NC sakagailua (geldialdia)"></b><small data-es="se abre al pulsar" data-eu="sakatzean irekitzen da"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40H56M70 80L54 36M70 80v32"/><path class="s-d" d="M62 60H34"/><path class="s-l" d="M34 46a14 14 0 0 0 0 28z"/></svg>
+      <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M70 8v32M70 40h18M70 80L88 36M70 80v32"/><path class="s-d" d="M78 60H34"/><path class="s-l" d="M34 46a14 14 0 0 0 0 28z"/></svg>
         <b data-es="Seta de emergencia (NC)" data-eu="Larrialdiko perretxikoa (NC)"></b><small data-es="cabeza en forma de seta" data-eu="perretxiko itxurako burua"></small></div>
       <div class="simbolo"><svg viewBox="0 0 120 120"><path class="s-l" d="M60 8v26M60 86v26"/><circle class="s-l" cx="60" cy="60" r="26"/><path class="s-l" d="M41.6 41.6l36.8 36.8M78.4 41.6L41.6 78.4"/></svg>
         <b data-es="Lámpara de señalización H" data-eu="Seinaleztapen-lanpara H"></b><small data-es="piloto del cuadro" data-eu="koadroko pilotua"></small></div>
@@ -280,13 +280,15 @@
     c += H("M210 104V144", na) + lampara(210, 160, na, "H1") + H("M210 176V250", na);
     // rama 2: NC 21-22 → H2
     c += H("M290 20V70", true);
-    c += nc ? H("M290 70V104", true) : H("M290 104L276 74", false);
-    c += '<path d="M290 70h-12" stroke="var(--marino)" stroke-width="2"/>';
+    // NC: rayita a la derecha del borne 21; cerrado, la cuchilla sube hacia la derecha y la cruza; abierto, se va a la izquierda
+    c += nc ? H("M290 104L307 66", true) : H("M290 104L276 74", false);
+    c += '<path d="M290 70h16" stroke="var(--marino)" stroke-width="2"/>';
     c += '<circle cx="290" cy="70" r="3" fill="var(--marino)"/><circle cx="290" cy="104" r="3" fill="var(--marino)"/>';
     c += '<text class="txt-s" x="256" y="82">21</text><text class="txt-s" x="256" y="104">22</text>';
     c += H("M290 104V144", nc) + lampara(290, 160, nc, "H2") + H("M290 176V250", nc);
     // unión mecánica de los dos contactos (trazos)
-    c += '<path d="M203 88H283" stroke="var(--marino)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    // va del centro de una cuchilla al centro de la otra (y = 88)
+    c += '<path d="M' + (na ? 210 : 203) + ' 88H' + (nc ? 297 : 283) + '" stroke="var(--marino)" stroke-width="1.5" stroke-dasharray="5 4"/>';
     $("circ").innerHTML = c;
 
     /* ---- lecturas ---- */

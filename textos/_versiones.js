@@ -7,6 +7,25 @@
    (por ejemplo «Temporizador: arreglado el símbolo de la bobina»), no «corrección de fallos».
    Cambia solo lo que hay entre comillas "…". Si necesitas comillas dentro de un texto, usa «». */
 versiones([
+  { version: "0.5",
+    fecha: "14/12/2026",
+    es: [
+      "Inversor, accesorios del contactor y pulsador: arreglado el símbolo de los contactos NC.",
+      "Fichas en el ordenador: con pantalla ancha se ven más cosas a la vez (dibujo al lado del texto).",
+      "Motor de rotor bobinado: nuevo dibujo de las partes, más parecido al real. Quitadas las pestañas «Reóstato de arranque» y «Pruébalo».",
+      "Motor de imanes permanentes: nuevo dibujo de las partes y nueva pestaña «¿Cómo gira?», paso a paso. Quitadas las fórmulas.",
+      "Motor de imanes permanentes: simulador mejorado (bobinas por fases, retraso de los imanes y encoder que gira).",
+      "Placa de características: datos a 50 Hz y a 60 Hz. En España usamos 50 Hz."
+    ],
+    eu: [
+      "Inbertsorea, kontaktorearen osagarriak eta sakagailua: konpondu da NC kontaktuen ikurra.",
+      "Fitxak ordenagailuan: pantaila zabalarekin gauza gehiago ikusten dira batera (marrazkia testuaren ondoan).",
+      "Errotore harilkatuko motorra: atalen marrazki berria, errealitatekoaren antzekoagoa. Kendu dira «Abiarazte-erreostatoa» eta «Probatu» fitxak.",
+      "Iman iraunkorreko motorra: atalen marrazki berria eta «Nola biratzen du?» fitxa berria, urratsez urrats. Kendu dira formulak.",
+      "Iman iraunkorreko motorra: simulagailu hobetua (harilak faseka, imanen atzerapena eta biratzen duen enkoderra).",
+      "Ezaugarri-plaka: datuak 50 Hz-tan eta 60 Hz-tan. Espainian 50 Hz erabiltzen dugu."
+    ] },
+
   { version: "0.4",
     fecha: "14/12/2026",
     es: [

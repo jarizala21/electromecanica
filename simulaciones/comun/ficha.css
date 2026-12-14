@@ -184,6 +184,56 @@ th{color:var(--marino-txt);font-weight:600;background:var(--naranja-soft)}
 .foto-real{margin:0;background:#fff;border-radius:22px;box-shadow:var(--sombra);padding:12px;display:grid;justify-items:center;gap:6px}
 .foto-real img{display:block;max-width:100%;width:auto;height:auto;max-height:190px;object-fit:contain}
 .foto-real figcaption{font-size:12.5px;color:#5d6382;text-align:center}
+/* ===================== PANTALLAS ANCHAS (PC, desde 1200 px) =====================
+   La ficha se ensancha hasta 1400 px para ver más cosas a la vez.
+   Los dibujos y las fotos NO se agrandan: se ponen al lado del texto o de los mandos.
+   Entre 760 y 1200 px y en el móvil todo sigue igual que antes. */
+@media (min-width:1200px){
+  .ficha{max-width:1400px}
+  /* tarjetas en rejilla: hasta 4 por fila; si hay menos, se reparten todo el ancho */
+  .rejilla{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+
+  /* 1) Foto real a la izquierda y la explicación a su derecha («¿Qué es?») */
+  .panel:has(> .foto-real + .card){grid-template-columns:auto minmax(0,1fr);column-gap:16px}
+  .panel:has(> .foto-real + .card) > *{grid-column:1 / -1}
+  .panel > .foto-real:has(+ .card){grid-column:1;align-content:center}
+  .panel > .foto-real + .card{grid-column:2}
+
+  /* 2) Dos tarjetas de texto seguidas (en pestañas sin dibujo suelto): una al lado de la otra */
+  .panel:not(:has(> .fig)):has(> div.card:not(.foto-real + *) + div.card){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .panel:not(:has(> .fig)):has(> div.card:not(.foto-real + *) + div.card) > *{grid-column:1 / -1}
+  .panel:not(:has(> .fig)) > div.card:not(.foto-real + *):has(+ div.card),
+  .panel:not(:has(> .fig)) > div.card:not(.foto-real + *) + div.card{grid-column:auto}
+
+  /* 3) Pestañas con UN dibujo suelto (simulaciones): el dibujo a la izquierda y,
+     a la derecha, lo que va antes y después (explicación, botones, barras, lecturas…).
+     Lo que ocupa mucho (rejillas, tablas, otro bloque de dos) y lo que viene detrás va debajo, a todo el ancho.
+     Las filas 1-10 son para la columna derecha; la fila 11 (1fr) recoge lo que sobra de alto del dibujo. */
+  .panel:has(> .fig):not(:has(> .fig ~ .fig, > :is(.dos,.rejilla,.tabla,.simbolos,.foto-real,.h-lista,.sim-embebida) ~ .fig)){
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:repeat(10,auto) 1fr;column-gap:18px;row-gap:0}
+  .panel:has(> .fig):not(:has(> .fig ~ .fig, > :is(.dos,.rejilla,.tabla,.simbolos,.foto-real,.h-lista,.sim-embebida) ~ .fig)) > *{
+    grid-column:2;margin:0 0 14px}
+  .panel:has(> .fig):not(:has(> .fig ~ .fig, > :is(.dos,.rejilla,.tabla,.simbolos,.foto-real,.h-lista,.sim-embebida) ~ .fig)) > .fig{
+    grid-column:1;grid-row:1 / 12;align-self:start;position:sticky;top:54px}
+  .panel:has(> .fig):not(:has(> .fig ~ .fig, > :is(.dos,.rejilla,.tabla,.simbolos,.foto-real,.h-lista,.sim-embebida) ~ .fig)) > .fig ~ :is(.dos,.rejilla,.tabla,.simbolos,.h-lista,.sim-embebida),
+  .panel:has(> .fig):not(:has(> .fig ~ .fig, > :is(.dos,.rejilla,.tabla,.simbolos,.foto-real,.h-lista,.sim-embebida) ~ .fig)) > .fig ~ :is(.dos,.rejilla,.tabla,.simbolos,.h-lista,.sim-embebida) ~ *{
+    grid-column:1 / -1}
+  /* las barras ya no hace falta pegarlas abajo: están al lado del dibujo */
+  .panel:has(> .fig):not(:has(> .fig ~ .fig, > :is(.dos,.rejilla,.tabla,.simbolos,.foto-real,.h-lista,.sim-embebida) ~ .fig)) > :is(.mandos,.deslizador,.mando-fijo){
+    position:static;margin:0 0 14px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .ficha .panel:has(> .fig):not(:has(> .fig ~ .fig, > :is(.dos,.rejilla,.tabla,.simbolos,.foto-real,.h-lista,.sim-embebida) ~ .fig)) > .fig svg{
+    max-height:min(calc(100dvh - 120px),620px)}
+
+  /* 4) Bloques de dos (dibujo + lista de partes o explicación): el dibujo no crece
+     y la lista de partes aprovecha el sitio que sobra, en dos columnas */
+  .dos:has(> :is(.fig,.anim):first-child + :not(figure)){grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+  .dos:has(> :not(figure):first-child + :is(.fig,.anim)){grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+  .dos > .partes{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+  /* dos dibujos juntos: mitad y mitad, sin crecer de alto */
+  .dos:has(> figure + figure){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dos > figure + figure svg,.dos:has(> figure + figure) > figure:first-child svg{max-height:min(62vh,440px)}
+}
+
 /* Al arrastrar a un lado, la pestaña nueva entra desde ese lado */
 @keyframes desde-der{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
 @keyframes desde-izq{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}

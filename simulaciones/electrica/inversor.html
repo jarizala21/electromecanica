@@ -150,11 +150,11 @@
         <h3 class="es">Enclavamiento eléctrico</h3><h3 class="eu">Blokeo elektrikoa</h3>
         <svg viewBox="0 0 220 170" role="img" aria-label="Enclavamiento eléctrico">
           <g fill="none" stroke="var(--marino)" stroke-width="2.2" stroke-linecap="round">
-            <path d="M60 10v26M60 36h-12M60 66L46 28M60 66v30"/><rect x="44" y="96" width="32" height="28"/><path d="M60 124v36"/>
-            <path d="M160 10v26M160 36h-12M160 66L146 28M160 66v30"/><rect x="144" y="96" width="32" height="28"/><path d="M160 124v36"/>
+            <path d="M60 10v26M60 36h14M60 66L74 32M60 66v34"/><rect x="40" y="100" width="40" height="20"/><path d="M60 120v40"/>
+            <path d="M160 10v26M160 36h14M160 66L174 32M160 66v34"/><rect x="140" y="100" width="40" height="20"/><path d="M160 120v40"/>
           </g>
-          <g class="txt-s"><text x="68" y="40">KM2</text><text x="68" y="52">21-22</text><text x="168" y="40">KM1</text><text x="168" y="52">21-22</text></g>
-          <g class="txt"><text x="82" y="114">KM1</text><text x="182" y="114">KM2</text></g>
+          <g class="txt-s" text-anchor="end"><text x="54" y="46">KM2</text><text x="54" y="58">21-22</text><text x="154" y="46">KM1</text><text x="154" y="58">21-22</text></g>
+          <g class="txt"><text x="84" y="114">KM1</text><text x="184" y="114">KM2</text></g>
           <path d="M84 46C110 30 110 30 134 46" fill="none" stroke="var(--naranja)" stroke-width="1.6" stroke-dasharray="4 3"/>
         </svg>
         <p class="es">El contacto <b>NC 21-22 de KM2</b> va en serie con la bobina de KM1, y el de KM1 con la de KM2. Si un contactor está cerrado, su NC se abre y <b>deja sin corriente la bobina del otro</b>.</p>
@@ -311,13 +311,16 @@
     return (cerrado ? H("M" + x + " " + y1 + "V" + y2, vivo) : H("M" + x + " " + y2 + "L" + (x - 13) + " " + (y1 + 3), false)) + punto(x, y1, COL.marino) + punto(x, y2, COL.marino);
   }
   // Contacto NC entre y1 e y2 (en x)
+  // Rayita a la derecha del borne de arriba. Cerrado: la cuchilla sube hacia la derecha y la cruza.
+  // Abierto: la cuchilla se va hacia la izquierda, lejos de la rayita.
   function NC(x, y1, y2, cerrado, vivo){
-    return (cerrado ? H("M" + x + " " + y1 + "V" + y2, vivo) : H("M" + x + " " + y2 + "L" + (x + 13) + " " + (y1 + 4), false)) +
-      '<path d="M' + x + " " + y1 + "h-10" + '" stroke="' + COL.marino + '" stroke-width="2"/>' + punto(x, y1, COL.marino) + punto(x, y2, COL.marino);
+    return (cerrado ? H("M" + x + " " + y2 + "L" + (x + 15) + " " + (y1 - 3), vivo) : H("M" + x + " " + y2 + "L" + (x - 13) + " " + (y1 + 2), false)) +
+      '<path d="M' + x + " " + y1 + "h14" + '" stroke="' + COL.marino + '" stroke-width="2"/>' + punto(x, y1, COL.marino) + punto(x, y2, COL.marino);
   }
+  // Bobina del contactor: rectángulo el doble de ancho que de alto (y de 210 a 230)
   function bobina(x, on, nombre, sub){
-    return '<rect x="' + (x - 16) + '" y="206" width="32" height="28" fill="' + (on ? "#fff0dc" : "#fff") + '" stroke="' + COL.marino + '" stroke-width="2.4"/>' +
-      texto(x + 22, 218, nombre) + texto(x + 22, 230, sub, "txt-s");
+    return '<rect x="' + (x - 20) + '" y="210" width="40" height="20" fill="' + (on ? "#fff0dc" : "#fff") + '" stroke="' + COL.marino + '" stroke-width="2.4"/>' +
+      texto(x + 26, 218, nombre) + texto(x + 26, 230, sub, "txt-s");
   }
 
   function dibujarMando(){
@@ -329,7 +332,7 @@
     var b1 = a1 && (!enclav || c22de2), b2 = a2 && (!enclav || c22de1);
     g += H("M20 20H300", !disparo) + texto(6, 24, "L") + H("M20 284H300", !disparo) + texto(6, 288, "N");
     // S1 paro (NC)
-    g += H("M50 20V36", !disparo) + NC(50, 36, 66, !s1, vS1) + texto(60, 52, "S1") + texto(60, 64, T("paro", "geldialdia"), "txt-s");
+    g += H("M50 20V36", !disparo) + NC(50, 36, 66, !s1, vS1) + texto(68, 52, "S1") + texto(68, 64, T("paro", "geldialdia"), "txt-s");
     g += H("M50 66V86H210", vS1);
     // Rama KM1: S2 en paralelo con KM1 13-14
     g += H("M90 86V96H150V100", vS1) + H("M90 96V100", vS1);
@@ -337,17 +340,17 @@
     g += texto(98, 114, "S2") + texto(98, 126, T("derecha", "eskuina"), "txt-s") + texto(158, 114, "KM1", "txt-s") + texto(158, 126, "13-14", "txt-s");
     g += H("M90 130V140H150V130", a1) + H("M90 140V156", a1);
     // enclavamiento: NC 21-22 de KM2 (si está quitado, un puente)
-    g += enclav ? NC(90, 156, 186, c22de2, a1) + texto(98, 170, "KM2", "txt-s") + texto(98, 182, "21-22", "txt-s")
+    g += enclav ? NC(90, 156, 186, c22de2, a1) + texto(108, 170, "KM2", "txt-s") + texto(108, 182, "21-22", "txt-s")
                 : H("M90 156V186", a1) + texto(98, 174, T("(sin enclav.)", "(blokeorik ez)"), "txt-s", ' style="fill:#c62f2f"');
-    g += H("M90 186V206", b1) + bobina(90, km1, "KM1", T("derecha", "eskuina")) + H("M90 234V284", km1);
+    g += H("M90 186V210", b1) + bobina(90, km1, "KM1", T("derecha", "eskuina")) + H("M90 230V284", km1);
     // Rama KM2: S3 en paralelo con KM2 13-14
     g += H("M210 86V96H270V100", vS1) + H("M210 96V100", vS1);
     g += NA(210, 100, 130, s3, vS1) + NA(270, 100, 130, km2, vS1);
     g += texto(218, 114, "S3") + texto(218, 126, T("izquierda", "ezkerra"), "txt-s") + texto(278, 114, "KM2", "txt-s") + texto(278, 126, "13-14", "txt-s");
     g += H("M210 130V140H270V130", a2) + H("M210 140V156", a2);
-    g += enclav ? NC(210, 156, 186, c22de1, a2) + texto(218, 170, "KM1", "txt-s") + texto(218, 182, "21-22", "txt-s")
+    g += enclav ? NC(210, 156, 186, c22de1, a2) + texto(228, 170, "KM1", "txt-s") + texto(228, 182, "21-22", "txt-s")
                 : H("M210 156V186", a2) + texto(218, 174, T("(sin enclav.)", "(blokeorik ez)"), "txt-s", ' style="fill:#c62f2f"');
-    g += H("M210 186V206", b2) + bobina(210, km2, "KM2", T("izquierda", "ezkerra")) + H("M210 234V284", km2);
+    g += H("M210 186V210", b2) + bobina(210, km2, "KM2", T("izquierda", "ezkerra")) + H("M210 230V284", km2);
     // Motor a la derecha
     var gira = km1 ? "der" : (km2 ? "izq" : "");
     g += '<g class="' + gira + '"><circle cx="356" cy="150" r="30" fill="#fff" stroke="' + COL.marino + '" stroke-width="2.4"/>';

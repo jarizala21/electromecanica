@@ -6,7 +6,7 @@ elemento({
   tema: "Elementos de potencia",
   icono: "motor",
   es: { titulo: "Placa de características",
-        descripcion: "Qué significa cada dato de la placa de un motor trifásico. Estrella o triángulo." },
+        descripcion: "Qué significa cada dato de la placa, a 50 Hz (España) y a 60 Hz. Estrella o triángulo." },
   eu: { titulo: "Ezaugarri-plaka",
-        descripcion: "Motor trifasiko baten plakako datu bakoitzak zer esan nahi duen. Izarra edo triangelua." }
+        descripcion: "Plakako datu bakoitzak zer esan nahi duen, 50 Hz-tan (Espainia) eta 60 Hz-tan. Izarra edo triangelua." }
 });

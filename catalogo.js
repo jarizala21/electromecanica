@@ -547,10 +547,10 @@ self.CATALOGO = {
           "tema": "Elementos de potencia",
           "icono": "motor",
           "titulo": "Motor de rotor bobinado",
-          "descripcion": "Anillos rozantes, escobillas y reóstato de arranque para mucho par.",
+          "descripcion": "Sus piezas una a una: rotor bobinado, anillos rozantes, escobillas y bornes K-L-M.",
           "eu": {
             "titulo": "Errotore harilkatuko motorra",
-            "descripcion": "Eraztun irristakorrak, eskobillak eta abiarazte-erreostatoa momentu handia lortzeko."
+            "descripcion": "Bere piezak banan-banan: errotore harilkatua, eraztun irristakorrak, eskobillak eta K-L-M borneak."
           }
         },
         {
@@ -559,10 +559,10 @@ self.CATALOGO = {
           "tema": "Elementos de potencia",
           "icono": "motor",
           "titulo": "Motor de imanes permanentes",
-          "descripcion": "Síncrono y de alto rendimiento: rotor con imanes, variador y usos.",
+          "descripcion": "Sus piezas, cómo gira paso a paso, por qué necesita variador y usos.",
           "eu": {
             "titulo": "Iman iraunkorreko motorra",
-            "descripcion": "Sinkronoa eta errendimendu handikoa: imandun errotorea, abiadura-aldagailua eta erabilerak."
+            "descripcion": "Bere piezak, nola biratzen duen urratsez urrats, zergatik behar duen aldagailua eta erabilerak."
           }
         },
         {
@@ -571,10 +571,10 @@ self.CATALOGO = {
           "tema": "Elementos de potencia",
           "icono": "motor",
           "titulo": "Placa de características",
-          "descripcion": "Qué significa cada dato de la placa de un motor trifásico. Estrella o triángulo.",
+          "descripcion": "Qué significa cada dato de la placa, a 50 Hz (España) y a 60 Hz. Estrella o triángulo.",
           "eu": {
             "titulo": "Ezaugarri-plaka",
-            "descripcion": "Motor trifasiko baten plakako datu bakoitzak zer esan nahi duen. Izarra edo triangelua."
+            "descripcion": "Plakako datu bakoitzak zer esan nahi duen, 50 Hz-tan (Espainia) eta 60 Hz-tan. Izarra edo triangelua."
           }
         },
         {
@@ -1595,6 +1595,26 @@ self.CATALOGO = {
 };
 
 self.VERSIONES = [
+  {
+    "version": "0.5",
+    "fecha": "14/12/2026",
+    "es": [
+      "Inversor, accesorios del contactor y pulsador: arreglado el símbolo de los contactos NC.",
+      "Fichas en el ordenador: con pantalla ancha se ven más cosas a la vez (dibujo al lado del texto).",
+      "Motor de rotor bobinado: nuevo dibujo de las partes, más parecido al real. Quitadas las pestañas «Reóstato de arranque» y «Pruébalo».",
+      "Motor de imanes permanentes: nuevo dibujo de las partes y nueva pestaña «¿Cómo gira?», paso a paso. Quitadas las fórmulas.",
+      "Motor de imanes permanentes: simulador mejorado (bobinas por fases, retraso de los imanes y encoder que gira).",
+      "Placa de características: datos a 50 Hz y a 60 Hz. En España usamos 50 Hz."
+    ],
+    "eu": [
+      "Inbertsorea, kontaktorearen osagarriak eta sakagailua: konpondu da NC kontaktuen ikurra.",
+      "Fitxak ordenagailuan: pantaila zabalarekin gauza gehiago ikusten dira batera (marrazkia testuaren ondoan).",
+      "Errotore harilkatuko motorra: atalen marrazki berria, errealitatekoaren antzekoagoa. Kendu dira «Abiarazte-erreostatoa» eta «Probatu» fitxak.",
+      "Iman iraunkorreko motorra: atalen marrazki berria eta «Nola biratzen du?» fitxa berria, urratsez urrats. Kendu dira formulak.",
+      "Iman iraunkorreko motorra: simulagailu hobetua (harilak faseka, imanen atzerapena eta biratzen duen enkoderra).",
+      "Ezaugarri-plaka: datuak 50 Hz-tan eta 60 Hz-tan. Espainian 50 Hz erabiltzen dugu."
+    ]
+  },
   {
     "version": "0.4",
     "fecha": "14/12/2026",

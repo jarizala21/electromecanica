@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Placa de características del motor</title>
-<meta name="description" content="Qué significa cada dato de la placa de un motor trifásico, conexión estrella o triángulo, cálculos sencillos, ajuste del guardamotor y simulador.">
+<meta name="description" content="Qué significa cada dato de la placa de un motor trifásico a 50 Hz y a 60 Hz, conexión estrella o triángulo, cálculos sencillos, ajuste del guardamotor y simulador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -35,35 +35,65 @@
       <p class="es">Todos los motores llevan una <span class="clave">placa de características</span> remachada en la carcasa. En ella el fabricante pone los <b>datos nominales</b>: cómo hay que conectarlo y cómo funciona <b>a plena carga</b>. Antes de conectar un motor, <b>lee siempre la placa</b>.</p>
       <p class="eu">Motor guztiek <span class="clave">ezaugarri-plaka</span> bat dute karkasan errematxatuta. Bertan fabrikatzaileak <b>datu nominalak</b> jartzen ditu: nola konektatu behar den eta nola funtzionatzen duen <b>karga osoan</b>. Motor bat konektatu aurretik, <b>irakurri beti plaka</b>.</p>
     </div>
+    <div class="recuerda">
+      <h2 data-es="Lo primero: ¿50 Hz o 60 Hz?" data-eu="Lehenengoa: 50 Hz ala 60 Hz?"></h2>
+      <p class="es">La red eléctrica no tiene la misma frecuencia en todo el mundo. Por eso muchas placas traen <b>una fila de datos para cada frecuencia</b>:</p>
+      <p class="eu">Sare elektrikoak ez du maiztasun bera mundu osoan. Horregatik, plaka askok <b>datu-lerro bat dakarte maiztasun bakoitzeko</b>:</p>
+      <ul>
+        <li><span class="es"><b>50 Hz → España</b> y toda Europa (y la mayoría de países del mundo). <b>Es la fila que usamos aquí.</b></span><span class="eu"><b>50 Hz → Espainia</b> eta Europa osoa (eta munduko herrialde gehienak). <b>Hemen erabiltzen dugun lerroa da.</b></span></li>
+        <li><span class="es"><b>60 Hz → otros continentes</b>, sobre todo América (EE. UU., México, Brasil…).</span><span class="eu"><b>60 Hz → beste kontinente batzuk</b>, batez ere Amerika (AEB, Mexiko, Brasil…).</span></li>
+      </ul>
+      <p class="es">Es el mismo motor, pero sus datos cambian: a 60 Hz gira más deprisa y da algo más de potencia.</p>
+      <p class="eu">Motor bera da, baina bere datuak aldatu egiten dira: 60 Hz-tan azkarrago biratzen du eta potentzia pixka bat handiagoa ematen du.</p>
+    </div>
     <div class="dos">
       <figure class="fig">
-        <svg id="svg-placa" viewBox="0 0 340 200" role="img" aria-label="Placa de características">
-          <rect x="4" y="4" width="332" height="192" rx="10" fill="#d5d9df" stroke="#8d95a3" stroke-width="2"/>
-          <circle class="remache" cx="14" cy="14" r="4"/><circle class="remache" cx="326" cy="14" r="4"/><circle class="remache" cx="14" cy="186" r="4"/><circle class="remache" cx="326" cy="186" r="4"/>
+        <svg id="svg-placa" viewBox="0 0 340 180" role="img" aria-label="Placa de características">
+          <rect x="4" y="4" width="332" height="172" rx="10" fill="#d5d9df" stroke="#8d95a3" stroke-width="2"/>
+          <circle class="remache" cx="14" cy="14" r="4"/><circle class="remache" cx="326" cy="14" r="4"/><circle class="remache" cx="14" cy="166" r="4"/><circle class="remache" cx="326" cy="166" r="4"/>
           <!-- cabecera -->
-          <g class="resaltable" data-parte="fases"><rect class="celda" x="24" y="12" width="96" height="28" rx="3"/><text class="dato" x="72" y="31" text-anchor="middle" style="font-size:15px">3 ~ Mot.</text></g>
-          <g class="resaltable" data-parte="norma"><rect class="celda" x="122" y="12" width="194" height="28" rx="3"/><text class="dato" x="219" y="31" text-anchor="middle">IEC 60034</text></g>
+          <g class="resaltable" data-parte="fases"><rect class="celda" x="24" y="12" width="96" height="26" rx="3"/><text class="dato" x="72" y="30" text-anchor="middle" style="font-size:15px">3 ~ Mot.</text></g>
+          <g class="resaltable" data-parte="norma"><rect class="celda" x="122" y="12" width="194" height="26" rx="3"/><text class="dato" x="219" y="30" text-anchor="middle">IEC 60034</text></g>
           <!-- fila 1 -->
-          <g class="resaltable" data-parte="tipo"><rect class="celda" x="24" y="44" width="96" height="26" rx="3"/><text class="dato" x="72" y="61" text-anchor="middle" style="font-size:11px">Type MT 90L-4</text></g>
-          <g class="resaltable" data-parte="carcasa"><rect class="celda" x="122" y="44" width="96" height="26" rx="3"/><text class="dato" x="170" y="62" text-anchor="middle">IEC 90L</text></g>
-          <g class="resaltable" data-parte="peso"><rect class="celda" x="220" y="44" width="96" height="26" rx="3"/><text class="dato" x="268" y="62" text-anchor="middle">14 kg</text></g>
-          <!-- fila 2 -->
-          <g class="resaltable" data-parte="tension"><rect class="celda" x="24" y="72" width="96" height="26" rx="3"/><text class="dato" x="72" y="90" text-anchor="middle">230/400 V</text>
-            <rect class="celda" x="122" y="72" width="96" height="26" rx="3"/><text class="dato" x="170" y="90" text-anchor="middle">Δ / Y</text></g>
-          <g class="resaltable" data-parte="frecuencia"><rect class="celda" x="220" y="72" width="96" height="26" rx="3"/><text class="dato" x="268" y="90" text-anchor="middle">50 Hz</text></g>
-          <!-- fila 3 -->
-          <g class="resaltable" data-parte="intensidad"><rect class="celda" x="24" y="100" width="96" height="26" rx="3"/><text class="dato" x="72" y="118" text-anchor="middle">5,6/3,2 A</text></g>
-          <g class="resaltable" data-parte="potencia"><rect class="celda" x="122" y="100" width="96" height="26" rx="3"/><text class="dato" x="170" y="118" text-anchor="middle">1,5 kW</text></g>
-          <g class="resaltable" data-parte="cosfi"><rect class="celda" x="220" y="100" width="96" height="26" rx="3"/><text class="dato" x="268" y="118" text-anchor="middle">cos φ 0,79</text></g>
-          <!-- fila 4 -->
-          <g class="resaltable" data-parte="velocidad"><rect class="celda" x="24" y="128" width="96" height="26" rx="3"/><text class="dato" x="72" y="146" text-anchor="middle">1440 min⁻¹</text></g>
-          <g class="resaltable" data-parte="ip"><rect class="celda" x="122" y="128" width="96" height="26" rx="3"/><text class="dato" x="170" y="146" text-anchor="middle">IP55</text></g>
-          <g class="resaltable" data-parte="aislamiento"><rect class="celda" x="220" y="128" width="96" height="26" rx="3"/><text class="dato" x="268" y="146" text-anchor="middle">Th.Cl. F</text></g>
-          <!-- fila 5 -->
-          <g class="resaltable" data-parte="servicio"><rect class="celda" x="24" y="156" width="96" height="26" rx="3"/><text class="dato" x="72" y="174" text-anchor="middle">S1</text></g>
-          <g class="resaltable" data-parte="rendimiento"><rect class="celda" x="122" y="156" width="194" height="26" rx="3"/><text class="dato" x="219" y="174" text-anchor="middle">IE3 · η 85,3 %</text></g>
+          <g class="resaltable" data-parte="tipo"><rect class="celda" x="24" y="42" width="96" height="22" rx="3"/><text class="dato" x="72" y="57" text-anchor="middle" style="font-size:11px">Type MT 90L-4</text></g>
+          <g class="resaltable" data-parte="carcasa"><rect class="celda" x="122" y="42" width="96" height="22" rx="3"/><text class="dato" x="170" y="58" text-anchor="middle" style="font-size:12px">IEC 90L</text></g>
+          <g class="resaltable" data-parte="peso"><rect class="celda" x="220" y="42" width="96" height="22" rx="3"/><text class="dato" x="268" y="58" text-anchor="middle" style="font-size:12px">14 kg</text></g>
+          <!-- tabla de datos: arriba el nombre de cada columna; debajo, una fila para 50 Hz y otra para 60 Hz -->
+          <g class="resaltable" data-parte="frecuencia">
+            <text class="txt-s" x="33" y="79" text-anchor="middle">Hz</text>
+            <rect class="celda" x="13" y="84" width="40" height="24" rx="3"/><text class="dato" x="33" y="100" text-anchor="middle" style="font-size:12px">50</text>
+            <rect class="celda" x="13" y="110" width="40" height="24" rx="3"/><text class="dato" x="33" y="126" text-anchor="middle" style="font-size:12px">60</text></g>
+          <g class="resaltable" data-parte="tension">
+            <text class="txt-s" x="96" y="79" text-anchor="middle">V</text>
+            <rect class="celda" x="55" y="84" width="82" height="24" rx="3"/><text class="dato" x="96" y="100" text-anchor="middle" style="font-size:12px">230/400 Δ/Y</text>
+            <rect class="celda" x="55" y="110" width="82" height="24" rx="3"/><text class="dato" x="96" y="126" text-anchor="middle" style="font-size:12px">265/460 Δ/Y</text></g>
+          <g class="resaltable" data-parte="intensidad">
+            <text class="txt-s" x="162" y="79" text-anchor="middle">A</text>
+            <rect class="celda" x="139" y="84" width="46" height="24" rx="3"/><text class="dato" x="162" y="100" text-anchor="middle" style="font-size:12px">5,6/3,2</text>
+            <rect class="celda" x="139" y="110" width="46" height="24" rx="3"/><text class="dato" x="162" y="126" text-anchor="middle" style="font-size:12px">5,5/3,2</text></g>
+          <g class="resaltable" data-parte="potencia">
+            <text class="txt-s" x="204" y="79" text-anchor="middle">kW</text>
+            <rect class="celda" x="187" y="84" width="34" height="24" rx="3"/><text class="dato" x="204" y="100" text-anchor="middle" style="font-size:12px">1,5</text>
+            <rect class="celda" x="187" y="110" width="34" height="24" rx="3"/><text class="dato" x="204" y="126" text-anchor="middle" style="font-size:12px">1,75</text></g>
+          <g class="resaltable" data-parte="cosfi">
+            <text class="txt-s" x="239" y="79" text-anchor="middle">cos φ</text>
+            <rect class="celda" x="223" y="84" width="32" height="24" rx="3"/><text class="dato" x="239" y="100" text-anchor="middle" style="font-size:12px">0,79</text>
+            <rect class="celda" x="223" y="110" width="32" height="24" rx="3"/><text class="dato" x="239" y="126" text-anchor="middle" style="font-size:12px">0,80</text></g>
+          <g class="resaltable" data-parte="velocidad">
+            <text class="txt-s" x="274" y="79" text-anchor="middle">min⁻¹</text>
+            <rect class="celda" x="257" y="84" width="34" height="24" rx="3"/><text class="dato" x="274" y="100" text-anchor="middle" style="font-size:12px">1440</text>
+            <rect class="celda" x="257" y="110" width="34" height="24" rx="3"/><text class="dato" x="274" y="126" text-anchor="middle" style="font-size:12px">1740</text></g>
+          <g class="resaltable" data-parte="rendimiento">
+            <text class="txt-s" x="310" y="79" text-anchor="middle">η %</text>
+            <rect class="celda" x="293" y="84" width="34" height="24" rx="3"/><text class="dato" x="310" y="100" text-anchor="middle" style="font-size:12px">85,3</text>
+            <rect class="celda" x="293" y="110" width="34" height="24" rx="3"/><text class="dato" x="310" y="126" text-anchor="middle" style="font-size:12px">86,5</text>
+            <rect class="celda" x="243" y="140" width="73" height="22" rx="3"/><text class="dato" x="279.5" y="156" text-anchor="middle" style="font-size:12px">IE3</text></g>
+          <!-- última fila -->
+          <g class="resaltable" data-parte="ip"><rect class="celda" x="24" y="140" width="71" height="22" rx="3"/><text class="dato" x="59.5" y="156" text-anchor="middle" style="font-size:12px">IP55</text></g>
+          <g class="resaltable" data-parte="aislamiento"><rect class="celda" x="97" y="140" width="71" height="22" rx="3"/><text class="dato" x="132.5" y="156" text-anchor="middle" style="font-size:12px">Th.Cl. F</text></g>
+          <g class="resaltable" data-parte="servicio"><rect class="celda" x="170" y="140" width="71" height="22" rx="3"/><text class="dato" x="205.5" y="156" text-anchor="middle" style="font-size:12px">S1</text></g>
         </svg>
-        <figcaption data-es="Placa de un motor trifásico de 1,5 kW. Toca un dato" data-eu="1,5 kW-ko motor trifasiko baten plaka. Ukitu datu bat"></figcaption>
+        <figcaption data-es="Placa de un motor trifásico de 1,5 kW, con una fila para 50 Hz y otra para 60 Hz. Toca un dato" data-eu="1,5 kW-ko motor trifasiko baten plaka, lerro bat 50 Hz-rako eta beste bat 60 Hz-rako. Ukitu datu bat"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-placa">
         <li><button data-parte="fases"><span class="n">1</span><span><b class="es">3 ~ Mot.</b><b class="eu">3 ~ Mot.</b><small class="es">Motor trifásico (3 fases) de corriente alterna (~).</small><small class="eu">Korronte alternoko (~) motor trifasikoa (3 fase).</small></span></button></li>
@@ -71,16 +101,16 @@
         <li><button data-parte="tipo"><span class="n">3</span><span><b class="es">Tipo</b><b class="eu">Mota</b><small class="es">Referencia del fabricante (modelo). Sirve para pedir repuestos o un motor igual.</small><small class="eu">Fabrikatzailearen erreferentzia (modeloa). Ordezko piezak edo motor berdin bat eskatzeko balio du.</small></span></button></li>
         <li><button data-parte="carcasa"><span class="n">4</span><span><b class="es">Tamaño de carcasa 90L</b><b class="eu">Karkasa-tamaina 90L</b><small class="es">90 = altura del eje desde la base, en mm. L = versión larga. Motores del mismo tamaño tienen las mismas medidas de anclaje y de eje.</small><small class="eu">90 = ardatzaren altuera oinarritik, mm-tan. L = bertsio luzea. Tamaina bereko motorrek ainguratze- eta ardatz-neurri berdinak dituzte.</small></span></button></li>
         <li><button data-parte="peso"><span class="n">5</span><span><b class="es">Peso</b><b class="eu">Pisua</b><small class="es">Para saber cómo transportarlo y levantarlo con seguridad.</small><small class="eu">Nola garraiatu eta segurtasunez nola altxatu jakiteko.</small></span></button></li>
-        <li><button data-parte="tension"><span class="n">6</span><span><b class="es">Tensión 230/400 V · Δ/Y</b><b class="eu">Tentsioa 230/400 V · Δ/Y</b><small class="es">En triángulo (Δ) a 230 V, en estrella (Y) a 400 V. Mira la pestaña 2.</small><small class="eu">Triangeluan (Δ) 230 V-an, izarrean (Y) 400 V-an. Begiratu 2. fitxa.</small></span></button></li>
-        <li><button data-parte="frecuencia"><span class="n">7</span><span><b class="es">Frecuencia 50 Hz</b><b class="eu">Maiztasuna 50 Hz</b><small class="es">La de la red. En Europa 50 Hz; en América suele ser 60 Hz.</small><small class="eu">Sarearena. Europan 50 Hz; Amerikan 60 Hz izan ohi da.</small></span></button></li>
-        <li><button data-parte="intensidad"><span class="n">8</span><span><b class="es">Intensidad nominal In</b><b class="eu">Intentsitate nominala In</b><small class="es">5,6 A en triángulo a 230 V; 3,2 A en estrella a 400 V. Es lo que consume a plena carga. Con ella se ajusta el guardamotor.</small><small class="eu">5,6 A triangeluan 230 V-an; 3,2 A izarrean 400 V-an. Karga osoan kontsumitzen duena da. Harekin doitzen da disyuntorea.</small></span></button></li>
-        <li><button data-parte="potencia"><span class="n">9</span><span><b class="es">Potencia 1,5 kW</b><b class="eu">Potentzia 1,5 kW</b><small class="es">Potencia <b>útil en el eje</b> (mecánica) a plena carga. No es la eléctrica que consume, que es algo mayor.</small><small class="eu"><b>Ardatzeko potentzia baliagarria</b> (mekanikoa) karga osoan. Ez da kontsumitzen duen potentzia elektrikoa, hori zertxobait handiagoa da.</small></span></button></li>
-        <li><button data-parte="cosfi"><span class="n">10</span><span><b class="es">cos φ 0,79</b><b class="eu">cos φ 0,79</b><small class="es">Factor de potencia a plena carga. Se usa para calcular la potencia que consume.</small><small class="eu">Potentzia-faktorea karga osoan. Kontsumitzen duen potentzia kalkulatzeko erabiltzen da.</small></span></button></li>
-        <li><button data-parte="velocidad"><span class="n">11</span><span><b class="es">Velocidad 1440 min⁻¹</b><b class="eu">Abiadura 1440 min⁻¹</b><small class="es">Vueltas por minuto del eje a plena carga (rpm). Un poco menos que la velocidad síncrona (1500).</small><small class="eu">Ardatzaren bira minutuko karga osoan (rpm). Abiadura sinkronoa (1500) baino pixka bat gutxiago.</small></span></button></li>
-        <li><button data-parte="ip"><span class="n">12</span><span><b class="es">Protección IP55</b><b class="eu">IP55 babesa</b><small class="es">1.ª cifra 5: protegido contra el polvo. 2.ª cifra 5: protegido contra chorros de agua.</small><small class="eu">1. zifra 5: hautsaren aurka babestua. 2. zifra 5: ur-zorrotaden aurka babestua.</small></span></button></li>
-        <li><button data-parte="aislamiento"><span class="n">13</span><span><b class="es">Clase de aislamiento F</b><b class="eu">F isolamendu-klasea</b><small class="es">El aislamiento de las bobinas aguanta hasta 155 °C. Si se pasa, se estropea y el motor se quema.</small><small class="eu">Bobinen isolamenduak 155 °C-raino jasaten du. Hortik gora hondatu egiten da eta motorra erre egiten da.</small></span></button></li>
-        <li><button data-parte="servicio"><span class="n">14</span><span><b class="es">Servicio S1</b><b class="eu">S1 zerbitzua</b><small class="es">Servicio continuo: puede trabajar a plena carga todo el tiempo que haga falta.</small><small class="eu">Zerbitzu jarraitua: karga osoan behar adina denboran lan egin dezake.</small></span></button></li>
-        <li><button data-parte="rendimiento"><span class="n">15</span><span><b class="es">Rendimiento IE3 · η 85,3 %</b><b class="eu">Errendimendua IE3 · η % 85,3</b><small class="es">Clase de eficiencia (de IE1, la peor, a IE4) y rendimiento a plena carga. En la UE la mayoría de motores nuevos deben ser al menos IE3.</small><small class="eu">Eraginkortasun-klasea (IE1, txarrena, IE4ra arte) eta errendimendua karga osoan. EBn motor berri gehienek gutxienez IE3 izan behar dute.</small></span></button></li>
+        <li><button data-parte="frecuencia"><span class="n">6</span><span><b class="es">Frecuencia: 50 Hz y 60 Hz</b><b class="eu">Maiztasuna: 50 Hz eta 60 Hz</b><small class="es">Cada fila de la tabla es para una frecuencia de red. En España la red es de <b>50 Hz</b>: miramos siempre esa fila. La de 60 Hz es para otros continentes.</small><small class="eu">Taulako lerro bakoitza sare-maiztasun baterako da. Espainian sarea <b>50 Hz</b>-koa da: beti lerro hori begiratzen dugu. 60 Hz-koa beste kontinente batzuetarako da.</small></span></button></li>
+        <li><button data-parte="tension"><span class="n">7</span><span><b class="es">Tensión y conexión Δ/Y</b><b class="eu">Tentsioa eta Δ/Y konexioa</b><small class="es">A 50 Hz: en triángulo (Δ) a 230 V, en estrella (Y) a 400 V. A 60 Hz: 265 V en triángulo o 460 V en estrella. Mira la pestaña 2.</small><small class="eu">50 Hz-tan: triangeluan (Δ) 230 V-an, izarrean (Y) 400 V-an. 60 Hz-tan: 265 V triangeluan edo 460 V izarrean. Begiratu 2. fitxa.</small></span></button></li>
+        <li><button data-parte="intensidad"><span class="n">8</span><span><b class="es">Intensidad nominal In</b><b class="eu">Intentsitate nominala In</b><small class="es">Lo que consume a plena carga. A 50 Hz: 5,6 A en triángulo y 3,2 A en estrella. A 60 Hz: 5,5 A y 3,2 A. Con ella se ajusta el guardamotor.</small><small class="eu">Karga osoan kontsumitzen duena. 50 Hz-tan: 5,6 A triangeluan eta 3,2 A izarrean. 60 Hz-tan: 5,5 A eta 3,2 A. Harekin doitzen da disyuntorea.</small></span></button></li>
+        <li><button data-parte="potencia"><span class="n">9</span><span><b class="es">Potencia</b><b class="eu">Potentzia</b><small class="es">Potencia <b>útil en el eje</b> (mecánica) a plena carga: 1,5 kW a 50 Hz y 1,75 kW a 60 Hz. No es la eléctrica que consume, que es algo mayor.</small><small class="eu"><b>Ardatzeko potentzia baliagarria</b> (mekanikoa) karga osoan: 1,5 kW 50 Hz-tan eta 1,75 kW 60 Hz-tan. Ez da kontsumitzen duen potentzia elektrikoa, hori zertxobait handiagoa da.</small></span></button></li>
+        <li><button data-parte="cosfi"><span class="n">10</span><span><b class="es">cos φ</b><b class="eu">cos φ</b><small class="es">Factor de potencia a plena carga: 0,79 a 50 Hz y 0,80 a 60 Hz. Se usa para calcular la potencia que consume.</small><small class="eu">Potentzia-faktorea karga osoan: 0,79 50 Hz-tan eta 0,80 60 Hz-tan. Kontsumitzen duen potentzia kalkulatzeko erabiltzen da.</small></span></button></li>
+        <li><button data-parte="velocidad"><span class="n">11</span><span><b class="es">Velocidad</b><b class="eu">Abiadura</b><small class="es">Vueltas por minuto del eje a plena carga (rpm). A 50 Hz, 1440 (un poco menos que la síncrona, 1500). A 60 Hz gira más deprisa: 1740 (síncrona 1800).</small><small class="eu">Ardatzaren bira minutuko karga osoan (rpm). 50 Hz-tan, 1440 (sinkronoa, 1500, baino pixka bat gutxiago). 60 Hz-tan azkarrago biratzen du: 1740 (sinkronoa 1800).</small></span></button></li>
+        <li><button data-parte="rendimiento"><span class="n">12</span><span><b class="es">Rendimiento IE3 · η</b><b class="eu">Errendimendua IE3 · η</b><small class="es">Clase de eficiencia (de IE1, la peor, a IE4) y rendimiento a plena carga: 85,3 % a 50 Hz y 86,5 % a 60 Hz. En la UE la mayoría de motores nuevos deben ser al menos IE3.</small><small class="eu">Eraginkortasun-klasea (IE1, txarrena, IE4ra arte) eta errendimendua karga osoan: % 85,3 50 Hz-tan eta % 86,5 60 Hz-tan. EBn motor berri gehienek gutxienez IE3 izan behar dute.</small></span></button></li>
+        <li><button data-parte="ip"><span class="n">13</span><span><b class="es">Protección IP55</b><b class="eu">IP55 babesa</b><small class="es">1.ª cifra 5: protegido contra el polvo. 2.ª cifra 5: protegido contra chorros de agua.</small><small class="eu">1. zifra 5: hautsaren aurka babestua. 2. zifra 5: ur-zorrotaden aurka babestua.</small></span></button></li>
+        <li><button data-parte="aislamiento"><span class="n">14</span><span><b class="es">Clase de aislamiento F</b><b class="eu">F isolamendu-klasea</b><small class="es">El aislamiento de las bobinas aguanta hasta 155 °C. Si se pasa, se estropea y el motor se quema.</small><small class="eu">Bobinen isolamenduak 155 °C-raino jasaten du. Hortik gora hondatu egiten da eta motorra erre egiten da.</small></span></button></li>
+        <li><button data-parte="servicio"><span class="n">15</span><span><b class="es">Servicio S1</b><b class="eu">S1 zerbitzua</b><small class="es">Servicio continuo: puede trabajar a plena carga todo el tiempo que haga falta.</small><small class="eu">Zerbitzu jarraitua: karga osoan behar adina denboran lan egin dezake.</small></span></button></li>
       </ul>
     </div>
   </section>
@@ -113,6 +143,8 @@
       <tr><td>3 × 400 V</td><td><b data-es="Estrella Y" data-eu="Izarra Y"></b></td><td>400 / √3 = 230 V</td><td>3,2 A</td></tr>
       <tr><td>3 × 690 V</td><td class="mal" data-es="No vale este motor" data-eu="Motor honek ez du balio"></td><td>–</td><td>–</td></tr>
     </table></div>
+    <p class="nota es">Esta tabla es para la red de España (50 Hz). En un país con red de 60 Hz se usa la otra fila de la placa: 265 V en triángulo o 460 V en estrella.</p>
+    <p class="nota eu">Taula hau Espainiako sarerako da (50 Hz). 60 Hz-ko sarea duen herrialde batean plakako beste lerroa erabiltzen da: 265 V triangeluan edo 460 V izarrean.</p>
     <div class="recuerda">
       <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
       <p class="es">Hoy la red normal es de <b>400 V entre fases</b>: un motor 230/400 V se conecta en <b>estrella</b>. Para arrancarlo en estrella-triángulo a 400 V hace falta un motor <b>400/690 V</b>.</p>
@@ -131,14 +163,14 @@
     </div>
     <div class="rejilla">
       <div class="card"><h3 class="es">1. Pares de polos</h3><h3 class="eu">1. Polo-pareak</h3>
-        <p class="es">La velocidad síncrona es <b>ns = 60 · f / p</b> (p = pares de polos). A 50 Hz: p = 1 → 3000; p = 2 → 1500; p = 3 → 1000; p = 4 → 750 min⁻¹.</p>
-        <p class="eu">Abiadura sinkronoa <b>ns = 60 · f / p</b> da (p = polo-pareak). 50 Hz-tan: p = 1 → 3000; p = 2 → 1500; p = 3 → 1000; p = 4 → 750 min⁻¹.</p>
-        <p class="es">La placa dice 1440: la síncrona justo por encima es <b>1500</b> → <b>p = 2</b> (4 polos).</p>
-        <p class="eu">Plakak 1440 dio: justu gainetik dagoen sinkronoa <b>1500</b> da → <b>p = 2</b> (4 polo).</p></div>
+        <p class="es">La velocidad síncrona es <b>ns = 60 · f / p</b> (p = pares de polos). A 50 Hz: p = 1 → 3000; p = 2 → 1500; p = 3 → 1000; p = 4 → 750 min⁻¹. A 60 Hz: 3600, 1800, 1200 y 900 min⁻¹.</p>
+        <p class="eu">Abiadura sinkronoa <b>ns = 60 · f / p</b> da (p = polo-pareak). 50 Hz-tan: p = 1 → 3000; p = 2 → 1500; p = 3 → 1000; p = 4 → 750 min⁻¹. 60 Hz-tan: 3600, 1800, 1200 eta 900 min⁻¹.</p>
+        <p class="es">La placa dice 1440 a 50 Hz: la síncrona justo por encima es <b>1500</b> → <b>p = 2</b> (4 polos). A 60 Hz dice 1740 → síncrona 1800 → también p = 2: es el mismo motor.</p>
+        <p class="eu">Plakak 1440 dio 50 Hz-tan: justu gainetik dagoen sinkronoa <b>1500</b> da → <b>p = 2</b> (4 polo). 60 Hz-tan 1740 dio → sinkronoa 1800 → p = 2 hemen ere: motor bera da.</p></div>
       <div class="card"><h3 class="es">2. Deslizamiento</h3><h3 class="eu">2. Labainketa</h3>
         <div class="formula">s = (ns − n) / ns</div>
-        <p class="es">s = (1500 − 1440) / 1500 = 0,04 → <b>4 %</b>. Es lo que gira el eje por debajo de la velocidad síncrona.</p>
-        <p class="eu">s = (1500 − 1440) / 1500 = 0,04 → <b>% 4</b>. Ardatza abiadura sinkronoaren azpitik zenbat biratzen den.</p></div>
+        <p class="es">s = (1500 − 1440) / 1500 = 0,04 → <b>4 %</b>. Es lo que gira el eje por debajo de la velocidad síncrona. A 60 Hz: (1800 − 1740) / 1800 ≈ 3,3 %.</p>
+        <p class="eu">s = (1500 − 1440) / 1500 = 0,04 → <b>% 4</b>. Ardatza abiadura sinkronoaren azpitik zenbat biratzen den. 60 Hz-tan: (1800 − 1740) / 1800 ≈ % 3,3.</p></div>
       <div class="card"><h3 class="es">3. Potencia absorbida</h3><h3 class="eu">3. Xurgatutako potentzia</h3>
         <div class="formula">P1 = √3 · U · I · cos φ</div>
         <p class="es">A 400 V: 1,732 · 400 · 3,2 · 0,79 ≈ <b>1751 W</b>. A 230 V: 1,732 · 230 · 5,6 · 0,79 ≈ 1762 W. ¡Casi igual! La potencia no depende de la conexión.</p>
@@ -154,6 +186,10 @@
     </div>
     <div class="card">
       <h2 data-es="Calcula con otra velocidad" data-eu="Kalkulatu beste abiadura batekin"></h2>
+      <div class="chips" id="c-f">
+        <button type="button" data-f="50" aria-pressed="true" data-es="Red de 50 Hz (España)" data-eu="50 Hz-ko sarea (Espainia)"></button>
+        <button type="button" data-f="60" aria-pressed="false" data-es="Red de 60 Hz" data-eu="60 Hz-ko sarea"></button>
+      </div>
       <div class="deslizador"><label><span data-es="Velocidad de la placa (n)" data-eu="Plakako abiadura (n)"></span><output id="n-t"></output></label><input id="n" type="range" min="680" max="2960" step="10" value="1440"></div>
     </div>
     <div class="lectura-g">
@@ -282,10 +318,12 @@
   function cajasFijas(){ $("svg-y").innerHTML = caja("Y", 0, 0); $("svg-d").innerHTML = caja("D", 0, 0); }
 
   // ---------- Pestaña 3: calculadora de velocidad ----------
+  var calcF = 50;   // frecuencia de la red elegida en la calculadora (50 o 60 Hz)
   function calcular(){
     var n = +$("n").value;
-    var p = Math.max(1, Math.floor(3000 / n));    // pares de polos: la síncrona justo por encima de n
-    var ns = 3000 / p;
+    var base = 60 * calcF;                         // síncrona con 1 par de polos: 3000 a 50 Hz, 3600 a 60 Hz
+    var p = Math.max(1, Math.floor(base / n));    // pares de polos: la síncrona justo por encima de n
+    var ns = base / p;
     var s = (ns - n) / ns * 100;
     $("n-t").textContent = n + " min⁻¹";
     $("c-ns").textContent = Math.round(ns) + " min⁻¹";
@@ -294,6 +332,15 @@
     $("c-s").textContent = num(s, 1) + " %";
   }
   $("n").addEventListener("input", calcular);
+  $("c-f").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    calcF = +b.getAttribute("data-f"); chips(this, b);
+    // el deslizador pasa a las velocidades de esa red y empieza en el dato de la placa
+    var n = $("n");
+    if (calcF === 50) { n.min = 680; n.max = 2960; n.value = 1440; }
+    else { n.min = 820; n.max = 3560; n.value = 1740; }
+    calcular();
+  });
 
   // ---------- Pestaña 4: ajuste del guardamotor ----------
   var gmU = 400;

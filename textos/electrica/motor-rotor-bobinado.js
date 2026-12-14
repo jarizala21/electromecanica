@@ -6,7 +6,7 @@ elemento({
   tema: "Elementos de potencia",
   icono: "motor",
   es: { titulo: "Motor de rotor bobinado",
-        descripcion: "Anillos rozantes, escobillas y reóstato de arranque para mucho par." },
+        descripcion: "Sus piezas una a una: rotor bobinado, anillos rozantes, escobillas y bornes K-L-M." },
   eu: { titulo: "Errotore harilkatuko motorra",
-        descripcion: "Eraztun irristakorrak, eskobillak eta abiarazte-erreostatoa momentu handia lortzeko." }
+        descripcion: "Bere piezak banan-banan: errotore harilkatua, eraztun irristakorrak, eskobillak eta K-L-M borneak." }
 });
