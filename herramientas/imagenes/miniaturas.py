@@ -48,6 +48,10 @@ CAP = {  # simulaciones HTML: centro x, centro y, lado (fracciones del ancho de 
     'herramientas/neumaticas': (0.5, 0.5, 0.62, 'motak'),
     'herramientas/electricas': (0.5, 0.5, 0.62, 'motak'),
     'mecanica/remaches': (0.5, 0.5, 0.9, 'motak'),
+    'dibujo/vistas-que-son': (0.5, 0.4, 0.72, 'kutxa'),
+    'dibujo/vistas-pieza-a-vistas': (0.5, 0.5, 0.9, 'koloreak'),
+    'dibujo/vistas-vistas-a-pieza': (0.5, 0.5, 0.9, 'erlazionatu'),
+    'dibujo/vistas-practica': (0.5, 0.5, 0.8, 'praktika'),
 }
 GIF = {  # fotograma (fracción del total), centro x, centro y, lado (fracción del ancho)
     'acoplamiento-fuelle': (0.3, 0.36, 0.52, 0.32), 'acoplamiento-jaw': (0.3, 0.75, 0.6, 0.36),

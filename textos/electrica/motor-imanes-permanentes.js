@@ -5,8 +5,8 @@ elemento({
   id: "motor-imanes-permanentes",
   tema: "Elementos de potencia",
   icono: "motor",
-  es: { titulo: "Motor de imanes permanentes",
-        descripcion: "Sus piezas, cómo gira paso a paso, por qué necesita variador y usos." },
-  eu: { titulo: "Iman iraunkorreko motorra",
-        descripcion: "Bere piezak, nola biratzen duen urratsez urrats, zergatik behar duen aldagailua eta erabilerak." }
+  es: { titulo: "Motor de CC de imanes permanentes",
+        descripcion: "Imanes en el estátor, rotor bobinado con escobillas y colector: piezas, cómo gira y mantenimiento." },
+  eu: { titulo: "Iman iraunkorreko KZ motorra",
+        descripcion: "Imanak estatorean, errotore harilkatua eskobillekin eta kolektorearekin: piezak, nola biratzen duen eta mantentzea." }
 });

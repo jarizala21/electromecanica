@@ -6,7 +6,7 @@ elemento({
   tema: "Elementos de unión",
   icono: "simulacion",
   es: { titulo: "Remaches",
-        descripcion: "Macizos y pop: cómo se colocan y cómo se eligen." },
+        descripcion: "Macizos y pop: animación de cómo se ponen, diámetros, longitudes y cómo se eligen." },
   eu: { titulo: "Errematxeak",
-        descripcion: "Trinkoak eta pop: nola jartzen diren eta nola aukeratzen diren." }
+        descripcion: "Trinkoak eta pop: nola jartzen diren (animazioa), diametroak, luzerak eta nola aukeratzen diren." }
 });

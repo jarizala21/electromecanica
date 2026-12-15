@@ -3,14 +3,14 @@ Necesita Pillow y las fuentes Barlow de @fontsource (variable FONTSOURCE) y Deja
 Uso: python3 herramientas/gif/todos.py [nombre ...]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import guias, acoplamientos, embragues, transformadores, engranajes, transmision
+import guias, acoplamientos, embragues, transformadores, engranajes, transmision, remaches
 
 DEST = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "simulaciones", "mecanica")
 
 TAREAS = {}
 for n in guias.GUIAS:
     TAREAS[n] = (lambda n=n: lambda r: guias.hacer(n, r))()
-for mod in (acoplamientos, embragues, transformadores, engranajes, transmision):
+for mod in (acoplamientos, embragues, transformadores, engranajes, transmision, remaches):
     TAREAS.update(mod.TODOS)
 
 if __name__ == "__main__":

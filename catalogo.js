@@ -257,10 +257,10 @@ self.CATALOGO = {
           "tema": "Elementos de potencia",
           "imagen": "imagenes/sub-electrica-potencia.webp",
           "icono": "motor",
-          "descripcion": "Motores trifásicos y su placa de características.",
+          "descripcion": "Motores eléctricos y la placa de características.",
           "eu": {
             "nombre": "Potentzia-elementuak",
-            "descripcion": "Motor trifasikoak eta haien ezaugarri-plaka."
+            "descripcion": "Motor elektrikoak eta ezaugarri-plaka."
           }
         }
       ],
@@ -558,11 +558,11 @@ self.CATALOGO = {
           "id": "motor-imanes-permanentes",
           "tema": "Elementos de potencia",
           "icono": "motor",
-          "titulo": "Motor de imanes permanentes",
-          "descripcion": "Sus piezas, cómo gira paso a paso, por qué necesita variador y usos.",
+          "titulo": "Motor de CC de imanes permanentes",
+          "descripcion": "Imanes en el estátor, rotor bobinado con escobillas y colector: piezas, cómo gira y mantenimiento.",
           "eu": {
-            "titulo": "Iman iraunkorreko motorra",
-            "descripcion": "Bere piezak, nola biratzen duen urratsez urrats, zergatik behar duen aldagailua eta erabilerak."
+            "titulo": "Iman iraunkorreko KZ motorra",
+            "descripcion": "Imanak estatorean, errotore harilkatua eskobillekin eta kolektorearekin: piezak, nola biratzen duen eta mantentzea."
           }
         },
         {
@@ -1127,10 +1127,10 @@ self.CATALOGO = {
           "tema": "Elementos de unión",
           "icono": "simulacion",
           "titulo": "Remaches",
-          "descripcion": "Macizos y pop: cómo se colocan y cómo se eligen.",
+          "descripcion": "Macizos y pop: animación de cómo se ponen, diámetros, longitudes y cómo se eligen.",
           "eu": {
             "titulo": "Errematxeak",
-            "descripcion": "Trinkoak eta pop: nola jartzen diren eta nola aukeratzen diren."
+            "descripcion": "Trinkoak eta pop: nola jartzen diren (animazioa), diametroak, luzerak eta nola aukeratzen diren."
           }
         },
         {
@@ -1402,18 +1402,29 @@ self.CATALOGO = {
     {
       "carpeta": "dibujo",
       "nombre": "Dibujo técnico",
-      "descripcion": "Planos, croquis, acotación, hojas de proceso, plegado y perfiles.",
+      "descripcion": "Vistas, planos, croquis, acotación, hojas de proceso, plegado y perfiles.",
       "imagen": "imagenes/area-dibujo.webp",
       "icono": "simulacion",
       "eu": {
         "nombre": "Marrazketa teknikoa",
-        "descripcion": "Planoak, krokisak, akotazioa, prozesu-orriak, tolestura eta profilak."
+        "descripcion": "Bistak, planoak, krokisak, akotazioa, prozesu-orriak, tolestura eta profilak."
       },
       "temas_eu": {
+        "Vistas": "Bistak",
         "Fabricación": "Fabrikazioa",
         "Dibujo técnico": "Marrazketa teknikoa"
       },
       "submenu": [
+        {
+          "id": "vistas",
+          "tema": "Vistas",
+          "icono": "simulacion",
+          "descripcion": "Aprende a ver las vistas desde cero: de la pieza al plano y del plano a la pieza.",
+          "eu": {
+            "nombre": "Bistak",
+            "descripcion": "Ikasi bistak ikusten hutsetik: piezatik planora eta planotik piezara."
+          }
+        },
         {
           "id": "dibujo",
           "tema": "Dibujo técnico",
@@ -1437,6 +1448,54 @@ self.CATALOGO = {
         }
       ],
       "simulaciones": [
+        {
+          "archivo": "vistas-que-son.html",
+          "id": "vistas-que-son",
+          "tema": "Vistas",
+          "icono": "simulacion",
+          "titulo": "¿Qué son las vistas?",
+          "descripcion": "Alzado, planta y perfil, la caja de cristal que se despliega y el método europeo.",
+          "eu": {
+            "titulo": "Zer dira bistak?",
+            "descripcion": "Altxaera, oinplanoa eta profila, zabaltzen den beirazko kutxa eta metodo europarra."
+          }
+        },
+        {
+          "archivo": "vistas-pieza-a-vistas.html",
+          "id": "vistas-pieza-a-vistas",
+          "tema": "Vistas",
+          "icono": "simulacion",
+          "titulo": "De la pieza a las vistas",
+          "descripcion": "Dibuja las vistas paso a paso: líneas de referencia, línea a 45° y el truco de colorear caras.",
+          "eu": {
+            "titulo": "Piezatik bistetara",
+            "descripcion": "Marraztu bistak urratsez urrats: erreferentzia-lerroak, 45°-ko lerroa eta aurpegiak margotzeko trukoa."
+          }
+        },
+        {
+          "archivo": "vistas-vistas-a-pieza.html",
+          "id": "vistas-vistas-a-pieza",
+          "tema": "Vistas",
+          "icono": "simulacion",
+          "titulo": "De las vistas a la pieza",
+          "descripcion": "Imagina la pieza: caja envolvente, tallar con cada vista y relacionar caras.",
+          "eu": {
+            "titulo": "Bistetatik piezara",
+            "descripcion": "Imajinatu pieza: kutxa inguratzailea, bista bakoitzarekin zizelkatu eta aurpegiak erlazionatu."
+          }
+        },
+        {
+          "archivo": "vistas-practica.html",
+          "id": "vistas-practica",
+          "tema": "Vistas",
+          "icono": "simulacion",
+          "titulo": "Vistas: practica",
+          "descripcion": "Ejercicios con puntuación: elige la vista, elige la pieza y busca la cara.",
+          "eu": {
+            "titulo": "Bistak: praktikatu",
+            "descripcion": "Puntuazioa duten ariketak: aukeratu bista, aukeratu pieza eta bilatu aurpegia."
+          }
+        },
         {
           "archivo": "planos.html",
           "id": "planos",
@@ -1595,6 +1654,24 @@ self.CATALOGO = {
 };
 
 self.VERSIONES = [
+  {
+    "version": "0.6",
+    "fecha": "15/12/2026",
+    "es": [
+      "Dibujo técnico: nuevo apartado «Vistas» con 4 fichas: qué son las vistas (caja de cristal), de la pieza a las vistas, de las vistas a la pieza y ejercicios con puntuación.",
+      "Motor de imanes permanentes: ahora es el motor de CC (imanes en el estátor y rotor bobinado con escobillas y colector).",
+      "Remaches: animaciones de la remachadora pop y del remache macizo, y nueva pestaña «Medidas» con diámetros y longitudes.",
+      "Remaches: la calculadora elige el remache pop con la tabla de medidas.",
+      "Perfiles y chapas: solo quedan la chapa negra, blanca, inoxidable y de aluminio."
+    ],
+    "eu": [
+      "Marrazketa teknikoa: «Bistak» atal berria, 4 fitxarekin: zer dira bistak (beirazko kutxa), piezatik bistetara, bistetatik piezara eta puntuazioa duten ariketak.",
+      "Iman iraunkorreko motorra: orain KZ motorra da (imanak estatorean eta errotore harilkatua eskobilla eta kolektorearekin).",
+      "Errematxeak: pop errematxagailuaren eta errematxe trinkoaren animazioak, eta «Neurriak» fitxa berria diametro eta luzerekin.",
+      "Errematxeak: kalkulagailuak neurrien taularekin aukeratzen du pop errematxea.",
+      "Profilak eta txapak: txapa beltza, zuria, herdoilgaitza eta aluminiozkoa bakarrik geratzen dira."
+    ]
+  },
   {
     "version": "0.5",
     "fecha": "14/12/2026",

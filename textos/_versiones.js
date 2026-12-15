@@ -7,6 +7,23 @@
    (por ejemplo «Temporizador: arreglado el símbolo de la bobina»), no «corrección de fallos».
    Cambia solo lo que hay entre comillas "…". Si necesitas comillas dentro de un texto, usa «». */
 versiones([
+  { version: "0.6",
+    fecha: "15/12/2026",
+    es: [
+      "Dibujo técnico: nuevo apartado «Vistas» con 4 fichas: qué son las vistas (caja de cristal), de la pieza a las vistas, de las vistas a la pieza y ejercicios con puntuación.",
+      "Motor de imanes permanentes: ahora es el motor de CC (imanes en el estátor y rotor bobinado con escobillas y colector).",
+      "Remaches: animaciones de la remachadora pop y del remache macizo, y nueva pestaña «Medidas» con diámetros y longitudes.",
+      "Remaches: la calculadora elige el remache pop con la tabla de medidas.",
+      "Perfiles y chapas: solo quedan la chapa negra, blanca, inoxidable y de aluminio."
+    ],
+    eu: [
+      "Marrazketa teknikoa: «Bistak» atal berria, 4 fitxarekin: zer dira bistak (beirazko kutxa), piezatik bistetara, bistetatik piezara eta puntuazioa duten ariketak.",
+      "Iman iraunkorreko motorra: orain KZ motorra da (imanak estatorean eta errotore harilkatua eskobilla eta kolektorearekin).",
+      "Errematxeak: pop errematxagailuaren eta errematxe trinkoaren animazioak, eta «Neurriak» fitxa berria diametro eta luzerekin.",
+      "Errematxeak: kalkulagailuak neurrien taularekin aukeratzen du pop errematxea.",
+      "Profilak eta txapak: txapa beltza, zuria, herdoilgaitza eta aluminiozkoa bakarrik geratzen dira."
+    ] },
+
   { version: "0.5",
     fecha: "14/12/2026",
     es: [

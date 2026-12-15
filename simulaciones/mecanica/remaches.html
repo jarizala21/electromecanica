@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Remaches</title>
-<meta name="description" content="Qué es un remache, tipos (macizo y ciego o pop), cómo se coloca paso a paso y cómo se elige.">
+<meta name="description" content="Qué es un remache, tipos (macizo y ciego o pop), animación de la remachadora y del remachado, diámetros y longitudes, y cómo se elige.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -12,9 +12,12 @@
 <style>
 .ac{fill:#c9cfd8;stroke:var(--marino);stroke-width:1.6}
 .al{fill:#e6e9ee;stroke:var(--marino);stroke-width:1.6}
-.chapa{fill:#d6dde7;stroke:var(--marino);stroke-width:1.6}
-.hta{fill:#5c6575;stroke:var(--marino);stroke-width:1.6}
-.cifra{font-size:12px;fill:var(--naranja-osc);font-weight:700}
+figure.anim{margin:0;background:#f0f2f4;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+figure.anim img{display:block;width:100%;height:auto;max-height:calc(100dvh - 170px);object-fit:contain}
+.cota{fill:none;stroke:var(--naranja-osc);stroke-width:1.3}
+.cota-t{font-size:13px;font-weight:700;fill:var(--naranja-osc)}
+.medida td:not(:first-child),.medida th:not(:first-child){text-align:center}
+.medida td.no{color:var(--muted)}
 .ico svg{width:100%;height:96px;display:block;background:var(--naranja-soft);border-radius:14px;margin-bottom:8px}
 </style>
 </head>
@@ -59,9 +62,60 @@
 
   <section class="panel" data-tab="funtzionamendua" data-es="Cómo se coloca" data-eu="Nola jartzen den" hidden>
     <div class="chips" id="modo"><button data-m="pop" aria-pressed="true" data-es="Remache pop" data-eu="Pop errematxea"></button><button data-m="macizo" data-es="Remache macizo" data-eu="Errematxe trinkoa"></button></div>
-    <figure class="fig"><svg id="svg-r" viewBox="0 0 340 220" role="img" aria-label="Pasos"></svg></figure>
-    <div class="estado" id="r-t"></div>
-    <div class="mandos"><button class="boton claro" id="atras">←</button><div class="chips" id="pasos"></div><button class="boton naranja" id="sig">→</button></div>
+    <div class="dos">
+      <figure class="anim"><img id="gif-r" src="remache-pop.gif" width="800" height="480" alt=""></figure>
+      <div class="card">
+        <h2 data-es="Qué observar" data-eu="Zer begiratu"></h2>
+        <ul id="obs"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="es">Antes de empezar: taladrar</h3><h3 class="eu">Hasi aurretik: zulatu</h3>
+      <p class="es">Taladra <b>las chapas juntas</b> (sujetas con mordaza o pinzas) para que los agujeros coincidan. Quita las rebabas antes de remachar.</p>
+      <p class="eu">Zulatu <b>txapak batera</b> (bisagarekin edo pintzekin lotuta), zuloak bat etor daitezen. Kendu bizarrak errematxatu aurretik.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="neurriak" data-es="Medidas" data-eu="Neurriak" hidden>
+    <div class="dos">
+      <figure class="fig"><svg viewBox="0 0 340 160" role="img" aria-label="Medidas de un remache: diámetro d y longitud L">
+        <!-- remache pop: valona, cuerpo y clavo -->
+        <rect class="al" x="34" y="30" width="80" height="8" rx="3"/><rect class="al" x="60" y="38" width="28" height="78"/>
+        <rect class="ac" x="71" y="6" width="6" height="110"/><circle class="ac" cx="74" cy="120" r="7"/>
+        <!-- remache macizo: cabeza redonda y cuerpo -->
+        <path class="ac" d="M200 38c0-20 76-20 76 0z"/><rect class="ac" x="224" y="38" width="28" height="78"/>
+        <!-- cotas: L desde debajo de la cabeza, d del cuerpo -->
+        <path class="cota" d="M92 38h36M92 116h36M124 40v74M120 46l4-6 4 6M120 108l4 6 4-6"/>
+        <text class="cota-t" x="132" y="82">L</text>
+        <path class="cota" d="M60 120v22M88 120v22M62 138h24M68 134l-6 4 6 4M80 134l6 4-6 4"/>
+        <text class="cota-t" x="70" y="156">d</text>
+        <path class="cota" d="M256 38h36M256 116h36M288 40v74M284 46l4-6 4 6M284 108l4 6 4-6"/>
+        <text class="cota-t" x="296" y="82">L</text>
+        <path class="cota" d="M224 120v22M252 120v22M226 138h24M232 134l-6 4 6 4M244 134l6 4-6 4"/>
+        <text class="cota-t" x="234" y="156">d</text>
+      </svg></figure>
+      <div class="card">
+        <h2 data-es="Cómo se piden" data-eu="Nola eskatzen diren"></h2>
+        <p class="es">Se piden por <b>diámetro × longitud</b> y material. Por ejemplo: <b>remache pop Ø4 × 10, aluminio</b>.</p>
+        <p class="eu"><b>Diametroa × luzera</b> eta materialaren arabera eskatzen dira. Adibidez: <b>Ø4 × 10 pop errematxea, aluminiozkoa</b>.</p>
+        <ul class="es"><li><b>d</b>: diámetro del cuerpo.</li><li><b>L</b>: largo del cuerpo, medido <b>desde debajo de la cabeza</b>.</li></ul>
+        <ul class="eu"><li><b>d</b>: gorputzaren diametroa.</li><li><b>L</b>: gorputzaren luzera, <b>buruaren azpitik</b> neurtuta.</li></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-es="Remaches pop" data-eu="Pop errematxeak"></h2>
+      <p class="es">Cada largo sirve para un <b>margen de remachado</b>: el espesor total de las chapas (e) que puede unir. Valores en mm.</p>
+      <p class="eu">Luzera bakoitza <b>errematxatze-tarte</b> baterako da: lot dezakeen txapen lodiera osoa (e). Balioak mm-tan.</p>
+      <div class="tabla"><table class="medida" id="t-pop"></table></div>
+      <p class="nota es">Valores orientativos (DIN 7337). Cada fabricante da los suyos: mira siempre la caja o el catálogo.</p>
+      <p class="nota eu">Gutxi gorabeherako balioak (DIN 7337). Fabrikatzaile bakoitzak bereak ematen ditu: begiratu beti kutxa edo katalogoa.</p>
+    </div>
+    <div class="card">
+      <h2 data-es="Remaches macizos" data-eu="Errematxe trinkoak"></h2>
+      <div class="tabla"><table class="medida" id="t-mac"></table></div>
+      <p class="nota es">Largo necesario: <b>L ≈ e + 1,5·d</b> (cabeza redonda). Lo que sobresale es el material que forma la segunda cabeza.</p>
+      <p class="nota eu">Behar den luzera: <b>L ≈ e + 1,5·d</b> (buru biribila). Irteten den zatia bigarren burua osatzen duen materiala da.</p>
+    </div>
   </section>
 
   <section class="panel" data-tab="aukeraketa" data-es="Cómo se elige" data-eu="Nola aukeratzen den" hidden>
@@ -73,12 +127,12 @@
       <h2 data-es="Calcula" data-eu="Kalkulatu"></h2>
       <div class="mandos">
         <div class="deslizador"><label><span data-es="Espesor total e" data-eu="Lodiera osoa e"></span><output id="e-t"></output></label><input id="e" type="range" min="1" max="12" step="0.5" value="4"></div>
-        <select id="d" aria-label="d"><option value="3.2">Ø3,2</option><option value="4" selected>Ø4</option><option value="4.8">Ø4,8</option><option value="6">Ø6</option></select>
+        <select id="d" aria-label="d"><option value="3.2">Ø3,2</option><option value="4" selected>Ø4</option><option value="4.8">Ø4,8</option><option value="6.4">Ø6,4</option></select>
       </div>
       <div class="rejilla">
         <div class="card"><h3 data-es="Agujero" data-eu="Zuloa"></h3><div class="formula" id="r-ag"></div></div>
         <div class="card"><h3 data-es="Remache macizo: largo" data-eu="Errematxe trinkoa: luzera"></h3><div class="formula" id="r-mac"></div><p class="nota es">L ≈ e + 1,5·d (lo que sobresale forma la cabeza)</p><p class="nota eu">L ≈ e + 1,5·d (irteten den zatiak burua osatzen du)</p></div>
-        <div class="card"><h3 data-es="Remache pop: largo" data-eu="Pop errematxea: luzera"></h3><div class="formula" id="r-pop"></div><p class="nota es">Elige el que tenga e dentro de su «margen de remachado» del catálogo.</p><p class="nota eu">Aukeratu katalogoko «errematxatze-tartean» e duena.</p></div>
+        <div class="card"><h3 data-es="Remache pop: largo" data-eu="Pop errematxea: luzera"></h3><div class="formula" id="r-pop"></div><p class="nota" id="r-pop-n"></p><p class="nota es">El más corto cuyo «margen de remachado» incluye e (tabla de Medidas).</p><p class="nota eu">Errematxatze-tartean e duen laburrena (Neurriak taula).</p></div>
       </div>
     </div>
   </section>
@@ -87,70 +141,81 @@
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var modo = "pop", paso = 0;
-  var P = {
-    pop: [["Taladra las dos chapas juntas con el diámetro del remache + 0,1 mm.", "Zulatu bi txapak batera, errematxearen diametroa + 0,1 mm-rekin."],
-          ["Mete el remache en el agujero y la remachadora en el vástago (clavo).", "Sartu errematxea zuloan eta errematxagailua kirtenean (iltzean)."],
-          ["Aprieta la remachadora: tira del vástago y su cabeza deforma el cuerpo por detrás.", "Estutu errematxagailua: kirtenetik tiratzen du eta haren buruak gorputza atzetik deformatzen du."],
-          ["El vástago se rompe y las chapas quedan unidas. ¡Todo desde un solo lado!", "Kirtena hausten da eta txapak lotuta geratzen dira. Dena alde bakarretik!"]],
-    macizo: [["Taladra las piezas.", "Zulatu piezak."],
-             ["Mete el remache. Por el lado de la cabeza se apoya en la sufridera (sufridera = soporte).", "Sartu errematxea. Buruaren aldetik euskarrian (sufridera) bermatzen da."],
-             ["Golpea la punta para recalcarla (ensancharla) y llenar el agujero.", "Kolpatu punta, zabaltzeko eta zuloa betetzeko."],
-             ["Da forma a la segunda cabeza con la buterola.", "Eman forma bigarren buruari buterolarekin."]]
+  var modo = "pop";
+
+  /* --- Cómo se coloca: el GIF cambia con el tipo de remache y con el idioma --- */
+  var OBS = {
+    pop: [["Las <b>mordazas</b> muerden el clavo y tiran de él cada vez que se cierran los mangos.", "<b>Masailek</b> iltzea hozkatzen dute eta tiratu egiten dute eskulekuak ixten diren bakoitzean."],
+          ["La <b>cabeza del clavo</b> entra en el remache y lo ensancha por detrás de las chapas.", "<b>Iltzearen burua</b> errematxean sartzen da eta txapen atzealdetik zabaltzen du."],
+          ["Cuando la unión está apretada, el clavo <b>se rompe</b> y se tira.", "Lotura estu dagoenean, iltzea <b>hautsi</b> egiten da eta bota egiten da."],
+          ["Se hace <b>desde un solo lado</b>: sirve para tubos y cajas cerradas.", "<b>Alde bakarretik</b> egiten da: hodi eta kutxa itxietarako balio du."]],
+    macizo: [["La <b>sufridera</b> aguanta la cabeza para que no se mueva al golpear.", "<b>Euskarriak</b> burua eusten du, kolpatzean mugi ez dadin."],
+             ["Primero se <b>recalca</b>: la punta se ensancha y llena el agujero.", "Lehenik <b>zabaldu</b> egiten da: punta zabaltzen da eta zuloa betetzen du."],
+             ["La <b>buterola</b> tiene el hueco con la forma de la cabeza: así queda redonda.", "<b>Buterolak</b> buruaren formako hutsunea du: horrela biribila geratzen da."],
+             ["Hay que llegar <b>por los dos lados</b>. Hoy se usa sobre todo en aviones y estructuras.", "<b>Bi aldeetatik</b> iritsi behar da. Gaur egun batez ere hegazkinetan eta egituretan erabiltzen da."]]
   };
-  function pintar(){
-    var s = '<rect class="chapa" x="30" y="100" width="280" height="16"/><rect class="chapa" x="30" y="116" width="280" height="16"/>';
-    s += '<rect x="160" y="100" width="20" height="32" fill="#fff"/>';
-    if (modo === "pop") {
-      if (paso === 0) s += '<path d="M160 20h20v66l-10 12-10-12z" fill="#d4a017" stroke="var(--marino)" stroke-width="1.5"/>';
-      if (paso >= 1) {
-        var tira = paso === 1 ? 0 : 26;
-        s += '<rect class="al" x="148" y="92" width="44" height="8" rx="3"/>';
-        if (paso <= 1) s += '<rect class="al" x="161" y="100" width="18" height="44"/>';
-        else s += '<path class="al" d="M161 100h18v32c8 2 10 10 2 14h-22c-8-4-6-12 2-14z"/>';
-        if (paso < 3) {
-          s += '<rect class="ac" x="167" y="' + (24 - tira) + '" width="6" height="' + (124) + '"/><circle class="ac" cx="170" cy="' + (148 - tira) + '" r="6"/>';
-          s += '<path class="hta" d="M150 ' + (60 - tira * 0.2) + 'h40v30h-40z"/><path class="hta" d="M182 ' + (60 - tira * 0.2) + 'l40-40 10 8-38 40z"/><path class="hta" d="M158 ' + (60 - tira * 0.2) + 'l-40-40-10 8 38 40z"/>';
-          s += '<text class="cifra" x="236" y="40">' + T("remachadora", "errematxagailua") + '</text>';
-        } else s += '<rect class="ac" x="167" y="94" width="6" height="40"/><path d="M175 30l10 20" stroke="var(--rojo)" stroke-width="2"/><rect class="ac" x="190" y="30" width="6" height="40" transform="rotate(30 193 50)"/>';
-        if (paso >= 2) s += '<path d="M150 150c6 6 34 6 40 0" stroke="var(--naranja)" stroke-width="2.5" fill="none"/>';
-      }
-    } else {
-      if (paso === 0) s += '<path d="M160 20h20v66l-10 12-10-12z" fill="#d4a017" stroke="var(--marino)" stroke-width="1.5"/>';
-      if (paso >= 1) {
-        s += '<path class="hta" d="M130 132h80v30h-80z"/><path d="M150 132c0 12 40 12 40 0" fill="#fff" stroke="var(--marino)" stroke-width="1.5"/>';
-        s += '<text class="cifra" x="220" y="152">' + T("sufridera", "euskarria") + '</text>';
-        s += '<path class="ac" d="M150 132c0 12 40 12 40 0z"/>';
-        if (paso === 1) s += '<rect class="ac" x="161" y="74" width="18" height="58"/>';
-        if (paso === 2) s += '<path class="ac" d="M160 132V84c-3 0-6-2-6-6h32c0 4-3 6-6 6v48z"/><path class="hta" d="M150 30h40v40h-40z"/><text class="cifra" x="200" y="50">' + T("martillo", "mailua") + '</text>';
-        if (paso === 3) s += '<path class="ac" d="M160 132V100c-12 0-20-6-20-14h60c0 8-8 14-20 14v32z"/><path class="hta" d="M140 30h60v40c0 8-8 14-30 14s-30-6-30-14z"/><text class="cifra" x="210" y="50">' + T("buterola", "buterola") + '</text>';
-      }
-    }
-    $("svg-r").innerHTML = s;
-    $("r-t").textContent = (paso + 1) + ". " + T(P[modo][paso][0], P[modo][paso][1]);
-    $("pasos").innerHTML = P[modo].map(function(_, i){ return '<button data-i="' + i + '" aria-pressed="' + (i === paso) + '">' + (i + 1) + '</button>'; }).join("");
-    $("atras").disabled = paso === 0; $("sig").disabled = paso === 3;
+  var ALT = { pop: ["Animación: la remachadora tira del clavo, el remache se ensancha por detrás y el clavo se rompe.", "Animazioa: errematxagailuak iltzetik tiratzen du, errematxea atzetik zabaltzen da eta iltzea hausten da."],
+              macizo: ["Animación: el remache se apoya en la sufridera, se recalca con el martillo y la buterola forma la segunda cabeza.", "Animazioa: errematxea euskarrian bermatzen da, mailuarekin zabaltzen da eta buterolak bigarren burua sortzen du."] };
+  function colocar(){
+    var img = $("gif-r"), src = "remache-" + modo + (idioma() === "eu" ? "-eu" : "") + ".gif";
+    if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    img.alt = T(ALT[modo][0], ALT[modo][1]);
+    $("obs").innerHTML = OBS[modo].map(function(x){ return "<li>" + T(x[0], x[1]) + "</li>"; }).join("");
   }
   $("modo").addEventListener("click", function(ev){
     var b = ev.target.closest("button"); if (!b) return;
-    modo = b.getAttribute("data-m"); paso = 0;
+    modo = b.getAttribute("data-m");
     [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    pintar();
+    colocar();
   });
-  $("pasos").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (b) { paso = +b.getAttribute("data-i"); pintar(); } });
-  $("atras").addEventListener("click", function(){ if (paso > 0) { paso--; pintar(); } });
-  $("sig").addEventListener("click", function(){ if (paso < 3) { paso++; pintar(); } });
+
+  /* --- Medidas: tabla de remaches pop (margen de remachado de cada largo, mm) --- */
+  var POP = {
+    d: [3.2, 4, 4.8, 6.4], broca: [3.3, 4.1, 4.9, 6.5],
+    largos: [6, 8, 10, 12, 16, 20],
+    // margen [mín, máx] para cada largo (filas) y diámetro (columnas); null = no se fabrica
+    m: [[[1, 3], [1, 2.5], null, null],
+        [[3, 5], [2.5, 4.5], [1.5, 4], null],
+        [[5, 7], [4.5, 6.5], [4, 6], [2, 5]],
+        [[7, 9], [6.5, 8.5], [6, 8], [5, 7]],
+        [[11, 13], [10, 12], [9, 12], [7, 11]],
+        [null, null, [13, 16], [11, 15]]]
+  };
+  // Remaches macizos: diámetro, agujero y largos habituales
+  var MAC = [[2, 2.2, "4 – 16"], [3, 3.2, "4 – 25"], [4, 4.3, "6 – 30"], [5, 5.3, "8 – 40"], [6, 6.4, "10 – 50"], [8, 8.4, "16 – 60"], [10, 10.5, "20 – 60"]];
   function n(v){ return (Math.round(v * 10) / 10).toString().replace(".", ","); }
+  function tablas(){
+    var s = "<tr><th>" + T("Largo L", "Luzera L") + "</th>" + POP.d.map(function(d){ return "<th>Ø" + n(d) + "</th>"; }).join("") + "</tr>";
+    s += "<tr><td><b>" + T("Broca", "Burgila") + "</b></td>" + POP.broca.map(function(b){ return "<td><b>" + n(b) + "</b></td>"; }).join("") + "</tr>";
+    POP.largos.forEach(function(L, i){
+      s += "<tr><td>" + L + "</td>" + POP.m[i].map(function(r){ return r ? "<td>" + n(r[0]) + " – " + n(r[1]) + "</td>" : '<td class="no">—</td>'; }).join("") + "</tr>";
+    });
+    $("t-pop").innerHTML = s;
+    $("t-mac").innerHTML = "<tr><th>" + T("Diámetro d", "Diametroa d") + "</th><th>" + T("Agujero", "Zuloa") + "</th><th>" + T("Largos L habituales", "Ohiko L luzerak") + "</th></tr>" +
+      MAC.map(function(r){ return "<tr><td>Ø" + r[0] + "</td><td>Ø" + n(r[1]) + "</td><td>" + r[2] + "</td></tr>"; }).join("");
+  }
   function calc(){
     var e = +$("e").value, d = +$("d").value;
     $("e-t").textContent = n(e) + " mm";
-    $("r-ag").textContent = "Ø " + n(d + 0.1) + " mm";
+    var c = POP.d.indexOf(d);
+    $("r-ag").textContent = "Ø " + n(POP.broca[c]) + " mm";
     $("r-mac").textContent = "L ≈ " + n(e + 1.5 * d) + " mm";
-    var largos = [6, 8, 10, 12, 14, 16, 18, 20], pop = largos.filter(function(l){ return l >= e + 1.6 * d * 0.6 + 1; })[0] || 20;
-    $("r-pop").textContent = "Ø" + n(d) + " × " + pop;
+    // el largo más corto cuyo margen de remachado incluye e
+    var fila = -1;
+    for (var i = 0; i < POP.largos.length; i++) { var r = POP.m[i][c]; if (r && e >= r[0] && e <= r[1]) { fila = i; break; } }
+    if (fila < 0) for (i = 0; i < POP.largos.length; i++) { r = POP.m[i][c]; if (r && e <= r[1]) { fila = i; break; } }
+    if (fila >= 0) {
+      r = POP.m[fila][c];
+      $("r-pop").textContent = "Ø" + n(d) + " × " + POP.largos[fila];
+      $("r-pop-n").textContent = T("Margen de remachado: ", "Errematxatze-tartea: ") + n(r[0]) + " – " + n(r[1]) + " mm" +
+        (e < r[0] ? T(". e queda entre dos largos: prueba otro diámetro.", ". e bi luzeren artean dago: probatu beste diametro bat.") : "");
+    } else {
+      $("r-pop").textContent = T("No hay en la tabla", "Ez dago taulan");
+      $("r-pop-n").textContent = T("Demasiado grueso para Ø", "Lodiegia Ø") + n(d) + T(": usa un diámetro mayor.", "-rentzat: erabili diametro handiagoa.");
+    }
   }
   $("e").addEventListener("input", calc); $("d").addEventListener("change", calc);
-  alCambiarIdioma(function(){ pintar(); calc(); });
+  alCambiarIdioma(function(){ colocar(); tablas(); calc(); });
 })();
 </script>
 </body>

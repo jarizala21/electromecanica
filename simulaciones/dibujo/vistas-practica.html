@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vistas: practica</title>
+<meta name="description" content="Ejercicios de vistas con puntuación: elige la vista correcta, elige la pieza que corresponde a unas vistas y busca la cara en la pieza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.fig svg{background:#fff;border-radius:16px}
+.marcador{display:flex;gap:8px;flex-wrap:wrap}
+.marcador span{background:var(--blanco);border-radius:999px;padding:6px 14px;box-shadow:var(--sombra);font-weight:600;font-size:14px;color:var(--marino-txt)}
+.opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:760px){ .opciones{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.opciones button{border:3px solid transparent;border-radius:18px;background:#fff;padding:4px;box-shadow:var(--sombra);cursor:pointer}
+.opciones button svg{display:block;width:100%;height:auto}
+.opciones button.bien{border-color:var(--verde)}
+.opciones button.mal{border-color:var(--rojo)}
+.opciones button:disabled{cursor:default}
+.letra{font:700 13px Poppins,system-ui,sans-serif;fill:#b45f00}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Vistas" data-eu="Bistak"></p>
+      <h1 data-es="Vistas: practica" data-eu="Bistak: praktikatu"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <section class="panel" data-tab="praktika" data-es="Practica" data-eu="Praktikatu">
+    <div class="mandos">
+      <div class="chips" id="modo">
+        <button data-m="vista" aria-pressed="true" data-es="Elige la vista" data-eu="Aukeratu bista"></button>
+        <button data-m="pieza" data-es="Elige la pieza" data-eu="Aukeratu pieza"></button>
+        <button data-m="cara" data-es="Busca la cara" data-eu="Bilatu aurpegia"></button>
+      </div>
+      <div class="chips" id="nivel">
+        <button data-n="1" aria-pressed="true" data-es="Fácil" data-eu="Erraza"></button>
+        <button data-n="2" data-es="Difícil" data-eu="Zaila"></button>
+      </div>
+    </div>
+    <div class="marcador">
+      <span><span data-es="Aciertos" data-eu="Asmatuak"></span>: <b id="m-ok">0</b></span>
+      <span><span data-es="Fallos" data-eu="Hutsak"></span>: <b id="m-mal">0</b></span>
+      <span><span data-es="Racha" data-eu="Segida"></span>: <b id="m-racha">0</b></span>
+    </div>
+    <div class="card"><h2 id="q-tit"></h2></div>
+    <div class="dos" id="q-dos">
+      <figure class="fig"><svg id="q-svg" viewBox="0 0 340 260" role="img" aria-label="Enunciado"></svg></figure>
+      <figure class="fig" id="q-fig2" hidden><svg id="q-iso" viewBox="0 0 300 250" role="img" aria-label="Pieza: toca una cara"></svg><figcaption data-es="Toca aquí la cara" data-eu="Ukitu hemen aurpegia"></figcaption></figure>
+    </div>
+    <div class="opciones" id="q-op"></div>
+    <div class="estado" id="q-res" hidden></div>
+    <div class="mandos">
+      <button class="boton naranja" id="q-sig" data-es="Siguiente →" data-eu="Hurrengoa →"></button>
+      <button class="boton claro" id="q-cero" data-es="Empezar de cero" data-eu="Hasi berriro"></button>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="laguntza" data-es="Ayuda" data-eu="Laguntza" hidden>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Elige la vista</h3><h3 class="eu">Aukeratu bista</h3>
+        <p class="es">Ves la pieza en perspectiva. Elige su alzado, su planta o su perfil izquierdo. Cuidado con las vistas dadas la vuelta y con las que no tienen las ocultas.</p>
+        <p class="eu">Pieza perspektiban ikusten duzu. Aukeratu haren altxaera, oinplanoa edo ezkerreko profila. Kontuz alderantzizko bistekin eta ezkutukoak ez dituztenekin.</p></div>
+      <div class="card"><h3 class="es">Elige la pieza</h3><h3 class="eu">Aukeratu pieza</h3>
+        <p class="es">Ves las tres vistas. Elige la pieza que les corresponde. Truco: compara vista a vista y descarta.</p>
+        <p class="eu">Hiru bistak ikusten dituzu. Aukeratu dagokien pieza. Trukoa: konparatu bistaz bista eta baztertu.</p></div>
+      <div class="card"><h3 class="es">Busca la cara</h3><h3 class="eu">Bilatu aurpegia</h3>
+        <p class="es">Una zona de una vista está pintada. Toca en la pieza la cara que es. Piensa desde dónde se mira esa vista.</p>
+        <p class="eu">Bista bateko gune bat margotuta dago. Ukitu piezan zein aurpegi den. Pentsatu bista hori nondik begiratzen den.</p></div>
+      <div class="card"><h3 class="es">Fácil y difícil</h3><h3 class="eu">Erraza eta zaila</h3>
+        <p class="es">En <b>fácil</b> las piezas son sencillas (como mucho una arista oculta) y una flecha te dice desde dónde mirar. En <b>difícil</b> hay escalones y huecos escondidos.</p>
+        <p class="eu"><b>Errazean</b> piezak sinpleak dira (gehienez ertz ezkutu bat) eta gezi batek nondik begiratu esaten dizu. <b>Zailean</b> koska eta hutsune ezkutuak daude.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <ul class="es"><li><b>Alzado</b>: de frente. <b>Planta</b>: desde arriba, debajo del alzado (lo de delante, abajo). <b>Perfil izquierdo</b>: desde la izquierda, a la derecha del alzado (lo de delante, a la derecha).</li><li>Misma anchura alzado–planta, misma altura alzado–perfil, mismo fondo planta–perfil.</li><li>Lo que no se ve, con trazos.</li></ul>
+      <ul class="eu"><li><b>Altxaera</b>: aurretik. <b>Oinplanoa</b>: goitik, altxaeraren azpian (aurrekoa, behean). <b>Ezkerreko profila</b>: ezkerretik, altxaeraren eskuinean (aurrekoa, eskuinean).</li><li>Zabalera bera altxaera–oinplanoa, altuera bera altxaera–profila, sakonera bera oinplanoa–profila.</li><li>Ikusten ez dena, marra etenekin.</li></ul>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="../comun/vistas.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var V = Vistas;
+  var COL = { alzado: "#f39200", planta: "#2f7fd0", perfil: "#2f9e55" };
+  var modo = "vista", nivel = 1, ok = 0, mal = 0, racha = 0, q = null, ultima = -1;
+  var EN = { alzado: ["en el alzado", "altxaeran"], planta: ["en la planta", "oinplanoan"], perfil: ["en el perfil izquierdo", "ezkerreko profilean"] };
+  var PISTA = {
+    alzado: ["El alzado se mira de frente.", "Altxaera aurretik begiratzen da."],
+    planta: ["La planta se mira desde arriba: lo de delante queda abajo.", "Oinplanoa goitik begiratzen da: aurrekoa behean geratzen da."],
+    perfil: ["El perfil izquierdo se mira desde la izquierda: lo de delante queda a la derecha.", "Ezkerreko profila ezkerretik begiratzen da: aurrekoa eskuinean geratzen da."]
+  };
+  function azar(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function elegirPieza(){
+    var lista = V.PIEZAS.filter(function(p){ return p.nivel === nivel; }), p;
+    do { p = azar(lista); } while (lista.length > 1 && p.id === ultima);
+    ultima = p.id; return p;
+  }
+  function letra(i){ return '<text class="letra" x="8" y="17">' + "ABCD".charAt(i) + "</text>"; }
+
+  /* ---------- crear una pregunta ---------- */
+  function nueva(){
+    var p = elegirPieza(), n = azar(V.NOMBRES);
+    q = { p: p, n: n, hecho: false };
+    if (modo === "vista") {
+      var r = V.vista(p, n), fOk = V.firmaVista(r);
+      var otras = V.barajar(V.NOMBRES.filter(function(m){ return m !== n; })).map(function(m){ return { r: V.vista(p, m), por: "otra", m: m }; });
+      var muts = V.barajar(V.parecidas(p)).map(function(x){ return { r: V.vista(x, n), por: "pieza" }; });
+      var esp = { r: V.espejo(r), por: "espejo" }, oc = r.ocu.length ? [{ r: V.sinOcultas(r), por: "ocultas" }] : [];
+      var cand = nivel === 1 ? [otras[0], esp, muts[0]].concat(otras.slice(1), muts.slice(1)) : oc.concat([esp], muts, otras);
+      var usadas = {}, op = [{ r: r, por: "bien" }]; usadas[fOk] = 1;
+      cand.forEach(function(c){ if (!c || op.length >= 4) return; var f = V.firmaVista(c.r); if (!usadas[f]) { usadas[f] = 1; op.push(c); } });
+      q.op = V.barajar(op);
+    } else if (modo === "pieza") {
+      var op2 = [{ p: p, por: "bien" }];
+      V.barajar(V.parecidas(p)).slice(0, 3).forEach(function(x){ op2.push({ p: x, por: "pieza" }); });
+      q.op = V.barajar(op2);
+    } else {
+      var r3 = V.vista(p, n), celdas = [];
+      for (var u = 0; u < r3.nu; u++) for (var v = 0; v < r3.nv; v++) if (r3.cel[u][v] >= 0) celdas.push([u, v]);
+      var c = azar(celdas);
+      q.plano = V.planoDeCelda(p, n, c[0], c[1]);
+    }
+    pintar();
+  }
+
+  /* ---------- dibujar la pregunta ---------- */
+  function pintar(){
+    if (!q) return;
+    var p = q.p, n = q.n, s = "";
+    $("q-fig2").hidden = modo !== "cara";
+    $("q-op").hidden = modo === "cara";
+    if (modo === "vista") {
+      $("q-tit").textContent = T((n === "planta" ? "¿Cuál es la " : "¿Cuál es el ") + V.nombre(n).toLowerCase() + " de esta pieza?",
+                                 "Zein da pieza honen " + V.nombre(n).toLowerCase() + "?");
+      var o = V.encajar(V.conFlechas(p), V.ISO, 340, 260, 14);
+      s = V.svgPieza(p, { x: o.x, y: o.y, k: o.k });
+      if (nivel === 1) s += V.flecha(p, o, n, COL[n]);
+      $("q-svg").innerHTML = s;
+      var k = 26; q.op.forEach(function(c){ k = Math.min(k, (140 - 24) / c.r.nu, (110 - 24) / c.r.nv); });
+      $("q-op").innerHTML = q.op.map(function(c, i){
+        var x = (140 - c.r.nu * k) / 2, y = (110 + c.r.nv * k) / 2;
+        return '<button data-i="' + i + '"' + (q.hecho ? " disabled" : "") + ' class="' + marca(i) + '"><svg viewBox="0 0 140 110">' + letra(i) + V.svgVista(c.r, { x: x, y: y, k: k }) + "</svg></button>";
+      }).join("");
+    } else if (modo === "pieza") {
+      $("q-tit").textContent = T("¿Qué pieza tiene estas vistas?", "Zein piezak ditu bista hauek?");
+      var L = V.colocar(p, 340, 260, { hueco: 1.3, arriba: 20 });
+      $("q-svg").innerHTML = V.svgTres(p, L, {});
+      var oo = V.encajar(V.caja(p), V.ISO, 150, 130, 12);
+      $("q-op").innerHTML = q.op.map(function(c, i){
+        return '<button data-i="' + i + '"' + (q.hecho ? " disabled" : "") + ' class="' + marca(i) + '"><svg viewBox="0 0 150 130">' + letra(i) + V.svgPieza(c.p, { x: oo.x, y: oo.y, k: oo.k }) + "</svg></button>";
+      }).join("");
+    } else {
+      $("q-tit").textContent = T("Toca en la pieza la cara que está pintada " + EN[n][0] + ".", "Ukitu piezan " + EN[n][1] + " margotuta dagoen aurpegia.");
+      var L2 = V.colocar(p, 340, 260, { hueco: 1.3, arriba: 20 }), info = V.cara(p, q.plano), s2 = V.svgTres(p, L2, {});
+      if (q.hecho) V.NOMBRES.forEach(function(m){ s2 += V.svgResalte(info[m], { x: L2[m].x, y: L2[m].y, k: L2.k }); });
+      else s2 += V.svgResalte({ cel: info[n].cel.filter(function(c){ return c[2]; }), lin: [] }, { x: L2[n].x, y: L2[n].y, k: L2.k });
+      $("q-svg").innerHTML = s2;
+      var o3 = V.encajar(V.caja(p), V.ISO, 300, 250, 24);
+      $("q-iso").innerHTML = V.svgPieza(p, { x: o3.x, y: o3.y, k: o3.k, datos: !q.hecho, color: function(c, pl){
+        if (q.hecho && pl === q.plano) return "#f7a640";
+        if (q.hecho && pl === q.toque) return "#f19a9a";
+        return V.COLORES[c];
+      } });
+    }
+  }
+  function marca(i){
+    if (!q.hecho) return "";
+    if (q.op[i].por === "bien") return "bien";
+    return i === q.elegida ? "mal" : "";
+  }
+
+  /* ---------- corregir ---------- */
+  function resultado(bien, txt){
+    q.hecho = true;
+    if (bien) { ok++; racha++; } else { mal++; racha = 0; }
+    $("m-ok").textContent = ok; $("m-mal").textContent = mal; $("m-racha").textContent = racha;
+    var e = $("q-res"); e.hidden = false; e.className = "estado " + (bien ? "ok" : "mal"); e.textContent = txt;
+    pintar();
+  }
+  $("q-op").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b || q.hecho) return;
+    var i = +b.getAttribute("data-i"), c = q.op[i]; q.elegida = i;
+    if (modo === "vista") {
+      if (c.por === "bien") return resultado(true, T("¡Correcto! ", "Zuzen! ") + T(PISTA[q.n][0], PISTA[q.n][1]));
+      var otro = c.m ? V.nombre(c.m).toLowerCase() : "";
+      var t = {
+        otra: T("No: esa es la vista de otro lado (" + otro + "). ", "Ez: hori beste alde bateko bista da (" + otro + "). "),
+        espejo: T("No: está dada la vuelta, como si miraras desde el lado contrario. ", "Ez: alderantziz dago, kontrako aldetik begiratuko bazenu bezala. "),
+        ocultas: T("Casi: le faltan las aristas ocultas (trazos). ", "Ia: ertz ezkutuak falta zaizkio (marra etenak). "),
+        pieza: T("No: esa vista es de una pieza parecida. Fíjate en los escalones. ", "Ez: bista hori antzeko pieza batena da. Begiratu koskei. ")
+      }[c.por];
+      return resultado(false, t + T(PISTA[q.n][0], PISTA[q.n][1]));
+    }
+    if (c.por === "bien") return resultado(true, T("¡Correcto! Sus tres vistas coinciden.", "Zuzen! Bere hiru bistak bat datoz."));
+    var dif = V.NOMBRES.filter(function(m){ return V.firmaVista(V.vista(c.p, m)) !== V.firmaVista(V.vista(q.p, m)); })[0];
+    resultado(false, T("No: mira su ", "Ez: begiratu bere ") + V.nombre(dif).toLowerCase() + T(", no coincide con el del plano.", "; ez dator bat planokoarekin."));
+  });
+  $("q-iso").addEventListener("click", function(ev){
+    var c = ev.target.closest("[data-plano]"); if (!c || !q || q.hecho || modo !== "cara") return;
+    q.toque = c.getAttribute("data-plano");
+    var tipo = q.plano.split(":")[0];
+    var por = { frente: T("Mira hacia delante: en el alzado es una zona; en la planta y en el perfil, una línea.", "Aurrera begira dago: altxaeran gune bat da; oinplanoan eta profilean, lerro bat."),
+                arriba: T("Mira hacia arriba: en la planta es una zona; en el alzado y en el perfil, una línea.", "Gora begira dago: oinplanoan gune bat da; altxaeran eta profilean, lerro bat."),
+                izq: T("Mira a la izquierda: en el perfil es una zona; en el alzado y en la planta, una línea.", "Ezkerrera begira dago: profilean gune bat da; altxaeran eta oinplanoan, lerro bat.") }[tipo];
+    if (q.toque === q.plano) resultado(true, T("¡Correcto! ", "Zuzen! ") + por);
+    else resultado(false, T("No era esa (en rojo). La buena está en naranja. ", "Ez zen hori (gorriz). Ona laranjaz dago. ") + por);
+  });
+  $("q-sig").addEventListener("click", function(){ $("q-res").hidden = true; nueva(); });
+  $("q-cero").addEventListener("click", function(){ ok = mal = racha = 0; $("m-ok").textContent = 0; $("m-mal").textContent = 0; $("m-racha").textContent = 0; $("q-res").hidden = true; nueva(); });
+  $("modo").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    modo = b.getAttribute("data-m");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    $("q-res").hidden = true; nueva();
+  });
+  $("nivel").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    nivel = +b.getAttribute("data-n");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    $("q-res").hidden = true; nueva();
+  });
+  alCambiarIdioma(function(){ if (!q) nueva(); else pintar(); });
+})();
+</script>
+</body>
+</html>

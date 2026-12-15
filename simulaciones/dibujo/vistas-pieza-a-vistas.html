@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De la pieza a las vistas</title>
+<meta name="description" content="Cómo dibujar las vistas de una pieza paso a paso: elegir el alzado, líneas de referencia, línea a 45°, colorear caras y trucos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.fig svg{background:#fff;border-radius:16px}
+.paso-t{display:block;font-size:16px;margin-bottom:2px}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Vistas" data-eu="Bistak"></p>
+      <h1 data-es="De la pieza a las vistas" data-eu="Piezatik bistetara"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- 1 · PASO A PASO -->
+  <section class="panel" data-tab="pausoz" data-es="Paso a paso" data-eu="Urratsez urrats">
+    <div class="card">
+      <p class="es">Tienes la pieza delante (o en perspectiva) y quieres dibujar sus vistas. Sigue siempre el mismo orden: <b>alzado → planta → perfil</b>, y lleva las medidas de una vista a otra con <b>líneas de referencia</b>.</p>
+      <p class="eu">Pieza aurrean duzu (edo perspektiban) eta haren bistak marraztu nahi dituzu. Jarraitu beti ordena bera: <b>altxaera → oinplanoa → profila</b>, eta eraman neurriak bista batetik bestera <b>erreferentzia-lerroekin</b>.</p>
+    </div>
+    <div class="dos">
+      <figure class="fig"><svg id="p-iso" viewBox="0 0 300 230" role="img" aria-label="Pieza en perspectiva"></svg><figcaption data-es="La pieza" data-eu="Pieza"></figcaption></figure>
+      <figure class="fig"><svg id="p-hoja" viewBox="0 0 340 300" role="img" aria-label="Construcción de las vistas"></svg><figcaption data-es="El dibujo" data-eu="Marrazkia"></figcaption></figure>
+    </div>
+    <div class="estado" id="p-txt"></div>
+    <div class="mandos">
+      <button class="boton claro" id="p-ant" aria-label="Anterior">←</button>
+      <div class="chips" id="p-pasos"></div>
+      <button class="boton naranja" id="p-sig" aria-label="Siguiente">→</button>
+      <button class="boton claro" id="p-otra" data-es="Otra pieza" data-eu="Beste pieza bat"></button>
+    </div>
+  </section>
+
+  <!-- 2 · COLOREA LAS CARAS -->
+  <section class="panel" data-tab="koloreak" data-es="Colorea las caras" data-eu="Margotu aurpegiak" hidden>
+    <div class="card">
+      <p class="es"><b>Truco:</b> pinta cada lado de la pieza de un color. Lo <b>naranja</b> (mira hacia delante) es lo que sale en el <b>alzado</b>; lo <b>azul</b> (mira hacia arriba), en la <b>planta</b>; lo <b>verde</b> (mira a la izquierda), en el <b>perfil</b>. Las demás caras se ven de canto: como una línea.</p>
+      <p class="eu"><b>Trukoa:</b> margotu piezaren alde bakoitza kolore batez. <b>Laranja</b> (aurrera begira) <b>altxaeran</b> ateratzen da; <b>urdina</b> (gora begira), <b>oinplanoan</b>; <b>berdea</b> (ezkerrera begira), <b>profilean</b>. Gainerako aurpegiak ertzetik ikusten dira: lerro bat bezala.</p>
+    </div>
+    <div class="mandos">
+      <div class="chips" id="c-tono"><button data-t="0" aria-pressed="true" data-es="Color liso" data-eu="Kolore laua"></button><button data-t="1" data-es="Más claro = más lejos" data-eu="Argiagoa = urrunago"></button></div>
+      <button class="boton claro" id="c-otra" data-es="Otra pieza" data-eu="Beste pieza bat"></button>
+    </div>
+    <div class="dos">
+      <figure class="fig"><svg id="c-iso" viewBox="0 0 300 230" role="img" aria-label="Pieza con las caras coloreadas"></svg><figcaption data-es="Cada lado, de un color" data-eu="Alde bakoitza, kolore batez"></figcaption></figure>
+      <figure class="fig"><svg id="c-hoja" viewBox="0 0 340 300" role="img" aria-label="Vistas coloreadas"></svg><figcaption data-es="Cada color sale en su vista" data-eu="Kolore bakoitza bere bistan ateratzen da"></figcaption></figure>
+    </div>
+    <div class="estado" id="c-txt"></div>
+  </section>
+
+  <!-- 3 · TRUCOS -->
+  <section class="panel" data-tab="trukoak" data-es="Trucos" data-eu="Trukoak" hidden>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">1 · Elige bien el alzado</h3><h3 class="eu">1 · Aukeratu ondo altxaera</h3>
+        <p class="es">La pieza, en su posición normal (apoyada). Como alzado, la cara que <b>más detalles</b> enseña y con <b>menos líneas ocultas</b>.</p>
+        <p class="eu">Pieza, bere posizio arruntean (bermatuta). Altxaera gisa, <b>xehetasun gehien</b> erakusten dituen eta <b>lerro ezkutu gutxien</b> dituen aurpegia.</p></div>
+      <div class="card"><h3 class="es">2 · Ancho, alto y fondo</h3><h3 class="eu">2 · Zabalera, altuera eta sakonera</h3>
+        <p class="es">Alzado y planta: <b>misma anchura</b>. Alzado y perfil: <b>misma altura</b>. Planta y perfil: <b>mismo fondo</b>. Si una medida no coincide, hay un error.</p>
+        <p class="eu">Altxaera eta oinplanoa: <b>zabalera bera</b>. Altxaera eta profila: <b>altuera bera</b>. Oinplanoa eta profila: <b>sakonera bera</b>. Neurri bat bat ez badator, akats bat dago.</p></div>
+      <div class="card"><h3 class="es">3 · Forma o línea</h3><h3 class="eu">3 · Forma edo lerroa</h3>
+        <p class="es">Una cara plana se ve con <b>su forma real</b> en la vista que la mira de frente, y como <b>una línea</b> en las otras dos.</p>
+        <p class="eu">Aurpegi lau bat <b>bere benetako forman</b> ikusten da aurrez aurre begiratzen duen bistan, eta <b>lerro bat</b> bezala beste bietan.</p></div>
+      <div class="card"><h3 class="es">4 · Cada arista, en las tres</h3><h3 class="eu">4 · Ertz bakoitza, hiruretan</h3>
+        <p class="es">Toda arista sale en las tres vistas: como una <b>línea</b> o como un <b>punto</b> (si la miras de punta). Busca su pareja en cada vista.</p>
+        <p class="eu">Ertz guztiak hiru bistetan ateratzen dira: <b>lerro</b> bat bezala edo <b>puntu</b> bat bezala (puntatik begiratzen badiozu). Bilatu bere bikotea bista bakoitzean.</p></div>
+      <div class="card"><h3 class="es">5 · No olvides las ocultas</h3><h3 class="eu">5 · Ez ahaztu ezkutukoak</h3>
+        <p class="es">Lo que existe pero queda detrás va con <b>trazos</b>. Si una línea vista y una oculta caen en el mismo sitio, se dibuja la <b>vista</b>.</p>
+        <p class="eu">Badagoena baina atzean geratzen dena <b>marra etenekin</b> doa. Lerro ikusgai bat eta ezkutu bat leku berean badaude, <b>ikusgaia</b> marrazten da.</p></div>
+      <div class="card"><h3 class="es">6 · Primero la caja</h3><h3 class="eu">6 · Lehenik kutxa</h3>
+        <p class="es">Empieza por el contorno grande (la caja que envuelve la pieza) y después dibuja los escalones y huecos. En papel cuadriculado, <b>cuenta cuadros</b>.</p>
+        <p class="eu">Hasi ingerada handitik (pieza inguratzen duen kutxa) eta ondoren marraztu koskak eta hutsuneak. Paper koadrikulatuan, <b>zenbatu koadroak</b>.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <ol class="es"><li>Elige el alzado y dibújalo.</li><li>Baja líneas y dibuja la planta debajo (misma anchura).</li><li>Lleva alturas a la derecha y el fondo con la línea a 45°: dibuja el perfil.</li><li>Repasa: medidas iguales, aristas en las tres vistas y ocultas con trazos.</li></ol>
+      <ol class="eu"><li>Aukeratu altxaera eta marraztu.</li><li>Jaitsi lerroak eta marraztu oinplanoa azpian (zabalera bera).</li><li>Eraman altuerak eskuinera eta sakonera 45°-ko lerroarekin: marraztu profila.</li><li>Errepasatu: neurri berdinak, ertzak hiru bistetan eta ezkutukoak marra etenekin.</li></ol>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="../comun/vistas.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var V = Vistas;
+  var COL = { alzado: "#f39200", planta: "#2f7fd0", perfil: "#2f9e55" };
+  var CLARO = { alzado: "#ffd29a", planta: "#bcd8f5", perfil: "#bfe6c6" };
+  var CARA = { alzado: "frente", planta: "arriba", perfil: "izq" };
+
+  /* ---------- 1 · Paso a paso ---------- */
+  var PASOS = [
+    ["Elige el alzado", "Altxaera aukeratu", "Pon la pieza en su posición de trabajo y mira la cara que MÁS dice de su forma. Esa será el alzado.", "Jarri pieza bere lan-posizioan eta begiratu bere formari buruz GEHIEN esaten duen aurpegia. Hori izango da altxaera."],
+    ["Dibuja el alzado", "Marraztu altxaera", "Dibuja lo que ves de frente: su anchura y su altura. Lo que queda tapado, con trazos.", "Marraztu aurretik ikusten duzuna: zabalera eta altuera. Estalita geratzen dena, marra etenekin."],
+    ["Baja líneas", "Jaitsi lerroak", "La planta tiene la MISMA ANCHURA que el alzado: baja líneas verticales desde cada arista.", "Oinplanoak altxaeraren ZABALERA BERA du: jaitsi lerro bertikalak ertz bakoitzetik."],
+    ["Dibuja la planta", "Marraztu oinplanoa", "Mira desde arriba y dibuja la planta DEBAJO, entre esas líneas. Lo de delante queda abajo.", "Begiratu goitik eta marraztu oinplanoa AZPIAN, lerro horien artean. Aurrekoa behean geratzen da."],
+    ["Lleva altura y fondo", "Eraman altuera eta sakonera", "El perfil tiene la MISMA ALTURA que el alzado (líneas horizontales) y el MISMO FONDO que la planta: gíralo con la línea a 45°.", "Profilak altxaeraren ALTUERA BERA du (lerro horizontalak) eta oinplanoaren SAKONERA BERA: biratu 45°-ko lerroarekin."],
+    ["Dibuja el perfil y repasa", "Marraztu profila eta errepasatu", "Mira desde la izquierda y dibuja el perfil a la DERECHA. Repasa: cada arista tiene que salir en las tres vistas.", "Begiratu ezkerretik eta marraztu profila ESKUINEAN. Errepasatu: ertz bakoitzak hiru bistetan agertu behar du."]
+  ];
+  var serie = [0, 3, 12, 11, 2], ip = 0, paso = 0;
+  function posiciones(lista, eje){        // posiciones distintas de las líneas verticales (eje 0) u horizontales (eje 1)
+    var m = {};
+    lista.forEach(function(s){ if (s[eje] === s[eje + 2]) m[s[eje]] = 1; });
+    return Object.keys(m).map(Number);
+  }
+  function pausoz(){
+    var p = V.PIEZAS[serie[ip]], vista = paso < 2 ? "alzado" : paso < 4 ? "planta" : "perfil";
+    var o = V.encajar(V.conFlechas(p), V.ISO, 300, 230, 14);
+    $("p-iso").innerHTML = V.svgPieza(p, { x: o.x, y: o.y, k: o.k, color: function(c){ return c === CARA[vista] ? CLARO[vista] : V.COLORES[c]; } }) + V.flecha(p, o, vista, COL[vista]);
+
+    var L = V.colocar(p, 340, 300, { hueco: 1.6, arriba: 20 }), k = L.k, s = "";
+    var A = V.vista(p, "alzado"), P = V.vista(p, "planta");
+    var xr = L.alzado.x + p.nx * k, yb = L.alzado.y, ytopPer = L.perfil.y - p.nz * k;
+    // huecos donde irá cada vista (en el paso 1)
+    if (paso === 0) V.NOMBRES.forEach(function(n){
+      var w = (n === "perfil" ? p.ny : p.nx) * k, h = (n === "planta" ? p.ny : p.nz) * k;
+      s += '<rect x="' + L[n].x.toFixed(1) + '" y="' + (L[n].y - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="none" stroke="' + COL[n] + '" stroke-dasharray="4 4" rx="4"/>' +
+           '<text class="v-rot" x="' + L[n].x.toFixed(1) + '" y="' + (L[n].y - h - 6).toFixed(1) + '" style="fill:' + COL[n] + '">' + V.nombre(n) + '</text>';
+    });
+    // líneas de referencia verticales: del alzado a la planta (misma anchura)
+    if (paso >= 2) {
+      s += '<path class="v-fi" d="' + posiciones(A.vis.concat(A.ocu), 0).map(function(u){ var x = (L.alzado.x + u * k).toFixed(1); return "M" + x + " " + yb.toFixed(1) + "V" + (L.planta.y + 6).toFixed(1); }).join("") + '"/>';
+    }
+    // horizontales del alzado al perfil (misma altura) y fondo con la línea a 45°
+    if (paso >= 4) {
+      s += '<path class="v-fi" d="' + posiciones(A.vis.concat(A.ocu), 1).map(function(v){ var y = (L.alzado.y - v * k).toFixed(1); return "M" + xr.toFixed(1) + " " + y + "H" + (L.perfil.x + p.ny * k + 6).toFixed(1); }).join("") + '"/>';
+      var fin = (L.g + p.ny * k) + 8;
+      s += '<path class="v-45" d="M' + xr.toFixed(1) + " " + yb.toFixed(1) + "L" + (xr + fin).toFixed(1) + " " + (yb + fin).toFixed(1) + '"/>';
+      s += '<path class="v-fi" d="' + posiciones(P.vis.concat(P.ocu), 1).map(function(v){
+        var y = L.planta.y - v * k, x45 = xr + (y - yb);
+        return "M" + (L.planta.x + p.nx * k).toFixed(1) + " " + y.toFixed(1) + "H" + x45.toFixed(1) + "V" + (ytopPer - 6).toFixed(1);
+      }).join("") + '"/>';
+      s += '<text class="v-rot" x="' + (xr + fin - 4).toFixed(1) + '" y="' + (yb + fin + 12).toFixed(1) + '" style="fill:#b45f00" text-anchor="end">45°</text>';
+    }
+    var ver = [];
+    if (paso >= 1) ver.push("alzado");
+    if (paso >= 3) ver.push("planta");
+    if (paso >= 5) ver.push("perfil");
+    s += V.svgTres(p, L, { solo: ver, relleno: function(n){ return CLARO[n]; } });
+    $("p-hoja").innerHTML = s;
+    var P0 = PASOS[paso];
+    $("p-txt").innerHTML = '<span class="paso-t">' + (paso + 1) + ". " + T(P0[0], P0[1]) + "</span>" + T(P0[2], P0[3]);
+    $("p-pasos").innerHTML = PASOS.map(function(_, i){ return '<button data-i="' + i + '" aria-pressed="' + (i === paso) + '">' + (i + 1) + "</button>"; }).join("");
+    $("p-ant").disabled = paso === 0; $("p-sig").disabled = paso === PASOS.length - 1;
+  }
+  $("p-pasos").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (b) { paso = +b.getAttribute("data-i"); pausoz(); } });
+  $("p-ant").addEventListener("click", function(){ if (paso > 0) { paso--; pausoz(); } });
+  $("p-sig").addEventListener("click", function(){ if (paso < PASOS.length - 1) { paso++; pausoz(); } });
+  $("p-otra").addEventListener("click", function(){ ip = (ip + 1) % serie.length; paso = 0; pausoz(); });
+
+  /* ---------- 2 · Colorea las caras ---------- */
+  var serieC = [3, 1, 11, 16, 13, 8], ic = 0, tono = false;
+  function mezcla(c, f){   // aclara un color hacia blanco (f de 0 a 1)
+    var n = parseInt(c.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function m(x){ return Math.round(x + (255 - x) * f); }
+    return "rgb(" + m(r) + "," + m(g) + "," + m(b) + ")";
+  }
+  var FUERTE = { alzado: "#f7a640", planta: "#6aa7e6", perfil: "#5fc07a" };
+  function koloreak(){
+    var p = V.PIEZAS[serieC[ic]], o = V.encajar(V.caja(p), V.ISO, 300, 230, 22);
+    var porCara = { frente: "alzado", arriba: "planta", izq: "perfil" };
+    $("c-iso").innerHTML = V.svgPieza(p, { x: o.x, y: o.y, k: o.k, color: function(c, pl, q){
+      var n = porCara[c];
+      if (!tono) return CLARO[n];
+      var d = n === "alzado" ? q[1] : n === "planta" ? p.nz - 1 - q[2] : q[0], nd = n === "alzado" ? p.ny : n === "planta" ? p.nz : p.nx;
+      return mezcla(FUERTE[n], nd > 1 ? .75 * d / (nd - 1) : 0);
+    } });
+    var L = V.colocar(p, 340, 300, { hueco: 1.4, arriba: 20 });
+    $("c-hoja").innerHTML = V.svgTres(p, L, { relleno: function(n){
+      if (!tono) return CLARO[n];
+      var nd = n === "alzado" ? p.ny : n === "planta" ? p.nz : p.nx;
+      return function(u, v, d){ return mezcla(FUERTE[n], nd > 1 ? .75 * d / (nd - 1) : 0); };
+    } });
+    $("c-txt").textContent = tono
+      ? T("Con el tono: cuanto más claro, más lejos está esa cara del que mira. Así sabes qué está delante y qué detrás.", "Tonuarekin: zenbat eta argiagoa, orduan eta urrunago dago aurpegi hori begiratzen duenarengandik. Horrela badakizu zer dagoen aurrean eta zer atzean.")
+      : T("Busca cada zona de color de una vista en la pieza. Las caras de otro color se ven de canto: son las líneas.", "Bilatu bista bateko kolore-gune bakoitza piezan. Beste koloreko aurpegiak ertzetik ikusten dira: lerroak dira.");
+    [].forEach.call($("c-tono").children, function(b){ b.setAttribute("aria-pressed", (b.getAttribute("data-t") === "1") === tono ? "true" : "false"); });
+  }
+  $("c-tono").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (b) { tono = b.getAttribute("data-t") === "1"; koloreak(); } });
+  $("c-otra").addEventListener("click", function(){ ic = (ic + 1) % serieC.length; koloreak(); });
+
+  alCambiarIdioma(function(){ pausoz(); koloreak(); });
+})();
+</script>
+</body>
+</html>

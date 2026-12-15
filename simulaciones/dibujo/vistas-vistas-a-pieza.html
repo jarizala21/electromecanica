@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De las vistas a la pieza</title>
+<meta name="description" content="Cómo imaginar la pieza a partir de sus vistas: caja envolvente, tallar con cada vista, relacionar caras entre vistas y trucos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.fig svg{background:#fff;border-radius:16px}
+.paso-t{display:block;font-size:16px;margin-bottom:2px}
+.tenue{opacity:.3}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Vistas" data-eu="Bistak"></p>
+      <h1 data-es="De las vistas a la pieza" data-eu="Bistetatik piezara"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- 1 · PASO A PASO: TALLAR LA CAJA -->
+  <section class="panel" data-tab="pausoz" data-es="Paso a paso" data-eu="Urratsez urrats">
+    <div class="card">
+      <p class="es">Tienes un plano con las vistas y quieres imaginar la pieza. El truco: piensa que es un <span class="clave">bloque</span> que vas <b>tallando</b>. Cada vista te dice qué sobra mirando desde su lado.</p>
+      <p class="eu">Bistak dituen plano bat duzu eta pieza imajinatu nahi duzu. Trukoa: pentsatu <span class="clave">bloke</span> bat dela eta <b>zizelkatzen</b> ari zarela. Bista bakoitzak bere aldetik begiratuta zer soberan dagoen esaten dizu.</p>
+    </div>
+    <div class="dos">
+      <figure class="fig"><svg id="t-hoja" viewBox="0 0 340 300" role="img" aria-label="Las tres vistas"></svg><figcaption data-es="El plano" data-eu="Planoa"></figcaption></figure>
+      <figure class="fig"><svg id="t-iso" viewBox="0 0 300 250" role="img" aria-label="La pieza que se va formando"></svg><figcaption data-es="La pieza que imaginas" data-eu="Imajinatzen duzun pieza"></figcaption></figure>
+    </div>
+    <div class="estado" id="t-txt"></div>
+    <div class="mandos">
+      <button class="boton claro" id="t-ant" aria-label="Anterior">←</button>
+      <div class="chips" id="t-pasos"></div>
+      <button class="boton naranja" id="t-sig" aria-label="Siguiente">→</button>
+      <button class="boton claro" id="t-otra" data-es="Otra pieza" data-eu="Beste pieza bat"></button>
+    </div>
+  </section>
+
+  <!-- 2 · RELACIONA LAS CARAS -->
+  <section class="panel" data-tab="erlazionatu" data-es="Relaciona caras" data-eu="Erlazionatu aurpegiak" hidden>
+    <div class="card">
+      <p class="es">Toca una zona de una vista <b>o</b> una cara de la pieza. Verás dónde está en todas partes: con <b>su forma</b> en una vista y como <b>una línea</b> en las otras dos.</p>
+      <p class="eu">Ukitu bista bateko gune bat <b>edo</b> piezaren aurpegi bat. Non dagoen ikusiko duzu leku guztietan: <b>bere forman</b> bista batean eta <b>lerro</b> bat bezala beste bietan.</p>
+    </div>
+    <div class="dos">
+      <figure class="fig"><svg id="r-hoja" viewBox="0 0 340 300" role="img" aria-label="Las tres vistas (se pueden tocar)"></svg><figcaption data-es="Toca una zona" data-eu="Ukitu gune bat"></figcaption></figure>
+      <figure class="fig"><svg id="r-iso" viewBox="0 0 300 250" role="img" aria-label="La pieza (se puede tocar)"></svg><figcaption data-es="…o una cara" data-eu="…edo aurpegi bat"></figcaption></figure>
+    </div>
+    <div class="estado" id="r-txt"></div>
+    <div class="mandos"><button class="boton claro" id="r-otra" data-es="Otra pieza" data-eu="Beste pieza bat"></button></div>
+  </section>
+
+  <!-- 3 · TRUCOS -->
+  <section class="panel" data-tab="trukoak" data-es="Trucos" data-eu="Trukoak" hidden>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">1 · Empieza por la que más dice</h3><h3 class="eu">1 · Hasi gehien esaten duenetik</h3>
+        <p class="es">Suele ser el alzado. Busca la <b>forma característica</b> (una L, una U, un escalón…) y piensa que esa forma «se estira» hacia el fondo.</p>
+        <p class="eu">Altxaera izan ohi da. Bilatu <b>forma bereizgarria</b> (L bat, U bat, koska bat…) eta pentsatu forma hori sakonerantz «luzatzen» dela.</p></div>
+      <div class="card"><h3 class="es">2 · La caja envolvente</h3><h3 class="eu">2 · Kutxa inguratzailea</h3>
+        <p class="es">Con la anchura, la altura y el fondo dibuja una caja en perspectiva. La pieza está dentro: <b>talla</b> lo que sobra con cada vista.</p>
+        <p class="eu">Zabalera, altuera eta sakonerarekin marraztu kutxa bat perspektiban. Pieza barruan dago: <b>zizelkatu</b> soberan dagoena bista bakoitzarekin.</p></div>
+      <div class="card"><h3 class="es">3 · Busca las parejas</h3><h3 class="eu">3 · Bilatu bikoteak</h3>
+        <p class="es">Cada línea de una vista tiene su pareja en las otras, <b>alineada</b>. Sigue las alineaciones con una regla o una escuadra.</p>
+        <p class="eu">Bista bateko lerro bakoitzak bere bikotea du besteetan, <b>lerrokatuta</b>. Jarraitu lerrokadurak erregela edo eskuaira batekin.</p></div>
+      <div class="card"><h3 class="es">4 · ¿Qué es esa línea?</h3><h3 class="eu">4 · Zer da lerro hori?</h3>
+        <p class="es">Una línea puede ser una <b>arista</b> o una <b>cara vista de canto</b>. Mira las otras vistas: si allí es una zona, es una cara.</p>
+        <p class="eu">Lerro bat <b>ertz</b> bat edo <b>ertzetik ikusitako aurpegi</b> bat izan daiteke. Begiratu beste bistak: han gune bat bada, aurpegi bat da.</p></div>
+      <div class="card"><h3 class="es">5 · Trazos = algo escondido</h3><h3 class="eu">5 · Marra etenak = zerbait ezkutuan</h3>
+        <p class="es">Una línea de trazos avisa de algo que no se ve desde ese lado: un <b>escalón detrás</b>, un <b>cajeado</b> o un <b>agujero</b>.</p>
+        <p class="eu">Marra eten batek alde horretatik ikusten ez den zerbaiten berri ematen du: <b>atzeko koska</b> bat, <b>kajeatu</b> bat edo <b>zulo</b> bat.</p></div>
+      <div class="card"><h3 class="es">6 · Boceto y comprobación</h3><h3 class="eu">6 · Zirriborroa eta egiaztapena</h3>
+        <p class="es">Haz un boceto a mano (mejor en papel isométrico). Después «gira» la pieza con la cabeza y comprueba que da las tres vistas.</p>
+        <p class="eu">Egin zirriborro bat eskuz (hobe paper isometrikoan). Ondoren «biratu» pieza buruan eta egiaztatu hiru bistak ematen dituela.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <ol class="es"><li>Lee las tres vistas: anchura, altura y fondo.</li><li>Dibuja la caja envolvente.</li><li>Talla con el alzado, con la planta y con el perfil.</li><li>Mira las líneas interiores y de trazos para los detalles.</li><li>Comprueba que la pieza da las tres vistas.</li></ol>
+      <ol class="eu"><li>Irakurri hiru bistak: zabalera, altuera eta sakonera.</li><li>Marraztu kutxa inguratzailea.</li><li>Zizelkatu altxaerarekin, oinplanoarekin eta profilarekin.</li><li>Begiratu barneko lerroak eta marra etenak xehetasunetarako.</li><li>Egiaztatu piezak hiru bistak ematen dituela.</li></ol>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="../comun/vistas.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var V = Vistas;
+  var COL = { alzado: "#f39200", planta: "#2f7fd0", perfil: "#2f9e55" };
+  var CLARO = { alzado: "#ffd29a", planta: "#bcd8f5", perfil: "#bfe6c6" };
+
+  /* ---------- 1 · Tallar la caja ----------
+     Se quita de la caja lo que no está en la silueta de cada vista.
+     Solo se usan piezas que quedan bien con las tres siluetas. */
+  function silueta(p, n){ return V.vista(p, n).cel; }
+  function tallas(p){
+    var A = silueta(p, "alzado"), P = silueta(p, "planta"), F = silueta(p, "perfil"), todos = [], x, y, z;
+    for (x = 0; x < p.nx; x++) for (y = 0; y < p.ny; y++) for (z = 0; z < p.nz; z++) todos.push([x, y, z]);
+    var e1 = todos.filter(function(c){ return A[c[0]][c[2]] >= 0; });
+    var e2 = e1.filter(function(c){ return P[c[0]][c[1]] >= 0; });
+    var e3 = e2.filter(function(c){ return F[p.ny - 1 - c[1]][c[2]] >= 0; });
+    return [todos, e1, e2, e3];
+  }
+  var buenas = V.PIEZAS.filter(function(p){
+    var t = tallas(p), cortes = 0;
+    for (var i = 1; i < 4; i++) if (t[i].length < t[i - 1].length) cortes++;
+    return t[3].length === p.cubos.length && cortes >= 2;          // la talla da la pieza y se usan al menos 2 vistas
+  });
+  var PASOS = [
+    ["Lee las tres vistas", "Irakurri hiru bistak", "Busca la anchura (alzado y planta), la altura (alzado y perfil) y el fondo (planta y perfil).", "Bilatu zabalera (altxaera eta oinplanoa), altuera (altxaera eta profila) eta sakonera (oinplanoa eta profila)."],
+    ["Dibuja la caja", "Marraztu kutxa", "Dibuja en perspectiva una caja con esas tres medidas. La pieza está dentro: ahora hay que tallarla.", "Marraztu perspektiban hiru neurri horiek dituen kutxa bat. Pieza barruan dago: orain zizelkatu egin behar da."],
+    ["Talla con el alzado", "Zizelkatu altxaerarekin", "Mirando de frente, quita de delante a atrás todo lo que NO está en el alzado.", "Aurretik begiratuta, kendu aurretik atzera altxaeran EZ dagoen guztia."],
+    ["Talla con la planta", "Zizelkatu oinplanoarekin", "Mirando desde arriba, quita de arriba abajo todo lo que no está en la planta.", "Goitik begiratuta, kendu goitik behera oinplanoan ez dagoen guztia."],
+    ["Talla con el perfil", "Zizelkatu profilarekin", "Mirando desde la izquierda, quita todo lo que no está en el perfil.", "Ezkerretik begiratuta, kendu profilean ez dagoen guztia."],
+    ["Comprueba", "Egiaztatu", "Mira la pieza desde cada lado: tiene que dar las tres vistas. ¡Ya la tienes!", "Begiratu pieza alde bakoitzetik: hiru bistak eman behar ditu. Badaukazu!"]
+  ];
+  var it = 0, paso = 0;
+  function pausoz(){
+    var p = buenas[it % buenas.length], t = tallas(p), usa = { 2: "alzado", 3: "planta", 4: "perfil" }[paso];
+    var L = V.colocar(p, 340, 300, { hueco: 1.4, arriba: 20 });
+    $("t-hoja").innerHTML = V.NOMBRES.map(function(n){
+      var g = V.svgTres(p, L, { solo: [n], relleno: function(m){ return usa === m ? CLARO[m] : "#f3f5f9"; } });
+      return '<g class="' + (usa && usa !== n ? "tenue" : "") + '">' + g + "</g>";
+    }).join("");
+    var o = V.encajar(V.caja(p), V.ISO, 300, 250, 24), s = "";
+    if (paso === 0) {
+      s = '<text class="v-rot" x="150" y="130" text-anchor="middle" style="font-size:40px;fill:#c9cfdd">?</text>';
+    } else {
+      // paso 2 (1.ª talla) parte de la caja t[0] y deja t[1]; ...; paso 5 ya es la pieza t[3]
+      var antes = paso === 1 ? t[0] : paso === 5 ? t[3] : t[paso - 2], ahora = paso === 1 ? t[0] : paso === 5 ? t[3] : t[paso - 1];
+      var queda = {}; ahora.forEach(function(c){ queda[c.join(",")] = 1; });
+      var q = V.crear(antes, [p.nx, p.ny, p.nz]);
+      s = V.svgPieza(q, { x: o.x, y: o.y, k: o.k,
+        estilo: function(c){ return queda[c.join(",")] ? null : "fantasma"; },
+        color: function(cara, pl, c){ return queda[c.join(",")] ? V.COLORES[cara] : "#f39200"; } });
+      if (usa) s += V.flecha(p, o, usa, COL[usa]);
+    }
+    $("t-iso").innerHTML = s;
+    var P0 = PASOS[paso], txt = T(P0[2], P0[3]);
+    if (usa && t[paso - 1].length === t[paso - 2].length) txt += T(" (Esta vista ya no quita nada más.)", " (Bista honek ez du ezer gehiago kentzen.)");
+    $("t-txt").innerHTML = '<span class="paso-t">' + (paso + 1) + ". " + T(P0[0], P0[1]) + "</span>" + txt;
+    $("t-pasos").innerHTML = PASOS.map(function(_, i){ return '<button data-i="' + i + '" aria-pressed="' + (i === paso) + '">' + (i + 1) + "</button>"; }).join("");
+    $("t-ant").disabled = paso === 0; $("t-sig").disabled = paso === PASOS.length - 1;
+  }
+  $("t-pasos").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (b) { paso = +b.getAttribute("data-i"); pausoz(); } });
+  $("t-ant").addEventListener("click", function(){ if (paso > 0) { paso--; pausoz(); } });
+  $("t-sig").addEventListener("click", function(){ if (paso < PASOS.length - 1) { paso++; pausoz(); } });
+  $("t-otra").addEventListener("click", function(){ it++; paso = 0; pausoz(); });
+
+  /* ---------- 2 · Relaciona caras ---------- */
+  var serieR = [3, 0, 11, 5, 16, 8], ir = 0, plano = null;
+  function erlazionatu(){
+    var p = V.PIEZAS[serieR[ir]], L = V.colocar(p, 340, 300, { hueco: 1.4, arriba: 20 });
+    var s = V.svgTres(p, L, { relleno: function(){ return "#f6f7fb"; }, celdas: true });
+    var o = V.encajar(V.caja(p), V.ISO, 300, 250, 24), info = plano ? V.cara(p, plano) : null;
+    if (info) V.NOMBRES.forEach(function(n){ s += '<g style="pointer-events:none">' + V.svgResalte(info[n], { x: L[n].x, y: L[n].y, k: L.k }) + "</g>"; });
+    $("r-hoja").innerHTML = s;
+    $("r-iso").innerHTML = V.svgPieza(p, { x: o.x, y: o.y, k: o.k, datos: true, color: function(c, pl){ return pl === plano ? "#f7a640" : V.COLORES[c]; } });
+    var t = T("Toca una zona de una vista o una cara de la pieza.", "Ukitu bista bateko gune bat edo piezaren aurpegi bat.");
+    if (plano) {
+      var tipo = plano.split(":")[0];
+      t = { frente: T("Esta cara mira hacia DELANTE: en el alzado se ve con su forma; en la planta y en el perfil, como una línea.", "Aurpegi honek AURRERA begiratzen du: altxaeran bere forman ikusten da; oinplanoan eta profilean, lerro bat bezala."),
+            arriba: T("Esta cara mira hacia ARRIBA: en la planta se ve con su forma; en el alzado y en el perfil, como una línea.", "Aurpegi honek GORA begiratzen du: oinplanoan bere forman ikusten da; altxaeran eta profilean, lerro bat bezala."),
+            izq: T("Esta cara mira hacia la IZQUIERDA: en el perfil se ve con su forma; en el alzado y en la planta, como una línea.", "Aurpegi honek EZKERRERA begiratzen du: profilean bere forman ikusten da; altxaeran eta oinplanoan, lerro bat bezala.") }[tipo];
+      var tapada = V.NOMBRES.some(function(n){ return info[n].cel.some(function(c){ return !c[2]; }); });
+      if (tapada) t += T(" La parte más clara queda tapada en esa vista.", " Zati argiena estalita geratzen da bista horretan.");
+    }
+    $("r-txt").textContent = t;
+  }
+  $("r-hoja").addEventListener("click", function(ev){
+    var c = ev.target.closest(".v-celda"); if (!c) return;
+    var p = V.PIEZAS[serieR[ir]];
+    plano = V.planoDeCelda(p, c.getAttribute("data-vista"), +c.getAttribute("data-u"), +c.getAttribute("data-v"));
+    erlazionatu();
+  });
+  $("r-iso").addEventListener("click", function(ev){
+    var c = ev.target.closest("[data-plano]"); if (!c) return;
+    plano = c.getAttribute("data-plano"); erlazionatu();
+  });
+  $("r-otra").addEventListener("click", function(){ ir = (ir + 1) % serieR.length; plano = null; erlazionatu(); });
+
+  alCambiarIdioma(function(){ pausoz(); erlazionatu(); });
+})();
+</script>
+</body>
+</html>

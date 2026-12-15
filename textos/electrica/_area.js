@@ -34,9 +34,9 @@ area({
       eu: { nombre: "Inbertsorea eta osagarriak",
             descripcion: "Biraketa-inbertsorea, kontaktorearen osagarriak eta tenporizadorea." } },
     { id: "potencia", tema: "Elementos de potencia", imagen: "imagenes/sub-electrica-potencia.webp", icono: "motor",
-      es: { descripcion: "Motores trifásicos y su placa de características." },
+      es: { descripcion: "Motores eléctricos y la placa de características." },
       eu: { nombre: "Potentzia-elementuak",
-            descripcion: "Motor trifasikoak eta haien ezaugarri-plaka." } }
+            descripcion: "Motor elektrikoak eta ezaugarri-plaka." } }
   ],
 
   /* Orden de las fichas en la lista y en Anterior / Siguiente (nombre de su archivo de textos).

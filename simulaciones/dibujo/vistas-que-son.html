@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué son las vistas?</title>
+<meta name="description" content="Qué es una vista (alzado, planta y perfil), la caja de cristal que se despliega y el método europeo, con trucos para aprender desde cero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.fig svg{background:#fff;border-radius:16px}
+.c-alz{color:#b45f00}.c-pla{color:#1f6fb2}.c-per{color:#23824a}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Vistas" data-eu="Bistak"></p>
+      <h1 data-es="¿Qué son las vistas?" data-eu="Zer dira bistak?"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- 1 · QUÉ ES UNA VISTA -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es una vista?" data-eu="Zer da bista bat?">
+    <div class="card">
+      <p class="es">Una pieza tiene volumen (3D), pero el papel es plano (2D). Para dibujarla de forma que se pueda fabricar, se dibujan sus <span class="clave">vistas</span>: lo que se ve mirándola <b>de frente</b>, <b>desde arriba</b> y <b>desde un lado</b>.</p>
+      <p class="eu">Pieza batek bolumena du (3D), baina papera laua da (2D). Fabrikatu ahal izateko marrazteko, haren <span class="clave">bistak</span> marrazten dira: <b>aurretik</b>, <b>goitik</b> eta <b>alde batetik</b> begiratuta ikusten dena.</p>
+      <p class="es">Toca una vista y mira desde dónde se mira (flecha) y qué caras se ven (en color).</p>
+      <p class="eu">Ukitu bista bat eta begiratu nondik begiratzen den (gezia) eta zer aurpegi ikusten diren (kolorez).</p>
+    </div>
+    <div class="mandos">
+      <div class="chips" id="z-vista">
+        <button data-v="alzado" aria-pressed="true" data-es="Alzado" data-eu="Altxaera"></button>
+        <button data-v="planta" data-es="Planta" data-eu="Oinplanoa"></button>
+        <button data-v="perfil" data-es="Perfil izquierdo" data-eu="Ezkerreko profila"></button>
+      </div>
+      <button class="boton claro" id="z-otra" data-es="Otra pieza" data-eu="Beste pieza bat"></button>
+    </div>
+    <div class="dos">
+      <figure class="fig"><svg id="z-iso" viewBox="0 0 300 230" role="img" aria-label="Pieza en perspectiva"></svg><figcaption data-es="La pieza" data-eu="Pieza"></figcaption></figure>
+      <figure class="fig"><svg id="z-vis" viewBox="0 0 300 230" role="img" aria-label="Vista"></svg><figcaption data-es="Lo que se dibuja" data-eu="Marrazten dena"></figcaption></figure>
+    </div>
+    <div class="estado" id="z-txt"></div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Truco 1 · Mira recto</h3><h3 class="eu">1. trukoa · Begiratu zuzen</h3>
+        <p class="es">Imagina que miras desde muy lejos, con un ojo, <b>sin inclinar la cabeza</b>. No hay perspectiva: las caras que miras de frente salen con su forma real.</p>
+        <p class="eu">Imajinatu oso urrunetik begiratzen duzula, begi batekin, <b>burua okertu gabe</b>. Ez dago perspektibarik: aurrez aurre begiratzen dituzun aurpegiak benetako forman ateratzen dira.</p></div>
+      <div class="card"><h3 class="es">Truco 2 · Dos medidas por vista</h3><h3 class="eu">2. trukoa · Bi neurri bista bakoitzean</h3>
+        <p class="es"><b>Alzado</b>: anchura y altura. <b>Planta</b>: anchura y fondo. <b>Perfil</b>: fondo y altura. Cada medida sale en dos vistas.</p>
+        <p class="eu"><b>Altxaera</b>: zabalera eta altuera. <b>Oinplanoa</b>: zabalera eta sakonera. <b>Profila</b>: sakonera eta altuera. Neurri bakoitza bi bistatan ateratzen da.</p></div>
+      <div class="card"><h3 class="es">Truco 3 · Lo de detrás, con trazos</h3><h3 class="eu">3. trukoa · Atzekoa, marra etenekin</h3>
+        <p class="es">Una arista que existe pero queda <b>tapada</b> se dibuja con <b>línea de trazos</b>: así sabes que detrás hay un escalón o un hueco.</p>
+        <p class="eu">Badagoen baina <b>estalita</b> geratzen den ertz bat <b>marra etenekin</b> marrazten da: horrela badakizu atzean koska edo hutsune bat dagoela.</p></div>
+    </div>
+  </section>
+
+  <!-- 2 · LA CAJA DE CRISTAL -->
+  <section class="panel" data-tab="kutxa" data-es="La caja de cristal" data-eu="Beirazko kutxa" hidden>
+    <div class="card">
+      <p class="es">El truco más famoso: mete la pieza en una <span class="clave">caja de cristal</span>. Cada vista se «proyecta» en la pared que queda <b>detrás</b> de la pieza, mirando desde el otro lado. Después se abre la caja hasta dejarla plana como un papel.</p>
+      <p class="eu">Trukorik ezagunena: sartu pieza <span class="clave">beirazko kutxa</span> batean. Bista bakoitza piezaren <b>atzean</b> geratzen den hormara «proiektatzen» da, beste aldetik begiratuta. Ondoren kutxa irekitzen da, paper bat bezain lau geratu arte.</p>
+    </div>
+    <figure class="fig"><svg id="k-svg" viewBox="0 0 360 300" role="img" aria-label="Caja de cristal que se despliega"></svg></figure>
+    <div class="mandos">
+      <button class="boton naranja" id="k-play" data-es="▶ Abrir la caja" data-eu="▶ Ireki kutxa"></button>
+      <div class="deslizador"><label><span data-es="Apertura" data-eu="Irekiera"></span><output id="k-t"></output></label><input id="k-r" type="range" min="0" max="100" step="1" value="0"></div>
+      <button class="boton claro" id="k-otra" data-es="Otra pieza" data-eu="Beste pieza bat"></button>
+    </div>
+    <div class="estado" id="k-txt"></div>
+  </section>
+
+  <!-- 3 · MÉTODO EUROPEO -->
+  <section class="panel" data-tab="metodoa" data-es="Método europeo" data-eu="Metodo europarra" hidden>
+    <div class="card">
+      <p class="es">Las vistas no se colocan de cualquier manera. En Europa se usa el <span class="clave">método europeo</span> (ISO E): el <b>alzado</b> es la vista principal; la <b>planta</b> va <b>debajo</b> y el <b>perfil izquierdo</b>, a la <b>derecha</b>. Cada vista queda <b>alineada</b> con el alzado.</p>
+      <p class="eu">Bistak ez dira nolanahi jartzen. Europan <span class="clave">metodo europarra</span> (ISO E) erabiltzen da: <b>altxaera</b> bista nagusia da; <b>oinplanoa</b> <b>azpian</b> doa eta <b>ezkerreko profila</b>, <b>eskuinean</b>. Bista bakoitza altxaerarekin <b>lerrokatuta</b> geratzen da.</p>
+    </div>
+    <div class="chips" id="m-met">
+      <button data-m="europeo" aria-pressed="true" data-es="Europeo" data-eu="Europarra"></button>
+      <button data-m="americano" data-es="Americano" data-eu="Amerikarra"></button>
+    </div>
+    <div class="dos">
+      <figure class="fig"><svg id="m-iso" viewBox="0 0 300 230" role="img" aria-label="Pieza y desde dónde se mira"></svg><figcaption data-es="Desde dónde se mira" data-eu="Nondik begiratzen den"></figcaption></figure>
+      <figure class="fig"><svg id="m-hoja" viewBox="0 0 340 300" role="img" aria-label="Colocación de las vistas"></svg><figcaption id="m-cap"></figcaption></figure>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Truco · El lado contrario</h3><h3 class="eu">Trukoa · Kontrako aldea</h3>
+        <p class="es">En el europeo, cada vista se dibuja en el <b>lado contrario</b> al que miras: miras <b>desde arriba</b> → la planta va <b>abajo</b>; miras <b>desde la izquierda</b> → el perfil va a la <b>derecha</b>.</p>
+        <p class="eu">Metodo europarrean, bista bakoitza begiratzen duzun aldearen <b>kontrako aldean</b> marrazten da: <b>goitik</b> begiratzen duzu → oinplanoa <b>behean</b>; <b>ezkerretik</b> begiratzen duzu → profila <b>eskuinean</b>.</p></div>
+      <div class="card"><h3 class="es">¿Y el americano?</h3><h3 class="eu">Eta amerikarra?</h3>
+        <p class="es">En el método americano (ISO A, Estados Unidos) es al revés: cada vista va en el <b>mismo lado</b> desde el que se mira. Las vistas son las mismas; solo cambia dónde se ponen.</p>
+        <p class="eu">Metodo amerikarrean (ISO A, Estatu Batuak) alderantziz da: bista bakoitza begiratzen den <b>alde berean</b> doa. Bistak berdinak dira; non jartzen diren bakarrik aldatzen da.</p></div>
+      <div class="card"><h3 class="es">El símbolo</h3><h3 class="eu">Ikurra</h3>
+        <svg viewBox="0 0 120 50" style="width:120px;height:50px;display:block;background:#fff;border-radius:10px" id="m-sim" role="img" aria-label="Símbolo del método"></svg>
+        <p class="es">En el cajetín del plano va este símbolo para saber qué método se ha usado. Fíjate en su posición en el dibujo de arriba.</p>
+        <p class="eu">Planoaren kajetinean ikur hau doa, zer metodo erabili den jakiteko. Begiratu goiko marrazkian non dagoen.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <ul class="es"><li><b>Alzado</b>: de frente. Es la vista principal.</li><li><b>Planta</b>: desde arriba. Va <b>debajo</b> del alzado y con su misma anchura.</li><li><b>Perfil izquierdo</b>: desde la izquierda. Va a la <b>derecha</b> del alzado y con su misma altura.</li><li>Lo que no se ve, con <b>trazos</b>.</li></ul>
+      <ul class="eu"><li><b>Altxaera</b>: aurretik. Bista nagusia da.</li><li><b>Oinplanoa</b>: goitik. Altxaeraren <b>azpian</b> doa, zabalera berarekin.</li><li><b>Ezkerreko profila</b>: ezkerretik. Altxaeraren <b>eskuinean</b> doa, altuera berarekin.</li><li>Ikusten ez dena, <b>marra etenekin</b>.</li></ul>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="../comun/vistas.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var V = Vistas;
+  // Colores de cada vista: alzado naranja, planta azul, perfil verde (los mismos en las flechas y en las caras)
+  var COL = { alzado: "#f39200", planta: "#2f7fd0", perfil: "#2f9e55" };
+  var CARA = { alzado: "frente", planta: "arriba", perfil: "izq" };
+  var CLARO = { alzado: "#ffd29a", planta: "#bcd8f5", perfil: "#bfe6c6" };
+
+  /* ---------- 1 · Qué es una vista ---------- */
+  var serie = [0, 5, 3, 11, 12, 6], iz = 0, vz = "alzado";
+  function zerDa(){
+    var p = V.PIEZAS[serie[iz]];
+    var o = V.encajar(V.conFlechas(p), V.ISO, 300, 230, 14);
+    $("z-iso").innerHTML = V.svgPieza(p, { x: o.x, y: o.y, k: o.k, color: function(c){ return c === CARA[vz] ? CLARO[vz] : V.COLORES[c]; } }) +
+                           V.flecha(p, o, vz, COL[vz]);
+    var r = V.vista(p, vz), e = V.encajarVista(r, 300, 230, 34, 46);
+    $("z-vis").innerHTML = V.svgVista(r, { x: e.x, y: e.y, k: e.k, relleno: CLARO[vz], rotulo: V.nombre(vz) });
+    var M = {
+      alzado: ["Alzado: miras la pieza DE FRENTE. Ves su anchura y su altura.", "Altxaera: pieza AURRETIK begiratzen duzu. Zabalera eta altuera ikusten dituzu."],
+      planta: ["Planta: miras DESDE ARRIBA. Ves su anchura y su fondo.", "Oinplanoa: GOITIK begiratzen duzu. Zabalera eta sakonera ikusten dituzu."],
+      perfil: ["Perfil izquierdo: miras DESDE LA IZQUIERDA. Ves su fondo y su altura.", "Ezkerreko profila: EZKERRETIK begiratzen duzu. Sakonera eta altuera ikusten dituzu."]
+    }[vz];
+    var t = T(M[0], M[1]);
+    if (r.ocu.length) t += T(" Las líneas de trazos son aristas que están detrás y no se ven.", " Marra etenak atzean dauden eta ikusten ez diren ertzak dira.");
+    $("z-txt").textContent = t;
+    [].forEach.call($("z-vista").children, function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === vz ? "true" : "false"); });
+  }
+  $("z-vista").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (b) { vz = b.getAttribute("data-v"); zerDa(); } });
+  $("z-otra").addEventListener("click", function(){ iz = (iz + 1) % serie.length; zerDa(); });
+
+  /* ---------- 2 · La caja de cristal ----------
+     t de 0 a 1: se abren el suelo y la pared derecha; de 1 a 2: la caja se pone de frente. */
+  var serieK = [0, 3, 6, 11], ik = 0, tk = 0, anim = null;
+  function suave(a){ a = Math.max(0, Math.min(1, a)); return a * a * (3 - 2 * a); }
+  function caja(){
+    var p = V.PIEZAS[serieK[ik]], g = 1.3, nx = p.nx, ny = p.ny, nz = p.nz;
+    var th = suave(Math.min(tk, 1)) * Math.PI / 2, b = suave(tk - 1);
+    var cam = { a: V.ISO.a * (1 - b), e: V.ISO.e * (1 - b) };
+    var cs = Math.cos(th), sn = Math.sin(th);
+    // de las coordenadas de cada pared (u, v) a 3D
+    var PARED = {
+      alzado: function(u, v){ return [u, ny + g, v]; },
+      planta: function(u, v){ var d = ny + g - v; return [u, ny + g - d * cs, -g - d * sn]; },
+      perfil: function(u, v){ var d = g + u; return [nx + g + d * sn, ny + g - d * cs, v]; }
+    };
+    var LIM = { alzado: [-g, nx + g, -g, nz + g], planta: [-g, nx + g, -g, ny + g], perfil: [-g, ny + g, -g, nz + g] };
+    var esq = [];
+    V.NOMBRES.forEach(function(n){ var l = LIM[n]; [[l[0], l[2]], [l[1], l[2]], [l[1], l[3]], [l[0], l[3]]].forEach(function(q){ esq.push(PARED[n](q[0], q[1])); }); });
+    var o = V.encajar(esq.concat(V.caja(p)), cam, 360, 300, 14);
+    var s = "";
+    V.NOMBRES.forEach(function(n){
+      var f = PARED[n], l = LIM[n];
+      var pol = [[l[0], l[2]], [l[1], l[2]], [l[1], l[3]], [l[0], l[3]]].map(function(q){ return V.xy(V.proyectar(o, f(q[0], q[1]))); });
+      s += '<path d="M' + pol.join("L") + 'Z" fill="#e3f1ff" fill-opacity=".6" stroke="#8cbbe6" stroke-width="1.4"/>';
+      var r = V.vista(p, n), lin = function(lista, cls){
+        if (!lista.length) return "";
+        return '<path class="' + cls + '" d="' + lista.map(function(sg){ return "M" + V.xy(V.proyectar(o, f(sg[0], sg[1]))) + "L" + V.xy(V.proyectar(o, f(sg[2], sg[3]))); }).join("") + '"/>';
+      };
+      // relleno suave de lo que se ve en la vista
+      for (var u = 0; u < r.nu; u++) for (var v = 0; v < r.nv; v++) if (r.cel[u][v] >= 0) {
+        s += '<path d="M' + [[u, v], [u + 1, v], [u + 1, v + 1], [u, v + 1]].map(function(q){ return V.xy(V.proyectar(o, f(q[0], q[1]))); }).join("L") + 'Z" fill="' + CLARO[n] + '" stroke="' + CLARO[n] + '" stroke-width=".6"/>';
+      }
+      s += lin(r.ocu, "v-oc") + lin(r.vis, "v-gr");
+      var et = V.proyectar(o, f(n === "perfil" ? -g + .2 : -g + .2, l[3] - .25));
+      s += '<text class="v-rot" x="' + et[0].toFixed(1) + '" y="' + (et[1] + 12).toFixed(1) + '" style="fill:' + COL[n] + '">' + V.nombre(n) + '</text>';
+    });
+    // rayos de proyección (solo con la caja cerrada)
+    var ar = 1 - Math.min(1, tk * 5);
+    if (ar > 0) {
+      var ray = "";
+      [[0, 0], [nx, 0], [0, nz], [nx, nz]].forEach(function(q){ ray += "M" + V.xy(V.proyectar(o, [q[0], 0, q[1]])) + "L" + V.xy(V.proyectar(o, [q[0], ny + g, q[1]])); });
+      [[0, 0], [nx, 0], [0, ny], [nx, ny]].forEach(function(q){ ray += "M" + V.xy(V.proyectar(o, [q[0], q[1], nz])) + "L" + V.xy(V.proyectar(o, [q[0], q[1], -g])); });
+      [[0, 0], [ny, 0], [0, nz], [ny, nz]].forEach(function(q){ ray += "M" + V.xy(V.proyectar(o, [0, q[0], q[1]])) + "L" + V.xy(V.proyectar(o, [nx + g, q[0], q[1]])); });
+      s += '<path d="' + ray + '" stroke="#b45f00" stroke-width="1" stroke-dasharray="3 3" opacity="' + (ar * .8).toFixed(2) + '"/>';
+    }
+    if (b < 1) s += V.svgPieza(p, { x: o.x, y: o.y, k: o.k, cam: cam, opacidad: 1 - b });
+    $("k-svg").innerHTML = s;
+    $("k-r").value = Math.round(tk * 50);
+    $("k-t").textContent = Math.round(tk * 50) + " %";
+    $("k-txt").textContent = tk < .02
+      ? T("La pieza está dentro de la caja. Atrás se proyecta el alzado; abajo, la planta; en la pared derecha, el perfil izquierdo.", "Pieza kutxaren barruan dago. Atzean altxaera proiektatzen da; behean, oinplanoa; eskuineko horman, ezkerreko profila.")
+      : tk < 1 ? T("Se abre la caja: el suelo gira hacia abajo y la pared derecha gira hacia la derecha.", "Kutxa irekitzen da: zorua behera biratzen da eta eskuineko horma eskuinera.")
+      : tk < 1.98 ? T("La caja ya está abierta. Ahora la miramos de frente…", "Kutxa irekita dago. Orain aurretik begiratzen diogu…")
+      : T("¡Ya es un plano! La planta queda DEBAJO del alzado y el perfil izquierdo a su DERECHA: es el método europeo.", "Plano bat da jada! Oinplanoa altxaeraren AZPIAN geratzen da eta ezkerreko profila haren ESKUINEAN: metodo europarra da.");
+    $("k-play").textContent = tk >= 1.98 ? T("↺ Cerrar la caja", "↺ Itxi kutxa") : anim ? T("❚❚ Pausa", "❚❚ Pausa") : T("▶ Abrir la caja", "▶ Ireki kutxa");
+  }
+  function jugar(){
+    if (anim) { cancelAnimationFrame(anim); anim = null; caja(); return; }
+    if (tk >= 1.98) { tk = 0; caja(); return; }
+    var t0 = null, desde = tk;
+    function paso(ts){
+      if (t0 === null) t0 = ts;
+      tk = Math.min(2, desde + (ts - t0) / 2600);
+      if (tk >= 2) { anim = null; caja(); return; }
+      anim = requestAnimationFrame(paso); caja();
+    }
+    anim = requestAnimationFrame(paso); caja();
+  }
+  $("k-play").addEventListener("click", jugar);
+  $("k-r").addEventListener("input", function(){ if (anim) { cancelAnimationFrame(anim); anim = null; } tk = +this.value / 50; caja(); });
+  $("k-otra").addEventListener("click", function(){ ik = (ik + 1) % serieK.length; caja(); });
+
+  /* ---------- 3 · Método europeo ---------- */
+  var metodo = "europeo", pM = V.PIEZAS[3];
+  function simbolo(x, y, s, europeo){
+    // tronco de cono visto de lado (trapecio, estrecho a la izquierda) y visto desde la izquierda (dos círculos):
+    // en el europeo los círculos van a la derecha; en el americano, a la izquierda
+    var tr = [x, y + 6 * s, x + 30 * s, y, x + 30 * s, y + 24 * s, x, y + 18 * s];
+    var cx = europeo ? x + 52 * s : x - 22 * s, cy = y + 12 * s;
+    return '<path class="v-gr" style="stroke-width:1.6" d="M' + tr[0] + ' ' + tr[1] + 'L' + tr[2] + ' ' + tr[3] + 'L' + tr[4] + ' ' + tr[5] + 'L' + tr[6] + ' ' + tr[7] + 'Z"/>' +
+           '<circle class="v-gr" style="stroke-width:1.6" cx="' + cx + '" cy="' + cy + '" r="' + 12 * s + '"/><circle class="v-gr" style="stroke-width:1.6" cx="' + cx + '" cy="' + cy + '" r="' + 6 * s + '"/>' +
+           '<path class="v-45" style="stroke:#c62f2f;stroke-width:.8" d="M' + (Math.min(x, cx - 12 * s) - 4) + ' ' + cy + 'H' + (Math.max(x + 30 * s, cx + 12 * s) + 4) + 'M' + cx + ' ' + (cy - 15 * s) + 'V' + (cy + 15 * s) + '"/>';
+  }
+  function metodoa(){
+    var p = pM, o = V.encajar(V.conFlechas(p), V.ISO, 300, 230, 14), eu = metodo === "europeo";
+    $("m-iso").innerHTML = V.svgPieza(p, { x: o.x, y: o.y, k: o.k, color: function(c){ return c === "frente" ? CLARO.alzado : c === "arriba" ? CLARO.planta : CLARO.perfil; } }) +
+                           V.NOMBRES.map(function(n){ return V.flecha(p, o, n, COL[n]); }).join("");
+    var L = V.colocar(p, 340, 300, { hueco: 1.4, metodo: metodo, arriba: 20 });
+    var s = V.svgTres(p, L, { relleno: function(n){ return CLARO[n]; }, rotulos: false });
+    V.NOMBRES.forEach(function(n){
+      var top = L[n].y - (n === "planta" ? p.ny : p.nz) * L.k;
+      s += '<text class="v-rot" x="' + L[n].x.toFixed(1) + '" y="' + (top - 6).toFixed(1) + '" style="fill:' + COL[n] + '">' + V.nombre(n) + '</text>';
+    });
+    // el símbolo en el hueco libre
+    var sx = eu ? L.perfil.x + 4 : L.perfil.x + 30, sy = L.planta.y - p.ny * L.k + 4;
+    s += simbolo(sx, sy, .8, eu);
+    $("m-hoja").innerHTML = s;
+    $("m-cap").textContent = eu ? T("Método europeo: planta abajo, perfil izquierdo a la derecha", "Metodo europarra: oinplanoa behean, ezkerreko profila eskuinean")
+                                : T("Método americano: planta arriba, perfil izquierdo a la izquierda", "Metodo amerikarra: oinplanoa goian, ezkerreko profila ezkerrean");
+    $("m-sim").innerHTML = simbolo(8, 13, 1, true).replace(/v-45/g, "v-45");
+    [].forEach.call($("m-met").children, function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-m") === metodo ? "true" : "false"); });
+  }
+  $("m-met").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (b) { metodo = b.getAttribute("data-m"); metodoa(); } });
+
+  alCambiarIdioma(function(){ zerDa(); caja(); metodoa(); });
+})();
+</script>
+</body>
+</html>
