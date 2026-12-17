@@ -7,6 +7,27 @@
    (por ejemplo «Temporizador: arreglado el símbolo de la bobina»), no «corrección de fallos».
    Cambia solo lo que hay entre comillas "…". Si necesitas comillas dentro de un texto, usa «». */
 versiones([
+  { version: "0.8",
+    fecha: "17/12/2026",
+    es: [
+      "Neumática › Actuadores: nuevas fichas de cilindro de simple efecto, cilindro de doble efecto, tipos de cilindros, actuadores de giro, pinzas neumáticas y ventosas.",
+      "Neumática: nuevo apartado «Circuitos» con finales de carrera y circuitos básicos (mando directo, indirecto y automático).",
+      "Neumática: nueva ficha «Unidad de mantenimiento (FRL)».",
+      "Motores neumáticos: las paletas se ven mejor y hay un simulador nuevo de pistones axiales (paralelos al eje, con plato inclinado), como el motor de la foto.",
+      "Mecánica: nuevo apartado «Rodamientos».",
+      "Soldadura: nuevas fichas «Procesos de soldadura» (electrodo, MIG/MAG y TIG) y «EPIs y seguridad en soldadura».",
+      "Herramientas: la imagen de Manuales, Neumáticas y Eléctricas es una herramienta al azar cada vez que entras."
+    ],
+    eu: [
+      "Pneumatika › Eragingailuak: fitxa berriak: efektu bakuneko zilindroa, efektu bikoitzeko zilindroa, zilindro motak, biraketa-eragingailuak, pintza neumatikoak eta bentosak.",
+      "Pneumatika: «Zirkuituak» atal berria, ibilbide-amaierekin eta oinarrizko zirkuituekin (agintze zuzena, zeharkakoa eta automatikoa).",
+      "Pneumatika: «Mantentze-unitatea (FRL)» fitxa berria.",
+      "Motor neumatikoak: paletak hobeto ikusten dira eta pistoi axialeko simulagailu berria dago (ardatzarekiko paraleloak, plater inklinatuarekin), argazkiko motorra bezala.",
+      "Mekanika: «Errodamenduak» atal berria.",
+      "Soldadura: «Soldadura-prozesuak» (elektrodoa, MIG/MAG eta TIG) eta «Soldadurako NBEak eta segurtasuna» fitxa berriak.",
+      "Erremintak: Eskuzkoak, Neumatikoak eta Elektrikoak ataletako irudia erreminta bat da, sartzen zaren bakoitzean ausaz aukeratua."
+    ] },
+
   { version: "0.7",
     fecha: "17/12/2026",
     es: [

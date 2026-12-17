@@ -162,6 +162,9 @@ html:not([lang="eu"]) [data-solo="eu"],html[lang="eu"] [data-solo="es"]{display:
   filter:drop-shadow(0 14px 14px rgba(0,0,0,.4));transition:transform .25s ease}
 .area:hover .area-foto img{transform:scale(1.04) rotate(-1.5deg)}
 .area-foto .glifo-grande{position:relative;width:46%;color:var(--marino)}
+/* Imagen «aleatoria» (miniatura de una ficha): círculo blanco dentro del disco, siga el tamaño que siga el disco */
+.disco img.al-azar{position:absolute;top:11%;left:11%;width:78%!important;height:78%!important;border-radius:50%;object-fit:cover;
+  background:#fff;border:3px solid #fff;box-sizing:border-box;filter:none;box-shadow:0 8px 16px -6px rgba(0,0,0,.45)}
 
 /* Con 4 o más áreas, en el móvil van en rejilla de dos columnas */
 .areas.rejilla{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--filas,2),minmax(0,1fr))}

@@ -117,6 +117,15 @@
   var FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   function foto(sec){
+    // imagen: "aleatoria" → cada vez que se pinta, la miniatura de una de sus fichas al azar, en círculo dentro del disco
+    if (sec.imagen === "aleatoria") {
+      var con = (sec.sims || sec.simulaciones || []).filter(function(x){ return x.foto; });
+      if (con.length) {
+        var una = con[Math.floor(Math.random() * con.length)];
+        return '<span class="disco"><img class="al-azar" src="' + esc(una.foto) + '" alt="" decoding="async"></span>';
+      }
+      return '<span class="disco"></span><span class="glifo-grande">' + glifo(sec.icono) + '</span>';
+    }
     return sec.imagen
       ? '<span class="disco"></span><img src="' + esc(sec.imagen) + '" alt="" decoding="async">'
       : '<span class="disco"></span><span class="glifo-grande">' + glifo(sec.icono) + '</span>';

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Actuadores de giro</title>
+<meta name="description" content="Actuadores de giro neumáticos de piñón-cremallera y de paleta: cómo giran por dentro (simulación con topes regulables), comparación con el motor neumático y símbolo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:#5d6382;font-weight:500}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Elementos neumáticos" data-eu="Elementu neumatikoak"></p>
+      <h1 data-es="Actuadores de giro" data-eu="Biraketa-eragingailuak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ¿QUÉ ES? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Un <span class="clave">actuador de giro</span> convierte el aire comprimido en un <b>giro limitado</b>: gira un ángulo fijo (por ejemplo <b>90°</b> o <b>180°</b>), se para en un <b>tope</b> y, al cambiar el aire de lado, vuelve.</p>
+      <p class="eu"><span class="clave">Biraketa-eragingailuak</span> aire konprimitua <b>biraketa mugatu</b> bihurtzen du: angelu finko bat biratzen du (adibidez <b>90°</b> edo <b>180°</b>), <b>tope</b> batean gelditzen da eta, airea aldez aldatzean, itzuli egiten da.</p>
+      <p class="es">Es como un cilindro, pero en vez de salir y entrar, <b>gira a un lado y a otro</b>.</p>
+      <p class="eu">Zilindro bat bezalakoa da, baina atera eta sartu beharrean, <b>alde batera eta bestera biratzen da</b>.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">De piñón-cremallera</h3><h3 class="eu">Pinoi-kremailerakoa</h3><p class="es">Dos émbolos unidos por una cremallera mueven un piñón. Mucho par, giro preciso y topes regulables.</p><p class="eu">Kremailera batek lotutako bi enbolok pinoi bat mugitzen dute. Momentu handia, biraketa zehatza eta tope erregulagarriak.</p></div>
+      <div class="card"><h3 class="es">De paleta</h3><h3 class="eu">Paletakoa</h3><p class="es">Una paleta unida al eje gira dentro de una cámara redonda. Pequeño y sencillo; gira hasta unos 270°.</p><p class="eu">Ardatzari lotutako paleta bat ganbera biribil baten barruan biratzen da. Txikia eta sinplea; 270° inguru arte biratzen du.</p></div>
+    </div>
+    <div class="card">
+      <h2 data-es="¿Dónde se usan?" data-eu="Non erabiltzen dira?"></h2>
+      <ul>
+        <li class="es"><b>Girar piezas</b> de una cinta a otra o darles la vuelta (volteadores).</li>
+        <li class="eu"><b>Piezak biratzeko</b> zinta batetik bestera edo buelta emateko (iraulgailuak).</li>
+        <li class="es"><b>Abrir y cerrar válvulas de proceso</b> (de bola o de mariposa): con un cuarto de vuelta (90°) se abren o se cierran.</li>
+        <li class="eu"><b>Prozesu-balbulak irekitzeko eta ixteko</b> (bola-balbulak edo tximeleta-balbulak): bira-laurden batekin (90°) ireki edo ixten dira.</li>
+        <li class="es">Mover <b>compuertas, desviadores</b> y brazos de robots sencillos.</li>
+        <li class="eu"><b>Atakak, desbideratzaileak</b> eta robot sinpleen besoak mugitzeko.</li>
+      </ul>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Actuador de giro o motor" data-eu="Biraketa-eragingailua ala motorra"></h2>
+      <p class="es">El actuador de giro <b>gira un ángulo y se para</b> (giro limitado). El <a href="motores-neumaticos.html" style="color:#ffd257">motor neumático</a> <b>gira sin parar</b> mientras le llega aire (giro continuo).</p>
+      <p class="eu">Biraketa-eragingailuak <b>angelu bat biratu eta gelditu egiten da</b> (biraketa mugatua). <a href="motores-neumaticos.html" style="color:#ffd257">Motor neumatikoak</a> <b>etenik gabe biratzen du</b> airea iristen zaion bitartean (biraketa jarraitua).</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. PIÑÓN-CREMALLERA ============ -->
+  <section class="panel" data-tab="kremailera" data-es="Piñón-cremallera" data-eu="Pinoi-kremailera" hidden>
+    <p class="intro-s es">Da aire por la toma <b>1</b> o por la <b>2</b>. El aire empuja un émbolo, la cremallera se desplaza y hace girar el piñón y el eje. El tornillo de <b>tope</b> decide dónde se para.</p>
+    <p class="intro-s eu">Eman airea <b>1</b> edo <b>2</b> hartunetik. Aireak enbolo bat bultzatzen du, kremailera lekualdatu egiten da eta pinoia eta ardatza biraraziten ditu. <b>Tope</b>-torlojuak erabakitzen du non gelditzen den.</p>
+    <div class="chips" id="g-mod"><button type="button" data-v="90" aria-pressed="false">90°</button><button type="button" data-v="180" aria-pressed="true">180°</button></div>
+    <figure class="fig"><svg id="svg-g" viewBox="0 0 340 250" role="img" aria-label="Simulación del actuador de piñón-cremallera"></svg></figure>
+    <p class="ley"><span><i style="background:#ffc98a"></i><span data-es="aire a presión" data-eu="presiodun airea"></span></span><span><i style="background:#dbe9f8"></i><span data-es="aire al escape" data-eu="ihesera doan airea"></span></span></p>
+    <div class="lectura-g"><div><small data-es="Ángulo" data-eu="Angelua"></small><b id="g-a"></b></div><div><small data-es="Estado" data-eu="Egoera"></small><b id="g-e"></b></div></div>
+    <div class="card">
+      <p class="es">La cremallera avanza lo mismo que el arco que gira el piñón: <b>recorrido = radio × ángulo</b>. Por eso el modelo de 180° es más largo que el de 90°. Los <b>tornillos de tope</b> paran el émbolo antes: en unos modelos se ajustan solo unos grados y en otros casi todo el giro. Al final del recorrido una <b>amortiguación</b> frena el golpe.</p>
+      <p class="eu">Kremailera pinoiak biratzen duen arkuaren adina aurreratzen da: <b>ibilbidea = erradioa × angelua</b>. Horregatik 180°-ko eredua 90°-koa baino luzeagoa da. <b>Tope-torlojuek</b> enboloa lehenago gelditzen dute: eredu batzuetan gradu gutxi batzuk bakarrik doitzen dira eta beste batzuetan ia biraketa osoa. Ibilbidearen amaieran <b>moteltze</b>-sistema batek kolpea balaztatzen du.</p>
+    </div>
+    <div class="mando-fijo">
+      <div class="mandos">
+        <button class="boton naranja" id="g-1" data-es="Aire por 1 ↺" data-eu="Airea 1etik ↺"></button>
+        <button class="boton" id="g-2" data-es="Aire por 2 ↻" data-eu="Airea 2tik ↻"></button>
+      </div>
+      <div class="deslizador"><label><span data-es="Tornillo de tope (ángulo final)" data-eu="Tope-torlojua (amaierako angelua)"></span><output id="g-tt"></output></label><input id="g-t" type="range" min="90" max="180" step="5" value="180"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PALETA ============ -->
+  <section class="panel" data-tab="paleta" data-es="De paleta" data-eu="Paletakoa" hidden>
+    <p class="intro-s es">La paleta está unida al eje. El aire entra en la cámara que hay entre el <b>separador fijo</b> y la paleta, y la empuja. Prueba la paleta <b>simple</b> y la <b>doble</b>.</p>
+    <p class="intro-s eu">Paleta ardatzari lotuta dago. Airea <b>bereizgailu finkoaren</b> eta paletaren arteko ganberan sartzen da eta paleta bultzatzen du. Probatu paleta <b>bakuna</b> eta <b>bikoitza</b>.</p>
+    <div class="chips" id="v-mod"><button type="button" data-v="1" aria-pressed="true" data-es="Paleta simple" data-eu="Paleta bakuna"></button><button type="button" data-v="2" aria-pressed="false" data-es="Paleta doble" data-eu="Paleta bikoitza"></button></div>
+    <figure class="fig"><svg id="svg-v" viewBox="0 0 340 260" role="img" aria-label="Simulación del actuador de paleta"></svg></figure>
+    <p class="ley"><span><i style="background:#ffc98a"></i><span data-es="aire a presión" data-eu="presiodun airea"></span></span><span><i style="background:#dbe9f8"></i><span data-es="aire al escape" data-eu="ihesera doan airea"></span></span></p>
+    <div class="lectura-g"><div><small data-es="Ángulo" data-eu="Angelua"></small><b id="v-a"></b></div><div><small data-es="Par (misma presión)" data-eu="Momentua (presio berean)"></small><b id="v-p"></b></div><div><small data-es="Estado" data-eu="Egoera"></small><b id="v-e"></b></div></div>
+    <div class="card">
+      <p class="es">Con <b>una paleta</b> el giro llega hasta unos <b>270°</b>. Con <b>dos paletas</b> el aire empuja en dos sitios a la vez: el <b>par es el doble</b>, pero solo gira unos <b>90°</b>. Las dos cámaras de cada toma están unidas por dentro del eje.</p>
+      <p class="eu"><b>Paleta batekin</b> biraketa <b>270°</b> ingurura iristen da. <b>Bi paletarekin</b> aireak bi lekutan bultzatzen du aldi berean: <b>momentua bikoitza da</b>, baina <b>90°</b> inguru bakarrik biratzen du. Hartune bakoitzeko bi ganberak ardatzaren barrutik lotuta daude.</p>
+    </div>
+    <div class="mando-fijo">
+      <div class="mandos">
+        <button class="boton naranja" id="v-1" data-es="Aire por 1 ↻" data-eu="Airea 1etik ↻"></button>
+        <button class="boton" id="v-2" data-es="Aire por 2 ↺" data-eu="Airea 2tik ↺"></button>
+      </div>
+      <div class="deslizador"><label><span data-es="Tope regulable (ángulo final)" data-eu="Tope erregulagarria (amaierako angelua)"></span><output id="v-tt"></output></label><input id="v-t" type="range" min="90" max="270" step="5" value="270"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. COMPARAR ============ -->
+  <section class="panel" data-tab="alderatu" data-es="Comparar" data-eu="Alderatu" hidden>
+    <div class="tabla">
+      <table>
+        <thead><tr><th></th><th data-es="Piñón-cremallera" data-eu="Pinoi-kremailera"></th><th data-es="Paleta" data-eu="Paleta"></th><th data-es="Motor neumático" data-eu="Motor neumatikoa"></th></tr></thead>
+        <tbody>
+          <tr><th data-es="Giro" data-eu="Biraketa"></th><td data-es="Limitado: 90°, 180°… (hasta 360° o más)" data-eu="Mugatua: 90°, 180°… (360° edo gehiago arte)"></td><td data-es="Limitado: hasta ~270° (doble: ~90°)" data-eu="Mugatua: ~270° arte (bikoitza: ~90°)"></td><td data-es="Continuo, sin topes" data-eu="Jarraitua, toperik gabe"></td></tr>
+          <tr><th data-es="Par" data-eu="Momentua"></th><td data-es="Grande" data-eu="Handia"></td><td data-es="Menor (doble paleta: el doble)" data-eu="Txikiagoa (paleta bikoitza: bikoitza)"></td><td data-es="Pequeño a alta velocidad" data-eu="Txikia abiadura handian"></td></tr>
+          <tr><th data-es="Topes y amortiguación" data-eu="Topeak eta moteltzea"></th><td data-es="Topes regulables y amortiguación: muy preciso" data-eu="Tope erregulagarriak eta moteltzea: oso zehatza"></td><td data-es="Topes casi siempre por fuera, menos preciso" data-eu="Topeak ia beti kanpoan, ez hain zehatza"></td><td data-es="No tiene" data-eu="Ez du"></td></tr>
+          <tr><th data-es="Fugas" data-eu="Ihesak"></th><td data-es="Casi nada (juntas de émbolo)" data-eu="Ia ezer ez (enboloaren junturak)"></td><td data-es="Un poco por la junta de la paleta" data-eu="Pixka bat paletaren junturatik"></td><td data-es="Escape continuo de aire" data-eu="Aire-ihes jarraitua"></td></tr>
+          <tr><th data-es="Se usa en" data-eu="Non erabiltzen den"></th><td data-es="Válvulas de proceso, volteadores, mesas giratorias" data-eu="Prozesu-balbulak, iraulgailuak, mahai birakariak"></td><td data-es="Giros pequeños y rápidos, sitios estrechos" data-eu="Biraketa txiki eta azkarrak, leku estuak"></td><td data-es="Herramientas, cabrestantes, mezcladoras" data-eu="Erremintak, kabrestanteak, nahasgailuak"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Velocidad de giro</h3><h3 class="eu">Biraketa-abiadura</h3><p class="es">Se regula con <b>reguladores de caudal</b> en el escape, igual que la velocidad de un cilindro.</p><p class="eu"><b>Emari-erregulagailuekin</b> erregulatzen da ihesean, zilindro baten abiadura bezala.</p></div>
+      <div class="card"><h3 class="es">Fuerza de giro (par)</h3><h3 class="eu">Biraketa-indarra (momentua)</h3><p class="es">Depende de la <b>presión</b> y del tamaño de los émbolos o de la paleta. Más presión, más par.</p><p class="eu"><b>Presioaren</b> eta enboloen edo paletaren tamainaren araberakoa da. Presio gehiago, momentu gehiago.</p></div>
+      <div class="card"><h3 class="es">Cargas pesadas</h3><h3 class="eu">Karga astunak</h3><p class="es">Si lo que gira pesa mucho o va lejos del eje, el golpe en el tope es fuerte: hace falta <b>amortiguación</b> o amortiguadores externos.</p><p class="eu">Biratzen dena oso astuna bada edo ardatzetik urrun badago, topeko kolpea indartsua da: <b>moteltzea</b> edo kanpoko moteltzaileak behar dira.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SÍMBOLO ============ -->
+  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M28 60A32 32 0 0 1 92 60Z"/><path class="s-l" d="M36 60h12l-6-11zM72 60h12l-6-11z"/><path class="s-l" d="M42 60v22M78 60v22"/><path class="s-l" d="M57 28V6M63 28V6"/><path class="s-l" d="M40 14A20 10 0 0 0 80 14"/><path class="s-f" d="M36 8l9 2-6 6zM84 8l-9 2 6 6z"/></svg><b data-es="Actuador de giro, doble efecto" data-eu="Biraketa-eragingailua, efektu bikoitzekoa"></b><small data-es="media circunferencia: giro limitado" data-eu="zirkunferentzia erdia: biraketa mugatua"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="55" cy="45" r="24"/><path class="s-l" d="M48 24h14l-7 11zM48 66h14l-7-11z"/><path class="s-l" d="M55 21V4M55 69v17M79 42h24M79 48h24"/></svg><b data-es="Compara: motor neumático" data-eu="Alderatu: motor neumatikoa"></b><small data-es="circunferencia entera: giro continuo" data-eu="zirkunferentzia osoa: biraketa jarraitua"></small></div>
+    </div>
+    <p class="nota es">Fíjate en la forma: el actuador de giro se dibuja con <b>media circunferencia</b> (gira solo un trozo) y el motor con la <b>circunferencia entera</b> (gira sin parar). Los triángulos huecos apuntan hacia dentro: entra aire. La flecha curva con dos puntas indica que gira a un lado y a otro.</p>
+    <p class="nota eu">Begiratu formari: biraketa-eragingailua <b>zirkunferentzia erdiarekin</b> marrazten da (zati bat bakarrik biratzen du) eta motorra <b>zirkunferentzia osoarekin</b> (etenik gabe biratzen du). Triangelu hutsak barrura begira daude: airea sartzen da. Bi puntako gezi kurbatuak alde batera eta bestera biratzen dela adierazten du.</p>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PI = Math.PI, NAR = "#ffc98a", AZU = "#dbe9f8", MAR = "#242d5f", GRIS = "#eef1f5";
+  var RAD = PI / 180;
+
+  /* Puntitos de aire que corren por un tubo, de (x1,y1) a (x2,y2) */
+  function aire(x1, y1, x2, y2, t, col){
+    var s = "";
+    for (var i = 0; i < 4; i++) {
+      var u = ((t * 1.1 + i / 4) % 1 + 1) % 1;
+      s += '<circle cx="' + (x1 + (x2 - x1) * u).toFixed(1) + '" cy="' + (y1 + (y2 - y1) * u).toFixed(1) + '" r="2.6" fill="' + col + '"/>';
+    }
+    return s;
+  }
+  /* Flecha curva que indica el sentido de giro (dir +1 = horario, -1 = antihorario en pantalla) */
+  function flechaGiro(cx, cy, r, dir){
+    var a1 = -60 * RAD, a2 = 30 * RAD;
+    if (dir < 0) { a1 = 150 * RAD; a2 = 240 * RAD; }
+    var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+    // punta de la flecha al final del arco, en el sentido de giro
+    var px = dir > 0 ? x2 : x1, py = dir > 0 ? y2 : y1, ang = dir > 0 ? a2 + PI / 2 : a1 - PI / 2;
+    var bx = Math.cos(ang), by = Math.sin(ang);
+    return '<path d="M' + x1 + ' ' + y1 + 'A' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + y2 + '" fill="none" stroke="#f39200" stroke-width="3.5"/>' +
+      '<path d="M' + (px + bx * 9) + ' ' + (py + by * 9) + 'L' + (px - by * 6) + ' ' + (py + bx * 6) + 'L' + (px + by * 6) + ' ' + (py - bx * 6) + 'Z" fill="#f39200"/>';
+  }
+  /* Sector de corona circular entre los ángulos a1 y a2 (grados de pantalla: 0 = derecha, 90 = abajo) */
+  function sector(cx, cy, r1, r2, a1, a2){
+    if (a2 <= a1) return "";
+    var g = a2 - a1 > 180 ? 1 : 0, A = a1 * RAD, B = a2 * RAD;
+    function p(r, a){ return (cx + r * Math.cos(a)).toFixed(2) + " " + (cy + r * Math.sin(a)).toFixed(2); }
+    return "M" + p(r2, A) + "A" + r2 + " " + r2 + " 0 " + g + " 1 " + p(r2, B) + "L" + p(r1, B) + "A" + r1 + " " + r1 + " 0 " + g + " 0 " + p(r1, A) + "Z";
+  }
+  /* Mueve el ángulo hacia el objetivo a velocidad constante (frena un poco al final: amortiguación) */
+  function mover(A, dt){
+    var d = A.obj - A.ang;
+    if (Math.abs(d) < 0.05) { A.ang = A.obj; A.mov = 0; return; }
+    var v = 120 * Math.min(1, Math.abs(d) / 12 + 0.2);      // grados por segundo
+    var paso = Math.min(Math.abs(d), v * dt);
+    A.ang += d > 0 ? paso : -paso;
+    A.mov = d > 0 ? 1 : -1;
+  }
+  function chips(id, fn){
+    var c = $(id);
+    c.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      [].forEach.call(c.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      fn(+b.getAttribute("data-v"));
+    });
+  }
+
+  /* =================== PIÑÓN-CREMALLERA ===================
+     ang = 0 → émbolos a la izquierda. Aire por 1 (cámara izquierda) → todo se mueve a la derecha.
+     La cremallera está debajo del piñón: si se mueve a la derecha, el piñón gira antihorario (↺).
+     Recorrido de la cremallera = r · ángulo (en radianes). */
+  var G = { modelo: 180, ang: 0, obj: 0, aire: 0, mov: 0, tope: 180 };
+  var GR = 26, GX = 170, GY = 108, NZ = 12, PASO = 2 * PI * GR / NZ;   // radio primitivo, centro, dientes, paso
+  function pinon(cx, cy, giro){
+    // rueda dentada: dientes trapezoidales entre radio 23 (fondo) y 29 (cabeza)
+    var s = "M", n = NZ, ap = 2 * PI / n;
+    for (var k = 0; k < n; k++) {
+      var a = (90 * RAD) + (k + 0.5) * ap - giro;   // con giro = 0 hay un hueco justo abajo
+      var pts = [[23, a - ap * 0.32], [29, a - ap * 0.17], [29, a + ap * 0.17], [23, a + ap * 0.32]];
+      pts.forEach(function(p, i){ s += (k === 0 && i === 0 ? "" : "L") + (cx + p[0] * Math.cos(p[1])).toFixed(2) + " " + (cy + p[0] * Math.sin(p[1])).toFixed(2); });
+    }
+    return '<path d="' + s + 'Z" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.5"/>';
+  }
+  function pintaG(t){
+    var s = "", th = G.ang * RAD, smax = GR * G.modelo * RAD, half = 36 + smax / 2;
+    var xc = GX - smax / 2 + GR * th;                       // centro del conjunto émbolos + cremallera
+    var xL = GX - smax / 2 - half - 22, xR = GX + smax / 2 + half + 22;   // fondo interior de las tapas
+    var pL = xc - half - 18, pR = xc + half + 18;          // cara exterior de cada émbolo
+    var Y1 = 134, Y2 = 190;                                 // diámetro interior del cilindro
+    var c1 = G.aire === 1 ? NAR : G.aire === 2 ? AZU : GRIS, c2 = G.aire === 2 ? NAR : G.aire === 1 ? AZU : GRIS;
+    // escala de ángulos (arriba)
+    s += '<path d="M' + (GX + 96) + ' ' + GY + 'A96 96 0 ' + (G.modelo > 180 ? 1 : 0) + ' 0 ' + (GX + 96 * Math.cos(-G.modelo * RAD)) + ' ' + (GY + 96 * Math.sin(-G.modelo * RAD)) + '" fill="none" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    [0, 90, 180].forEach(function(a){
+      if (a > G.modelo) return;
+      var x = GX + 104 * Math.cos(-a * RAD), y = GY + 104 * Math.sin(-a * RAD);
+      s += '<text class="txt-s" x="' + x + '" y="' + (y + 3) + '" text-anchor="' + (a === 0 ? "start" : a === 180 ? "end" : "middle") + '">' + a + '°</text>';
+    });
+    // tope (marca roja en la escala)
+    var at = -G.tope * RAD;
+    s += '<path d="M' + (GX + 88 * Math.cos(at)) + ' ' + (GY + 88 * Math.sin(at)) + 'L' + (GX + 100 * Math.cos(at)) + ' ' + (GY + 100 * Math.sin(at)) + '" stroke="#c62f2f" stroke-width="3"/>';
+    // carcasa central y cilindros
+    s += '<rect x="136" y="72" width="68" height="70" rx="8" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="' + (xL - 8) + '" y="128" width="' + (xR - xL + 16) + '" height="68" rx="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="137" y="120" width="66" height="12" fill="#c9cfd8"/>';   // la carcasa del piñón y el cilindro son una sola pieza
+    s += '<rect x="' + xL + '" y="' + Y1 + '" width="' + (xR - xL) + '" height="' + (Y2 - Y1) + '" fill="' + GRIS + '"/>';
+    s += '<circle cx="' + GX + '" cy="' + GY + '" r="31" fill="' + GRIS + '"/><rect x="' + (GX - 24) + '" y="126" width="48" height="10" fill="' + GRIS + '"/>';
+    // cámaras con aire: entre cada tapa y su émbolo
+    s += '<rect x="' + xL + '" y="' + Y1 + '" width="' + (pL - xL) + '" height="' + (Y2 - Y1) + '" fill="' + c1 + '"/>';
+    s += '<rect x="' + pR + '" y="' + Y1 + '" width="' + (xR - pR) + '" height="' + (Y2 - Y1) + '" fill="' + c2 + '"/>';
+    // tornillos de tope: el izquierdo fijo (ángulo 0), el derecho regulable (ángulo final)
+    var tipR = GX - smax / 2 + GR * G.tope * RAD + half + 18;
+    s += '<rect x="' + (xL - 20) + '" y="159" width="' + (24) + '" height="6" fill="#5c6575" stroke="' + MAR + '"/><rect x="' + (xL - 26) + '" y="154" width="7" height="16" rx="2" fill="#2d3340"/>';
+    s += '<rect x="' + tipR + '" y="159" width="' + (xR + 20 - tipR) + '" height="6" fill="#5c6575" stroke="' + MAR + '"/><rect x="' + (xR + 19) + '" y="154" width="7" height="16" rx="2" fill="#2d3340"/>';
+    s += '<rect x="' + (xR + 10) + '" y="156" width="7" height="12" fill="#9aa3b2" stroke="' + MAR + '"/>';
+    // émbolos y cremallera (se mueven juntos)
+    s += '<rect x="' + (pL + 18) + '" y="137" width="' + (2 * half) + '" height="14" fill="#7d8696" stroke="' + MAR + '" stroke-width="1.5"/>';
+    for (var k = -12; k <= 12; k++) {
+      var x = GX + GR * th + k * PASO;                    // con ángulo 0 hay un diente justo debajo del piñón
+      if (x - 4 < pL + 18 || x + 4 > pR - 18) continue;
+      s += '<path d="M' + (x - 4.4) + ' 137L' + (x - 2.2) + ' 131H' + (x + 2.2) + 'L' + (x + 4.4) + ' 137Z" fill="#7d8696" stroke="' + MAR + '" stroke-width="1"/>';
+    }
+    [pL, pR - 18].forEach(function(x){
+      s += '<rect x="' + x + '" y="' + (Y1 + 1) + '" width="18" height="' + (Y2 - Y1 - 2) + '" rx="2" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.5"/>';
+      s += '<path d="M' + (x + 4) + ' ' + (Y1 + 1) + 'V' + (Y2 - 1) + '" stroke="#2d3340" stroke-width="2"/>';
+    });
+    // piñón, eje y brazo con la pieza
+    s += pinon(GX, GY, th);
+    var bx = GX + 78 * Math.cos(-th), by = GY + 78 * Math.sin(-th);
+    s += '<path d="M' + GX + ' ' + GY + 'L' + bx + ' ' + by + '" stroke="#ebb400" stroke-width="9" stroke-linecap="round"/><path d="M' + GX + ' ' + GY + 'L' + bx + ' ' + by + '" stroke="' + MAR + '" stroke-width="1.2"/>';
+    s += '<g transform="rotate(' + (-G.ang) + ' ' + bx + ' ' + by + ')"><rect x="' + (bx - 10) + '" y="' + (by - 10) + '" width="20" height="20" rx="3" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/></g>';
+    s += '<circle cx="' + GX + '" cy="' + GY + '" r="9" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/><circle cx="' + GX + '" cy="' + GY + '" r="3" fill="' + MAR + '"/>';
+    if (G.mov) s += flechaGiro(GX, GY, 46, G.mov > 0 ? -1 : 1);
+    // tomas 1 y 2
+    [[xL - 3, "1", G.aire === 1], [xR + 3, "2", G.aire === 2]].forEach(function(p){
+      var col = p[2] ? NAR : G.aire ? AZU : GRIS;
+      s += '<path d="M' + p[0] + ' 192V232" stroke="' + MAR + '" stroke-width="11"/><path d="M' + p[0] + ' 190V232" stroke="' + col + '" stroke-width="7"/>';
+      s += '<text class="txt" x="' + (p[0] + 9) + '" y="230">' + p[1] + '</text>';
+    });
+    if (G.mov) {
+      var entra = G.aire === 1 ? xL - 3 : xR + 3, sale = G.aire === 1 ? xR + 3 : xL - 3;
+      s += aire(entra, 232, entra, 194, t, "#c25e00") + aire(sale, 194, sale, 232, t, "#3a7bd5");
+    }
+    s += '<text class="txt-s" x="' + GX + '" y="214" text-anchor="middle">' + T("cremallera", "kremailera") + '</text><path d="M' + GX + ' 205V196" stroke="#5d6382"/>';
+    s += '<text class="txt-s" x="130" y="84" text-anchor="end">' + T("piñón", "pinoia") + '</text>';
+    s += '<text class="txt-s" x="' + (xR + 28) + '" y="185" text-anchor="end">' + T("tope", "topea") + '</text>';
+    s += '<text class="txt-s" x="' + (pL + 9) + '" y="246" text-anchor="middle">' + T("émbolo", "enboloa") + '</text><path d="M' + (pL + 9) + ' 238V191" stroke="#5d6382" stroke-dasharray="2 2"/>';
+    $("svg-g").innerHTML = s;
+    $("g-a").textContent = Math.round(G.ang) + "°";
+    $("g-e").textContent = G.mov ? T("Girando", "Biratzen") : G.aire === 0 ? T("Sin aire", "Airerik gabe") : T("En el tope", "Topean");
+  }
+  function textosG(){ $("g-tt").textContent = G.tope + "°"; }
+  $("g-1").addEventListener("click", function(){ G.aire = 1; G.obj = G.tope; });
+  $("g-2").addEventListener("click", function(){ G.aire = 2; G.obj = 0; });
+  $("g-t").addEventListener("input", function(){
+    G.tope = +this.value; textosG();
+    if (G.aire === 1) G.obj = G.tope;                       // con aire por 1 sigue hasta el tope nuevo
+    if (G.ang > G.tope) { G.ang = G.tope; if (G.aire === 1) G.obj = G.tope; }   // el tornillo empuja el émbolo hacia atrás
+  });
+  chips("g-mod", function(v){
+    G.modelo = v; G.ang = 0; G.obj = 0; G.aire = 0; G.mov = 0;
+    var r = $("g-t"); r.min = v / 2; r.max = v; r.value = v; G.tope = v; textosG();
+  });
+
+  /* =================== PALETA ===================
+     Ángulos de pantalla (0 = derecha, 90 = abajo, sentido horario positivo).
+     Separador fijo abajo, entre 50° y 130°. La paleta empieza pegada a su cara izquierda (135°).
+     Aire por 1 (cámara entre el separador y la paleta) → la paleta gira en sentido horario (↻). */
+  var V = { n: 1, ang: 0, obj: 0, aire: 0, mov: 0, tope: 270 };
+  var VX = 112, VY = 128, VR = 86, VH = 24;
+  function pintaV(t){
+    var s = "", n = V.n, c1 = V.aire === 1 ? NAR : V.aire === 2 ? AZU : GRIS, c2 = V.aire === 2 ? NAR : V.aire === 1 ? AZU : GRIS;
+    var maxA = n === 1 ? 270 : 90;
+    // carcasa
+    s += '<circle cx="' + VX + '" cy="' + VY + '" r="' + (VR + 14) + '" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<circle cx="' + VX + '" cy="' + VY + '" r="' + VR + '" fill="' + GRIS + '" stroke="' + MAR + '" stroke-width="2"/>';
+    for (var i = 0; i < n; i++) {
+      var o = i * 180, th = 135 + V.ang + o;               // ángulo de esta paleta
+      s += '<path d="' + sector(VX, VY, VH, VR, 130 + o, th - 4) + '" fill="' + c1 + '"/>';
+      s += '<path d="' + sector(VX, VY, VH, VR, th + 4, (n === 1 ? 410 : 230) + o) + '" fill="' + c2 + '"/>';
+      // separador fijo
+      s += '<path d="' + sector(VX, VY, VH - 1, VR + 1, 50 + o, 130 + o) + '" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="2"/>';
+    }
+    // tomas 1 y 2 en el separador de abajo (canal hasta cada cara)
+    [[118, 128, "1", V.aire === 1], [62, 52, "2", V.aire === 2]].forEach(function(p){
+      // canal inclinado: entra por fuera de la carcasa y sale justo en la cara del separador
+      var a = p[0] * RAD, b = p[1] * RAD, col = p[3] ? NAR : V.aire ? AZU : GRIS;
+      p = [p[0], p[2], p[3]];                                 // [ángulo, nombre, ¿tiene aire?]
+      var x1 = VX + 58 * Math.cos(b), y1 = VY + 58 * Math.sin(b), x2 = VX + 128 * Math.cos(a), y2 = VY + 128 * Math.sin(a);
+      s += '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + MAR + '" stroke-width="11" stroke-linecap="round"/><path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + col + '" stroke-width="7" stroke-linecap="round"/>';
+      s += '<text class="txt" x="' + (x2 + (p[0] > 90 ? -14 : 6)) + '" y="' + (y2 + 4) + '">' + p[1] + '</text>';
+      if (V.mov) s += p[2] ? aire(x2, y2, x1, y1, t, "#c25e00") : aire(x1, y1, x2, y2, t, "#3a7bd5");
+    });
+    // tope regulable (marca roja por fuera) y escala
+    var at = (135 + V.tope + 5) * RAD;
+    s += '<path d="M' + (VX + (VR + 2) * Math.cos(at)) + ' ' + (VY + (VR + 2) * Math.sin(at)) + 'L' + (VX + (VR + 18) * Math.cos(at)) + ' ' + (VY + (VR + 18) * Math.sin(at)) + '" stroke="#c62f2f" stroke-width="4"/>';
+    var xt = VX + (VR + 26) * Math.cos(at), yt = VY + (VR + 26) * Math.sin(at);
+    s += '<text class="txt-s" x="' + xt + '" y="' + (yt + 3) + '" text-anchor="' + (Math.cos(at) > 0.2 ? "start" : Math.cos(at) < -0.2 ? "end" : "middle") + '" style="fill:#c62f2f">' + T("tope", "topea") + '</text>';
+    // paletas y eje
+    for (i = 0; i < n; i++) {
+      var tv = (135 + V.ang + i * 180) * RAD;
+      s += '<path d="M' + (VX + 20 * Math.cos(tv)) + ' ' + (VY + 20 * Math.sin(tv)) + 'L' + (VX + (VR - 1) * Math.cos(tv)) + ' ' + (VY + (VR - 1) * Math.sin(tv)) + '" stroke="#ebb400" stroke-width="10"/>';
+      s += '<path d="M' + (VX + (VR - 5) * Math.cos(tv)) + ' ' + (VY + (VR - 5) * Math.sin(tv)) + 'L' + (VX + (VR - 1) * Math.cos(tv)) + ' ' + (VY + (VR - 1) * Math.sin(tv)) + '" stroke="#2d3340" stroke-width="10"/>';
+    }
+    s += '<circle cx="' + VX + '" cy="' + VY + '" r="' + VH + '" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="2"/>';
+    var tk = (135 + V.ang) * RAD;
+    s += '<circle cx="' + VX + '" cy="' + VY + '" r="10" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/><path d="M' + VX + ' ' + VY + 'L' + (VX + 10 * Math.cos(tk)) + ' ' + (VY + 10 * Math.sin(tk)) + '" stroke="' + MAR + '" stroke-width="3"/>';
+    if (V.mov) s += flechaGiro(VX, VY, 40, V.mov);
+    // rótulos
+    s += '<rect x="226" y="34" width="10" height="10" fill="#ebb400" stroke="' + MAR + '"/><text class="txt-s" x="241" y="43">' + T("paleta", "paleta") + '</text>';
+    s += '<rect x="226" y="52" width="10" height="10" fill="#9aa3b2" stroke="' + MAR + '"/><text class="txt-s" x="241" y="61">' + T("separador fijo", "bereizgailu finkoa") + '</text>';
+    s += '<rect x="226" y="70" width="10" height="10" fill="#c9cfd8" stroke="' + MAR + '"/><text class="txt-s" x="241" y="79">' + T("carcasa", "karkasa") + '</text>';
+    s += '<text class="txt" x="226" y="104">' + T("giro máx.", "biraketa max.") + ' ' + maxA + '°</text>';
+    $("svg-v").innerHTML = s;
+    $("v-a").textContent = Math.round(V.ang) + "°";
+    $("v-p").textContent = n === 1 ? "×1" : "×2";
+    $("v-e").textContent = V.mov ? T("Girando", "Biratzen") : V.aire === 0 ? T("Sin aire", "Airerik gabe") : T("En el tope", "Topean");
+  }
+  function textosV(){ $("v-tt").textContent = V.tope + "°"; }
+  $("v-1").addEventListener("click", function(){ V.aire = 1; V.obj = V.tope; });
+  $("v-2").addEventListener("click", function(){ V.aire = 2; V.obj = 0; });
+  $("v-t").addEventListener("input", function(){
+    V.tope = +this.value; textosV();
+    if (V.aire === 1) V.obj = V.tope;
+    if (V.ang > V.tope) { V.ang = V.tope; if (V.aire === 1) V.obj = V.tope; }
+  });
+  chips("v-mod", function(v){
+    V.n = v; V.ang = 0; V.obj = 0; V.aire = 0; V.mov = 0;
+    var m = v === 1 ? 270 : 90, r = $("v-t");
+    r.min = v === 1 ? 90 : 30; r.max = m; r.value = m; V.tope = m; textosV();
+  });
+
+  alCambiarIdioma(function(){ textosG(); textosV(); pintaG(0); pintaV(0); });
+  textosG(); textosV();
+  var ult = performance.now();
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t;
+    // Solo se anima la pestaña que se ve
+    if (!$("svg-g").closest(".panel").hidden) { mover(G, dt); pintaG(t / 1000); }
+    if (!$("svg-v").closest(".panel").hidden) { mover(V, dt); pintaV(t / 1000); }
+    requestAnimationFrame(bucle);
+  }
+  pintaG(0); pintaV(0);
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

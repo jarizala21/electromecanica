@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ventosas</title>
+<meta name="description" content="Ventosas de vacío: cómo agarran, tipos (plana, de fuelle, ovalada), materiales, cálculo de la fuerza F = Δp · A con coeficiente de seguridad (simulador) y relación con el eyector y el vacuostato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:#5d6382;font-weight:500}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tipo svg{display:block;width:100%;height:78px;background:#fff;border-radius:12px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Elementos neumáticos" data-eu="Elementu neumatikoak"></p>
+      <h1 data-es="Ventosas" data-eu="Bentosak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ¿QUÉ ES? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Una <span class="clave">ventosa</span> es una copa de goma que se apoya sobre la pieza. Si sacamos el aire de dentro (hacemos <b>vacío</b>), la pieza se queda pegada y el robot la puede levantar.</p>
+      <p class="eu"><span class="clave">Bentosa</span> piezaren gainean jartzen den gomazko kopa bat da. Barruko airea ateratzen badugu (<b>hutsa</b> egiten badugu), pieza itsatsita geratzen da eta robotak altxa dezake.</p>
+    </div>
+    <figure class="fig"><svg id="svg-q" viewBox="0 0 340 200" role="img" aria-label="Cómo agarra una ventosa"></svg>
+      <figcaption data-es="El aire de fuera empuja la pieza contra la ventosa" data-eu="Kanpoko aireak pieza bentosaren kontra bultzatzen du"></figcaption></figure>
+    <div class="card">
+      <h2 data-es="La ventosa no «chupa»: empuja el aire de fuera" data-eu="Bentosak ez du «xurgatzen»: kanpoko aireak bultzatzen du"></h2>
+      <p class="es">El aire que nos rodea aprieta todo con la <b>presión atmosférica</b>: unos <b>10 N por cada cm²</b> (1 bar). Dentro de la ventosa hay menos presión, así que el aire de fuera gana y <b>empuja la pieza contra la ventosa</b>.</p>
+      <p class="eu">Inguratzen gaituen aireak dena estutzen du <b>presio atmosferikoarekin</b>: <b>10 N inguru cm² bakoitzeko</b> (1 bar). Bentosaren barruan presio gutxiago dago; beraz, kanpoko aireak irabazten du eta <b>pieza bentosaren kontra bultzatzen du</b>.</p>
+      <p class="es">El vacío se da en negativo: <b>−0,6 bar</b> quiere decir 0,6 bar por debajo de la atmósfera. Nunca se puede pasar de −1 bar (vacío total). En la práctica se trabaja entre <b>−0,5 y −0,8 bar</b>.</p>
+      <p class="eu">Hutsa negatiboan ematen da: <b>−0,6 bar</b> atmosferaren azpitik 0,6 bar esan nahi du. Inoiz ezin da −1 bar baino gehiago lortu (huts osoa). Praktikan <b>−0,5 eta −0,8 bar</b> artean lan egiten da.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. TIPOS Y MATERIALES ============ -->
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak" hidden>
+    <div class="rejilla">
+      <div class="card tipo"><svg viewBox="0 0 120 70"><path d="M54 4h12v18H54z" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/><path d="M48 22h24l20 26H28z" fill="#555c68" stroke="#242d5f" stroke-width="1.5"/><path d="M14 50h92v12H14z" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/></svg>
+        <h3 class="es">Plana</h3><h3 class="eu">Laua</h3><p class="es">Para piezas <b>planas y lisas</b> (chapa, vidrio). Es rígida: aguanta bien las fuerzas de lado y los movimientos rápidos.</p><p class="eu">Pieza <b>lau eta leunetarako</b> (txapa, beira). Zurruna da: alboko indarrei eta mugimendu azkarrei ondo eusten die.</p></div>
+      <div class="card tipo"><svg viewBox="0 0 120 70"><path d="M54 2h12v12H54z" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/><path d="M46 14h28l8 9-8 7h0l20 20H26l20-20-8-7z" fill="#555c68" stroke="#242d5f" stroke-width="1.5"/><path d="M14 52q46-10 92 0v10H14z" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/></svg>
+        <h3 class="es">De fuelle 1,5 pliegues</h3><h3 class="eu">1,5 tolesturako hauspoduna</h3><p class="es">El fuelle se encoge: <b>compensa pequeñas diferencias de altura</b> y se adapta a superficies un poco curvas.</p><p class="eu">Hauspoa uzkurtu egiten da: <b>altuera-desberdintasun txikiak konpentsatzen ditu</b> eta pixka bat kurbatuta dauden gainazaletara egokitzen da.</p></div>
+      <div class="card tipo"><svg viewBox="0 0 120 70"><path d="M54 0h12v8H54z" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/><path d="M46 8h28l8 7-8 6 8 7-8 6 20 18H26l20-18-8-6 8-7-8-6z" fill="#555c68" stroke="#242d5f" stroke-width="1.5"/><path d="M14 54q46-14 92 0v10H14z" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/></svg>
+        <h3 class="es">De fuelle 2,5 pliegues</h3><h3 class="eu">2,5 tolesturako hauspoduna</h3><p class="es">Más recorrido: para superficies <b>muy curvas o irregulares</b> y piezas delicadas. Al hacer vacío levanta un poco la pieza. Es más blanda: peor para movimientos rápidos.</p><p class="eu">Ibilbide handiagoa: gainazal <b>oso kurbatu edo irregularretarako</b> eta pieza delikatuetarako. Hutsa egitean pieza apur bat altxatzen du. Bigunagoa da: okerragoa mugimendu azkarretarako.</p></div>
+      <div class="card tipo"><svg viewBox="0 0 120 70"><path d="M54 6h12v14H54z" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/><rect x="14" y="20" width="92" height="22" rx="11" fill="#555c68" stroke="#242d5f" stroke-width="1.5"/><path d="M8 50h104v12H8z" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/></svg>
+        <h3 class="es">Ovalada (alargada)</h3><h3 class="eu">Obalatua (luzanga)</h3><p class="es">Para piezas <b>estrechas y largas</b>: perfiles, listones, tubos. Mucha superficie en poco ancho.</p><p class="eu">Pieza <b>estu eta luzeetarako</b>: profilak, listoiak, hodiak. Azalera handia zabalera txikian.</p></div>
+    </div>
+    <div class="tabla">
+      <table>
+        <thead><tr><th data-es="Material" data-eu="Materiala"></th><th data-es="Para qué" data-eu="Zertarako"></th><th data-es="Temperatura" data-eu="Tenperatura"></th></tr></thead>
+        <tbody>
+          <tr><th data-es="NBR (nitrilo)" data-eu="NBR (nitriloa)"></th><td data-es="Uso general. Aguanta el aceite: chapa aceitada, piezas de taller. Barata." data-eu="Erabilera orokorra. Olioari eusten dio: txapa oliodun, tailerreko piezak. Merkea."></td><td>−10 … +70 °C</td></tr>
+          <tr><th data-es="Silicona" data-eu="Silikona"></th><td data-es="Alimentos y piezas calientes. Muy blanda. No usarla si la pieza se va a pintar después (deja restos)." data-eu="Elikagaiak eta pieza beroak. Oso biguna. Ez erabili pieza gero margotuko bada (hondarrak uzten ditu)."></td><td>−30 … +200 °C</td></tr>
+          <tr><th data-es="Poliuretano (PU)" data-eu="Poliuretanoa (PU)"></th><td data-es="Muy resistente al desgaste: superficies rugosas o con rebabas (madera, cartón, chapa cortada). Dura mucho." data-eu="Higadurari oso ondo eusten dio: gainazal latzak edo bizarrak dituztenak (egurra, kartoia, txapa ebakia). Asko irauten du."></td><td>−20 … +60 °C</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota es">Las temperaturas son orientativas: mira siempre el catálogo del fabricante.</p>
+    <p class="nota eu">Tenperaturak gutxi gorabeherakoak dira: begiratu beti fabrikatzailearen katalogoa.</p>
+  </section>
+
+  <!-- ============ 3. CALCULA ============ -->
+  <section class="panel" data-tab="kalkulatu" data-es="Calcula" data-eu="Kalkulatu" hidden>
+    <div class="card">
+      <p class="es">Cada ventosa hace una fuerza <b>F = Δp · A</b>: el vacío (en N/mm²: 0,6 bar = 0,06 N/mm²) por la superficie de la ventosa (A = π · D² / 4, en mm²).</p>
+      <p class="eu">Bentosa bakoitzak <b>F = Δp · A</b> indarra egiten du: hutsa (N/mm²-tan: 0,6 bar = 0,06 N/mm²) bider bentosaren azalera (A = π · D² / 4, mm²-tan).</p>
+      <p class="es">Con margen de seguridad: pieza <b>horizontal</b> (la ventosa tira hacia arriba) → fuerza = <b>peso × 2</b>. Pieza <b>vertical</b> (la ventosa la coge de lado) → la sujeta solo el rozamiento de la goma (μ ≈ 0,5), así que hace falta el doble: <b>peso × 4</b>.</p>
+      <p class="eu">Segurtasun-tartearekin: pieza <b>horizontala</b> (bentosak gorantz tiratzen du) → indarra = <b>pisua × 2</b>. Pieza <b>bertikala</b> (bentosak alboan hartzen du) → gomaren marruskadurak bakarrik eusten dio (μ ≈ 0,5); beraz, bikoitza behar da: <b>pisua × 4</b>.</p>
+    </div>
+    <div class="chips" id="c-pos"><button type="button" data-v="h" aria-pressed="true" data-es="Pieza horizontal (× 2)" data-eu="Pieza horizontala (× 2)"></button><button type="button" data-v="v" aria-pressed="false" data-es="Pieza vertical (× 4)" data-eu="Pieza bertikala (× 4)"></button></div>
+    <figure class="fig"><svg id="svg-c" viewBox="0 0 340 240" role="img" aria-label="Simulador de ventosas"></svg></figure>
+    <p class="ley" id="c-ley"></p>
+    <div class="estado" id="c-estado"></div>
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Masa de la pieza" data-eu="Piezaren masa"></span><output id="c-mt"></output></label><input id="c-m" type="range" min="0.5" max="40" step="0.5" value="5"></div>
+      <div class="deslizador"><label><span data-es="Diámetro de cada ventosa" data-eu="Bentosa bakoitzaren diametroa"></span><output id="c-dt"></output></label><input id="c-d" type="range" min="0" max="9" step="1" value="5"></div>
+      <div class="deslizador"><label><span data-es="Número de ventosas" data-eu="Bentosa kopurua"></span><output id="c-nt"></output></label><input id="c-n" type="range" min="1" max="8" step="1" value="2"></div>
+      <div class="deslizador"><label><span data-es="Vacío" data-eu="Hutsa"></span><output id="c-vt"></output></label><input id="c-v" type="range" min="0.2" max="0.9" step="0.05" value="0.6"></div>
+      <div class="lectura-g"><div><small data-es="Por ventosa" data-eu="Bentosako"></small><b id="c-f1"></b></div><div><small data-es="Total" data-eu="Guztira"></small><b id="c-ft"></b></div><div><small data-es="Necesaria" data-eu="Beharrezkoa"></small><b id="c-fn"></b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. CON EL EYECTOR ============ -->
+  <section class="panel" data-tab="sistema" data-es="Con el eyector" data-eu="Eiektorearekin" hidden>
+    <figure class="fig"><svg id="svg-e" viewBox="0 0 340 190" role="img" aria-label="Circuito de vacío con eyector, ventosa y vacuostato"></svg></figure>
+    <div class="card">
+      <h2 data-es="Cómo trabajan juntos" data-eu="Nola egiten duten lan elkarrekin"></h2>
+      <ol>
+        <li class="es">La <b>electroválvula</b> da aire comprimido al <a href="eyector.html#proba">eyector</a>, que hace el vacío (efecto Venturi).</li>
+        <li class="eu"><b>Elektrobalbulak</b> aire konprimitua ematen dio <a href="eyector.html#proba">eiektoreari</a>, eta honek hutsa egiten du (Venturi efektua).</li>
+        <li class="es">La <b>ventosa</b> se queda pegada a la pieza.</li>
+        <li class="eu"><b>Bentosa</b> piezari itsatsita geratzen zaio.</li>
+        <li class="es">El <a href="vacuostato.html#proba">vacuostato</a> comprueba que hay vacío suficiente y avisa al autómata: <b>«pieza cogida»</b>. Solo entonces se mueve el robot.</li>
+        <li class="eu"><a href="vacuostato.html#proba">Hutsostatoak</a> huts nahikoa dagoela egiaztatzen du eta automatari abisatzen dio: <b>«pieza helduta»</b>. Orduan bakarrik mugitzen da robota.</li>
+        <li class="es">Para soltar se corta el aire y se da un <b>golpe de aire (soplado)</b> para que la pieza se despegue enseguida.</li>
+        <li class="eu">Askatzeko airea mozten da eta <b>aire-kolpe bat (putz egitea)</b> ematen da pieza berehala aska dadin.</li>
+      </ol>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">¿Eyector o bomba de vacío?</h3><h3 class="eu">Eiektorea ala huts-ponpa?</h3><p class="es">El eyector es pequeño y rápido y va junto a la ventosa. Para muchas ventosas o piezas <b>porosas</b> (cartón, madera) que dejan pasar aire, se usa una <b>bomba de vacío</b>.</p><p class="eu">Eiektorea txikia eta azkarra da eta bentosaren ondoan doa. Bentosa askotarako edo airea pasatzen uzten duten pieza <b>porotsuetarako</b> (kartoia, egurra), <b>huts-ponpa</b> erabiltzen da.</p></div>
+      <div class="card"><h3 class="es">Si hay fugas</h3><h3 class="eu">Ihesak badaude</h3><p class="es">Una ventosa rota, sucia o mal apoyada deja entrar aire: el vacío baja y el vacuostato no da la señal. Revisa el labio de la ventosa y el filtro de vacío.</p><p class="eu">Bentosa hautsi, zikin edo gaizki bermatu batek airea sartzen uzten du: hutsa jaisten da eta hutsostatoak ez du seinalea ematen. Berrikusi bentosaren ezpaina eta huts-iragazkia.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SÍMBOLO ============ -->
+  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M50 8v26M30 34h40l10 18H20z"/></svg><b data-es="Ventosa" data-eu="Bentosa"></b><small data-es="la copa, con su toma de vacío arriba" data-eu="kopa, huts-hartunea goian duela"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M20 22h60v36H20z"/><path class="s-l" d="M8 40h12M80 40h12"/><path class="s-l" d="M30 32l18 8-18 8M70 32l-18 8 18 8"/><path class="s-l" d="M50 58v16"/><path class="s-l" d="M44 68l6 6 6-6"/></svg><b data-es="Eyector de vacío" data-eu="Huts-eiektorea"></b><small data-es="hace el vacío" data-eu="hutsa egiten du"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 100 80"><path class="s-l" d="M20 20h40v40H20zM40 60v16"/><path class="s-l" d="M28 40l24 0"/><path class="s-l" d="M60 40h12M72 30v20"/><path class="s-l" d="M78 34l10-8M78 46l10 8"/><path class="s-l" d="M40 26v-6"/><path class="s-l" d="M34 70h12"/></svg><b data-es="Vacuostato" data-eu="Hutsostatoa"></b><small data-es="avisa si hay vacío" data-eu="hutsa dagoen abisatzen du"></small></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MAR = "#242d5f", VACIO = "#cfe8d4", G = 9.81;
+  var DIAM = [10, 15, 20, 25, 30, 40, 50, 60, 80, 100];   // diámetros normales de catálogo (mm)
+  function n(v, d){ return v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function flecha(x1, y1, x2, y2, col, g){
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 4) return "";
+    var ux = dx / L, uy = dy / L, w = g || 3.5;
+    return '<path d="M' + x1 + ' ' + y1 + 'L' + (x2 - ux * 8) + ' ' + (y2 - uy * 8) + '" stroke="' + col + '" stroke-width="' + w + '"/>' +
+      '<path d="M' + x2 + ' ' + y2 + 'L' + (x2 - ux * 10 - uy * 6) + ' ' + (y2 - uy * 10 + ux * 6) + 'L' + (x2 - ux * 10 + uy * 6) + ' ' + (y2 - uy * 10 - ux * 6) + 'Z" fill="' + col + '"/>';
+  }
+
+  /* ---------- 1. Dibujo: por qué agarra ---------- */
+  function pintaQ(){
+    var s = "";
+    // tubo de vacío, ventosa y pieza
+    s += '<path d="M170 8V48" stroke="' + MAR + '" stroke-width="12"/><path d="M170 8V50" stroke="' + VACIO + '" stroke-width="8"/>';
+    s += '<path d="M156 48h28l36 42H120z" fill="#555c68" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<path d="M162 58h16l28 32H134z" fill="' + VACIO + '"/>';
+    s += '<rect x="70" y="90" width="200" height="22" rx="3" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+    // aire de fuera: flechas que empujan la pieza hacia arriba (por debajo)
+    for (var x = 90; x <= 250; x += 32) s += flecha(x, 160, x, 118, "#2b6cb0");
+    // y flechas pequeñas que empujan por arriba solo fuera de la ventosa
+    [84, 104, 236, 256].forEach(function(x){ s += flecha(x, 64, x, 86, "#2b6cb0", 2.5); });
+    s += '<text class="txt" x="170" y="80" text-anchor="middle">' + T("vacío", "hutsa") + '</text>';
+    s += '<text class="txt" x="170" y="180" text-anchor="middle" style="fill:#2b6cb0">' + T("presión atmosférica (1 bar) empuja", "presio atmosferikoak (1 bar) bultzatzen du") + '</text>';
+    s += '<text class="txt-s" x="196" y="22">' + T("al eyector", "eiektorera") + '</text>';
+    s += '<text class="txt-s" x="282" y="104">' + T("pieza", "pieza") + '</text>';
+    s += '<text class="txt-s" x="226" y="58">' + T("ventosa", "bentosa") + '</text>';
+    $("svg-q").innerHTML = s;
+  }
+
+  /* ---------- 3. Simulador de cálculo ----------
+     F1 = Δp · A  (Δp en N/mm² = bar · 0,1; A = π·D²/4 en mm²)  → N
+     Horizontal: necesaria = peso · 2.  Se cae si F total < peso.
+     Vertical:   necesaria = peso · 2 / μ (μ = 0,5 → peso · 4).  Se cae si μ · F total < peso. */
+  var C = { pos: "h", caida: 0, vel: 0 }, MU = 0.5;
+  function calculo(){
+    var m = +$("c-m").value, D = DIAM[+$("c-d").value], nv = +$("c-n").value, v = +$("c-v").value;
+    var A = Math.PI * D * D / 4, F1 = v * 0.1 * A, Ft = nv * F1, peso = m * G;
+    var nec = C.pos === "h" ? peso * 2 : peso * 2 / MU;
+    var sujeta = C.pos === "h" ? Ft : MU * Ft;            // fuerza que de verdad sujeta la pieza
+    return { m: m, D: D, nv: nv, v: v, F1: F1, Ft: Ft, peso: peso, nec: nec, sujeta: sujeta, cae: sujeta < peso };
+  }
+  function pintaC(){
+    var r = calculo(), s = "", caida = C.caida, SUELO = 228;
+    s += '<path d="M10 ' + SUELO + 'H330" stroke="' + MAR + '" stroke-width="2"/><path d="M10 ' + (SUELO + 1) + 'H330V240H10Z" fill="#e3e8ef"/>';
+    var w = Math.min(r.D * 0.5 + 10, 190 / r.nv - 6), h = 12 + r.D * 0.08;   // tamaño de cada ventosa en el dibujo
+    var esp = Math.min(12 + r.m * 0.6, 34);                                   // grosor de la pieza (más masa, más gruesa)
+    var k = 56 / Math.max(r.sujeta, r.peso);                                  // escala de las flechas (la más larga, 56 px)
+    if (C.pos === "h") {
+      // viga del robot, ventosas hacia abajo y pieza tumbada
+      s += '<path d="M170 0V30" stroke="#9aa3b2" stroke-width="14"/><rect x="50" y="30" width="240" height="14" rx="4" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.5"/>';
+      var yp = 44 + 10 + h;                                // cara de arriba de la pieza
+      for (var i = 0; i < r.nv; i++) {
+        var x = 60 + 220 * (i + 0.5) / r.nv;
+        s += '<path d="M' + (x - 3) + ' 44h6v10h-6z" fill="#7d8696" stroke="' + MAR + '"/>';
+        s += '<path d="M' + (x - w * 0.25) + ' 54h' + (w * 0.5) + 'l' + (w * 0.25) + ' ' + h + 'h-' + w + 'z" fill="#555c68" stroke="' + MAR + '" stroke-width="1.5"/>';
+        if (caida === 0) s += '<path d="M' + (x - w * 0.2) + ' ' + (58 + h * 0.3) + 'h' + (w * 0.4) + 'l' + (w * 0.2) + ' ' + (h * 0.7 - 4) + 'h-' + (w * 0.8) + 'z" fill="' + VACIO + '"/>';
+      }
+      var py = Math.min(yp + caida, SUELO - esp);
+      s += '<rect x="40" y="' + py + '" width="260" height="' + esp + '" rx="3" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/>';
+      s += '<text class="txt" x="170" y="' + (py + esp / 2 + 4) + '" text-anchor="middle">' + n(r.m, 1) + ' kg</text>';
+      // flechas: fuerza de las ventosas (verde, arriba) y peso (rojo, abajo)
+      if (caida === 0) s += flecha(316, py + esp / 2, 316, py + esp / 2 - Math.max(14, r.sujeta * k), "#1f8a4c") + flecha(24, py + esp / 2, 24, py + esp / 2 + Math.max(14, r.peso * k), "#c62f2f");
+    } else {
+      // brazo vertical a la izquierda, ventosas mirando a la derecha y pieza de pie
+      s += '<path d="M0 120H40" stroke="#9aa3b2" stroke-width="14"/><rect x="40" y="20" width="14" height="190" rx="4" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.5"/>';
+      var xp = 54 + 10 + h;
+      for (var j = 0; j < r.nv; j++) {
+        var y = 34 + 132 * (j + 0.5) / r.nv;
+        s += '<path d="M54 ' + (y - 3) + 'h10v6h-10z" fill="#7d8696" stroke="' + MAR + '"/>';
+        s += '<path d="M64 ' + (y - w * 0.25) + 'v' + (w * 0.5) + 'l' + h + ' ' + (w * 0.25) + 'v-' + w + 'z" fill="#555c68" stroke="' + MAR + '" stroke-width="1.5"/>';
+        if (caida === 0) s += '<path d="M' + (68 + h * 0.3) + ' ' + (y - w * 0.2) + 'v' + (w * 0.4) + 'l' + (h * 0.7 - 4) + ' ' + (w * 0.2) + 'v-' + (w * 0.8) + 'z" fill="' + VACIO + '"/>';
+      }
+      // la placa (140 px de alto) resbala hasta el suelo y luego vuelca hacia la derecha
+      var baja = SUELO - 140 - 30, top = 30 + Math.min(caida, baja), vuelco = Math.min(90, Math.max(0, caida - baja) * 0.5);
+      s += '<g transform="rotate(' + vuelco + ' ' + (xp + esp) + ' ' + SUELO + ')"><rect x="' + xp + '" y="' + top + '" width="' + esp + '" height="140" rx="3" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/></g>';
+      if (vuelco === 0) s += '<text class="txt" x="' + (xp + esp + 8) + '" y="' + (top + 74) + '">' + n(r.m, 1) + ' kg</text>';
+      // rozamiento (verde, hacia arriba) y peso (rojo, hacia abajo)
+      var cx = xp + esp + 72;
+      if (caida === 0) s += flecha(cx, top + 60, cx, top + 60 - Math.max(14, r.sujeta * k), "#1f8a4c");
+      if (caida === 0) s += flecha(cx + 30, top + 60, cx + 30, top + 60 + Math.max(14, r.peso * k), "#c62f2f");
+    }
+    $("svg-c").innerHTML = s;
+  }
+  function textosC(){
+    var r = calculo(), e = $("c-estado");
+    $("c-mt").textContent = n(r.m, 1) + " kg"; $("c-dt").textContent = "Ø " + r.D + " mm"; $("c-nt").textContent = r.nv; $("c-vt").textContent = "−" + n(r.v, 2) + " bar";
+    $("c-ley").innerHTML = '<span><i style="background:#1f8a4c"></i>' + (C.pos === "h" ? T("fuerza de las ventosas (F total)", "bentosen indarra (F guztira)") : T("rozamiento que sujeta (μ · F total)", "eusten duen marruskadura (μ · F guztira)")) + '</span><span><i style="background:#c62f2f"></i>' + T("peso de la pieza", "piezaren pisua") + '</span>';
+    $("c-f1").textContent = Math.round(r.F1) + " N"; $("c-ft").textContent = Math.round(r.Ft) + " N"; $("c-fn").textContent = Math.round(r.nec) + " N";
+    if (r.Ft >= r.nec) { e.className = "estado ok"; e.textContent = T("Aguanta con margen de seguridad. (En la realidad la fuerza es algo menor: mira el catálogo.)", "Segurtasun-tartearekin eusten dio. (Errealitatean indarra apur bat txikiagoa da: begiratu katalogoa.)"); }
+    else if (!r.cae) { e.className = "estado"; e.textContent = T("Quieta aguanta, pero sin margen: al moverse el robot se puede caer. Pon más ventosas, más grandes o más vacío.", "Geldi eusten dio, baina tarterik gabe: robota mugitzean eror daiteke. Jarri bentosa gehiago, handiagoak edo huts gehiago."); }
+    else { e.className = "estado mal"; e.textContent = C.pos === "h" ? T("¡Se cae! Las ventosas hacen menos fuerza que el peso de la pieza.", "Erori egiten da! Bentosek piezaren pisua baino indar txikiagoa egiten dute.") : T("¡Resbala y se cae! De lado, el rozamiento de la goma no puede con el peso.", "Irristatu eta erori egiten da! Alboan, gomaren marruskadurak ezin du pisuarekin."); }
+  }
+  ["c-m", "c-d", "c-n", "c-v"].forEach(function(id){ $(id).addEventListener("input", function(){ if (!calculo().cae) { C.caida = 0; C.vel = 0; } textosC(); }); });
+  $("c-pos").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    C.pos = b.getAttribute("data-v"); C.caida = 0; C.vel = 0; textosC();
+  });
+
+  /* ---------- 4. Esquema: electroválvula → eyector → ventosa + vacuostato ---------- */
+  function pintaE(){
+    var s = "", AIRE = "#ffc98a";
+    function caja(x, y, w, h, t1, t2){
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="#fff" stroke="' + MAR + '" stroke-width="2"/>' +
+        '<text class="txt" x="' + (x + w / 2) + '" y="' + (y + h / 2 + (t2 ? -2 : 4)) + '" text-anchor="middle">' + t1 + '</text>' +
+        (t2 ? '<text class="txt-s" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 11) + '" text-anchor="middle">' + t2 + '</text>' : "");
+    }
+    // tubos: aire comprimido (naranja) y vacío (verde)
+    s += '<path d="M20 40H70M140 40H190" stroke="' + MAR + '" stroke-width="10"/><path d="M20 40H70M140 40H190" stroke="' + AIRE + '" stroke-width="6"/>';
+    s += '<path d="M225 60V120M225 92H280" stroke="' + MAR + '" stroke-width="10"/><path d="M225 60V120M225 92H280" stroke="' + VACIO + '" stroke-width="6"/>';
+    s += '<path d="M260 40H300" stroke="' + MAR + '" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    s += caja(70, 22, 70, 36, T("electro-", "elektro-"), T("válvula", "balbula"));
+    s += caja(190, 22, 70, 36, T("eyector", "eiektorea"));
+    s += caja(280, 76, 54, 32, T("vacuos-", "hutsos-"), T("tato", "tatoa"));
+    s += '<text class="txt-s" x="8" y="18">' + T("aire", "aire") + '</text><text class="txt-s" x="8" y="29">' + T("comprimido", "konprimitua") + '</text>';
+    s += '<text class="txt-s" x="266" y="34">' + T("escape", "ihesa") + '</text>';
+    s += '<text class="txt-s" x="232" y="72" style="fill:#1f8a4c">' + T("vacío", "hutsa") + '</text>';
+    // ventosa y pieza
+    s += '<path d="M212 120h26l22 26h-70z" fill="#555c68" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="160" y="146" width="130" height="18" rx="3" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<text class="txt-s" x="150" y="136" text-anchor="end">' + T("ventosa", "bentosa") + '</text>';
+    // señal eléctrica al autómata
+    s += '<path d="M307 108V150" stroke="#c62f2f" stroke-width="1.8" stroke-dasharray="5 3"/>' + flecha(307, 140, 307, 160, "#c62f2f", 1.8);
+    s += '<text class="txt-s" x="334" y="176" text-anchor="end" style="fill:#c62f2f">' + T("«pieza cogida» → PLC", "«pieza helduta» → PLC") + '</text>';
+    $("svg-e").innerHTML = s;
+  }
+
+  alCambiarIdioma(function(){ pintaQ(); pintaE(); textosC(); pintaC(); });
+  textosC();
+  var ult = performance.now();
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.05); ult = t;
+    if (!$("svg-c").closest(".panel").hidden) {
+      // si no aguanta, la pieza cae con la gravedad hasta el suelo
+      if (calculo().cae && C.caida < 400) { C.vel += 900 * dt; C.caida += C.vel * dt; }
+      pintaC();
+    }
+    requestAnimationFrame(bucle);
+  }
+  pintaQ(); pintaE(); pintaC();
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

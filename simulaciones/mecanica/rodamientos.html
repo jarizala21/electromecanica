@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rodamientos</title>
+<meta name="description" content="Rodamientos: rodadura frente a deslizamiento, partes, tipos según la carga, designación (6205-2RS), montaje y desmontaje, lubricación y fallos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+/* Clases de los dibujos de esta ficha */
+.txt{font-size:10.5px;fill:#242d5f;font-weight:600}
+.txt-b{font-size:10px;fill:#fff;font-weight:700}
+.cifra{font-size:11px;fill:#b45f00;font-weight:700}
+.guia{stroke:#5d6382;stroke-width:.8;fill:none}
+.ac{fill:#c9cfd8;stroke:#242d5f;stroke-width:1.4;stroke-linejoin:round}
+.ray{fill:url(#rayado);stroke:#242d5f;stroke-width:1.4;stroke-linejoin:round}
+.bol{fill:#5c6575;stroke:#242d5f;stroke-width:1.2}
+.ico svg{width:100%;height:92px;display:block;background:#fff;border-radius:14px;margin-bottom:8px}
+/* Tarjetas de tipos */
+.tipo-r .t-dib{background:#fff;border-radius:14px;margin:0 0 10px;overflow:hidden}
+.tipo-r .t-dib svg{display:block;width:100%;height:auto}
+.tipo-r{transition:opacity .2s ease}
+.tipo-r.apagado{opacity:.3}
+.carga{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.carga b{color:var(--marino-txt)}
+/* Descifrador */
+.designa{font-size:clamp(22px,7vw,32px);font-weight:700;color:var(--marino-txt);letter-spacing:.02em}
+.entrada{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.entrada input{font:inherit;font-size:18px;font-weight:600;border:0;border-radius:12px;padding:8px 12px;background:var(--blanco);box-shadow:var(--sombra);color:var(--marino-txt);width:min(100%,220px);text-transform:uppercase}
+.trozos{display:flex;flex-wrap:wrap;gap:6px}
+.trozos span{border-radius:10px;padding:2px 10px;font-weight:700;font-size:18px}
+.t1{background:#e3eefa;color:#2b6cb0}.t2{background:#fff0dc;color:#b45f00}.t3{background:#e2f4e9;color:#1f8a4c}.t4{background:#fde6e3;color:#c62f2f}
+.leyenda-c{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#5d6382;justify-content:center;margin:0}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Rodamientos" data-eu="Errodamenduak"></p>
+      <h1 data-es="Rodamientos" data-eu="Errodamenduak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- Definiciones comunes a todos los dibujos: rayado de corte, degradado de las bolas y flechas de carga -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <pattern id="rayado" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="#dfe3ea"/><path d="M0 0v5" stroke="#8d99a6" stroke-width="1.2"/>
+    </pattern>
+    <radialGradient id="gbola" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#aab3c0"/><stop offset="1" stop-color="#4f5868"/></radialGradient>
+    <radialGradient id="gbola2" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff3df"/><stop offset=".45" stop-color="#f6a53a"/><stop offset="1" stop-color="#a85a00"/></radialGradient>
+    <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62f2f"/></marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f8a4c"/></marker>
+    <marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62f2f"/></marker>
+    <marker id="fd" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#b45f00"/></marker>
+  </defs></svg>
+
+  <!-- 1. Qué es -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Un <span class="clave">rodamiento</span> sujeta un <b>eje que gira</b> y lo deja girar con <b>muy poco rozamiento</b>. Entre el eje y la pieza fija pone unas <b>bolas o rodillos</b> que <b>ruedan</b> en lugar de deslizar.</p>
+      <p class="eu"><span class="clave">Errodamenduak</span> <b>biratzen ari den ardatz</b> bati eusten dio eta <b>marruskadura oso txikiarekin</b> biratzen uzten dio. Ardatzaren eta pieza finkoaren artean <b>bola edo arrabol</b> batzuk jartzen ditu, irristatu beharrean <b>errodatu</b> egiten dutenak.</p>
+      <p class="es">Lo llevan casi todas las máquinas: motores eléctricos, bombas, ventiladores, reductores, ruedas de coche, bicicletas…</p>
+      <p class="eu">Ia makina guztiek daramate: motor elektrikoek, ponpek, haizagailuek, abiadura-murrizgailuek, autoen gurpilek, bizikletek…</p>
+    </div>
+    <div class="rejilla">
+      <div class="card ico"><svg viewBox="0 0 160 92" aria-hidden="true">
+          <path d="M8 74h144" stroke="#242d5f" stroke-width="2"/><path d="M14 80l6-6M28 80l6-6M42 80l6-6M56 80l6-6M70 80l6-6M84 80l6-6M98 80l6-6M112 80l6-6M126 80l6-6M140 80l6-6" stroke="#8d99a6"/>
+          <rect x="50" y="36" width="56" height="38" rx="3" fill="#d9a066" stroke="#242d5f" stroke-width="2"/>
+          <path d="M112 54h30" stroke="#242d5f" stroke-width="2.5" marker-end="url(#fa)"/>
+          <path d="M44 72l-8 0M44 66l-12 0" stroke="#c62f2f" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3 class="es">Deslizar cuesta…</h3><h3 class="eu">Irristatzea nekeza da…</h3>
+        <p class="es">Arrastrar una caja por el suelo cuesta mucho: las superficies <b>rozan</b> y se calientan y se gastan.</p>
+        <p class="eu">Kaxa bat lurrean arrastatzea oso nekeza da: gainazalek <b>igurtzi</b> egiten dute, berotu eta higatu egiten dira.</p></div>
+      <div class="card ico"><svg viewBox="0 0 160 92" aria-hidden="true">
+          <path d="M8 80h144" stroke="#242d5f" stroke-width="2"/>
+          <rect x="50" y="30" width="56" height="38" rx="3" fill="#d9a066" stroke="#242d5f" stroke-width="2"/>
+          <circle cx="60" cy="74" r="6" fill="url(#gbola)" stroke="#242d5f" stroke-width="1.5"/><circle cx="78" cy="74" r="6" fill="url(#gbola)" stroke="#242d5f" stroke-width="1.5"/><circle cx="96" cy="74" r="6" fill="url(#gbola)" stroke="#242d5f" stroke-width="1.5"/>
+          <path d="M112 48h30" stroke="#242d5f" stroke-width="2.5" marker-end="url(#fv)"/></svg>
+        <h3 class="es">…rodar es fácil</h3><h3 class="eu">…errodatzea erraza da</h3>
+        <p class="es">Si la pones encima de unos rodillos, se mueve casi sin esfuerzo. El <b>rozamiento por rodadura</b> es mucho menor que el de deslizamiento.</p>
+        <p class="eu">Arrabol batzuen gainean jartzen baduzu, ia esfortzurik gabe mugitzen da. <b>Errodadura-marruskadura</b> irristatze-marruskadura baino askoz txikiagoa da.</p></div>
+    </div>
+    <div class="rejilla">
+      <div class="card ico"><svg viewBox="0 0 160 92" aria-hidden="true">
+          <rect x="30" y="16" width="100" height="60" rx="4" class="ray"/>
+          <rect x="30" y="30" width="100" height="32" fill="#e0b13a" stroke="#242d5f" stroke-width="1.4"/>
+          <rect x="18" y="36" width="124" height="20" rx="3" fill="#8d99a6" stroke="#242d5f" stroke-width="1.6"/>
+          <path d="M18 46h124" stroke="#fff" stroke-dasharray="6 4"/></svg>
+        <h3 class="es">Cojinete de fricción (casquillo)</h3><h3 class="eu">Kojinete laua (kasketa)</h3>
+        <p class="es">El eje gira <b>deslizando</b> dentro de un casquillo de bronce o plástico. Barato, silencioso y aguanta golpes, pero roza más y necesita engrase constante.</p>
+        <p class="eu">Ardatza brontzezko edo plastikozko kasketa baten barruan <b>irristatuz</b> biratzen da. Merkea, isila eta kolpeak jasaten ditu, baina marruskadura handiagoa du eta etengabe koipeztatu behar da.</p></div>
+      <div class="card ico"><svg viewBox="0 0 160 92" aria-hidden="true">
+          <path d="M36 12h88v20H36z" class="ray"/><path d="M36 60h88v20H36z" class="ray"/>
+          <circle cx="80" cy="25" r="0" />
+          <path d="M44 32h72v6H44zM44 54h72v6H44z" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.2"/>
+          <circle cx="80" cy="46" r="0"/>
+          <rect x="18" y="38" width="124" height="16" rx="3" fill="#8d99a6" stroke="#242d5f" stroke-width="1.6"/>
+          <circle cx="62" cy="28" r="4" class="bol"/><circle cx="98" cy="28" r="4" class="bol"/><circle cx="62" cy="64" r="4" class="bol"/><circle cx="98" cy="64" r="4" class="bol"/>
+          <path d="M18 46h124" stroke="#fff" stroke-dasharray="6 4"/></svg>
+        <h3 class="es">Rodamiento</h3><h3 class="eu">Errodamendua</h3>
+        <p class="es">Entre el eje y el alojamiento, unas bolas o rodillos <b>ruedan</b>. Arranca fácil, gira muy rápido, casi no se gasta y está normalizado: se compra por su código.</p>
+        <p class="eu">Ardatzaren eta ostatuaren artean, bola edo arrabol batzuk <b>errodatu</b> egiten dute. Erraz abiatzen da, oso azkar biratzen du, ia ez da higatzen eta normalizatuta dago: bere kodearekin erosten da.</p></div>
+      <div class="card ico"><svg viewBox="0 0 160 92" aria-hidden="true">
+          <rect x="14" y="40" width="132" height="14" rx="3" fill="#8d99a6" stroke="#242d5f" stroke-width="1.6"/>
+          <rect x="66" y="30" width="28" height="34" rx="3" class="ray"/>
+          <path d="M80 4v22" stroke="#2b6cb0" stroke-width="3" marker-end="url(#fr)"/>
+          <path d="M20 76h36" stroke="#c62f2f" stroke-width="3" marker-end="url(#fa)"/>
+          <text x="88" y="16" class="txt" style="fill:#2b6cb0">R</text><text x="20" y="70" class="txt" style="fill:#c62f2f">A</text></svg>
+        <h3 class="es">Las dos cargas</h3><h3 class="eu">Bi kargak</h3>
+        <p class="es"><b style="color:#2b6cb0">Radial (R)</b>: perpendicular al eje (el peso, el tiro de una correa). <b style="color:#c62f2f">Axial (A)</b>: a lo largo del eje (el empuje de un engranaje helicoidal). Cada tipo de rodamiento aguanta mejor una u otra.</p>
+        <p class="eu"><b style="color:#2b6cb0">Erradiala (R)</b>: ardatzarekiko perpendikularra (pisua, uhal baten tira). <b style="color:#c62f2f">Axiala (A)</b>: ardatzean zehar (engranaje helikoidal baten bultzada). Errodamendu mota bakoitzak hobeto jasaten du bata edo bestea.</p></div>
+    </div>
+  </section>
+
+  <!-- 2. Cómo gira (animación) -->
+  <section class="panel" data-tab="biraketa" data-es="Cómo gira" data-eu="Nola biratzen du" hidden>
+    <div class="card">
+      <p class="es">El aro interior va <b>fijo al eje</b> y gira con él. Las bolas ruedan entre los dos aros y la <b>jaula</b> las lleva a todas juntas. Fíjate en la bola naranja: la jaula gira a <b>menos de la mitad</b> de velocidad que el eje.</p>
+      <p class="eu">Barne-eraztuna <b>ardatzari finkatuta</b> doa eta harekin batera biratzen da. Bolak bi eraztunen artean errodatzen dira eta <b>kaiolak</b> denak batera eramaten ditu. Begiratu bola laranjari: kaiolak ardatzaren abiaduraren <b>erdia baino gutxiago</b> biratzen du.</p>
+    </div>
+    <figure class="fig"><svg id="svg-g" viewBox="0 0 340 250" role="img" aria-label="Rodamiento de bolas girando"></svg>
+      <figcaption data-es="Rodamiento rígido de bolas visto de frente, sin obturación (a cámara lenta)" data-eu="Bola-errodamendu zurruna aurretik ikusita, obturaziorik gabe (kamera geldoan)"></figcaption></figure>
+    <div class="lectura-g">
+      <div><small id="g-l1"></small><b id="g-v1"></b></div>
+      <div><small data-es="Jaula" data-eu="Kaiola"></small><b id="g-v2"></b></div>
+      <div><small data-es="Bola sobre sí misma" data-eu="Bola bere buruaren inguruan"></small><b id="g-v3"></b></div>
+    </div>
+    <div class="estado" id="g-txt"></div>
+    <div class="mandos">
+      <div class="chips" id="g-aro">
+        <button type="button" data-a="int" aria-pressed="true" data-es="Gira el aro interior (eje)" data-eu="Barne-eraztuna biratzen da (ardatza)"></button>
+        <button type="button" data-a="ext" aria-pressed="false" data-es="Gira el aro exterior (rueda)" data-eu="Kanpo-eraztuna biratzen da (gurpila)"></button>
+      </div>
+      <button type="button" class="boton claro" id="g-pausa"></button>
+      <div class="deslizador"><label><span data-es="Velocidad (a cámara lenta)" data-eu="Abiadura (kamera geldoan)"></span><output id="g-vt"></output></label><input id="g-v" type="range" min="0" max="20" step="1" value="6"></div>
+    </div>
+  </section>
+
+  <!-- 3. Partes -->
+  <section class="panel" data-tab="atalak" data-es="Partes" data-eu="Atalak" hidden>
+    <div class="dos">
+      <figure class="fig">
+        <svg id="svg-p" viewBox="0 0 340 200" role="img" aria-label="Partes del rodamiento"></svg>
+        <figcaption data-es="Rodamiento rígido de bolas 2RS: de frente (con media obturación quitada) y cortado" data-eu="2RS bola-errodamendu zurruna: aurretik (obturazio erdia kenduta) eta ebakita"></figcaption>
+      </figure>
+      <ul class="partes" data-svg="svg-p">
+        <li><button type="button" data-parte="ext"><span class="n">1</span><span><b class="es">Aro exterior</b><b class="eu">Kanpo-eraztuna</b><small class="es">Va metido en el alojamiento (la carcasa). Normalmente no gira.</small><small class="eu">Ostatuan (karkasan) sartuta doa. Normalean ez da biratzen.</small></span></button></li>
+        <li><button type="button" data-parte="int"><span class="n">2</span><span><b class="es">Aro interior</b><b class="eu">Barne-eraztuna</b><small class="es">Va montado en el eje, casi siempre con apriete, y gira con él.</small><small class="eu">Ardatzean muntatuta doa, ia beti estututa, eta harekin batera biratzen da.</small></span></button></li>
+        <li><button type="button" data-parte="bol"><span class="n">3</span><span><b class="es">Elementos rodantes (bolas)</b><b class="eu">Errodadura-elementuak (bolak)</b><small class="es">Bolas, rodillos o agujas de acero templado. Ruedan entre los dos aros y llevan la carga.</small><small class="eu">Altzairu tenplatuzko bolak, arrabolak edo orratzak. Bi eraztunen artean errodatzen dute eta karga eramaten dute.</small></span></button></li>
+        <li><button type="button" data-parte="pis"><span class="n">4</span><span><b class="es">Pistas de rodadura</b><b class="eu">Errodadura-pistak</b><small class="es">Las ranuras pulidas de los aros por donde ruedan las bolas. Un golpe las marca y el rodamiento empieza a hacer ruido.</small><small class="eu">Bolak errodatzen diren eraztunetako arteka leunduak. Kolpe batek markatu egiten ditu eta errodamendua zaratatsu hasten da.</small></span></button></li>
+        <li><button type="button" data-parte="jau"><span class="n">5</span><span><b class="es">Jaula</b><b class="eu">Kaiola</b><small class="es">Mantiene las bolas separadas a la misma distancia para que no se toquen. De chapa de acero, latón o plástico (poliamida).</small><small class="eu">Bolak distantzia berean bereizita mantentzen ditu, elkar ukitu ez dezaten. Altzairuzko txapazkoa, letoizkoa edo plastikozkoa (poliamida).</small></span></button></li>
+        <li><button type="button" data-parte="obt"><span class="n">6</span><span><b class="es">Obturaciones (2RS) o tapas (2Z)</b><b class="eu">Obturazioak (2RS) edo tapak (2Z)</b><small class="es">Cierran los lados: no entra suciedad y no sale la grasa. <b>RS</b> = de goma, con contacto (cierran mejor). <b>Z</b> = chapa metálica, sin contacto (frenan menos). El «2» = una en cada lado.</small><small class="eu">Alboak ixten dituzte: ez da zikinkeriarik sartzen eta koipea ez da ateratzen. <b>RS</b> = gomazkoa, kontaktuduna (hobeto ixten du). <b>Z</b> = metalezko txapa, kontakturik gabea (gutxiago balaztatzen du). «2» = bat alde bakoitzean.</small></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Tipos -->
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak" hidden>
+    <div class="card">
+      <p class="es">Cada tipo se elige según la <b>carga</b> que tiene que aguantar. Los dibujos son medio rodamiento <b>cortado</b> (encima del eje). Flecha <b style="color:#2b6cb0">azul = carga radial</b>, <b style="color:#c62f2f">roja = axial</b>: cuanto más gruesa, más aguanta.</p>
+      <p class="eu">Mota bakoitza jasan behar duen <b>kargaren</b> arabera aukeratzen da. Marrazkiak errodamendu erdia dira, <b>ebakita</b> (ardatzaren gainean). <b style="color:#2b6cb0">Gezi urdina = karga erradiala</b>, <b style="color:#c62f2f">gorria = axiala</b>: zenbat eta lodiagoa, orduan eta gehiago jasaten du.</p>
+    </div>
+    <div class="chips" id="m-filtro"></div>
+    <div class="rejilla" id="m-lista"></div>
+  </section>
+
+  <!-- 5. Designación -->
+  <section class="panel" data-tab="izendapena" data-es="Designación" data-eu="Izendapena" hidden>
+    <div class="card">
+      <p class="es">Todos los fabricantes usan el mismo código básico. Ejemplo: <b>6205-2RS</b></p>
+      <p class="eu">Fabrikatzaile guztiek oinarrizko kode bera erabiltzen dute. Adibidez: <b>6205-2RS</b></p>
+      <div class="trozos" style="margin:6px 0 10px"><span class="t1">6</span><span class="t2">2</span><span class="t3">05</span><span class="t4">-2RS</span></div>
+      <ul class="es">
+        <li><b style="color:#2b6cb0">6</b> = tipo: rígido de bolas.</li>
+        <li><b style="color:#b45f00">2</b> = serie: lo «robusto» que es (0 extraligera, 2 ligera, 3 media, 4 pesada). Mismo agujero, más grueso cuanto mayor.</li>
+        <li><b style="color:#1f8a4c">05</b> = diámetro interior: <b>05 × 5 = 25 mm</b>. ¡Ojo! <b>00 = 10, 01 = 12, 02 = 15, 03 = 17 mm</b>. De 04 en adelante, × 5.</li>
+        <li><b style="color:#c62f2f">2RS</b> = sufijo: dos obturaciones de goma. Otros: 2Z (tapas metálicas), C3 (más holgura)…</li>
+      </ul>
+      <ul class="eu">
+        <li><b style="color:#2b6cb0">6</b> = mota: bola-errodamendu zurruna.</li>
+        <li><b style="color:#b45f00">2</b> = seriea: zein «sendoa» den (0 oso arina, 2 arina, 3 ertaina, 4 astuna). Zulo bera, lodiagoa zenbat eta handiagoa.</li>
+        <li><b style="color:#1f8a4c">05</b> = barne-diametroa: <b>05 × 5 = 25 mm</b>. Kontuz! <b>00 = 10, 01 = 12, 02 = 15, 03 = 17 mm</b>. 04tik aurrera, × 5.</li>
+        <li><b style="color:#c62f2f">2RS</b> = atzizkia: bi gomazko obturazio. Beste batzuk: 2Z (metalezko tapak), C3 (lasaiera handiagoa)…</li>
+      </ul>
+    </div>
+    <div class="card" style="display:grid;gap:12px">
+      <h3 class="es">Descifrador: escribe el código de un rodamiento</h3><h3 class="eu">Deszifratzailea: idatzi errodamendu baten kodea</h3>
+      <div class="entrada"><input id="d-in" type="text" value="6205-2RS" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Código del rodamiento"></div>
+      <div class="chips" id="d-ej"></div>
+      <div class="trozos" id="d-trozos"></div>
+      <div class="estado" id="d-tit"></div>
+      <figure class="fig" style="box-shadow:none;padding:0"><svg id="svg-d" viewBox="0 0 250 200" role="img" aria-label="Medidas del rodamiento"></svg></figure>
+      <div class="rejilla" id="d-expl"></div>
+      <p class="nota es">Las medidas D y B solo salen para los rígidos de bolas más comunes (60xx, 62xx, 63xx de 10 a 50 mm y algunos pequeños). Para los demás, mira el catálogo del fabricante.</p>
+      <p class="nota eu">D eta B neurriak bola-errodamendu zurrun ohikoenetan bakarrik ateratzen dira (60xx, 62xx, 63xx, 10etik 50 mm-ra, eta txiki batzuk). Besteetarako, begiratu fabrikatzailearen katalogoa.</p>
+    </div>
+  </section>
+
+  <!-- 6. Montaje y desmontaje -->
+  <section class="panel" data-tab="muntaketa" data-es="Montaje" data-eu="Muntaketa" hidden>
+    <div class="recuerda">
+      <h2 data-es="La regla de oro" data-eu="Urrezko araua"></h2>
+      <p class="es" style="margin:0">La fuerza se aplica <b>solo al aro que se ajusta</b> (el que entra con apriete). La fuerza <b>nunca debe pasar por las bolas</b>: marcarían las pistas. Y <b>nunca martillo directo</b> sobre el rodamiento.</p>
+      <p class="eu" style="margin:0">Indarra <b>doitzen den eraztunari bakarrik</b> ematen zaio (estututa sartzen denari). Indarrak <b>ez du inoiz bolen artetik pasatu behar</b>: pistak markatuko lituzke. Eta <b>inoiz ez mailua zuzenean</b> errodamenduaren gainean.</p>
+    </div>
+    <div class="card"><p class="es" style="margin:0">Hay que meter un rodamiento en el eje: el <b>aro interior</b> entra con apriete. Elige cómo lo harías.</p><p class="eu" style="margin:0">Errodamendu bat ardatzean sartu behar da: <b>barne-eraztuna</b> estututa sartzen da. Aukeratu nola egingo zenukeen.</p></div>
+    <div class="chips" id="mo-op"></div>
+    <figure class="fig"><svg id="svg-m" viewBox="0 0 340 210" role="img" aria-label="Montaje del rodamiento en el eje"></svg></figure>
+    <div class="estado" id="mo-txt"></div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Antes de montar</h3><h3 class="eu">Muntatu aurretik</h3>
+        <ul class="es"><li>Manos, herramientas y eje <b>limpios</b>.</li><li>Saca el rodamiento de su caja <b>justo antes</b> de montarlo. No lo laves: ya trae su protección.</li><li>Comprueba el eje y el alojamiento: sin rebabas ni óxido, y con la medida correcta.</li></ul>
+        <ul class="eu"><li>Eskuak, erremintak eta ardatza <b>garbi</b>.</li><li>Atera errodamendua bere kutxatik muntatu <b>aurretxoan</b>. Ez garbitu: badakar bere babesa.</li><li>Egiaztatu ardatza eta ostatua: bizarrik eta herdoilik gabe, eta neurri egokiarekin.</li></ul></div>
+      <div class="card"><h3 class="es">Calentador por inducción</h3><h3 class="eu">Indukzio-berogailua</h3>
+        <p class="es">Calienta el rodamiento y el aro interior se <b>dilata</b> unas centésimas de mm: entra en el eje sin fuerza. Unos <b>80-110 °C</b>, nunca más de <b>120 °C</b>. Nunca con soplete. Guantes contra el calor.</p>
+        <p class="eu">Errodamendua berotzen du eta barne-eraztuna milimetro-ehunen batzuk <b>dilatatzen</b> da: indarrik gabe sartzen da ardatzean. <b>80-110 °C</b> inguru, inoiz ez <b>120 °C</b> baino gehiago. Inoiz ez soldagailu-sopletearekin. Beroaren aurkako eskularruak.</p></div>
+      <div class="card"><h3 class="es">Desmontar: extractor</h3><h3 class="eu">Desmuntatu: erauzgailua</h3>
+        <p class="es">Las garras agarran el <b>aro que tiene el apriete</b> (en un eje, el interior) y el husillo empuja el eje. Si no hay sitio para las garras, separador de rodamientos.</p>
+        <p class="eu">Atzaparrek <b>estututa dagoen eraztuna</b> heltzen dute (ardatz batean, barnekoa) eta torloju nagusiak ardatza bultzatzen du. Atzaparrentzako lekurik ez badago, errodamendu-bereizlea.</p>
+        <p class="es" style="margin:0"><a href="../herramientas/extractores.html">Ficha de los extractores →</a></p>
+        <p class="eu" style="margin:0"><a href="../herramientas/extractores.html">Erauzgailuen fitxa →</a></p></div>
+    </div>
+  </section>
+
+  <!-- 7. Lubricación y fallos -->
+  <section class="panel" data-tab="matxurak" data-es="Lubricación y fallos" data-eu="Lubrifikazioa eta matxurak" hidden>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Grasa</h3><h3 class="eu">Koipea</h3><p class="es">Lo más habitual. Se llena solo <b>un tercio o la mitad</b> del hueco libre: demasiada grasa también calienta.</p><p class="eu">Ohikoena. Hutsune librearen <b>herena edo erdia</b> bakarrik betetzen da: koipe gehiegik ere berotu egiten du.</p></div>
+      <div class="card"><h3 class="es">Aceite</h3><h3 class="eu">Olioa</h3><p class="es">Para velocidades o temperaturas altas (reductores, cajas de cambio): el aceite además refrigera.</p><p class="eu">Abiadura edo tenperatura handietarako (abiadura-murrizgailuak, abiadura-kaxak): olioak hoztu ere egiten du.</p></div>
+      <div class="card"><h3 class="es">Cerrados (2RS, 2Z)</h3><h3 class="eu">Itxiak (2RS, 2Z)</h3><p class="es">Vienen engrasados <b>para toda su vida</b>: no se engrasan. Cuando fallan, se cambian.</p><p class="eu"><b>Bizitza osorako</b> koipeztatuta datoz: ez dira koipeztatzen. Hondatzen direnean, aldatu egiten dira.</p></div>
+    </div>
+    <div class="tabla"><table>
+      <thead><tr><th data-es="Síntoma" data-eu="Sintoma"></th><th data-es="Causa probable" data-eu="Kausa probablea"></th><th data-es="Qué hacer" data-eu="Zer egin"></th></tr></thead>
+      <tbody id="f-tabla"></tbody>
+    </table></div>
+    <div class="card"><h3 class="es">Cómo se revisa un rodamiento en marcha</h3><h3 class="eu">Nola berrikusten den martxan dagoen errodamendu bat</h3>
+      <ul class="es"><li><b>Escuchar</b>: con un estetoscopio de mecánico. Un rodamiento sano hace un zumbido suave y regular.</li><li><b>Temperatura</b>: con termómetro de infrarrojos. Si sube de repente, algo pasa.</li><li><b>Vibraciones</b>: con un medidor de vibraciones; avisa antes de que se rompa.</li><li><b>Parado y sin tensión</b>: girar a mano (debe ir suave) y mover el eje para notar holgura.</li></ul>
+      <ul class="eu"><li><b>Entzun</b>: mekanikariaren estetoskopioarekin. Errodamendu osasuntsu batek burrunba leun eta erregularra egiten du.</li><li><b>Tenperatura</b>: infragorrien termometroarekin. Bat-batean igotzen bada, zerbait gertatzen da.</li><li><b>Bibrazioak</b>: bibrazio-neurgailuarekin; hautsi aurretik ohartarazten du.</li><li><b>Geldirik eta tentsiorik gabe</b>: eskuz biratu (leun joan behar du) eta ardatza mugitu lasaiera nabaritzeko.</li></ul></div>
+  </section>
+
+  <!-- 8. Test -->
+  <section class="panel" data-tab="ariketa" data-es="Test" data-eu="Testa" hidden>
+    <div class="estado" id="q-res"></div>
+    <div id="quiz" style="display:grid;gap:12px"></div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MAR = "#242d5f";
+  function n(v){ return String(v).replace(".", ","); }
+
+  /* ================= 2. ANIMACIÓN: RODAMIENTO GIRANDO =================
+     Física de la rodadura pura (sin deslizar):
+       · la bola toca el aro interior en el radio (RPW - RB) y el exterior en (RPW + RB)
+       · velocidad de la jaula:  wc = [wi·(RPW-RB) + wo·(RPW+RB)] / (2·RPW)
+       · giro de la bola:        wb = [wo·(RPW+RB) - wi·(RPW-RB)] / (2·RB)
+     Con el aro exterior quieto sale wc ≈ 0,39·wi: la jaula va a menos de la mitad. */
+  var CX = 170, CY = 125, RPW = 70, RB = 16, NB = 9;
+  var G = { aro: "int", rpm: 6, pausa: false, ai: 0, ao: 0, ac: 0, ab: 0 };
+  function anillo(r1, r2, color, extra){
+    return '<path d="M' + (CX - r2) + ' ' + CY + 'a' + r2 + ' ' + r2 + ' 0 1 0 ' + 2 * r2 + ' 0a' + r2 + ' ' + r2 + ' 0 1 0 ' + (-2 * r2) + ' 0Z' +
+      'M' + (CX - r1) + ' ' + CY + 'a' + r1 + ' ' + r1 + ' 0 1 0 ' + 2 * r1 + ' 0a' + r1 + ' ' + r1 + ' 0 1 0 ' + (-2 * r1) + ' 0Z" fill="' + color + '" fill-rule="evenodd" stroke="' + MAR + '" stroke-width="1.6"' + (extra || "") + '/>';
+  }
+  function dibujoGiro(){
+    var s = "";
+    // aro exterior (con una marca roja para ver si gira)
+    s += '<g id="g-ext">' + anillo(86, 110, "#c9cfd8") + '<path d="M' + CX + ' ' + (CY - 109) + 'l-6 -0 6 14 6 -14z" fill="#c62f2f"/></g>';
+    // jaula: anillo de latón con remaches entre las bolas
+    s += '<g id="g-jau">' + anillo(62, 78, "#e0b13a");
+    for (var i = 0; i < NB; i++) {
+      var a = (i + 0.5) * 2 * Math.PI / NB;
+      s += '<circle cx="' + (CX + RPW * Math.cos(a)).toFixed(1) + '" cy="' + (CY + RPW * Math.sin(a)).toFixed(1) + '" r="2.6" fill="' + (i === 0 ? "#242d5f" : "#8a6d1e") + '"/>';
+    }
+    s += '</g>';
+    // bolas: cada una con una raya para ver cómo gira sobre sí misma
+    for (var j = 0; j < NB; j++) {
+      s += '<g id="b' + j + '"><circle r="' + RB + '" fill="url(#' + (j === 0 ? "gbola2" : "gbola") + ')" stroke="' + MAR + '" stroke-width="1.4"/>' +
+        '<g class="giro"><path d="M-11 0H11" stroke="' + (j === 0 ? "#7a3d00" : "#4f5868") + '" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-9" r="2.2" fill="' + (j === 0 ? "#7a3d00" : "#4f5868") + '"/></g></g>';
+    }
+    // aro interior + eje (con chavetero y marca roja)
+    s += '<g id="g-int">' + anillo(36, 54, "#c9cfd8") + '<circle cx="' + CX + '" cy="' + CY + '" r="36" fill="#8d99a6" stroke="' + MAR + '" stroke-width="1.6"/>' +
+      '<rect x="' + (CX - 5) + '" y="' + (CY - 36) + '" width="10" height="9" fill="#5c6575" stroke="' + MAR + '"/>' +
+      '<path d="M' + CX + ' ' + (CY - 53) + 'l-5 0 5 12 5 -12z" fill="#c62f2f"/></g>';
+    s += '<text class="txt-b" x="' + CX + '" y="' + (CY + 4) + '" text-anchor="middle" data-es="eje" data-eu="ardatza"></text>';
+    // rótulos fijos
+    s += '<path class="guia" d="M62 30L100 56"/><text class="txt" x="6" y="28" data-es="aro exterior" data-eu="kanpo-eraztuna"></text>';
+    s += '<path class="guia" d="M276 30L226 62"/><text class="txt" x="334" y="28" text-anchor="end" data-es="bolas" data-eu="bolak"></text>';
+    s += '<path class="guia" d="M40 222L122 172"/><text class="txt" x="6" y="232" data-es="jaula" data-eu="kaiola"></text>';
+    s += '<path class="guia" d="M282 222L205 158"/><text class="txt" x="334" y="232" text-anchor="end" data-es="aro interior" data-eu="barne-eraztuna"></text>';
+    $("svg-g").innerHTML = s;
+  }
+  dibujoGiro();
+  var gExt = $("g-ext"), gJau = $("g-jau"), gInt = $("g-int"), bolas = [];
+  for (var k = 0; k < NB; k++) bolas.push({ g: $("b" + k), giro: $("b" + k).querySelector(".giro") });
+
+  function velocidades(){
+    var w = G.rpm;                                   // vueltas por minuto del aro que gira
+    var wi = G.aro === "int" ? w : 0, wo = G.aro === "ext" ? w : 0;
+    var wc = (wi * (RPW - RB) + wo * (RPW + RB)) / (2 * RPW);
+    var wb = (wo * (RPW + RB) - wi * (RPW - RB)) / (2 * RB);
+    return { wi: wi, wo: wo, wc: wc, wb: wb };
+  }
+  function posiciones(){
+    gExt.setAttribute("transform", "rotate(" + G.ao.toFixed(2) + " " + CX + " " + CY + ")");
+    gInt.setAttribute("transform", "rotate(" + G.ai.toFixed(2) + " " + CX + " " + CY + ")");
+    gJau.setAttribute("transform", "rotate(" + G.ac.toFixed(2) + " " + CX + " " + CY + ")");
+    bolas.forEach(function(b, i){
+      var a = (G.ac + i * 360 / NB - 90) * Math.PI / 180;
+      b.g.setAttribute("transform", "translate(" + (CX + RPW * Math.cos(a)).toFixed(2) + " " + (CY + RPW * Math.sin(a)).toFixed(2) + ")");
+      b.giro.setAttribute("transform", "rotate(" + G.ab.toFixed(2) + ")");
+    });
+  }
+  function lecturas(){
+    var v = velocidades();
+    $("g-vt").textContent = G.rpm + " rpm";
+    $("g-l1").textContent = G.aro === "int" ? T("Eje y aro interior", "Ardatza eta barne-eraztuna") : T("Aro exterior", "Kanpo-eraztuna");
+    $("g-v1").textContent = n(G.rpm.toFixed(1)) + " rpm";
+    $("g-v2").textContent = n(v.wc.toFixed(1)) + " rpm";
+    $("g-v3").textContent = n(Math.abs(v.wb - v.wc).toFixed(1)) + " rpm";
+    $("g-pausa").textContent = G.pausa ? T("▶ Seguir", "▶ Jarraitu") : T("❚❚ Pausa", "❚❚ Pausa");
+    $("g-txt").textContent = G.aro === "int"
+      ? T("La jaula da unas 0,39 vueltas por cada vuelta del eje. Es como un lápiz que rueda entre dos reglas: si mueves la de arriba 10 cm, el lápiz avanza solo 5 cm. Y cada bola gira sobre sí misma unas 2 veces más rápido que el eje.",
+          "Kaiolak 0,39 bira inguru ematen ditu ardatzaren bira bakoitzeko. Bi erregelaren artean errodatzen den arkatz bat bezala da: goikoa 10 cm mugitzen baduzu, arkatzak 5 cm bakarrik aurreratzen du. Eta bola bakoitzak bere buruaren inguruan ardatza baino 2 aldiz azkarrago biratzen du gutxi gorabehera.")
+      : T("Ahora el eje está quieto y gira el aro exterior, como en el buje de una rueda. La jaula va más deprisa: unas 0,61 vueltas por cada vuelta del aro.",
+          "Orain ardatza geldirik dago eta kanpo-eraztuna biratzen da, gurpil baten bujean bezala. Kaiola azkarrago doa: 0,61 bira inguru eraztunaren bira bakoitzeko.");
+  }
+  $("g-v").addEventListener("input", function(){ G.rpm = +this.value; lecturas(); });
+  $("g-pausa").addEventListener("click", function(){ G.pausa = !G.pausa; lecturas(); });
+  $("g-aro").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    G.aro = b.getAttribute("data-a");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    lecturas();
+  });
+  var ult = performance.now();
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t;
+    if (!G.pausa && !$("svg-g").closest(".panel").hidden) {
+      var v = velocidades(), f = 6 * dt;            // rpm → grados: 1 rpm = 6 °/s
+      G.ai += v.wi * f; G.ao += v.wo * f; G.ac += v.wc * f; G.ab += v.wb * f;
+      posiciones();
+    }
+    requestAnimationFrame(bucle);
+  }
+  posiciones();
+  requestAnimationFrame(bucle);
+
+  /* ================= 3. PARTES: vista de frente + corte ================= */
+  function dibujoPartes(){
+    var s = "", fx = 85, fy = 95;
+    function anilloF(r1, r2, color){
+      return '<path d="M' + (fx - r2) + ' ' + fy + 'a' + r2 + ' ' + r2 + ' 0 1 0 ' + 2 * r2 + ' 0a' + r2 + ' ' + r2 + ' 0 1 0 ' + (-2 * r2) + ' 0Z' +
+        'M' + (fx - r1) + ' ' + fy + 'a' + r1 + ' ' + r1 + ' 0 1 0 ' + 2 * r1 + ' 0a' + r1 + ' ' + r1 + ' 0 1 0 ' + (-2 * r1) + ' 0Z" fill="' + color + '" fill-rule="evenodd" stroke="' + MAR + '" stroke-width="1.4"/>';
+    }
+    // --- vista de frente ---
+    s += '<g class="resaltable" data-parte="ext">' + anilloF(56, 72, "#c9cfd8") + '</g>';
+    s += '<g class="resaltable" data-parte="int">' + anilloF(24, 36, "#c9cfd8") + '</g>';
+    s += '<g class="resaltable" data-parte="jau">' + anilloF(41, 51, "#e0b13a") + '</g>';
+    s += '<g class="resaltable" data-parte="bol">';
+    for (var i = 0; i < 9; i++) {
+      var a = (i * 40 - 90) * Math.PI / 180;
+      s += '<circle cx="' + (fx + 46 * Math.cos(a)).toFixed(1) + '" cy="' + (fy + 46 * Math.sin(a)).toFixed(1) + '" r="10" fill="url(#gbola)" stroke="' + MAR + '" stroke-width="1.2"/>';
+    }
+    s += '</g>';
+    // media obturación (mitad de abajo) tapando las bolas
+    s += '<g class="resaltable" data-parte="obt"><path d="M' + (fx - 56) + ' ' + fy + 'A56 56 0 0 0 ' + (fx + 56) + ' ' + fy + 'H' + (fx + 37) + 'A37 37 0 0 1 ' + (fx - 37) + ' ' + fy + 'Z" fill="#b03a2e" stroke="' + MAR + '" stroke-width="1.4"/>' +
+      '<path d="M' + (fx - 46) + ' ' + fy + 'A46 46 0 0 0 ' + (fx + 46) + ' ' + fy + '" fill="none" stroke="#7a2018" stroke-width="1" stroke-dasharray="3 3"/></g>';
+    s += '<g class="resaltable" data-parte="pis"><circle cx="' + fx + '" cy="' + fy + '" r="56" fill="none" stroke="#f39200" stroke-width="2.4"/><circle cx="' + fx + '" cy="' + fy + '" r="36" fill="none" stroke="#f39200" stroke-width="2.4"/></g>';
+    s += '<circle cx="' + fx + '" cy="' + fy + '" r="24" fill="#fff" stroke="' + MAR + '" stroke-width="1.2"/>';
+    s += '<text class="txt" x="' + fx + '" y="194" text-anchor="middle" data-es="De frente" data-eu="Aurretik"></text>';
+
+    // --- corte (mitad de arriba; la de abajo es simétrica respecto al eje y = 95) ---
+    function mitad(esp){   // esp = true → mitad de abajo (simétrica)
+      var g = esp ? ' transform="matrix(1 0 0 -1 0 190)"' : '';
+      var t = '<g' + g + '>';
+      t += '<path class="ray resaltable" data-parte="ext" d="M230 23H272V41H257.8A10.5 10.5 0 0 0 244.2 41H230Z"/>';
+      t += '<path class="ray resaltable" data-parte="int" d="M230 71V57H244.2A10.5 10.5 0 0 0 257.8 57H272V71Z"/>';
+      t += '<g class="resaltable" data-parte="jau"><rect x="236" y="46.5" width="5" height="5" fill="#e0b13a" stroke="' + MAR + '"/><rect x="261" y="46.5" width="5" height="5" fill="#e0b13a" stroke="' + MAR + '"/></g>';
+      t += '<circle class="resaltable" data-parte="bol" cx="251" cy="49" r="10" fill="url(#gbola)" stroke="' + MAR + '" stroke-width="1.2"/>';
+      t += '<g class="resaltable" data-parte="obt"><path d="M231.5 41h3v15l-2 1.5h-1z" fill="#b03a2e" stroke="' + MAR + '" stroke-width=".8"/><path d="M267.5 41h3v16.5h-1l-2-1.5z" fill="#b03a2e" stroke="' + MAR + '" stroke-width=".8"/></g>';
+      t += '<g class="resaltable" data-parte="pis"><path d="M257.8 41A10.5 10.5 0 0 0 244.2 41M244.2 57A10.5 10.5 0 0 0 257.8 57" fill="none" stroke="#f39200" stroke-width="2.4"/></g>';
+      return t + '</g>';
+    }
+    s += '<rect x="214" y="71" width="74" height="48" fill="#eef0f3"/>';
+    s += mitad(false) + mitad(true);
+    s += '<path d="M206 95H296" stroke="' + MAR + '" stroke-width="1" stroke-dasharray="10 3 2 3"/>';
+    s += '<text class="txt" x="251" y="194" text-anchor="middle" data-es="Cortado" data-eu="Ebakita"></text>';
+    s += '<text class="txt" x="300" y="98" style="font-size:9px;fill:#5d6382" data-es="eje" data-eu="ardatza"></text>';
+    $("svg-p").innerHTML = s;
+  }
+  dibujoPartes();
+
+  /* ================= 4. TIPOS ================= */
+  // Medio rodamiento cortado en un viewBox 160 × 100. Eje en y = 94.
+  // Niveles de carga: 0 nada, 1 poca, 2 media, 3 alta, 4 muy alta. ax2 = aguanta axial en los dos sentidos.
+  var TIPOS = [
+    { id: "rig", n: ["Rígido de bolas", "Bola-errodamendu zurruna"], cat: ["radial"], R: 3, A: 1, ax2: true, yb: 76, xs: [52, 108],
+      d: '<path class="ray" d="M52 24H108V40H89.07A13.5 13.5 0 0 0 70.93 40H52Z"/><path class="ray" d="M52 76V60H70.93A13.5 13.5 0 0 0 89.07 60H108V76Z"/><circle cx="80" cy="50" r="13" class="bol"/>',
+      u: ["El más usado: motores eléctricos, ventiladores, bombas, electrodomésticos. Gira muy rápido.", "Erabiliena: motor elektrikoak, haizagailuak, ponpak, etxetresna elektrikoak. Oso azkar biratzen du."] },
+    { id: "ang", n: ["De contacto angular", "Kontaktu angeluarrekoa"], cat: ["comb"], R: 2, A: 2, ax2: false, yb: 76, xs: [52, 108],
+      d: '<path class="ray" d="M52 24H108V40H89.07A13.5 13.5 0 0 0 70.45 40.45L64 35H52Z"/><path class="ray" d="M52 76V60H70.93A13.5 13.5 0 0 0 89.55 59.55L96 65H108V76Z"/><circle cx="80" cy="50" r="13" class="bol"/><path d="M64 34L96 66" stroke="#b45f00" stroke-width="1.2" stroke-dasharray="4 3"/>',
+      u: ["Las bolas apoyan en diagonal: aguanta carga combinada, la axial en un solo sentido. Se montan por parejas. Husillos de máquinas, bombas.", "Bolak diagonalean bermatzen dira: karga konbinatua jasaten du, axiala noranzko bakarrean. Binaka muntatzen dira. Makinen ardatz nagusiak, ponpak."] },
+    { id: "cil", n: ["De rodillos cilíndricos", "Arrabol zilindrikoduna"], cat: ["radial"], R: 4, A: 0, yb: 76, xs: [52, 108],
+      d: '<path class="ray" d="M52 24H108V46H96V38H64V46H52Z"/><path class="ray" d="M52 76V62H108V76Z"/><rect x="65" y="38" width="30" height="24" rx="2" class="bol"/>',
+      u: ["El rodillo apoya en una línea, no en un punto: muchísima carga radial. Casi nada de axial. Motores grandes, reductores.", "Arrabola lerro batean bermatzen da, ez puntu batean: karga erradial izugarria. Axialik ia ez. Motor handiak, abiadura-murrizgailuak."] },
+    { id: "con", n: ["De rodillos cónicos", "Arrabol konikoduna"], cat: ["comb"], R: 4, A: 3, ax2: false, yb: 76, xs: [52, 108],
+      d: '<path class="ray" d="M52 24H108V30L52 44Z"/><path class="ray" d="M52 76V66L100 60.2V55H108V76Z"/><path class="bol" d="M64 41L98 32.5L98 60.5L64 64.6Z"/>',
+      u: ["Mucha carga radial y axial a la vez (axial en un sentido): se montan por parejas enfrentadas. Bujes de ruedas, diferenciales.", "Karga erradial eta axial handia aldi berean (axiala noranzko batean): binaka muntatzen dira, aurrez aurre. Gurpilen bujeak, diferentzialak."] },
+    { id: "agu", n: ["De agujas", "Orratz-errodamendua"], cat: ["radial"], R: 3, A: 0, yb: 46, xs: [54, 106], eje: 46,
+      d: '<path class="ray" d="M54 30H106V44H102V36H58V44H54Z"/><rect x="60" y="36" width="40" height="10" rx="3" class="bol"/>',
+      u: ["Rodillos muy finos y largos: mucha carga radial en muy poco sitio. A menudo sin aro interior (ruedan sobre el eje). Bielas, cajas de cambio, cardanes.", "Arrabol oso mehe eta luzeak: karga erradial handia oso leku txikian. Askotan barne-eraztunik gabe (ardatzaren gainean errodatzen dute). Bielak, abiadura-kaxak, kardanak."] },
+    { id: "osb", n: ["Oscilante de bolas", "Bola-errodamendu oszilakorra"], cat: ["radial", "desal"], R: 2, A: 1, ax2: true, yb: 78, xs: [52, 108],
+      d: '<path class="ray" d="M52 24H108V51A51.3 51.3 0 0 0 52 51Z"/><path class="ray" d="M52 78V62H62A10 10 0 0 0 74 62H86A10 10 0 0 0 98 62H108V78Z"/><circle cx="68" cy="54" r="9.5" class="bol"/><circle cx="92" cy="54" r="9.5" class="bol"/>',
+      u: ["Dos filas de bolas y pista exterior esférica: admite que el eje esté algo desalineado o se doble. Ejes largos, máquinas agrícolas.", "Bi bola-ilara eta kanpo-pista esferikoa: ardatza pixka bat lerrokatu gabe egotea edo tolestea onartzen du. Ardatz luzeak, nekazaritza-makinak."] },
+    { id: "rot", n: ["Oscilante de rodillos (rótula)", "Arrabol-errodamendu oszilakorra (errotula)"], cat: ["radial", "comb", "desal"], R: 4, A: 2, ax2: true, yb: 78, xs: [52, 108],
+      d: '<path class="ray" d="M52 24H108V51A51.3 51.3 0 0 0 52 51Z"/><path class="ray" d="M52 78V62H77V57H83V62H108V78Z"/><ellipse cx="66" cy="53" rx="11.5" ry="7.5" transform="rotate(-16 66 53)" class="bol"/><ellipse cx="94" cy="53" rx="11.5" ry="7.5" transform="rotate(16 94 53)" class="bol"/>',
+      u: ["El más fuerte: cargas muy grandes y golpes, y admite desalineación. Cintas transportadoras, molinos, cribas, ventiladores grandes.", "Sendoena: karga oso handiak eta kolpeak, eta lerrokatze-falta onartzen du. Zinta garraiatzaileak, errotak, bahetzeko makinak, haizagailu handiak."] },
+    { id: "axi", n: ["Axial de bolas", "Bola-errodamendu axiala"], cat: ["axial"], R: 0, A: 3, ax2: false, yb: 76, xs: [56, 104],
+      d: '<path class="ray" d="M56 30H70V40.93A13.5 13.5 0 0 0 70 59.07V76H56Z"/><path class="ray" d="M90 24H104V72H90V59.07A13.5 13.5 0 0 0 90 40.93Z"/><circle cx="80" cy="50" r="13" class="bol"/>',
+      u: ["Solo aguanta carga axial (empuje a lo largo del eje), nada de radial, y a poca velocidad. Mesas giratorias, gatos, ganchos de grúa.", "Karga axiala bakarrik jasaten du (ardatzean zeharreko bultzada), erradialik batere ez, eta abiadura txikian. Mahai birakariak, katuak, garabi-kakoak."] }
+  ];
+  var ANCHO = [0, 1.4, 2.4, 3.4, 4.4];
+  var NIV = [["nada", "batere ez"], ["poca", "gutxi"], ["media", "ertaina"], ["alta", "handia"], ["muy alta", "oso handia"]];
+  // Dibujo de medio rodamiento (sin flechas): se usa en Tipos y en el descifrador
+  function medio(t){
+    var eje = t.eje || t.yb;
+    return '<rect x="24" y="' + eje + '" width="112" height="' + (94 - eje) + '" fill="#eef0f3"/>' + t.d +
+      '<path d="M20 94H140" stroke="' + MAR + '" stroke-width="1" stroke-dasharray="10 3 2 3"/>';
+  }
+  function dibTipo(t){
+    var s = '<svg viewBox="0 0 160 100" aria-hidden="true">' + medio(t);
+    if (t.R) s += '<path d="M80 0V' + (20 - t.R) + '" stroke="#2b6cb0" stroke-width="' + ANCHO[t.R] + '" marker-end="url(#fr)"/>';
+    if (t.A) s += '<path d="M' + (t.ax2 ? 8 : 6) + ' 68H' + (t.xs[0] - 5) + '" stroke="#c62f2f" stroke-width="' + ANCHO[t.A] + '" marker-end="url(#fa)"' + (t.ax2 ? ' marker-start="url(#fa)"' : '') + '/>';
+    return s + '</svg>';
+  }
+  var filtro = "todos";
+  var FILTROS = [["todos", "Todos", "Guztiak"], ["radial", "Carga radial", "Karga erradiala"], ["axial", "Carga axial", "Karga axiala"], ["comb", "Carga combinada", "Karga konbinatua"], ["desal", "Eje desalineado", "Ardatz lerrokatu gabea"]];
+  function tipos(){
+    $("m-filtro").innerHTML = FILTROS.map(function(f){ return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (f[0] === filtro) + '">' + T(f[1], f[2]) + '</button>'; }).join("");
+    $("m-lista").innerHTML = TIPOS.map(function(t){
+      var on = filtro === "todos" || t.cat.indexOf(filtro) >= 0;
+      var ax = t.A ? T(NIV[t.A][0], NIV[t.A][1]) + (t.ax2 ? T(", en los dos sentidos", ", bi noranzkoetan") : T(", en un sentido", ", noranzko batean")) : T(NIV[0][0], NIV[0][1]);
+      return '<div class="card tipo-r' + (on ? '' : ' apagado') + '"><div class="t-dib">' + dibTipo(t) + '</div><h3>' + T(t.n[0], t.n[1]) + '</h3>' +
+        '<p style="margin:0">' + T(t.u[0], t.u[1]) + '</p>' +
+        '<p class="carga"><b style="color:#2b6cb0">' + T("Radial: ", "Erradiala: ") + '</b>' + T(NIV[t.R][0], NIV[t.R][1]) + ' · <b style="color:#c62f2f">' + T("Axial: ", "Axiala: ") + '</b>' + ax + '</p></div>';
+    }).join("");
+  }
+  $("m-filtro").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; filtro = b.getAttribute("data-f"); tipos(); });
+
+  /* ================= 5. DESCIFRADOR DE LA DESIGNACIÓN ================= */
+  // Medidas [d, D, B] en mm de los rígidos de bolas más comunes
+  var DIM = { "608": [8, 22, 7], "625": [5, 16, 5], "626": [6, 19, 6], "623": [3, 10, 4],
+    "6000": [10, 26, 8], "6001": [12, 28, 8], "6002": [15, 32, 9], "6003": [17, 35, 10], "6004": [20, 42, 12], "6005": [25, 47, 12], "6006": [30, 55, 13], "6007": [35, 62, 14], "6008": [40, 68, 15], "6009": [45, 75, 16], "6010": [50, 80, 16],
+    "6200": [10, 30, 9], "6201": [12, 32, 10], "6202": [15, 35, 11], "6203": [17, 40, 12], "6204": [20, 47, 14], "6205": [25, 52, 15], "6206": [30, 62, 16], "6207": [35, 72, 17], "6208": [40, 80, 18], "6209": [45, 85, 19], "6210": [50, 90, 20],
+    "6300": [10, 35, 11], "6301": [12, 37, 12], "6302": [15, 42, 13], "6303": [17, 47, 14], "6304": [20, 52, 15], "6305": [25, 62, 17], "6306": [30, 72, 19], "6307": [35, 80, 21], "6308": [40, 90, 23], "6309": [45, 100, 25], "6310": [50, 110, 27] };
+  var TIPO_TXT = {
+    rig: ["Rígido de bolas", "Bola-errodamendu zurruna"], rig2: ["Rígido de bolas de dos hileras", "Bi ilarako bola-errodamendu zurruna"],
+    ang: ["De contacto angular", "Kontaktu angeluarrekoa"], ang2: ["De contacto angular de dos hileras", "Bi ilarako kontaktu angeluarrekoa"],
+    osb: ["Oscilante de bolas", "Bola-errodamendu oszilakorra"], rot: ["Oscilante de rodillos (rótula)", "Arrabol-errodamendu oszilakorra (errotula)"],
+    con: ["De rodillos cónicos", "Arrabol konikoduna"], axi: ["Axial de bolas", "Bola-errodamendu axiala"],
+    cil: ["De rodillos cilíndricos", "Arrabol zilindrikoduna"], agu: ["De agujas", "Orratz-errodamendua"] };
+  var SERIE = { "0": ["extraligera", "oso arina"], "1": ["extraligera", "oso arina"], "2": ["ligera", "arina"], "3": ["media", "ertaina"], "4": ["pesada", "astuna"], "9": ["ultraligera (pared muy fina)", "ultra-arina (horma oso mehea)"] };
+  // Sufijos más habituales (los más largos primero)
+  var SUF = [
+    ["2RS1", "Dos obturaciones de goma con contacto (una a cada lado). Cierran muy bien. Engrasado para toda su vida.", "Bi gomazko obturazio kontaktudun (bat alde bakoitzean). Oso ondo ixten dute. Bizitza osorako koipeztatua."],
+    ["2RSH", "Dos obturaciones de goma con contacto (una a cada lado). Cierran muy bien. Engrasado para toda su vida.", "Bi gomazko obturazio kontaktudun (bat alde bakoitzean). Oso ondo ixten dute. Bizitza osorako koipeztatua."],
+    ["2RS", "Dos obturaciones de goma con contacto (una a cada lado). Cierran muy bien contra polvo y agua. Engrasado para toda su vida.", "Bi gomazko obturazio kontaktudun (bat alde bakoitzean). Oso ondo ixten dute hautsaren eta uraren aurka. Bizitza osorako koipeztatua."],
+    ["2RZ", "Dos obturaciones de goma sin contacto: frenan muy poco.", "Bi gomazko obturazio kontakturik gabe: oso gutxi balaztatzen dute."],
+    ["LLU", "Dos obturaciones de goma con contacto (nombre de otro fabricante).", "Bi gomazko obturazio kontaktudun (beste fabrikatzaile baten izena)."],
+    ["RS1", "Una obturación de goma, en un solo lado.", "Gomazko obturazio bat, alde bakarrean."], ["RS", "Una obturación de goma, en un solo lado.", "Gomazko obturazio bat, alde bakarrean."],
+    ["RZ", "Una obturación de goma sin contacto, en un lado.", "Gomazko obturazio bat kontakturik gabe, alde batean."],
+    ["2Z", "Dos tapas de chapa metálica sin contacto (una a cada lado): protegen del polvo, no del agua, y frenan poco.", "Bi metal-txapazko tapa kontakturik gabe (bat alde bakoitzean): hautsetik babesten dute, ez uretatik, eta gutxi balaztatzen dute."],
+    ["ZZ", "Igual que 2Z: dos tapas metálicas.", "2Z bezala: bi tapa metaliko."], ["Z", "Una tapa metálica, en un solo lado.", "Tapa metaliko bat, alde bakarrean."],
+    ["NR", "Ranura en el aro exterior con su anillo elástico (circlip) puesto.", "Kanpo-eraztunean arteka, bere eraztun elastikoa (circlip) jarrita."], ["N", "Ranura en el aro exterior para un anillo elástico (circlip).", "Kanpo-eraztunean arteka, eraztun elastiko batentzat (circlip)."],
+    ["C2", "Juego interno menor que el normal.", "Barne-joko normala baino txikiagoa."],
+    ["C3", "Juego interno mayor que el normal: para ejes que se calientan o montajes muy apretados (motores eléctricos).", "Barne-joko normala baino handiagoa: berotzen diren ardatzetarako edo oso estu muntatzeko (motor elektrikoak)."],
+    ["C4", "Juego interno todavía mayor que C3.", "C3 baino barne-joko handiagoa."],
+    ["TN9", "Jaula de plástico (poliamida).", "Plastikozko kaiola (poliamida)."], ["M", "Jaula de latón.", "Letoizko kaiola."], ["J", "Jaula de chapa de acero.", "Altzairuzko txapazko kaiola."],
+    ["E", "Diseño interior reforzado: aguanta más carga.", "Barne-diseinu indartua: karga gehiago jasaten du."],
+    ["K", "Agujero cónico (para montar con manguito).", "Zulo konikoa (mahuka batekin muntatzeko)."],
+    ["P6", "Más preciso que el normal.", "Normala baino zehatzagoa."], ["P5", "Mucho más preciso que el normal.", "Normala baino askoz zehatzagoa."] ];
+  function diametro(cod){ return cod === "00" ? 10 : cod === "01" ? 12 : cod === "02" ? 15 : cod === "03" ? 17 : +cod * 5; }
+  function descifrar(txt){
+    // «NU 206» → «NU206»; «6205 2RS» → «6205-2RS» (un espacio entre números y sufijo hace de guion)
+    var s = txt.toUpperCase().trim().replace(/^([A-Z]+)\s+/, "$1").replace(/\s+/g, "-");
+    var m = s.match(/^([A-Z]*)(\d{3,5})(.*)$/);
+    if (!m) return { error: T("Escribe un código como 6205-2RS: números y, si tiene, un sufijo.", "Idatzi 6205-2RS bezalako kode bat: zenbakiak eta, badu, atzizki bat.") };
+    var pre = m[1], num = m[2], resto = m[3].replace(/[-\/\s]/g, "");
+    var r = { pre: pre, num: num, tipo: null, cod: num.slice(-2), serie: num.charAt(num.length - 3), d: null, mini: false, sufs: [], raro: "" };
+    if (pre) {
+      if (/^(NU|NJ|NUP|N|NN|NF)$/.test(pre)) r.tipo = "cil";
+      else if (/^(NA|RNA)$/.test(pre)) r.tipo = "agu";
+      else return { error: T("No conozco el prefijo «" + pre + "». Prueba con N, NU, NJ o NA.", "Ez dut «" + pre + "» aurrizkia ezagutzen. Probatu N, NU, NJ edo NA-rekin.") };
+    } else if (num.length === 3) {
+      if (num.charAt(0) !== "6") return { error: T("Con 3 cifras solo conozco los pequeños de la serie 6 (608, 626…).", "3 zifrarekin 6 serieko txikiak bakarrik ezagutzen ditut (608, 626…).") };
+      r.tipo = "rig"; r.mini = true; r.d = +num.charAt(2); r.serie = num.charAt(1);
+    } else if (num.length === 4) {
+      r.tipo = { "6": "rig", "7": "ang", "1": "osb", "2": "osb", "3": "ang2", "4": "rig2" }[num.charAt(0)] || null;
+    } else {
+      var a = num.charAt(0);
+      r.tipo = num.slice(0, 2) === "16" ? "rig" : a === "2" ? "rot" : a === "3" ? "con" : a === "5" ? "axi" : null;
+    }
+    if (!r.tipo) return { error: T("No reconozco ese tipo. Prueba con los ejemplos.", "Ez dut mota hori ezagutzen. Probatu adibideekin.") };
+    if (!r.mini) r.d = diametro(r.cod);
+    // sufijos
+    while (resto.length) {
+      var hit = null;
+      for (var i = 0; i < SUF.length; i++) if (resto.indexOf(SUF[i][0]) === 0) { hit = SUF[i]; break; }
+      if (!hit) { r.raro = resto; break; }
+      r.sufs.push(hit); resto = resto.slice(hit[0].length);
+    }
+    r.dim = !pre ? DIM[num] : null;
+    return r;
+  }
+  var EJ = ["6205-2RS", "6203-2Z", "6304-C3", "608-ZZ", "6000", "7205", "NU206", "30205", "22210", "51105"];
+  function pintarDesc(){
+    $("d-ej").innerHTML = EJ.map(function(e){ return '<button type="button" data-e="' + e + '">' + e + '</button>'; }).join("");
+    var r = descifrar($("d-in").value);
+    if (r.error) {
+      $("d-trozos").innerHTML = ""; $("d-tit").className = "estado mal"; $("d-tit").textContent = r.error;
+      $("d-expl").innerHTML = ""; $("svg-d").innerHTML = ""; return;
+    }
+    $("d-tit").className = "estado ok";
+    $("d-tit").textContent = T(TIPO_TXT[r.tipo][0], TIPO_TXT[r.tipo][1]) + " · d = " + r.d + " mm" + (r.dim ? " · D = " + r.dim[1] + " mm · B = " + r.dim[2] + " mm" : "");
+    // trozos de colores
+    // azul = tipo · naranja = serie · verde = diámetro · rojo = sufijos
+    var p1, p2, p3;
+    if (r.mini) { p1 = r.num.charAt(0); p2 = r.num.charAt(1); p3 = r.num.charAt(2); }
+    else if (r.pre) { p1 = r.pre; p2 = r.num.slice(0, -2); p3 = r.cod; }
+    else { p1 = r.num.slice(0, -3); p2 = r.num.charAt(r.num.length - 3); p3 = r.cod; }
+    var tz = '<span class="t1">' + p1 + '</span><span class="t2">' + p2 + '</span><span class="t3">' + p3 + '</span>';
+    if (r.sufs.length || r.raro) tz += '<span class="t4">-' + r.sufs.map(function(x){ return x[0]; }).join("-") + (r.raro ? "-" + r.raro : "") + '</span>';
+    $("d-trozos").innerHTML = tz;
+    // explicación
+    var ex = [];
+    ex.push(['<span style="color:#2b6cb0">' + T("Tipo", "Mota") + '</span>', T(TIPO_TXT[r.tipo][0], TIPO_TXT[r.tipo][1]) + (r.pre ? T(" (lo dicen las letras " + r.pre + ")", " (" + r.pre + " letrek esaten dute)") : "")]);
+    ex.push(['<span style="color:#b45f00">' + T("Serie", "Seriea") + '</span>', T("Serie de diámetros ", "Diametro-seriea: ") + r.serie + (SERIE[r.serie] ? " = " + T(SERIE[r.serie][0], SERIE[r.serie][1]) : "") + "."]);
+    if (r.mini) ex.push(['<span style="color:#1f8a4c">' + T("Diámetro interior", "Barne-diametroa") + '</span>', T("En los pequeños de 3 cifras, la última es el diámetro en mm: ", "3 zifrako txikietan, azkena diametroa da mm-tan: ") + r.d + " mm."]);
+    else ex.push(['<span style="color:#1f8a4c">' + T("Diámetro interior", "Barne-diametroa") + '</span>', r.cod + (+r.cod >= 4 ? " × 5 = " + r.d + " mm" : T(" → es un caso especial: ", " → kasu berezia da: ") + r.d + " mm")]);
+    r.sufs.forEach(function(x){ ex.push(['<span style="color:#c62f2f">' + x[0] + '</span>', T(x[1], x[2])]); });
+    if (r.raro) ex.push(['<span style="color:#c62f2f">' + r.raro + '</span>', T("Sufijo que no está en esta lista: búscalo en el catálogo del fabricante.", "Zerrenda honetan ez dagoen atzizkia: bilatu fabrikatzailearen katalogoan.")]);
+    if (!r.sufs.length && !r.raro) ex.push(['<span style="color:#c62f2f">' + T("Sin sufijo", "Atzizkirik gabe") + '</span>', T("Abierto por los dos lados (sin obturaciones) y con juego normal.", "Bi aldeetatik irekia (obturaziorik gabe) eta joko normalarekin.")]);
+    $("d-expl").innerHTML = ex.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><p style="margin:0">' + x[1] + '</p></div>'; }).join("");
+    // dibujo con medidas: medio rodamiento arriba y su simétrico abajo (eje en y = 100)
+    var t = TIPOS.filter(function(x){ return x.id === (r.tipo === "rig2" ? "rig" : r.tipo === "ang2" ? "ang" : r.tipo); })[0];
+    var s = '<g transform="translate(10 6)">' + medio(t) + '</g><g transform="translate(10 194) scale(1 -1)">' + medio(t) + '</g>';
+    var yb = 6 + (t.eje ? 46 : t.yb), x2 = 10 + t.xs[1], x1 = 10 + t.xs[0];
+    s += '<path d="M' + (x2 + 2) + ' ' + yb + 'H190M' + (x2 + 2) + ' ' + (200 - yb) + 'H190M' + (x2 + 2) + ' 30H224M' + (x2 + 2) + ' 170H224" class="guia" stroke-dasharray="2 2"/>';
+    s += '<path d="M182 ' + yb + 'V' + (200 - yb) + '" stroke="#b45f00" stroke-width="1.3" marker-start="url(#fd)" marker-end="url(#fd)"/>';
+    s += '<path d="M216 30V170" stroke="#b45f00" stroke-width="1.3" marker-start="url(#fd)" marker-end="url(#fd)"/>';
+    s += '<text class="cifra" x="186" y="96">d</text><text class="cifra" x="186" y="110">' + r.d + '</text>';
+    s += '<text class="cifra" x="220" y="96">D</text><text class="cifra" x="220" y="110">' + (r.dim ? r.dim[1] : "?") + '</text>';
+    s += '<path d="M' + x1 + ' 174V190M' + x2 + ' 174V190" class="guia" stroke-dasharray="2 2"/><path d="M' + x1 + ' 186H' + x2 + '" stroke="#b45f00" stroke-width="1.3" marker-start="url(#fd)" marker-end="url(#fd)"/>';
+    s += '<text class="cifra" x="' + (x2 + 6) + '" y="190">B ' + (r.dim ? r.dim[2] : "?") + '</text>';
+    $("svg-d").innerHTML = s;
+  }
+  $("d-in").addEventListener("input", pintarDesc);
+  $("d-ej").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; $("d-in").value = b.getAttribute("data-e"); pintarDesc(); });
+
+  /* ================= 6. MONTAJE ================= */
+  var OPS = [
+    { id: "mar", n: ["Martillo directo", "Mailua zuzenean"], ok: false,
+      t: ["¡NO! Los golpes rompen o agrietan los aros, marcan las pistas y el rodamiento entra torcido. Además saltan esquirlas.", "EZ! Kolpeek eraztunak hautsi edo pitzatzen dituzte, pistak markatzen dituzte eta errodamendua okertuta sartzen da. Gainera, ezpalak jauzten dira."] },
+    { id: "ext", n: ["Tubo contra el aro exterior", "Hodia kanpo-eraztunaren kontra"], ok: false,
+      t: ["¡NO! El aro que tiene que entrar es el interior. Empujando el exterior, la fuerza pasa por las bolas y les deja marcas en las pistas: luego hará ruido y durará poco.", "EZ! Sartu behar duen eraztuna barnekoa da. Kanpokoa bultzatuz, indarra bolen artetik pasatzen da eta pistetan markak uzten ditu: gero zarata egingo du eta gutxi iraungo du."] },
+    { id: "int", n: ["Casquillo contra el aro interior", "Kasketa barne-eraztunaren kontra"], ok: true,
+      t: ["¡BIEN! El casquillo (kit de montaje) apoya solo en el aro interior: la fuerza va directa al ajuste y no pasa por las bolas. Golpes suaves con maza o, mejor, con prensa.", "ONDO! Kasketak (muntaketa-kitak) barne-eraztunean bakarrik bermatzen du: indarra zuzenean doa doikuntzara eta ez da bolen artetik pasatzen. Kolpe leunak mazarekin edo, hobe, prentsarekin."] },
+    { id: "cal", n: ["Calentador por inducción", "Indukzio-berogailua"], ok: true,
+      t: ["¡BIEN! A unos 80-110 °C el aro interior se dilata y entra en el eje sin fuerza. Al enfriarse queda apretado. Lo mejor para rodamientos medianos y grandes.", "ONDO! 80-110 °C inguruan barne-eraztuna dilatatu egiten da eta indarrik gabe sartzen da ardatzean. Hoztean estututa geratzen da. Onena errodamendu ertain eta handietarako."] }
+  ];
+  var op = "int";
+  function montaje(){
+    $("mo-op").innerHTML = OPS.map(function(o){ return '<button type="button" data-o="' + o.id + '" aria-pressed="' + (o.id === op) + '">' + T(o.n[0], o.n[1]) + '</button>'; }).join("");
+    var O = OPS.filter(function(o){ return o.id === op; })[0], s = "", Y = 105;
+    // eje con su resalte (tope) a la derecha
+    s += '<path d="M8 ' + (Y - 20) + 'H262V' + (Y - 30) + 'H332V' + (Y + 30) + 'H262V' + (Y + 20) + 'H8Z" fill="#8d99a6" stroke="' + MAR + '" stroke-width="1.6"/>';
+    s += '<path d="M4 ' + Y + 'H336" stroke="#fff" stroke-width="1" stroke-dasharray="10 3 2 3"/>';
+    s += '<text class="txt" x="300" y="' + (Y + 4) + '" text-anchor="middle" style="fill:#fff" data-es="eje" data-eu="ardatza"></text>';
+    // rodamiento (corte): x de 222 a 252, apoyado casi contra el resalte
+    var X = 224, B = 30, calor = op === "cal";
+    function mitad(sg){   // sg = -1 arriba, +1 abajo
+      function y(r){ return Y + sg * r; }
+      var t = '<rect x="' + X + '" y="' + Math.min(y(20), y(31)) + '" width="' + B + '" height="11" class="ray"' + (calor ? ' style="fill:#ffb36b"' : '') + '/>';
+      t += '<rect x="' + X + '" y="' + Math.min(y(45), y(56)) + '" width="' + B + '" height="11" class="ray"/>';
+      t += '<circle cx="' + (X + B / 2) + '" cy="' + y(38) + '" r="7" fill="url(#gbola)" stroke="' + MAR + '" stroke-width="1.2"/>';
+      return t;
+    }
+    if (calor) s += '<ellipse cx="' + (X + B / 2) + '" cy="' + Y + '" rx="44" ry="74" fill="#ffb36b" opacity=".25"/>';
+    s += mitad(-1) + mitad(1);
+    function flecha(x1, y1, x2, y2, bien){ return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + (bien ? "#1f8a4c" : "#c62f2f") + '" stroke-width="3" marker-end="url(#' + (bien ? "fv" : "fm") + ')"/>'; }
+    function estrella(x, y){ return '<path d="M' + x + ' ' + (y - 7) + 'l2 5 5 0-4 3 2 5-5-3-5 3 2-5-4-3 5 0z" fill="#ffd257" stroke="#c62f2f" stroke-width="1.2"/>'; }
+    if (op === "mar") {
+      s += '<g transform="rotate(-25 196 46)"><rect x="150" y="38" width="44" height="18" rx="3" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.6"/><rect x="120" y="43" width="32" height="8" fill="#d9a066" stroke="' + MAR + '"/></g>';
+      s += estrella(X + 2, Y - 50) + estrella(X + B / 2, Y - 38);
+      s += '<path d="M' + (X + 8) + ' ' + (Y - 56) + 'l4 6-3 3 4 5" stroke="#c62f2f" stroke-width="1.6" fill="none"/>';
+    } else if (op === "ext") {
+      s += '<path d="M90 ' + (Y - 56) + 'H' + X + 'V' + (Y - 45) + 'H90ZM90 ' + (Y + 45) + 'H' + X + 'V' + (Y + 56) + 'H90Z" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.4"/>';
+      s += flecha(40, Y - 50, 86, Y - 50, false) + flecha(40, Y + 50, 86, Y + 50, false);
+      s += estrella(X + B / 2, Y - 38) + estrella(X + B / 2, Y + 38);
+      s += '<path d="M' + (X + 6) + ' ' + (Y - 48) + 'L' + (X + 14) + ' ' + (Y - 40) + 'L' + (X + 20) + ' ' + (Y - 30) + '" stroke="#c62f2f" stroke-width="2" fill="none" stroke-dasharray="3 2"/>';
+    } else if (op === "int") {
+      s += '<path d="M90 ' + (Y - 31) + 'H' + X + 'V' + (Y - 21) + 'H90ZM90 ' + (Y + 21) + 'H' + X + 'V' + (Y + 31) + 'H90Z" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.4"/>';
+      s += '<rect x="78" y="' + (Y - 34) + '" width="12" height="68" rx="3" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.4"/>';
+      s += flecha(30, Y - 44, 74, Y - 44, true) + flecha(30, Y + 44, 74, Y + 44, true);
+    } else {
+      s += '<text class="cifra" x="' + (X + B / 2) + '" y="22" text-anchor="middle">≈ 100 °C</text>';
+      s += '<path d="M' + (X - 8) + ' 30h-40" stroke="#1f8a4c" stroke-width="2.5" stroke-dasharray="5 3" marker-start="url(#fv)"/>';
+      [0, 1, 2].forEach(function(i){ s += '<path d="M' + (X - 26 + i * 8) + ' ' + (Y + 64) + 'q4 -6 0 -12q-4 -6 0 -12" stroke="#f39200" stroke-width="1.8" fill="none"/>'; });
+    }
+    s += '<text class="txt" x="8" y="202" style="fill:' + (O.ok ? "#1f8a4c" : "#c62f2f") + '">' + (O.ok ? T("✔ Correcto", "✔ Zuzena") : T("✘ Mal hecho", "✘ Gaizki eginda")) + '</text>';
+    $("svg-m").innerHTML = s;
+    $("mo-txt").className = "estado " + (O.ok ? "ok" : "mal");
+    $("mo-txt").textContent = T(O.t[0], O.t[1]);
+  }
+  $("mo-op").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; op = b.getAttribute("data-o"); montaje(); });
+
+  /* ================= 7. FALLOS ================= */
+  var FALLOS = [
+    [["Chirrido o silbido", "Kirrinka edo txistua"], ["Falta de grasa o grasa vieja", "Koipe falta edo koipe zaharra"], ["Engrasar con la grasa correcta; si es cerrado (2RS), cambiarlo.", "Koipe egokiarekin koipeztatu; itxia bada (2RS), aldatu."]],
+    [["Ruido áspero, «arena»", "Zarata latza, «harea»"], ["Suciedad dentro (obturación rota) o pistas gastadas", "Zikinkeria barruan (obturazioa hautsita) edo pista higatuak"], ["Cambiar el rodamiento y revisar las juntas.", "Errodamendua aldatu eta juntak berrikusi."]],
+    [["Golpeteo regular", "Kolpeka erregularra"], ["Pistas marcadas por golpes al montar o picaduras", "Muntatzean kolpeekin markatutako pistak edo zuloak"], ["Cambiarlo y montar el nuevo como se debe.", "Aldatu eta berria behar bezala muntatu."]],
+    [["Se calienta mucho", "Asko berotzen da"], ["Exceso o falta de grasa, montaje demasiado apretado, eje desalineado o correa muy tensa", "Koipe gehiegi edo gutxiegi, muntaketa estuegia, ardatza lerrokatu gabe edo uhala tenkatuegia"], ["Revisar engrase, alineación y tensión de la correa.", "Koipeztatzea, lerrokatzea eta uhalaren tentsioa berrikusi."]],
+    [["Holgura: el eje «baila»", "Lasaiera: ardatzak «dantza» egiten du"], ["Rodamiento gastado, o el aro gira sobre el eje o en el alojamiento", "Errodamendu higatua, edo eraztuna ardatzaren gainean edo ostatuan biratzen da"], ["Cambiarlo y comprobar las medidas del eje y del alojamiento.", "Aldatu eta ardatzaren eta ostatuaren neurriak egiaztatu."]],
+    [["Óxido", "Herdoila"], ["Entra agua o humedad", "Ura edo hezetasuna sartzen da"], ["Rodamiento con obturaciones 2RS y juntas en buen estado.", "2RS obturaziodun errodamendua eta junta onak."]]
+  ];
+  function fallos(){
+    $("f-tabla").innerHTML = FALLOS.map(function(f){ return '<tr><td><b>' + T(f[0][0], f[0][1]) + '</b></td><td>' + T(f[1][0], f[1][1]) + '</td><td>' + T(f[2][0], f[2][1]) + '</td></tr>'; }).join("");
+  }
+
+  /* ================= 8. TEST ================= */
+  var Q = [
+    { s: ["¿Qué parte mantiene las bolas separadas a la misma distancia?", "Zein atalek mantentzen ditu bolak distantzia berean bereizita?"], ops: [["La jaula", "Kaiola"], ["El aro interior", "Barne-eraztuna"], ["La obturación", "Obturazioa"]], ok: 0,
+      p: ["La jaula lleva todas las bolas juntas y evita que se toquen.", "Kaiolak bola guztiak batera eramaten ditu eta elkar ukitzea saihesten du."] },
+    { s: ["¿Qué diámetro interior tiene un rodamiento 6206?", "Zer barne-diametro du 6206 errodamendu batek?"], ops: [["6 mm", "6 mm"], ["30 mm", "30 mm"], ["62 mm", "62 mm"]], ok: 1,
+      p: ["Las dos últimas cifras × 5: 06 × 5 = 30 mm.", "Azken bi zifrak × 5: 06 × 5 = 30 mm."] },
+    { s: ["¿Y un 6202?", "Eta 6202 batek?"], ops: [["10 mm", "10 mm"], ["15 mm", "15 mm"], ["20 mm", "20 mm"]], ok: 1,
+      p: ["Caso especial: 00 = 10, 01 = 12, 02 = 15, 03 = 17 mm.", "Kasu berezia: 00 = 10, 01 = 12, 02 = 15, 03 = 17 mm."] },
+    { s: ["¿Qué significa el sufijo 2RS?", "Zer esan nahi du 2RS atzizkiak?"], ops: [["Dos filas de bolas", "Bi bola-ilara"], ["Dos obturaciones de goma", "Bi gomazko obturazio"], ["Doble resistencia", "Erresistentzia bikoitza"]], ok: 1,
+      p: ["2RS = una obturación de goma a cada lado. 2Z serían tapas metálicas.", "2RS = gomazko obturazio bat alde bakoitzean. 2Z metalezko tapak lirateke."] },
+    { s: ["Buje de una rueda de coche: carga radial grande y axial en las curvas. ¿Qué rodamiento?", "Auto-gurpil baten bujea: karga erradial handia eta axiala bihurguneetan. Zein errodamendu?"], ops: [["Axial de bolas", "Bola-errodamendu axiala"], ["De agujas", "Orratz-errodamendua"], ["De rodillos cónicos (por parejas)", "Arrabol konikoduna (binaka)"]], ok: 2,
+      p: ["Los cónicos aguantan mucha carga radial y axial a la vez.", "Konikoek karga erradial eta axial handia jasaten dute aldi berean."] },
+    { s: ["Hay que meter un rodamiento en un eje (el aro interior va apretado). ¿Cómo?", "Errodamendu bat ardatz batean sartu behar da (barne-eraztuna estu doa). Nola?"], ops: [["Golpeando el aro exterior con un tubo", "Kanpo-eraztuna hodi batekin kolpatuz"], ["Con casquillo sobre el aro interior o calentándolo", "Kasketa barne-eraztunaren gainean edo berotuz"], ["Con el martillo, poco a poco", "Mailuarekin, poliki-poliki"]], ok: 1,
+      p: ["La fuerza al aro que se ajusta, nunca a través de las bolas ni con martillo directo.", "Indarra doitzen den eraztunari, inoiz ez bolen artetik ezta mailuarekin zuzenean ere."] },
+    { s: ["Un rodamiento hace ruido y se calienta mucho. ¿Qué revisas primero?", "Errodamendu batek zarata egiten du eta asko berotzen da. Zer berrikusten duzu lehenik?"], ops: [["La lubricación y la suciedad", "Lubrifikazioa eta zikinkeria"], ["El color de la carcasa", "Karkasaren kolorea"], ["Nada: es normal", "Ezer ez: normala da"]], ok: 0,
+      p: ["Falta o exceso de grasa y suciedad son las causas más comunes.", "Koipe falta edo gehiegi eta zikinkeria dira kausa ohikoenak."] }
+  ];
+  var R = {};
+  function quiz(){
+    var hechas = Object.keys(R).length, bien = Object.keys(R).filter(function(k){ return R[k] === Q[k].ok; }).length;
+    $("q-res").className = "estado" + (hechas === Q.length ? (bien === hechas ? " ok" : " mal") : "");
+    $("q-res").textContent = hechas ? T("Aciertos: ", "Asmatuak: ") + bien + " / " + Q.length : T("Elige la respuesta correcta en cada pregunta.", "Aukeratu erantzun zuzena galdera bakoitzean.");
+    $("quiz").innerHTML = Q.map(function(q, i){
+      var r = R[i], res = r === undefined ? "" : '<p class="' + (r === q.ok ? "ok" : "mal") + '" style="margin:6px 0 0">' + (r === q.ok ? T("¡Bien! ", "Ondo! ") : T("No. ", "Ez. ")) + T(q.p[0], q.p[1]) + '</p>';
+      return '<div class="card"><h3>' + (i + 1) + '. ' + T(q.s[0], q.s[1]) + '</h3><div class="chips">' + q.ops.map(function(o, j){
+        return '<button type="button" data-q="' + i + '" data-j="' + j + '" aria-pressed="' + (r === j) + '">' + T(o[0], o[1]) + '</button>';
+      }).join("") + '</div>' + res + '</div>';
+    }).join("");
+  }
+  $("quiz").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; R[+b.getAttribute("data-q")] = +b.getAttribute("data-j"); quiz(); });
+
+  alCambiarIdioma(function(){ lecturas(); tipos(); pintarDesc(); montaje(); fallos(); quiz(); });
+})();
+</script>
+</body>
+</html>

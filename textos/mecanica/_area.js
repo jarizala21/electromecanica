@@ -13,6 +13,7 @@ area({
   temas_eu: {
     "Elementos de unión": "Lotura-elementuak",
     "Guías de deslizamiento": "Irristatze-gidak",
+    "Rodamientos": "Errodamenduak",
     "Acoplamientos flexibles": "Akoplamendu malguak",
     "Embragues": "Enbrageak",
     "Transformadores de movimiento": "Mugimendu-eraldatzaileak",
@@ -32,6 +33,10 @@ area({
       es: { descripcion: "Redonda, plana, prismática y cola de milano." },
       eu: { nombre: "Irristatze-gidak",
             descripcion: "Biribila, laua, prismatikoa eta enara-buztana." } },
+    { id: "rodamientos", tema: "Rodamientos", imagen: "aleatoria", icono: "engranaje",
+      es: { descripcion: "Partes, tipos, designación, montaje y fallos." },
+      eu: { nombre: "Errodamenduak",
+            descripcion: "Zatiak, motak, izendapena, muntaketa eta matxurak." } },
     { id: "acoplamientos", tema: "Acoplamientos flexibles", imagen: "imagenes/sub-mecanica-acoplamientos.webp", icono: "acoplamiento",
       es: { descripcion: "Oldham, garras, fuelle y cardán." },
       eu: { nombre: "Akoplamendu malguak",
@@ -59,6 +64,7 @@ area({
   orden: [
     "tornillos", "tuercas", "roscachapas", "remaches",   // Elementos de unión
     "guia-redonda", "guia-plana", "guia-prismatica", "guia-cola-de-milano",   // Guías de deslizamiento
+    "rodamientos",   // Rodamientos
     "acoplamiento-oldham", "acoplamiento-jaw", "acoplamiento-fuelle", "cardan",   // Acoplamientos flexibles
     "embrague-dientes", "embrague-disco",   // Embragues
     "biela-manivela", "pinon-cremallera", "levas",   // Transformadores de movimiento

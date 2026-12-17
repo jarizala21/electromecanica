@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cilindro de simple efecto</title>
+<meta name="description" content="Cilindro neumático de simple efecto: partes, funcionamiento, simulador con válvula 3/2 NC y pulsador, símbolo ISO 1219 y usos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:10.5px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:#5d6382;font-weight:500}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
+/* Pulsador que se mantiene apretado (ficha.js no cambia de pestaña si el gesto empieza aquí) */
+.pulsador{touch-action:none;-webkit-user-select:none;user-select:none;padding:12px 22px;font-size:15px}
+.pulsador.apretado{background:var(--naranja);color:var(--marino);transform:scale(.97)}
+.circ svg{max-width:440px;margin:0 auto}
+.fila-p{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Actuadores" data-eu="Pneumatika · Eragingailuak"></p>
+      <h1 data-es="Cilindro de simple efecto" data-eu="Efektu bakuneko zilindroa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Un <span class="clave">cilindro de simple efecto</span> usa el <b>aire comprimido</b> para moverse <b>en un solo sentido</b>. Para volver, lleva dentro un <b>muelle</b> que lo devuelve a su sitio cuando quitamos el aire.</p>
+      <p class="eu"><span class="clave">Efektu bakuneko zilindroak</span> <b>aire konprimitua</b> erabiltzen du <b>noranzko bakarrean</b> mugitzeko. Itzultzeko, barruan <b>malguki</b> bat du, airea kentzean bere lekura itzultzen duena.</p>
+      <p class="es">Por eso solo tiene <b>una toma de aire</b>. El otro lado está abierto a la atmósfera por un <b>respiradero</b> con filtro.</p>
+      <p class="eu">Horregatik <b>aire-sarrera bakarra</b> du. Beste aldea atmosferara irekita dago, iragazkidun <b>arnasgune</b> baten bidez.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Vástago recogido en reposo</h3><h3 class="eu">Zurtoina barruan atsedenean</h3>
+        <p class="es">Es el más común. El muelle está <b>delante</b> del émbolo. Con aire, el vástago <b>sale</b> (empuja); sin aire, el muelle lo <b>mete</b>.</p>
+        <p class="eu">Ohikoena da. Malgukia enboloaren <b>aurrean</b> dago. Airearekin, zurtoina <b>irten</b> egiten da (bultzatu); airerik gabe, malgukiak <b>sartu</b> egiten du.</p></div>
+      <div class="card"><h3 class="es">Vástago extendido en reposo</h3><h3 class="eu">Zurtoina kanpoan atsedenean</h3>
+        <p class="es">El muelle está <b>detrás</b> del émbolo. Con aire, el vástago <b>entra</b> (tira); sin aire, el muelle lo <b>saca</b>.</p>
+        <p class="eu">Malgukia enboloaren <b>atzean</b> dago. Airearekin, zurtoina <b>sartu</b> egiten da (tiratu); airerik gabe, malgukiak <b>atera</b> egiten du.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">Simple efecto = <b>aire en un sentido y muelle en el otro</b>. Se manda con una válvula de <b>3 vías</b> (3/2): una para dar aire, otra para el escape.</p>
+      <p class="eu">Efektu bakuna = <b>airea noranzko batean eta malgukia bestean</b>. <b>3 bideko</b> balbula batekin (3/2) agintzen da: bat airea emateko, bestea ihesarako.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. ZATIAK ============ -->
+  <section class="panel" data-tab="zatiak" data-es="Partes" data-eu="Zatiak" hidden>
+    <div class="dos">
+      <figure class="fig">
+        <svg id="svg-z" viewBox="0 0 340 170" role="img" aria-label="Partes del cilindro de simple efecto">
+          <!-- camisa (tubo) -->
+          <g class="resaltable" data-parte="camisa"><rect x="40" y="46" width="200" height="8" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/><rect x="40" y="116" width="200" height="8" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/></g>
+          <!-- interior (aire) -->
+          <rect x="46" y="54" width="188" height="62" fill="#eef3fa"/>
+          <!-- muelle (delante del émbolo) -->
+          <g class="resaltable" data-parte="muelle"><path d="M86 58L95 112L104 58L113 112L122 58L131 112L140 58L149 112L158 58L167 112L176 58L185 112L194 58L203 112L212 58L221 112L228 58" fill="none" stroke="#6b7280" stroke-width="2.6" stroke-linejoin="round"/></g>
+          <!-- vástago -->
+          <g class="resaltable" data-parte="vastago"><rect x="72" y="78" width="250" height="14" fill="#dfe4ea" stroke="#242d5f" stroke-width="1.5"/><path d="M80 82h236" stroke="#fff" stroke-width="2" opacity=".8"/></g>
+          <!-- émbolo -->
+          <g class="resaltable" data-parte="embolo"><rect x="54" y="55" width="22" height="60" rx="2" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/></g>
+          <!-- culata trasera, con la toma de aire -->
+          <g class="resaltable" data-parte="culata-t"><path d="M22 38h24v94H22z" fill="#5c6575" stroke="#242d5f" stroke-width="1.5"/></g>
+          <g class="resaltable" data-parte="toma"><path d="M28 146V100h14v-14" fill="none" stroke="#242d5f" stroke-width="7"/><path d="M28 146V100h14v-14" fill="none" stroke="#ffc98a" stroke-width="4"/><rect x="21" y="146" width="14" height="10" fill="#d4b06a" stroke="#242d5f"/></g>
+          <!-- culata delantera, con el respiradero -->
+          <g class="resaltable" data-parte="culata-d"><path d="M234 38h20v40h-20zM234 92h20v40h-20z" fill="#5c6575" stroke="#242d5f" stroke-width="1.5"/></g>
+          <g class="resaltable" data-parte="respiradero"><path d="M238 62V30" stroke="#242d5f" stroke-width="7"/><path d="M238 62V30" stroke="#dbe9f8" stroke-width="4"/><rect x="230" y="18" width="16" height="12" rx="2" fill="#fff" stroke="#242d5f" stroke-width="1.5"/><path d="M232 21h12M232 24h12M232 27h12" stroke="#9aa3b2"/></g>
+          <!-- juntas: del émbolo, del vástago y rascador -->
+          <g class="resaltable" data-parte="juntas"><rect x="60" y="54" width="10" height="5" fill="#1b1f2b"/><rect x="60" y="111" width="10" height="5" fill="#1b1f2b"/><rect x="240" y="74" width="8" height="4" fill="#1b1f2b"/><rect x="240" y="92" width="8" height="4" fill="#1b1f2b"/><path d="M252 74l4 4M252 96l4-4" stroke="#1b1f2b" stroke-width="3"/></g>
+          <text class="txt-s" x="112" y="160" data-es="aire → empuja el émbolo" data-eu="airea → enboloa bultzatzen du"></text>
+        </svg>
+        <figcaption data-es="Corte de un cilindro de simple efecto (vástago recogido en reposo)" data-eu="Efektu bakuneko zilindro baten ebaketa (zurtoina barruan atsedenean)"></figcaption>
+      </figure>
+      <ul class="partes" data-svg="svg-z">
+        <li><button data-parte="camisa"><span class="n">1</span><span><b class="es">Camisa (tubo)</b><b class="eu">Kamisa (hodia)</b><small class="es">Tubo de aluminio o acero, muy liso por dentro. Por él se desliza el émbolo.</small><small class="eu">Aluminiozko edo altzairuzko hodia, barrutik oso leuna. Bertan irristatzen da enboloa.</small></span></button></li>
+        <li><button data-parte="culata-t"><span class="n">2</span><span><b class="es">Culata trasera</b><b class="eu">Atzeko kulata</b><small class="es">Tapa el tubo por detrás. Lleva la toma de aire.</small><small class="eu">Hodia atzetik ixten du. Aire-sarrera du.</small></span></button></li>
+        <li><button data-parte="culata-d"><span class="n">3</span><span><b class="es">Culata delantera</b><b class="eu">Aurreko kulata</b><small class="es">Tapa el tubo por delante y guía el vástago.</small><small class="eu">Hodia aurretik ixten du eta zurtoina gidatzen du.</small></span></button></li>
+        <li><button data-parte="embolo"><span class="n">4</span><span><b class="es">Émbolo</b><b class="eu">Enboloa</b><small class="es">Disco que recibe el empuje del aire.</small><small class="eu">Airearen bultzada jasotzen duen diskoa.</small></span></button></li>
+        <li><button data-parte="vastago"><span class="n">5</span><span><b class="es">Vástago</b><b class="eu">Zurtoina</b><small class="es">Barra de acero unida al émbolo. Es lo que sale y hace el trabajo.</small><small class="eu">Enboloari lotutako altzairuzko barra. Irten eta lana egiten duena da.</small></span></button></li>
+        <li><button data-parte="muelle"><span class="n">6</span><span><b class="es">Muelle de retorno</b><b class="eu">Itzulera-malgukia</b><small class="es">Se comprime al salir el vástago y lo devuelve al quitar el aire.</small><small class="eu">Zurtoina irtetean konprimitu egiten da eta airea kentzean itzultzen du.</small></span></button></li>
+        <li><button data-parte="juntas"><span class="n">7</span><span><b class="es">Juntas y rascador</b><b class="eu">Junturak eta karrakagailua</b><small class="es">Junta del émbolo y del vástago: no dejan pasar el aire. El rascador limpia el vástago al entrar.</small><small class="eu">Enboloaren eta zurtoinaren junturak: ez diote aireari pasatzen uzten. Karrakagailuak zurtoina garbitzen du sartzean.</small></span></button></li>
+        <li><button data-parte="toma"><span class="n">8</span><span><b class="es">Toma de aire</b><b class="eu">Aire-sarrera</b><small class="es">Orificio roscado donde va el racor. Por aquí entra y sale el aire.</small><small class="eu">Zulo harizkatua, rakorra doan lekua. Hemendik sartu eta ateratzen da airea.</small></span></button></li>
+        <li><button data-parte="respiradero"><span class="n">9</span><span><b class="es">Respiradero</b><b class="eu">Arnasgunea</b><small class="es">Agujero con filtro en la cámara del muelle: deja salir y entrar aire limpio cuando se mueve el émbolo.</small><small class="eu">Malgukiaren ganberako zulo iragazkiduna: enboloa mugitzean aire garbia ateratzen eta sartzen uzten du.</small></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. SIMULAGAILUA ============ -->
+  <section class="panel" data-tab="simulagailua" data-es="Simulador" data-eu="Simulagailua" hidden>
+    <p class="intro-s es">Mantén apretado el pulsador de la válvula 3/2. Mira <b>qué cámara se llena</b>, cómo se <b>comprime el muelle</b> y por dónde <b>escapa</b> el aire al soltar.</p>
+    <p class="intro-s eu">Eutsi sakatuta 3/2 balbularen sakagailua. Begiratu <b>zein ganbera betetzen den</b>, nola <b>konprimitzen den malgukia</b> eta nondik <b>ihes egiten duen</b> aireak askatzean.</p>
+    <div class="chips" id="variante">
+      <button type="button" data-v="recogido" aria-pressed="true"><span class="es">Vástago recogido en reposo</span><span class="eu">Zurtoina barruan atsedenean</span></button>
+      <button type="button" data-v="extendido" aria-pressed="false"><span class="es">Vástago extendido en reposo</span><span class="eu">Zurtoina kanpoan atsedenean</span></button>
+    </div>
+    <figure class="fig"><svg id="sim" viewBox="0 0 340 262" role="img" aria-label="Simulador: válvula 3/2 y cilindro de simple efecto"></svg>
+      <p class="ley"><span><i style="background:#ffc98a"></i><span data-es="aire a presión" data-eu="presiodun airea"></span></span><span><i style="background:#dbe9f8"></i><span data-es="aire sin presión / escape" data-eu="presiorik gabeko airea / ihesa"></span></span></p>
+    </figure>
+    <div class="estado" id="estado"></div>
+    <div class="mando-fijo">
+      <div class="fila-p"><button type="button" class="boton pulsador" id="pulsa" data-es="Mantén pulsado" data-eu="Eutsi sakatuta"></button></div>
+      <div class="lectura-g"><div><small data-es="Válvula" data-eu="Balbula"></small><b id="l-v"></b></div><div><small data-es="Vástago" data-eu="Zurtoina"></small><b id="l-x"></b></div><div><small data-es="Presión cámara" data-eu="Ganberako presioa"></small><b id="l-p"></b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SINBOLOA ============ -->
+  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="12" y="30" width="72" height="26"/><path class="s-l" d="M30 30v26"/><rect class="s-f" x="30" y="41" width="80" height="4"/><path class="s-l" d="M34 32l5 22 5-22 5 22 5-22 5 22 5-22 5 22 5-22 5 22 6-22" stroke-width="1.6"/><path class="s-l" d="M18 56v18"/></svg><b data-es="Simple efecto, retorno por muelle" data-eu="Efektu bakuna, malgukiz itzulia"></b><small data-es="vástago recogido en reposo" data-eu="zurtoina barruan atsedenean"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="12" y="30" width="72" height="26"/><path class="s-l" d="M66 30v26"/><rect class="s-f" x="66" y="41" width="44" height="4"/><path class="s-l" d="M14 32l5 22 5-22 5 22 5-22 5 22 5-22 5 22 5-22 6 22 5-22" stroke-width="1.6"/><path class="s-l" d="M78 56v18"/></svg><b data-es="Simple efecto, vástago extendido" data-eu="Efektu bakuna, zurtoina kanpoan"></b><small data-es="el muelle está detrás: con aire entra" data-eu="malgukia atzean dago: airearekin sartzen da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="22" y="24" width="38" height="38"/><rect class="s-l" x="60" y="24" width="38" height="38"/><path class="s-l" d="M34 60V30M30 34l4-6 4 6M50 62v-10M45 52h10"/><path class="s-l" d="M72 24L86 56M83 50l3 6 1-7M72 62v-10M67 52h10"/><path class="s-l" d="M22 43h-8M14 36v14M14 36a7 7 0 0 0 0 14"/><path class="s-l" d="M98 43l3-6 4 12 4-12 3 6" stroke-width="1.8"/><path class="s-l" d="M72 24v-10M72 62v12M86 62v6M82 68h8l-4 6z"/></svg><b data-es="Válvula 3/2 NC" data-eu="3/2 balbula NC"></b><small data-es="pulsador y retorno por muelle" data-eu="sakagailua eta malgukiz itzulia"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="60" cy="45" r="14"/><circle class="s-f" cx="60" cy="45" r="3.5"/><path class="s-l" d="M60 31V12"/></svg><b data-es="Fuente de presión" data-eu="Presio-iturria"></b><small data-es="aire comprimido de la red" data-eu="sareko aire konprimitua"></small></div>
+    </div>
+    <figure class="fig circ"><svg viewBox="0 0 300 230" role="img" aria-label="Circuito: cilindro de simple efecto mandado por válvula 3/2 NC">
+      <!-- cilindro -->
+      <rect class="s-l" x="70" y="22" width="110" height="34"/><path class="s-l" d="M98 22v34"/><rect class="s-f" x="98" y="37" width="118" height="5"/>
+      <path class="s-l" d="M102 25l7 28 7-28 7 28 7-28 7 28 7-28 7 28 7-28 7 28 7-28" stroke-width="1.6"/>
+      <text class="s-t" x="190" y="16" style="font-size:13px">1.0</text>
+      <!-- tubo 2 → cilindro -->
+      <path class="s-l" d="M80 56v50h52v34"/>
+      <!-- válvula 3/2 NC -->
+      <rect class="s-l" x="94" y="140" width="38" height="38"/><rect class="s-l" x="132" y="140" width="38" height="38"/>
+      <path class="s-l" d="M106 176V146M102 150l4-6 4 6M122 178v-10M117 168h10"/>
+      <path class="s-l" d="M144 140L158 172M155 166l3 6 1-7M144 178v-10M139 168h10"/>
+      <path class="s-l" d="M94 159h-8M86 152v14M86 152a7 7 0 0 0 0 14"/><path class="s-l" d="M170 159l3-6 4 12 4-12 4 12 3-6" stroke-width="1.8"/>
+      <path class="s-l" d="M144 178v22M158 178v6M154 184h8l-4 6z"/>
+      <circle class="s-l" cx="144" cy="212" r="9"/><circle class="s-f" cx="144" cy="212" r="2.6"/>
+      <text class="s-t" x="148" y="136" style="font-size:12px">2</text><text class="s-t" x="148" y="197" style="font-size:12px">1</text><text class="s-t" x="166" y="197" style="font-size:12px">3</text>
+      <text class="s-t" x="196" y="164" style="font-size:13px">1.1</text>
+    </svg><figcaption data-es="Circuito básico: la válvula 3/2 NC (1.1) manda el cilindro (1.0)" data-eu="Oinarrizko zirkuitua: 3/2 NC balbulak (1.1) zilindroa (1.0) agintzen du"></figcaption></figure>
+    <div class="card">
+      <p class="es">Cómo se lee: en <b>reposo</b> (casilla de la derecha, la del muelle) la vía 2 está unida al escape 3 y la 1 está tapada: el cilindro está sin aire. Al <b>pulsar</b>, pasa la casilla de la izquierda: 1 → 2 y el aire llega al cilindro.</p>
+      <p class="eu">Nola irakurri: <b>atsedenean</b> (eskuineko laukia, malgukiarena) 2 bidea 3 ihesarekin lotuta dago eta 1 itxita: zilindroa airerik gabe dago. <b>Sakatzean</b>, ezkerreko laukia jartzen da: 1 → 2 eta airea zilindrora iristen da.</p>
+      <p class="nota es">Los cilindros se numeran 1.0, 2.0…; la válvula que manda el cilindro 1.0 es la 1.1.</p>
+      <p class="nota eu">Zilindroak 1.0, 2.0… zenbakitzen dira; 1.0 zilindroa agintzen duen balbula 1.1 da.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. ERABILERAK ============ -->
+  <section class="panel" data-tab="erabilerak" data-es="Usos" data-eu="Erabilerak" hidden>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Sujetar piezas</h3><h3 class="eu">Piezak eutsi</h3><p class="es">Aprieta una pieza en un utillaje mientras se mecaniza o se suelda.</p><p class="eu">Pieza bat tresneria batean estutzen du mekanizatu edo soldatzen den bitartean.</p></div>
+      <div class="card"><h3 class="es">Expulsar y empujar</h3><h3 class="eu">Kanporatu eta bultzatu</h3><p class="es">Saca piezas de una cinta o de un molde con un golpe corto.</p><p class="eu">Piezak zinta edo molde batetik ateratzen ditu kolpe labur batez.</p></div>
+      <div class="card"><h3 class="es">Marcar, prensar, bloquear</h3><h3 class="eu">Markatu, prentsatu, blokeatu</h3><p class="es">Estampar una marca, cerrar un tope, frenos de camión (con muelle).</p><p class="eu">Marka bat inprimatu, topea itxi, kamioien balaztak (malgukiarekin).</p></div>
+    </div>
+    <div class="tabla">
+      <table>
+        <thead><tr><th class="ok" data-es="Ventajas" data-eu="Abantailak"></th><th class="mal" data-es="Inconvenientes" data-eu="Desabantailak"></th></tr></thead>
+        <tbody>
+          <tr><td data-es="Gasta poco aire: solo se llena un lado." data-eu="Aire gutxi gastatzen du: alde bakarra betetzen da."></td><td data-es="Carrera corta (hasta unos 100 mm): un muelle más largo no cabe." data-eu="Ibilbide laburra (100 mm inguru arte): malguki luzeagorik ez da sartzen."></td></tr>
+          <tr><td data-es="Se manda con una válvula sencilla de 3 vías." data-eu="3 bideko balbula sinple batekin agintzen da."></td><td data-es="El muelle resta fuerza al empujar." data-eu="Malgukiak indarra kentzen du bultzatzean."></td></tr>
+          <tr><td data-es="Si se corta el aire, el muelle lo lleva solo a una posición segura." data-eu="Airea mozten bada, malgukiak bakarrik eramaten du posizio seguru batera."></td><td data-es="El retorno no se puede regular bien: depende del muelle." data-eu="Itzulera ezin da ondo erregulatu: malgukiaren araberakoa da."></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">Si necesitas <b>carrera larga</b>, <b>fuerza en los dos sentidos</b> o <b>regular la velocidad</b> de ida y vuelta, usa un cilindro de <b>doble efecto</b>.</p>
+      <p class="eu"><b>Ibilbide luzea</b>, <b>bi noranzkoetan indarra</b> edo joan-etorriaren <b>abiadura erregulatzea</b> behar baduzu, erabili <b>efektu bikoitzeko</b> zilindro bat.</p>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var NAR = "#ffc98a", AZU = "#dbe9f8", MAR = "#242d5f", GRIS = "#9aa3b2";
+
+  /* ---------- ESTADO DE LA SIMULACIÓN ----------
+     u: posición del émbolo (0 = reposo, 1 = final del recorrido con aire)
+     P: presión en la cámara de aire (0 = sin presión, 1 = 6 bar)
+     k: posición de la válvula (0 = reposo, 1 = accionada), para animar el cambio */
+  var S = { variante: "recogido", pulsado: false, u: 0, P: 0, k: 0, v: 0 };
+
+  function r(v){ return Math.round(v * 10) / 10; }
+  // Mezcla de dos colores hex (t = 0 → a, t = 1 → b): la cámara pasa de azul a naranja según la presión
+  function mezcla(a, b, t){
+    t = Math.max(0, Math.min(1, t));
+    var c = [1, 3, 5].map(function(i){
+      var x = parseInt(a.substr(i, 2), 16), y = parseInt(b.substr(i, 2), 16);
+      return ("0" + Math.round(x + (y - x) * t).toString(16)).slice(-2);
+    });
+    return "#" + c.join("");
+  }
+  // Tubo: borde oscuro y relleno de color
+  function tubo(d, col){
+    return '<path d="' + d + '" fill="none" stroke="' + MAR + '" stroke-width="6.5" stroke-linejoin="round"/>' +
+           '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3.6" stroke-linejoin="round"/>';
+  }
+  /* Puntitos de aire que corren por una línea quebrada (lista de puntos [x,y]).
+     vel > 0: del primer punto al último; vel < 0: al revés. */
+  function puntos(pts, t, vel, col){
+    var largos = [], total = 0, s = "";
+    for (var i = 1; i < pts.length; i++) { var l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); largos.push(l); total += l; }
+    var n = Math.max(2, Math.round(total / 26));
+    for (var j = 0; j < n; j++) {
+      var f = (((t * vel * 60 / total) + j / n) % 1 + 1) % 1, d = f * total, k = 0;
+      while (k < largos.length - 1 && d > largos[k]) { d -= largos[k]; k++; }
+      var a = pts[k], b = pts[k + 1], q = d / largos[k];
+      s += '<circle cx="' + r(a[0] + (b[0] - a[0]) * q) + '" cy="' + r(a[1] + (b[1] - a[1]) * q) + '" r="2.4" fill="' + col + '"/>';
+    }
+    return s;
+  }
+  // Flecha dentro de una casilla de la válvula
+  function flecha(x1, y1, x2, y2){
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    var ax = x1 + ux * 4, ay = y1 + uy * 4, bx = x2 - ux * 4, by = y2 - uy * 4, cx = bx - ux * 8, cy = by - uy * 8;
+    return '<path d="M' + r(ax) + ' ' + r(ay) + 'L' + r(cx) + ' ' + r(cy) + '" stroke="' + MAR + '" stroke-width="2"/>' +
+           '<path d="M' + r(bx) + ' ' + r(by) + 'L' + r(cx - uy * 4) + ' ' + r(cy + ux * 4) + 'L' + r(cx + uy * 4) + ' ' + r(cy - ux * 4) + 'Z" fill="' + MAR + '"/>';
+  }
+  // Vía tapada (la «T»): desde (x,y) hacia arriba o abajo
+  function tapon(x, y, haciaArriba){
+    var y2 = y + (haciaArriba ? -11 : 11);
+    return '<path d="M' + x + ' ' + y + 'V' + y2 + 'M' + (x - 6) + ' ' + y2 + 'h12" stroke="' + MAR + '" stroke-width="2"/>';
+  }
+  // Muelle en zigzag entre x1 y x2 (alto de y1 a y2)
+  function muelle(x1, x2, y1, y2, n, ancho){
+    var d = "M" + r(x1) + " " + ((y1 + y2) / 2);
+    for (var i = 1; i <= n; i++) d += "L" + r(x1 + (x2 - x1) * (i - 0.5) / n) + " " + (i % 2 ? y1 : y2);
+    d += "L" + r(x2) + " " + ((y1 + y2) / 2);
+    return '<path d="' + d + '" fill="none" stroke="#6b7280" stroke-width="' + (ancho || 2.4) + '" stroke-linejoin="round"/>';
+  }
+
+  /* ---------- DIBUJO DEL SIMULADOR ----------
+     Cilindro arriba (corte), válvula 3/2 NC abajo, fuente de presión a la izquierda. */
+  var B = 44, VX = 140, VY = 178;          // casillas de la válvula: izquierda = accionada, derecha = reposo
+  var P2 = [199, VY], P1 = [199, VY + B], P3 = [213, VY + B];   // vías fijas (debajo/encima de la casilla de reposo)
+
+  function pintar(t){
+    var rec = S.variante === "recogido", s = "";
+    // Posición del émbolo (cara izquierda) y del extremo del vástago
+    var xp = rec ? 34 + 80 * S.u : 182 - 80 * S.u, xr = xp + 14;
+    var fin = rec ? 240 + 80 * S.u : 320 - 80 * S.u;
+    var colAire = mezcla(AZU, NAR, S.P);
+    // Dónde está cada cosa según la variante
+    var xToma = rec ? 21 : 207, xResp = rec ? 207 : 21;
+
+    // cámara de aire (la que recibe presión) y cámara del muelle (siempre a la atmósfera)
+    s += '<rect x="28" y="46" width="172" height="38" fill="' + AZU + '"/>';
+    if (rec) s += '<rect x="28" y="46" width="' + r(xp - 28) + '" height="38" fill="' + colAire + '"/>';
+    else s += '<rect x="' + r(xr) + '" y="46" width="' + r(200 - xr) + '" height="38" fill="' + colAire + '"/>';
+    // muelle: delante del émbolo (recogido) o detrás (extendido)
+    s += rec ? muelle(xr, 200, 48, 82, 9) : muelle(28, xp, 48, 82, 9);
+    // camisa y culatas (con el agujero de la toma y del respiradero)
+    s += '<rect x="24" y="40" width="180" height="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.4"/><rect x="24" y="84" width="180" height="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.4"/>';
+    s += '<path d="M12 34h16v62H12z" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.4"/>';
+    s += '<path d="M200 34h16v26h-16zM200 70h16v26h-16z" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.4"/>';
+    // conductos dentro de las culatas: toma (abajo) y respiradero (arriba)
+    var cTomaY = 74, cRespY = 56;
+    function conducto(x, haciaAbajo, col){
+      var xin = x < 100 ? 28 : 200, yy = haciaAbajo ? cTomaY : cRespY;
+      return '<path d="M' + x + ' ' + (haciaAbajo ? 96 : 34) + 'V' + yy + 'H' + xin + '" fill="none" stroke="' + col + '" stroke-width="4"/>';
+    }
+    s += conducto(xToma, true, colAire) + conducto(xResp, false, AZU);
+    // vástago y émbolo con sus juntas
+    s += '<rect x="' + r(xr) + '" y="60" width="' + r(fin - xr) + '" height="10" fill="#dfe4ea" stroke="' + MAR + '" stroke-width="1.3"/>';
+    s += '<rect x="' + r(xp) + '" y="47" width="14" height="36" rx="2" fill="' + GRIS + '" stroke="' + MAR + '" stroke-width="1.3"/>';
+    s += '<rect x="' + r(xp + 4) + '" y="46" width="6" height="3" fill="#1b1f2b"/><rect x="' + r(xp + 4) + '" y="81" width="6" height="3" fill="#1b1f2b"/>';
+    s += '<rect x="' + r(fin - 3) + '" y="56" width="6" height="18" rx="2" fill="#5c6575"/>';
+    // respiradero (con filtro) arriba
+    s += tubo("M" + xResp + " 34V22", AZU) + '<rect x="' + (xResp - 8) + '" y="12" width="16" height="10" rx="2" fill="#fff" stroke="' + MAR + '" stroke-width="1.3"/>';
+    s += '<text class="txt-s" x="' + (rec ? xResp - 12 : xResp + 12) + '" y="20"' + (rec ? ' text-anchor="end"' : '') + '>' + T("respiradero", "arnasgunea") + '</text>';
+    s += '<text class="txt-s" x="' + (rec ? 150 : 70) + '" y="104" text-anchor="middle">' + T("muelle", "malgukia") + '</text>';
+
+    // ---- tubo de la vía 2 al cilindro ----
+    var tub2 = [[P2[0], P2[1]], [P2[0], 128], [xToma, 128], [xToma, 96]];
+    s += tubo("M" + tub2.map(function(p){ return p.join(" "); }).join("L"), colAire);
+    // ---- alimentación: fuente → vía 1 (siempre con presión) ----
+    var tub1 = [[106, 248], [P1[0], 248], [P1[0], P1[1]]];
+    s += tubo("M106 248H" + P1[0] + "V" + P1[1], NAR);
+    s += '<circle cx="98" cy="248" r="8" fill="#fff" stroke="' + MAR + '" stroke-width="2"/><circle cx="98" cy="248" r="2.4" fill="' + MAR + '"/>';
+    s += '<text class="txt-s" x="84" y="240" text-anchor="end">' + T("red 6 bar", "sarea 6 bar") + '</text>';
+    // ---- escape 3 ----
+    s += '<path d="M' + P3[0] + ' ' + P3[1] + 'v8" stroke="' + MAR + '" stroke-width="2"/><path d="M' + (P3[0] - 5) + ' ' + (P3[1] + 8) + 'h10l-5 7z" fill="#fff" stroke="' + MAR + '" stroke-width="1.5"/>';
+    s += '<text class="txt-s" x="' + (P3[0] + 10) + '" y="' + (P3[1] + 16) + '">' + T("escape", "ihesa") + '</text>';
+    // números de las vías
+    s += '<text class="txt" x="' + (P2[0] + 4) + '" y="' + (P2[1] - 4) + '">2</text><text class="txt" x="' + (P1[0] - 9) + '" y="' + (P1[1] + 12) + '">1</text><text class="txt" x="' + (P3[0] + 4) + '" y="' + (P3[1] + 7) + '">3</text>';
+
+    // ---- cuerpo de la válvula (se desplaza a la derecha al pulsar) ----
+    var dx = r(S.k * B);
+    s += '<g transform="translate(' + dx + ' 0)">';
+    s += '<rect x="' + VX + '" y="' + VY + '" width="' + B + '" height="' + B + '" fill="' + (S.k > 0.5 ? "#fff6e8" : "#fff") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="' + (VX + B) + '" y="' + VY + '" width="' + B + '" height="' + B + '" fill="' + (S.k > 0.5 ? "#fff" : "#eef3fa") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    // casilla izquierda (accionada): 1 → 2 y el 3 tapado
+    s += flecha(VX + 15, VY + B, VX + 15, VY) + tapon(VX + 29, VY + B, true);
+    // casilla derecha (reposo): 2 → 3 y el 1 tapado
+    s += flecha(VX + B + 15, VY, VX + B + 29, VY + B) + tapon(VX + B + 15, VY + B, true);
+    // pulsador (izquierda) y muelle de la válvula (derecha)
+    var px = VX, py = VY + B / 2;
+    s += '<path d="M' + px + ' ' + py + 'h-12M' + (px - 12) + ' ' + (py - 9) + 'v18M' + (px - 12) + ' ' + (py - 9) + 'a9 9 0 0 0 0 18" fill="' + (S.pulsado ? "#f39200" : "none") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    var mx = VX + 2 * B;
+    s += '<path d="M' + mx + ' ' + py + 'l3-7 5 14 5-14 5 14 5-14 3 7" fill="none" stroke="' + MAR + '" stroke-width="1.8"/>';
+    s += '</g>';
+    s += '<text class="txt" x="' + (VX - 30) + '" y="' + (VY - 6) + '" text-anchor="middle">' + T("pulsador", "sakagailua") + '</text>';
+    s += '<text class="txt-s" x="' + (VX + 2 * B + 28) + '" y="' + (VY - 6) + '">' + T("válvula 3/2 NC", "3/2 NC balbula") + '</text>';
+
+    // ---- aire moviéndose ----
+    var mov = Math.abs(S.v) > 0.02;
+    if (S.pulsado && (S.P < 0.97 || mov)) {
+      // entra aire: de la red a la válvula (1 → 2) y al cilindro
+      s += puntos(tub1, t, 1.4, "#c25e00") + puntos(tub2, t, 1.4, "#c25e00");
+    }
+    if (!S.pulsado && S.P > 0.04) {
+      // sale aire: del cilindro a la válvula y por el escape 3
+      s += puntos(tub2.slice().reverse(), t, 1.4, "#3a7bd5");
+      for (var i = 0; i < 3; i++) {
+        var f = ((t * 2 + i / 3) % 1);
+        s += '<circle cx="' + (P3[0] + (i - 1) * 6 * f) + '" cy="' + r(P3[1] + 18 + f * 18) + '" r="2.2" fill="#3a7bd5" opacity="' + r(1 - f) + '"/>';
+      }
+    }
+    if (mov) {
+      // la cámara del muelle se hace pequeña (sale aire por el respiradero) o grande (entra aire)
+      var sale = S.v > 0, resp = [[xResp, 52], [xResp, 8]];
+      s += puntos(sale ? resp : resp.slice().reverse(), t, 1.2, "#3a7bd5");
+    }
+    $("sim").innerHTML = s;
+  }
+
+  /* ---------- LECTURAS Y EXPLICACIÓN ---------- */
+  function textos(){
+    var rec = S.variante === "recogido", e = $("estado");
+    $("l-v").textContent = S.pulsado ? T("Accionada", "Eragina") : T("Reposo", "Atsedena");
+    var fuera = rec ? S.u : 1 - S.u;          // 1 = vástago fuera
+    var mov = Math.abs(S.v) > 0.02;
+    $("l-x").textContent = mov ? ((rec ? S.v > 0 : S.v < 0) ? T("Saliendo", "Irteten") : T("Entrando", "Sartzen")) : (fuera > 0.5 ? T("Fuera", "Kanpoan") : T("Dentro", "Barruan"));
+    $("l-p").textContent = (S.P * 6).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " bar";
+    if (S.pulsado) {
+      e.className = "estado ok";
+      e.textContent = rec ? T("Válvula accionada: 1 → 2. El aire llena la cámara de detrás, empuja el émbolo y el vástago SALE comprimiendo el muelle. El aire de delante sale por el respiradero.",
+                              "Balbula eragina: 1 → 2. Aireak atzeko ganbera betetzen du, enboloa bultzatzen du eta zurtoina IRTEN egiten da malgukia konprimituz. Aurreko airea arnasgunetik ateratzen da.")
+                          : T("Válvula accionada: 1 → 2. El aire llena la cámara del vástago, empuja el émbolo hacia atrás y el vástago ENTRA comprimiendo el muelle. El aire de detrás sale por el respiradero.",
+                              "Balbula eragina: 1 → 2. Aireak zurtoinaren ganbera betetzen du, enboloa atzerantz bultzatzen du eta zurtoina SARTU egiten da malgukia konprimituz. Atzeko airea arnasgunetik ateratzen da.");
+    } else if (S.P > 0.04 || mov) {
+      e.className = "estado";
+      e.textContent = T("Al soltar: 2 → 3. El aire de la cámara escapa por la vía 3 de la válvula y el muelle empuja el émbolo de vuelta. Por el respiradero entra aire.",
+                        "Askatzean: 2 → 3. Ganberako aireak balbularen 3 bidetik ihes egiten du eta malgukiak enboloa atzera bultzatzen du. Arnasgunetik airea sartzen da.");
+    } else {
+      e.className = "estado";
+      e.textContent = rec ? T("Reposo: la vía 1 está tapada y el cilindro está sin aire. El muelle mantiene el vástago DENTRO.", "Atsedena: 1 bidea itxita dago eta zilindroa airerik gabe. Malgukiak zurtoina BARRUAN mantentzen du.")
+                          : T("Reposo: la vía 1 está tapada y el cilindro está sin aire. El muelle mantiene el vástago FUERA.", "Atsedena: 1 bidea itxita dago eta zilindroa airerik gabe. Malgukiak zurtoina KANPOAN mantentzen du.");
+    }
+  }
+
+  /* ---------- FÍSICA SENCILLA ----------
+     Fuerza del aire = P (0…1). Fuerza del muelle = 0,5·(0,3 + 0,7·u): crece al comprimirse.
+     El émbolo se mueve con una velocidad proporcional a la diferencia de fuerzas. */
+  function paso(dt){
+    // la válvula cambia de posición rápido
+    var kObj = S.pulsado ? 1 : 0;
+    S.k += Math.max(-dt * 10, Math.min(dt * 10, kObj - S.k));
+    // presión: sube rápido al pulsar; al soltar baja según se vacía por el escape
+    if (S.pulsado && S.k > 0.5) S.P += (1 - S.P) * Math.min(1, dt / 0.12);
+    else if (!S.pulsado) S.P += (0 - S.P) * Math.min(1, dt / 0.22);
+    var fMuelle = 0.5 * (0.3 + 0.7 * S.u);
+    var v = 1.6 * (S.P - fMuelle);
+    if ((S.u <= 0 && v < 0) || (S.u >= 1 && v > 0)) v = 0;   // topes del recorrido
+    S.u = Math.max(0, Math.min(1, S.u + v * dt));
+    // signo de v en coordenadas de pantalla: + = el émbolo va hacia la derecha
+    S.v = S.variante === "recogido" ? v : -v;
+  }
+
+  // Pulsador: se mantiene apretado (ratón, dedo o teclado)
+  var bP = $("pulsa");
+  function apretar(on){ S.pulsado = on; bP.classList.toggle("apretado", on); bP.setAttribute("aria-pressed", on ? "true" : "false"); }
+  bP.addEventListener("pointerdown", function(e){ e.preventDefault(); try { bP.setPointerCapture(e.pointerId); } catch (er) {} apretar(true); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(n){ bP.addEventListener(n, function(){ apretar(false); }); });
+  bP.addEventListener("keydown", function(e){ if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); apretar(true); } });
+  bP.addEventListener("keyup", function(e){ if (e.key === " " || e.key === "Enter") apretar(false); });
+  bP.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+  // Cambiar de variante: empieza otra vez desde reposo
+  $("variante").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    S.variante = b.getAttribute("data-v"); S.u = 0; S.P = 0; S.v = 0;
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+
+  var ult = performance.now();
+  function bucle(now){
+    var dt = Math.min((now - ult) / 1000, 0.1); ult = now;
+    if (!$("sim").closest(".panel").hidden) { paso(dt); pintar(now / 1000); textos(); }
+    requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(function(){ pintar(performance.now() / 1000); textos(); });
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

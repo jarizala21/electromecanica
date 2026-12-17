@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cilindro de doble efecto</title>
+<meta name="description" content="Cilindro neumático de doble efecto: partes, amortiguación regulable, simulador con válvula 5/2 y reguladores de caudal, fuerza de avance y de retroceso, y símbolos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:10.5px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:#5d6382;font-weight:500}
+.txt-g{font-size:15px;font-weight:700;fill:#242d5f}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
+.fila-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.circ svg{max-width:460px;margin:0 auto}
+.calc p{margin:0 0 4px}
+.calc .formula{font-size:15px;display:block;width:fit-content;max-width:100%}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Actuadores" data-eu="Pneumatika · Eragingailuak"></p>
+      <h1 data-es="Cilindro de doble efecto" data-eu="Efektu bikoitzeko zilindroa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Un <span class="clave">cilindro de doble efecto</span> usa el aire comprimido <b>para salir y para entrar</b>. No tiene muelle: tiene <b>dos tomas de aire</b>, una a cada lado del émbolo.</p>
+      <p class="eu"><span class="clave">Efektu bikoitzeko zilindroak</span> aire konprimitua erabiltzen du <b>irteteko eta sartzeko</b>. Ez du malgukirik: <b>bi aire-sarrera</b> ditu, bat enboloaren alde bakoitzean.</p>
+      <ul>
+        <li><span class="es"><b>Avance</b>: entra aire por detrás (toma A) y el de delante sale al escape.</span><span class="eu"><b>Aurrerakada</b>: airea atzetik sartzen da (A sarrera) eta aurrekoa ihesera ateratzen da.</span></li>
+        <li><span class="es"><b>Retroceso</b>: entra aire por delante (toma B) y el de detrás sale al escape.</span><span class="eu"><b>Atzerakada</b>: airea aurretik sartzen da (B sarrera) eta atzekoa ihesera ateratzen da.</span></li>
+      </ul>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Fuerza en los dos sentidos</h3><h3 class="eu">Indarra bi noranzkoetan</h3><p class="es">Empuja y tira con aire. Al salir hace algo más de fuerza que al entrar.</p><p class="eu">Airearekin bultzatu eta tiratzen du. Irtetean sartzean baino indar handixeagoa egiten du.</p></div>
+      <div class="card"><h3 class="es">Carreras largas</h3><h3 class="eu">Ibilbide luzeak</h3><p class="es">Como no hay muelle, puede tener carreras de 1 metro o más.</p><p class="eu">Malgukirik ez dagoenez, metro bateko edo gehiagoko ibilbideak izan ditzake.</p></div>
+      <div class="card"><h3 class="es">Velocidad regulable</h3><h3 class="eu">Abiadura erregulagarria</h3><p class="es">Con reguladores de caudal se ajusta la velocidad de ida y la de vuelta por separado.</p><p class="eu">Emari-erregulagailuekin joateko eta itzultzeko abiadura bakoitza bere aldetik doitzen da.</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">Doble efecto = <b>aire para salir y aire para entrar</b>. Se manda con una válvula de <b>4 o 5 vías</b> (4/2, 5/2, 5/3), que da aire a un lado y abre el escape del otro.</p>
+      <p class="eu">Efektu bikoitza = <b>airea irteteko eta airea sartzeko</b>. <b>4 edo 5 bideko</b> balbula batekin agintzen da (4/2, 5/2, 5/3), alde bati airea ematen dio eta bestearen ihesa irekitzen du.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. ZATIAK ============ -->
+  <section class="panel" data-tab="zatiak" data-es="Partes" data-eu="Zatiak" hidden>
+    <div class="dos">
+      <figure class="fig">
+        <svg id="svg-z" viewBox="0 0 340 170" role="img" aria-label="Partes del cilindro de doble efecto">
+          <rect x="46" y="54" width="188" height="62" fill="#eef3fa"/>
+          <g class="resaltable" data-parte="camisa"><rect x="40" y="46" width="200" height="8" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/><rect x="40" y="116" width="200" height="8" fill="#c9cfd8" stroke="#242d5f" stroke-width="1.5"/></g>
+          <g class="resaltable" data-parte="vastago"><rect x="122" y="78" width="206" height="14" fill="#dfe4ea" stroke="#242d5f" stroke-width="1.5"/><path d="M130 82h192" stroke="#fff" stroke-width="2" opacity=".8"/></g>
+          <g class="resaltable" data-parte="amortiguacion"><rect x="84" y="77" width="16" height="16" fill="#7d8796" stroke="#242d5f"/><rect x="124" y="74" width="18" height="22" fill="#7d8796" stroke="#242d5f"/></g>
+          <g class="resaltable" data-parte="embolo"><rect x="100" y="55" width="24" height="60" rx="2" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/></g>
+          <g class="resaltable" data-parte="iman"><rect x="108" y="56" width="8" height="5" fill="#b03a8a"/><rect x="108" y="109" width="8" height="5" fill="#b03a8a"/></g>
+          <g class="resaltable" data-parte="juntas"><rect x="101" y="54" width="5" height="5" fill="#1b1f2b"/><rect x="118" y="54" width="5" height="5" fill="#1b1f2b"/><rect x="101" y="111" width="5" height="5" fill="#1b1f2b"/><rect x="118" y="111" width="5" height="5" fill="#1b1f2b"/><rect x="238" y="74" width="6" height="4" fill="#1b1f2b"/><rect x="238" y="92" width="6" height="4" fill="#1b1f2b"/><path d="M258 74l4 4M258 96l4-4" stroke="#1b1f2b" stroke-width="3"/></g>
+          <!-- culatas -->
+          <g class="resaltable" data-parte="culata-t"><path d="M18 38h28v94H18z" fill="#5c6575" stroke="#242d5f" stroke-width="1.5"/><rect x="34" y="74" width="12" height="22" fill="#eef3fa" stroke="#242d5f"/></g>
+          <g class="resaltable" data-parte="culata-d"><path d="M234 38h28v36h-28zM234 96h28v36h-28z" fill="#5c6575" stroke="#242d5f" stroke-width="1.5"/></g>
+          <g class="resaltable" data-parte="guia"><rect x="244" y="74" width="14" height="4" fill="#d4b06a" stroke="#242d5f" stroke-width=".8"/><rect x="244" y="92" width="14" height="4" fill="#d4b06a" stroke="#242d5f" stroke-width=".8"/></g>
+          <!-- tomas A y B -->
+          <g class="resaltable" data-parte="tomas"><path d="M26 150V86h8" fill="none" stroke="#242d5f" stroke-width="7"/><path d="M26 150V86h8" fill="none" stroke="#ffc98a" stroke-width="4"/><path d="M252 150v-40h-18" fill="none" stroke="#242d5f" stroke-width="7"/><path d="M252 150v-40h-18" fill="none" stroke="#dbe9f8" stroke-width="4"/><text class="txt" x="12" y="160">A</text><text class="txt" x="258" y="160">B</text></g>
+          <!-- tornillos de amortiguación -->
+          <g class="resaltable" data-parte="amortiguacion"><path d="M30 26v38M246 26v40" stroke="#c62f2f" stroke-width="4"/><rect x="25" y="22" width="10" height="6" fill="#c62f2f"/><rect x="241" y="22" width="10" height="6" fill="#c62f2f"/></g>
+        </svg>
+        <figcaption data-es="Corte de un cilindro de doble efecto con amortiguación" data-eu="Amortiguaziodun efektu bikoitzeko zilindro baten ebaketa"></figcaption>
+      </figure>
+      <ul class="partes" data-svg="svg-z">
+        <li><button data-parte="camisa"><span class="n">1</span><span><b class="es">Camisa (tubo)</b><b class="eu">Kamisa (hodia)</b><small class="es">Tubo liso por dentro, normalmente de aluminio.</small><small class="eu">Barrutik leuna den hodia, normalean aluminiozkoa.</small></span></button></li>
+        <li><button data-parte="culata-t"><span class="n">2</span><span><b class="es">Culata trasera</b><b class="eu">Atzeko kulata</b><small class="es">Cierra el tubo por detrás. Lleva la toma A.</small><small class="eu">Hodia atzetik ixten du. A sarrera du.</small></span></button></li>
+        <li><button data-parte="culata-d"><span class="n">3</span><span><b class="es">Culata delantera</b><b class="eu">Aurreko kulata</b><small class="es">Cierra el tubo por delante. Lleva la toma B y el paso del vástago.</small><small class="eu">Hodia aurretik ixten du. B sarrera eta zurtoinaren pasabidea ditu.</small></span></button></li>
+        <li><button data-parte="embolo"><span class="n">4</span><span><b class="es">Émbolo</b><b class="eu">Enboloa</b><small class="es">Recibe el empuje del aire por un lado o por el otro.</small><small class="eu">Airearen bultzada alde batetik edo bestetik jasotzen du.</small></span></button></li>
+        <li><button data-parte="vastago"><span class="n">5</span><span><b class="es">Vástago</b><b class="eu">Zurtoina</b><small class="es">Barra de acero cromado unida al émbolo.</small><small class="eu">Enboloari lotutako altzairu kromatuzko barra.</small></span></button></li>
+        <li><button data-parte="juntas"><span class="n">6</span><span><b class="es">Juntas y rascador</b><b class="eu">Junturak eta karrakagailua</b><small class="es">Juntas del émbolo (una por cada lado), junta del vástago y rascador que limpia el vástago.</small><small class="eu">Enboloaren junturak (alde bakoitzeko bat), zurtoinaren juntura eta zurtoina garbitzen duen karrakagailua.</small></span></button></li>
+        <li><button data-parte="guia"><span class="n">7</span><span><b class="es">Casquillo guía</b><b class="eu">Gida-kasketa</b><small class="es">Guía el vástago para que entre y salga recto.</small><small class="eu">Zurtoina gidatzen du zuzen sartu eta irten dadin.</small></span></button></li>
+        <li><button data-parte="amortiguacion"><span class="n">8</span><span><b class="es">Amortiguación regulable</b><b class="eu">Amortiguazio erregulagarria</b><small class="es">Espigas a los lados del émbolo y tornillos de regulación (rojos): frenan al llegar al final.</small><small class="eu">Enboloaren alboetako ziriak eta erregulazio-torlojuak (gorriak): amaierara iristean balaztatzen dute.</small></span></button></li>
+        <li><button data-parte="iman"><span class="n">9</span><span><b class="es">Imán</b><b class="eu">Imana</b><small class="es">Anillo magnético en el émbolo: lo detectan los sensores pegados al tubo.</small><small class="eu">Enboloko eraztun magnetikoa: hodiari itsatsitako sentsoreek detektatzen dute.</small></span></button></li>
+        <li><button data-parte="tomas"><span class="n">10</span><span><b class="es">Tomas A y B</b><b class="eu">A eta B sarrerak</b><small class="es">A: aire para salir. B: aire para entrar. Cuando una recibe aire, la otra va al escape.</small><small class="eu">A: irteteko airea. B: sartzeko airea. Bat airea jasotzen ari denean, bestea ihesera doa.</small></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. SIMULAGAILUA ============ -->
+  <section class="panel" data-tab="simulagailua" data-es="Simulador" data-eu="Simulagailua" hidden>
+    <p class="intro-s es">Pulsa <b>Avance</b> o <b>Retroceso</b> en la válvula 5/2. Con los reguladores cambias la velocidad: cada uno frena el aire que <b>sale</b> del cilindro.</p>
+    <p class="intro-s eu">Sakatu 5/2 balbulako <b>Aurrerakada</b> edo <b>Atzerakada</b>. Erregulagailuekin abiadura aldatzen duzu: bakoitzak zilindrotik <b>ateratzen</b> den airea balaztatzen du.</p>
+    <figure class="fig"><svg id="sim" viewBox="0 0 340 292" role="img" aria-label="Simulador: válvula 5/2, reguladores de caudal y cilindro de doble efecto"></svg>
+      <p class="ley"><span><i style="background:#ffc98a"></i><span data-es="aire a presión" data-eu="presiodun airea"></span></span><span><i style="background:#ffa95c"></i><span data-es="aire atrapado (frena)" data-eu="harrapatutako airea (balaztatzen du)"></span></span><span><i style="background:#dbe9f8"></i><span data-es="escape" data-eu="ihesa"></span></span></p>
+    </figure>
+    <div class="lectura-g"><div><small data-es="Velocidad" data-eu="Abiadura"></small><b id="l-v"></b></div><div><small data-es="Tiempo de avance" data-eu="Aurrerakada-denbora"></small><b id="l-ta"></b></div><div><small data-es="Tiempo de retroceso" data-eu="Atzerakada-denbora"></small><b id="l-tr"></b></div></div>
+    <div class="estado" id="estado"></div>
+    <div class="mando-fijo">
+      <div class="fila-b">
+        <button type="button" class="boton" id="b-ret" data-es="◀ Retroceso" data-eu="◀ Atzerakada"></button>
+        <button type="button" class="boton" id="b-ava" data-es="Avance ▶" data-eu="Aurrerakada ▶"></button>
+        <button type="button" class="boton claro" id="b-amo" aria-pressed="true"></button>
+      </div>
+      <div class="deslizador"><label><span data-es="Regulador B → velocidad de avance" data-eu="B erregulagailua → aurrerakada-abiadura"></span><output id="rb-t"></output></label><input id="rb" type="range" min="5" max="100" step="5" value="60"></div>
+      <div class="deslizador"><label><span data-es="Regulador A → velocidad de retroceso" data-eu="A erregulagailua → atzerakada-abiadura"></span><output id="ra-t"></output></label><input id="ra" type="range" min="5" max="100" step="5" value="60"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. AMORTIGUAZIOA ============ -->
+  <section class="panel" data-tab="amortiguazioa" data-es="Amortiguación" data-eu="Amortiguazioa" hidden>
+    <div class="card">
+      <p class="es">Si el émbolo llega al final de la carrera a toda velocidad, <b>golpea</b> la culata: ruido, vibraciones y piezas rotas. La <span class="clave">amortiguación</span> lo <b>frena en los últimos milímetros</b>.</p>
+      <p class="eu">Enboloa ibilbidearen amaierara abiadura osoan iristen bada, kulata <b>kolpatzen</b> du: zarata, bibrazioak eta pieza hautsiak. <span class="clave">Amortiguazioak</span> <b>azken milimetroetan balaztatzen</b> du.</p>
+    </div>
+    <figure class="fig"><svg id="svg-a" viewBox="0 0 340 246" role="img" aria-label="Cómo funciona la amortiguación"></svg>
+      <figcaption data-es="Culata delantera vista por dentro, avanzando hacia la derecha" data-eu="Aurreko kulata barrutik ikusita, eskuinerantz aurreratzen"></figcaption></figure>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">1. Lejos del final</h3><h3 class="eu">1. Amaieratik urrun</h3><p class="es">El aire de delante sale <b>libre</b> por el agujero grande hacia la toma B.</p><p class="eu">Aurreko airea <b>libre</b> ateratzen da zulo handitik B sarrerarantz.</p></div>
+      <div class="card"><h3 class="es">2. Entra la espiga</h3><h3 class="eu">2. Ziria sartzen da</h3><p class="es">La espiga del émbolo <b>tapa</b> el agujero grande. El aire que queda delante se queda <b>atrapado</b>, se comprime y frena el émbolo.</p><p class="eu">Enboloaren ziriak zulo handia <b>ixten</b> du. Aurrean geratzen den airea <b>harrapatuta</b> geratzen da, konprimitu egiten da eta enboloa balaztatzen du.</p></div>
+      <div class="card"><h3 class="es">3. Tornillo de regulación</h3><h3 class="eu">3. Erregulazio-torlojua</h3><p class="es">El aire atrapado solo puede salir por un paso pequeño. Con el tornillo lo abres o cierras: <b>más cerrado → frena más</b>.</p><p class="eu">Harrapatutako airea pasabide txiki batetik bakarrik atera daiteke. Torlojuarekin ireki edo ixten duzu: <b>itxiago → gehiago balaztatzen du</b>.</p></div>
+      <div class="card"><h3 class="es">4. Al arrancar</h3><h3 class="eu">4. Abiatzean</h3><p class="es">Para salir rápido del final, un pequeño <b>antirretorno</b> deja entrar el aire sin pasar por el tornillo.</p><p class="eu">Amaieratik azkar ateratzeko, <b>atzera-ezin</b> txiki batek airea sartzen uzten du torlojutik pasatu gabe.</p></div>
+    </div>
+    <p class="nota es">Prueba en el «Simulador» a quitar la amortiguación con el regulador muy abierto: verás el golpe al final.</p>
+    <p class="nota eu">Probatu «Simulagailua» atalean amortiguazioa kentzen erregulagailua oso irekita dagoela: amaieran kolpea ikusiko duzu.</p>
+  </section>
+
+  <!-- ============ 5. INDARRA ============ -->
+  <section class="panel" data-tab="indarra" data-es="Fuerza" data-eu="Indarra" hidden>
+    <div class="card">
+      <p class="es">La fuerza es <b>F = p · A</b> (presión por superficie). Al <b>salir</b>, el aire empuja <b>todo el émbolo</b>. Al <b>entrar</b>, empuja solo la <b>corona</b>: el vástago tapa una parte. Por eso <b>retrocede con menos fuerza</b>.</p>
+      <p class="eu">Indarra <b>F = p · A</b> da (presioa bider azalera). <b>Irtetean</b>, aireak <b>enbolo osoa</b> bultzatzen du. <b>Sartzean</b>, <b>koroa</b> bakarrik bultzatzen du: zurtoinak zati bat estaltzen du. Horregatik <b>indar gutxiagorekin egiten du atzera</b>.</p>
+    </div>
+    <div class="chips" id="diam"></div>
+    <figure class="fig"><svg id="svg-f" viewBox="0 0 340 150" role="img" aria-label="Superficie del émbolo y superficie de la corona"></svg></figure>
+    <div class="card calc">
+      <p class="es"><b>Avance</b> (émbolo entero):</p><p class="eu"><b>Aurrerakada</b> (enbolo osoa):</p>
+      <p class="formula" id="c-a1"></p>
+      <p class="es"><b>Retroceso</b> (corona = émbolo − vástago):</p><p class="eu"><b>Atzerakada</b> (koroa = enboloa − zurtoina):</p>
+      <p class="formula" id="c-a2"></p>
+      <p class="nota es">1 bar = 0,1 N/mm². La fuerza real es un 10 % menor por el rozamiento de las juntas.</p>
+      <p class="nota eu">1 bar = 0,1 N/mm². Benetako indarra % 10 txikiagoa da junturen marruskaduragatik.</p>
+    </div>
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Presión" data-eu="Presioa"></span><output id="fp-t"></output></label><input id="fp" type="range" min="1" max="10" step="0.5" value="6"></div>
+      <div class="lectura-g"><div><small data-es="F avance" data-eu="F aurrerakada"></small><b id="l-fa"></b></div><div><small data-es="F retroceso" data-eu="F atzerakada"></small><b id="l-fr"></b></div><div><small data-es="Diferencia" data-eu="Aldea"></small><b id="l-fd"></b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 6. SINBOLOA ============ -->
+  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+    <div class="simbolos" id="simbs"></div>
+    <figure class="fig circ"><svg id="svg-c" viewBox="0 0 300 268" role="img" aria-label="Circuito: cilindro de doble efecto con reguladores y válvula 5/2"></svg>
+      <figcaption data-es="Circuito: la válvula 5/2 (1.1) manda el cilindro (1.0); los reguladores (1.01 y 1.02) frenan el aire que sale" data-eu="Zirkuitua: 5/2 balbulak (1.1) zilindroa (1.0) agintzen du; erregulagailuek (1.01 eta 1.02) ateratzen den airea balaztatzen dute"></figcaption></figure>
+    <div class="card">
+      <p class="es">Fíjate en el regulador: el <b>antirretorno</b> deja pasar el aire libre <b>hacia el cilindro</b>; el que <b>sale</b> tiene que pasar por el estrechamiento. Así se regula el escape, que da un movimiento más suave.</p>
+      <p class="eu">Begiratu erregulagailuari: <b>atzera-ezinak</b> airea libre uzten du pasatzen <b>zilindrorantz</b>; <b>ateratzen</b> denak estugunetik pasatu behar du. Horrela ihesa erregulatzen da, eta mugimendua leunagoa da.</p>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var NAR = "#ffc98a", NAR2 = "#ffa95c", AZU = "#dbe9f8", MAR = "#242d5f", GRIS = "#9aa3b2";
+  function r(v){ return Math.round(v * 10) / 10; }
+  function n(v, d){ return v.toLocaleString("es-ES", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function mezcla(a, b, t){
+    t = Math.max(0, Math.min(1, t));
+    return "#" + [1, 3, 5].map(function(i){
+      var x = parseInt(a.substr(i, 2), 16), y = parseInt(b.substr(i, 2), 16);
+      return ("0" + Math.round(x + (y - x) * t).toString(16)).slice(-2);
+    }).join("");
+  }
+  function tubo(d, col){
+    return '<path d="' + d + '" fill="none" stroke="' + MAR + '" stroke-width="6.5" stroke-linejoin="round"/>' +
+           '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3.6" stroke-linejoin="round"/>';
+  }
+  function linea(pts){ return "M" + pts.map(function(p){ return p.join(" "); }).join("L"); }
+  // Puntitos de aire por una línea quebrada; vel en px/s (aprox.)
+  function puntos(pts, t, vel, col){
+    var largos = [], total = 0, s = "";
+    for (var i = 1; i < pts.length; i++) { var l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); largos.push(l); total += l; }
+    var nn = Math.max(2, Math.round(total / 24));
+    for (var j = 0; j < nn; j++) {
+      var f = (((t * vel / total) + j / nn) % 1 + 1) % 1, d = f * total, k = 0;
+      while (k < largos.length - 1 && d > largos[k]) { d -= largos[k]; k++; }
+      var a = pts[k], b = pts[k + 1], q = largos[k] ? d / largos[k] : 0;
+      s += '<circle cx="' + r(a[0] + (b[0] - a[0]) * q) + '" cy="' + r(a[1] + (b[1] - a[1]) * q) + '" r="2.3" fill="' + col + '"/>';
+    }
+    return s;
+  }
+  function flecha(x1, y1, x2, y2, col){
+    col = col || MAR;
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    var ax = x1 + ux * 4, ay = y1 + uy * 4, bx = x2 - ux * 4, by = y2 - uy * 4, cx = bx - ux * 7, cy = by - uy * 7;
+    return '<path d="M' + r(ax) + ' ' + r(ay) + 'L' + r(cx) + ' ' + r(cy) + '" stroke="' + col + '" stroke-width="1.9"/>' +
+           '<path d="M' + r(bx) + ' ' + r(by) + 'L' + r(cx - uy * 3.6) + ' ' + r(cy + ux * 3.6) + 'L' + r(cx + uy * 3.6) + ' ' + r(cy - ux * 3.6) + 'Z" fill="' + col + '"/>';
+  }
+  function tapon(x, y, arriba, col){
+    var y2 = y + (arriba ? -10 : 10);
+    return '<path d="M' + x + ' ' + y + 'V' + y2 + 'M' + (x - 5) + ' ' + y2 + 'h10" stroke="' + (col || MAR) + '" stroke-width="1.9"/>';
+  }
+  function pulsador(x, y, lado, relleno){
+    // lado = -1: hacia la izquierda de x; +1: hacia la derecha
+    var e = x + lado * 11;
+    return '<path d="M' + x + ' ' + y + 'H' + e + 'M' + e + ' ' + (y - 8) + 'v16" stroke="' + MAR + '" stroke-width="1.9" fill="none"/>' +
+           '<path d="M' + e + ' ' + (y - 8) + 'a8 8 0 0 ' + (lado < 0 ? 0 : 1) + ' 0 16" stroke="' + MAR + '" stroke-width="1.9" fill="' + (relleno || "none") + '"/>';
+  }
+
+  /* =================== SIMULADOR ===================
+     u: posición del émbolo (0 = dentro, 1 = fuera). obj: adonde va (lo decide la válvula).
+     Cilindro: culata trasera 6-20, camisa hasta 150, culata delantera 150-166. Recorrido 110 px (= 100 mm). */
+  var S = { u: 0, obj: 0, k: 0, v: 0, amort: true, golpe: 0, t0: null, ta: null, tr: null, pA: 0, pB: 0 };
+  var CY = 55, XA = 13, XB = 158, YC = 120;          // tomas A y B, y centro de los reguladores
+  var VB = 48, VX = 122, VY = 202;                    // casillas de la válvula 5/2 (izquierda: 1→4 avance)
+  var P4 = [184, VY], P2 = [204, VY], P5 = [180, VY + VB], P1 = [194, VY + VB], P3 = [208, VY + VB];
+
+  // Regulador de caudal unidireccional en vertical (arriba el cilindro, abajo la válvula)
+  // a: apertura (0…1); modo: "libre" (aire hacia el cilindro, por el antirretorno), "frena" (sale por el estrechamiento) o null
+  function regulador(x, a, modo, colTubo, t, vel){
+    var s = "", y1 = YC - 20, y2 = YC + 20, xb = x + 18, g = 1.5 + 5 * a;
+    s += '<rect x="' + (x - 14) + '" y="' + (YC - 27) + '" width="42" height="54" rx="4" fill="#fff" stroke="' + MAR + '" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    // rama del estrechamiento (la del tubo) y rama del antirretorno (a la derecha)
+    s += tubo("M" + x + " " + y1 + "V" + y2, modo === "frena" ? colTubo : (modo === "libre" ? colTubo : colTubo));
+    s += tubo("M" + x + " " + y1 + "H" + xb + "V" + y2 + "H" + x, modo === "libre" ? colTubo : "#eef1f5");
+    // estrechamiento: dos arcos; cuanto más abierto, más separados
+    s += '<path d="M' + r(x - g - 6) + ' ' + (YC - 9) + 'Q' + r(x - g) + ' ' + YC + ' ' + r(x - g - 6) + ' ' + (YC + 9) + 'M' + r(x + g + 6) + ' ' + (YC - 9) + 'Q' + r(x + g) + ' ' + YC + ' ' + r(x + g + 6) + ' ' + (YC + 9) + '" fill="none" stroke="' + MAR + '" stroke-width="1.8"/>';
+    s += '<path d="M' + (x - 9) + ' ' + (YC + 10) + 'L' + (x + 8) + ' ' + (YC - 9) + '" stroke="#c62f2f" stroke-width="1.6"/><path d="M' + (x + 10) + ' ' + (YC - 11) + 'l-6 1.5 4 4z" fill="#c62f2f"/>';
+    // antirretorno: bola sobre un asiento en V (deja pasar hacia arriba)
+    var yb = modo === "libre" ? YC - 7 : YC - 3;
+    s += '<path d="M' + (xb - 5) + ' ' + (YC - 3) + 'L' + xb + ' ' + (YC + 5) + 'L' + (xb + 5) + ' ' + (YC - 3) + '" fill="none" stroke="' + MAR + '" stroke-width="1.6"/>';
+    s += '<circle cx="' + xb + '" cy="' + yb + '" r="3.6" fill="#fff" stroke="' + MAR + '" stroke-width="1.5"/>';
+    return s;
+  }
+
+  function pintar(t){
+    var s = "", aA = +$("ra").value / 100, aB = +$("rb").value / 100;
+    var xp = 22 + 110 * S.u, xr = xp + 14, fin = 210 + 110 * S.u;
+    var avanza = S.obj === 1, mov = Math.abs(S.v) > 0.01;
+    var colA = mezcla(AZU, NAR, S.pA), colB = mezcla(AZU, NAR, S.pB);
+
+    // ---- cilindro ----
+    s += '<rect x="20" y="' + (CY - 19) + '" width="130" height="38" fill="' + colA + '"/>';
+    s += '<rect x="' + r(xr) + '" y="' + (CY - 19) + '" width="' + r(150 - xr) + '" height="38" fill="' + colB + '"/>';
+    // aire atrapado por la amortiguación (zona oscura entre émbolo y culata)
+    var zona = 0.13;
+    if (S.amort && mov && avanza && S.u > 1 - zona) s += '<rect x="' + r(xr) + '" y="' + (CY - 19) + '" width="' + r(150 - xr) + '" height="38" fill="' + NAR2 + '"/>';
+    if (S.amort && mov && !avanza && S.u < zona) s += '<rect x="20" y="' + (CY - 19) + '" width="' + r(xp - 20) + '" height="38" fill="' + NAR2 + '"/>';
+    s += '<rect x="16" y="' + (CY - 25) + '" width="138" height="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.3"/><rect x="16" y="' + (CY + 19) + '" width="138" height="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.3"/>';
+    s += '<path d="M6 ' + (CY - 31) + 'h14v62H6z" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.3"/>';
+    s += '<path d="M150 ' + (CY - 31) + 'h16v26h-16zM150 ' + (CY + 5) + 'h16v26h-16z" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.3"/>';
+    // conductos de las tomas dentro de las culatas
+    s += '<path d="M' + XA + ' ' + (CY + 31) + 'V' + (CY + 10) + 'H20" fill="none" stroke="' + colA + '" stroke-width="4"/>';
+    s += '<path d="M' + XB + ' ' + (CY + 31) + 'V' + (CY + 12) + 'H150" fill="none" stroke="' + colB + '" stroke-width="4"/>';
+    // vástago, émbolo (con sus espigas de amortiguación) y juntas
+    s += '<rect x="' + r(xr) + '" y="' + (CY - 5) + '" width="' + r(fin - xr) + '" height="10" fill="#dfe4ea" stroke="' + MAR + '" stroke-width="1.2"/>';
+    s += '<rect x="' + r(xr) + '" y="' + (CY - 8) + '" width="10" height="16" fill="#7d8796" stroke="' + MAR + '" stroke-width="1"/>';
+    s += '<rect x="' + r(xp - 8) + '" y="' + (CY - 7) + '" width="8" height="14" fill="#7d8796" stroke="' + MAR + '" stroke-width="1"/>';
+    s += '<rect x="' + r(xp) + '" y="' + (CY - 18) + '" width="14" height="36" rx="2" fill="' + GRIS + '" stroke="' + MAR + '" stroke-width="1.2"/>';
+    s += '<rect x="' + r(xp + 1) + '" y="' + (CY - 19) + '" width="4" height="3" fill="#1b1f2b"/><rect x="' + r(xp + 9) + '" y="' + (CY - 19) + '" width="4" height="3" fill="#1b1f2b"/><rect x="' + r(xp + 1) + '" y="' + (CY + 16) + '" width="4" height="3" fill="#1b1f2b"/><rect x="' + r(xp + 9) + '" y="' + (CY + 16) + '" width="4" height="3" fill="#1b1f2b"/>';
+    s += '<rect x="' + r(fin - 3) + '" y="' + (CY - 9) + '" width="6" height="18" rx="2" fill="#5c6575"/>';
+    // tornillos de amortiguación (rojos)
+    s += '<path d="M13 ' + (CY - 35) + 'v14M158 ' + (CY - 35) + 'v14" stroke="#c62f2f" stroke-width="3"/>';
+    if (!S.amort) s += '<path d="M8 ' + (CY - 40) + 'l10 10M18 ' + (CY - 40) + 'l-10 10M153 ' + (CY - 40) + 'l10 10M163 ' + (CY - 40) + 'l-10 10" stroke="#c62f2f" stroke-width="1.6"/>';
+    s += '<text class="txt" x="' + (XA + 6) + '" y="' + (CY + 44) + '">A</text><text class="txt" x="' + (XB - 13) + '" y="' + (CY + 44) + '">B</text>';
+    // golpe al llegar sin amortiguación
+    if (S.golpe > 0) {
+      // rayitas rojas encima de la culata que recibe el golpe (delantera al avanzar, trasera al retroceder)
+      var gx = S.u > 0.5 ? 158 : 13;
+      s += '<text x="' + (S.u > 0.5 ? 176 : 30) + '" y="14" class="txt" style="fill:#c62f2f;font-size:13px">' + T("¡GOLPE!", "KOLPEA!") + '</text>';
+      s += '<path d="M' + (gx - 10) + ' 6l5 7M' + gx + ' 2v10M' + (gx + 10) + ' 6l-5 7" stroke="#c62f2f" stroke-width="2.4"/>';
+    }
+    if (S.amort && mov && ((avanza && S.u > 1 - zona) || (!avanza && S.u < zona))) {
+      s += '<text x="' + (avanza ? 210 : 24) + '" y="14" class="txt" style="fill:#b45f00">' + T("amortiguando…", "amortiguatzen…") + '</text>';
+    }
+
+    // ---- reguladores ----
+    // En avance: A recibe aire (pasa libre por el antirretorno) y B echa aire (frenado). En retroceso, al revés.
+    var hayFlujo = mov || (avanza ? S.pA < 0.97 : S.pB < 0.97);
+    s += tubo("M" + XA + " " + (CY + 31) + "V" + (YC - 20), colA) + tubo("M" + XB + " " + (CY + 31) + "V" + (YC - 20), colB);
+    s += regulador(XA, aA, hayFlujo ? (avanza ? "libre" : "frena") : null, colA);
+    s += regulador(XB, aB, hayFlujo ? (avanza ? "frena" : "libre") : null, colB);
+    s += '<text class="txt-s" x="' + (XA + 32) + '" y="' + (YC + 3) + '">' + T("regulador A", "A erregulagailua") + '</text>';
+    s += '<text class="txt-s" x="' + (XB + 34) + '" y="' + (YC + 3) + '">' + T("regulador B", "B erregulagailua") + '</text>';
+    // tubos de los reguladores a la válvula (4 → A, 2 → B)
+    var tA = [[XA, YC + 20], [XA, 188], [P4[0], 188], [P4[0], VY]];
+    var tB = [[XB, YC + 20], [XB, 178], [P2[0], 178], [P2[0], VY]];
+    s += tubo(linea(tA), colA) + tubo(linea(tB), colB);
+    // alimentación y escapes
+    var tP = [[148, 274], [P1[0], 274], [P1[0], P1[1]]];
+    s += tubo(linea(tP), NAR);
+    s += '<circle cx="140" cy="274" r="8" fill="#fff" stroke="' + MAR + '" stroke-width="2"/><circle cx="140" cy="274" r="2.4" fill="' + MAR + '"/>';
+    s += '<text class="txt-s" x="126" y="270" text-anchor="end">' + T("red 6 bar", "sarea 6 bar") + '</text>';
+    [P5, P3].forEach(function(p){ s += '<path d="M' + p[0] + ' ' + p[1] + 'v7" stroke="' + MAR + '" stroke-width="1.9"/><path d="M' + (p[0] - 4.5) + ' ' + (p[1] + 7) + 'h9l-4.5 6z" fill="#fff" stroke="' + MAR + '" stroke-width="1.4"/>'; });
+    s += '<text class="txt" x="' + (P4[0] - 9) + '" y="' + (VY - 3) + '">4</text><text class="txt" x="' + (P2[0] + 3) + '" y="' + (VY - 3) + '">2</text>';
+    s += '<text class="txt" x="' + (P5[0] - 9) + '" y="' + (P5[1] + 11) + '">5</text><text class="txt" x="' + (P1[0] + 5) + '" y="' + (P1[1] + 15) + '">1</text><text class="txt" x="' + (P3[0] + 4) + '" y="' + (P3[1] + 11) + '">3</text>';
+
+    // ---- válvula 5/2 biestable (el cuerpo se desplaza) ----
+    var dx = r(S.k * VB);
+    s += '<g transform="translate(' + dx + ' 0)">';
+    s += '<rect x="' + VX + '" y="' + VY + '" width="' + VB + '" height="' + VB + '" fill="' + (S.k > 0.5 ? "#fff6e8" : "#fff") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="' + (VX + VB) + '" y="' + VY + '" width="' + VB + '" height="' + VB + '" fill="' + (S.k > 0.5 ? "#fff" : "#fff6e8") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    // casilla izquierda (avance): 1 → 4 y 2 → 3, el 5 tapado
+    var bx = VX;
+    s += flecha(bx + 24, VY + VB, bx + 14, VY) + flecha(bx + 34, VY, bx + 38, VY + VB) + tapon(bx + 10, VY + VB, true);
+    // casilla derecha (retroceso): 1 → 2 y 4 → 5, el 3 tapado
+    bx = VX + VB;
+    s += flecha(bx + 24, VY + VB, bx + 34, VY) + flecha(bx + 14, VY, bx + 10, VY + VB) + tapon(bx + 38, VY + VB, true);
+    s += pulsador(VX, VY + VB / 2, -1, avanza ? "#f39200" : "none") + pulsador(VX + 2 * VB, VY + VB / 2, 1, avanza ? "none" : "#f39200");
+    s += '</g>';
+    s += '<text class="txt-s" x="' + (VX + 2 * VB + 22) + '" y="' + (VY - 6) + '">' + T("válvula 5/2", "5/2 balbula") + '</text>';
+
+    // ---- aire moviéndose ----
+    var vel = 40 + 160 * Math.abs(S.v);
+    if (hayFlujo) {
+      s += puntos(tP, t, 120, "#c25e00");
+      // tubo que da aire (pasa por el antirretorno) y tubo que lo echa (pasa por el estrechamiento)
+      var dentroA = [[P4[0], VY], [P4[0], 188], [XA, 188], [XA, YC + 20], [XA + 18, YC + 20], [XA + 18, YC - 20], [XA, YC - 20], [XA, CY + 31]];
+      var dentroB = [[P2[0], VY], [P2[0], 178], [XB, 178], [XB, YC + 20], [XB + 18, YC + 20], [XB + 18, YC - 20], [XB, YC - 20], [XB, CY + 31]];
+      var fueraA = [[XA, CY + 31], [XA, YC + 20], [XA, 188], [P4[0], 188], [P4[0], VY]];
+      var fueraB = [[XB, CY + 31], [XB, YC + 20], [XB, 178], [P2[0], 178], [P2[0], VY]];
+      if (avanza) { s += puntos(dentroA, t, 120, "#c25e00"); if (mov) s += puntos(fueraB, t, vel, "#3a7bd5"); }
+      else { s += puntos(dentroB, t, 120, "#c25e00"); if (mov) s += puntos(fueraA, t, vel, "#3a7bd5"); }
+      // soplo en el escape: 3 al avanzar (2 → 3), 5 al retroceder (4 → 5)
+      if (mov) {
+        var pe = avanza ? P3 : P5;
+        for (var i = 0; i < 3; i++) { var f = (t * 2 + i / 3) % 1; s += '<circle cx="' + r(pe[0] + (i - 1) * 5 * f) + '" cy="' + r(pe[1] + 16 + f * 14) + '" r="2" fill="#3a7bd5" opacity="' + r(1 - f) + '"/>'; }
+      }
+    }
+    var g = S.golpe > 0 ? Math.sin(S.golpe * 60) * 1.5 * S.golpe : 0;
+    $("sim").innerHTML = '<g transform="translate(' + r(g) + ' 0)">' + s + '</g>';
+  }
+
+  function textos(){
+    var aA = +$("ra").value, aB = +$("rb").value, e = $("estado"), mov = Math.abs(S.v) > 0.01, av = S.obj === 1;
+    $("ra-t").textContent = aA + " %"; $("rb-t").textContent = aB + " %";
+    $("b-amo").textContent = S.amort ? T("Amortiguación: SÍ", "Amortiguazioa: BAI") : T("Amortiguación: NO", "Amortiguazioa: EZ");
+    $("b-amo").setAttribute("aria-pressed", S.amort ? "true" : "false");
+    $("l-v").textContent = n(Math.abs(S.v) * 100) + " mm/s";
+    $("l-ta").textContent = S.ta ? n(S.ta, 2) + " s" : "—";
+    $("l-tr").textContent = S.tr ? n(S.tr, 2) + " s" : "—";
+    if (S.golpe > 0) { e.className = "estado mal"; e.textContent = T("¡Golpe! Ha llegado al final a toda velocidad. Activa la amortiguación o cierra más el regulador.", "Kolpea! Amaierara abiadura osoan iritsi da. Aktibatu amortiguazioa edo itxi gehiago erregulagailua."); return; }
+    if (mov) {
+      e.className = "estado ok";
+      e.textContent = av ? T("AVANCE: 1 → 4 → A. El aire entra libre por el antirretorno del regulador A y empuja el émbolo. El aire de delante sale por B, se frena en el regulador B y escapa por 3.",
+                             "AURRERAKADA: 1 → 4 → A. Airea A erregulagailuaren atzera-ezinetik libre sartzen da eta enboloa bultzatzen du. Aurreko airea B-tik ateratzen da, B erregulagailuan balaztatzen da eta 3-tik ihes egiten du.")
+                         : T("RETROCESO: 1 → 2 → B. El aire entra libre por el antirretorno del regulador B. El aire de detrás sale por A, se frena en el regulador A y escapa por 5.",
+                             "ATZERAKADA: 1 → 2 → B. Airea B erregulagailuaren atzera-ezinetik libre sartzen da. Atzeko airea A-tik ateratzen da, A erregulagailuan balaztatzen da eta 5-etik ihes egiten du.");
+    } else {
+      e.className = "estado";
+      e.textContent = av ? T("Vástago fuera. La cámara de detrás sigue con presión y la de delante está a escape: el cilindro sigue empujando.", "Zurtoina kanpoan. Atzeko ganberak presioa du oraindik eta aurrekoa ihesera dago: zilindroak bultzatzen jarraitzen du.")
+                         : T("Vástago dentro. La cámara de delante tiene presión y la de detrás está a escape. La válvula es biestable: se queda así hasta pulsar el otro lado.", "Zurtoina barruan. Aurreko ganberak presioa du eta atzekoa ihesera dago. Balbula biegonkorra da: horrela geratzen da beste aldea sakatu arte.");
+    }
+  }
+
+  /* Física sencilla: la velocidad depende de la apertura del regulador del lado que ECHA aire.
+     En la zona de amortiguación (últimos 13 % del recorrido) el aire atrapado frena el émbolo. */
+  var VMAX = 1 / 0.45;   // recorridos por segundo con el regulador abierto del todo
+  function paso(dt, ahora){
+    S.k += Math.max(-dt * 9, Math.min(dt * 9, S.obj - S.k));
+    // presiones de las cámaras: la que recibe aire se llena; la otra va bajando hacia el escape
+    var aA = +$("ra").value / 100, aB = +$("rb").value / 100, av = S.obj === 1;
+    var mov = Math.abs(S.v) > 0.01;
+    // con el escape estrangulado queda algo de presión en la cámara que se vacía (contrapresión)
+    var contra = mov ? 0.1 + 0.45 * (1 - (av ? aB : aA)) : 0;
+    var objA = av ? 1 : contra, objB = av ? contra : 1;
+    S.pA += (objA - S.pA) * Math.min(1, dt / 0.15);
+    S.pB += (objB - S.pB) * Math.min(1, dt / 0.15);
+    if (S.u === S.obj) { S.v = 0; return; }
+    var dir = S.obj > S.u ? 1 : -1;
+    var v = VMAX * (0.05 + 0.95 * (dir > 0 ? aB : aA));
+    var falta = dir > 0 ? 1 - S.u : S.u, zona = 0.13;
+    if (S.amort && falta < zona) v = Math.min(v, Math.max(VMAX * 0.09, v * falta / zona));
+    if (S.pA + S.pB < 0.2) v *= 0.3;   // arranque: espera un momento a que entre aire
+    var nu = S.u + dir * v * dt;
+    if ((dir > 0 && nu >= 1) || (dir < 0 && nu <= 0)) {
+      nu = dir > 0 ? 1 : 0;
+      if (v > VMAX * 0.35) S.golpe = 0.6;          // llega rápido y sin frenar: golpe
+      var tt = (ahora - S.t0) / 1000;
+      if (dir > 0) S.ta = tt; else S.tr = tt;
+    }
+    S.u = nu; S.v = dir * v;
+    if (S.u === S.obj) S.v = 0;
+  }
+  function mandar(obj){
+    if (S.obj === obj) return;
+    S.obj = obj; S.t0 = performance.now(); S.golpe = 0;
+  }
+  $("b-ava").addEventListener("click", function(){ mandar(1); });
+  $("b-ret").addEventListener("click", function(){ mandar(0); });
+  $("b-amo").addEventListener("click", function(){ S.amort = !S.amort; textos(); });
+  $("ra").addEventListener("input", textos); $("rb").addEventListener("input", textos);
+
+  /* =================== AMORTIGUACIÓN (dibujo fijo en dos momentos) =================== */
+  function amortiguacion(){
+    var s = "";
+    function etapa(oy, p, titulo, atrapado){
+      var cy = oy + 52, z = "";
+      z += '<text class="txt" x="8" y="' + (oy + 4) + '">' + titulo + '</text>';
+      // aire delante del émbolo
+      z += '<rect x="10" y="' + (oy + 18) + '" width="200" height="68" fill="' + AZU + '"/>';
+      if (atrapado) z += '<rect x="' + (p + 14) + '" y="' + (oy + 18) + '" width="' + (210 - p - 14) + '" height="68" fill="' + NAR2 + '"/>';
+      z += '<rect x="10" y="' + (oy + 12) + '" width="202" height="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.2"/><rect x="10" y="' + (oy + 86) + '" width="202" height="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.2"/>';
+      // culata con el agujero de amortiguación, el conducto a B y el tornillo
+      z += '<path d="M210 ' + (oy + 6) + 'h46v92h-46z" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.3"/>';
+      z += '<rect x="210" y="' + (cy - 13) + '" width="30" height="26" fill="' + (atrapado ? "#c9cfd8" : AZU) + '"/>';
+      z += '<rect x="224" y="' + (oy - 2) + '" width="9" height="' + (cy - 13 - oy + 2) + '" fill="' + AZU + '"/>';
+      z += '<path d="M210 ' + (oy + 28) + 'H228" stroke="' + AZU + '" stroke-width="3"/>';
+      z += '<path d="M218 ' + (oy - 6) + 'V' + (oy + 25) + '" stroke="#c62f2f" stroke-width="4"/><rect x="213" y="' + (oy - 10) + '" width="10" height="5" fill="#c62f2f"/>';
+      z += '<rect x="240" y="' + (cy - 6) + '" width="16" height="12" fill="#dfe4ea"/>';
+      z += '<rect x="210" y="' + (cy - 15) + '" width="4" height="3" fill="#1b1f2b"/><rect x="210" y="' + (cy + 12) + '" width="4" height="3" fill="#1b1f2b"/>';
+      // émbolo, espiga y vástago
+      z += '<rect x="' + (p + 14) + '" y="' + (cy - 6) + '" width="' + (330 - p - 14) + '" height="12" fill="#dfe4ea" stroke="' + MAR + '" stroke-width="1.2"/>';
+      z += '<rect x="' + (p + 14) + '" y="' + (cy - 11) + '" width="26" height="22" fill="#7d8796" stroke="' + MAR + '" stroke-width="1.2"/>';
+      z += '<rect x="' + p + '" y="' + (oy + 19) + '" width="14" height="66" rx="2" fill="' + GRIS + '" stroke="' + MAR + '" stroke-width="1.2"/>';
+      z += flecha(p - 30, cy, p - 6, cy, "#242d5f");
+      // flechas del aire
+      if (!atrapado) {
+        z += flecha(p + 60, cy - 22, 206, cy - 22, "#3a7bd5") + flecha(228, cy - 14, 228, oy + 2, "#3a7bd5");
+        z += '<text class="txt-s" x="' + (p + 44) + '" y="' + (cy + 26) + '">' + T("el aire sale libre", "airea libre ateratzen da") + '</text>';
+      } else {
+        z += flecha(198, oy + 28, 228, oy + 28, "#c25e00") + flecha(228, oy + 22, 228, oy + 2, "#c25e00");
+        z += '<text class="txt-s" x="' + (p - 4) + '" y="' + (oy + 112) + '" text-anchor="end">' + T("aire atrapado: frena", "harrapatutako airea: balaztatzen du") + '</text>';
+        z += '<path d="M' + (p - 2) + ' ' + (oy + 106) + 'L' + (p + 20) + ' ' + (oy + 80) + '" stroke="#b45f00" stroke-width="1.2"/>';
+        z += '<text class="txt-s" x="262" y="' + (oy + 30) + '">' + T("tornillo", "torlojua") + '</text>';
+        z += '<text class="txt-s" x="262" y="' + (cy + 24) + '">' + T("espiga dentro", "ziria barruan") + '</text>';
+      }
+      z += '<text class="txt-s" x="240" y="' + (oy - 4) + '">→ B</text>';
+      return z;
+    }
+    s += etapa(14, 60, T("1. Lejos del final", "1. Amaieratik urrun"), false);
+    s += etapa(128, 182, T("2. Amortiguando", "2. Amortiguatzen"), true);
+    $("svg-a").innerHTML = s;
+  }
+
+  /* =================== FUERZA: F = p · A =================== */
+  var DIAM = [[32, 12], [40, 16], [50, 20], [63, 20], [80, 25], [100, 25]], dSel = 2;
+  function botonesDiam(){
+    $("diam").innerHTML = DIAM.map(function(d, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === dSel) + '">Ø ' + d[0] + ' / ' + d[1] + '</button>'; }).join("");
+  }
+  $("diam").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; dSel = +b.getAttribute("data-i"); botonesDiam(); fuerza(); });
+  function fuerza(){
+    var D = DIAM[dSel][0], d = DIAM[dSel][1], p = +$("fp").value;
+    var A1 = Math.PI * D * D / 4, A2 = Math.PI * (D * D - d * d) / 4, F1 = p * 0.1 * A1, F2 = p * 0.1 * A2;
+    $("fp-t").textContent = n(p, 1) + " bar";
+    $("c-a1").textContent = "A = π·" + D + "²/4 = " + n(A1) + " mm²  →  F = " + n(p * 0.1, 2) + " × " + n(A1) + " ≈ " + n(F1) + " N";
+    $("c-a2").textContent = "A = π·(" + D + "² − " + d + "²)/4 = " + n(A2) + " mm²  →  F = " + n(p * 0.1, 2) + " × " + n(A2) + " ≈ " + n(F2) + " N";
+    $("l-fa").textContent = n(F1) + " N"; $("l-fr").textContent = n(F2) + " N";
+    $("l-fd").textContent = "−" + n(100 * (1 - A2 / A1)) + " %";
+    // dibujo: émbolo entero (izquierda) y corona (derecha); el tamaño crece con el diámetro
+    var R = 22 + D * 0.38, rv = R * d / D, s = "";
+    s += '<circle cx="85" cy="68" r="' + r(R) + '" fill="' + NAR + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<circle cx="255" cy="68" r="' + r(R) + '" fill="' + NAR + '" stroke="' + MAR + '" stroke-width="2"/><circle cx="255" cy="68" r="' + r(rv) + '" fill="#dfe4ea" stroke="' + MAR + '" stroke-width="1.6"/>';
+    s += '<path d="M' + r(85 - R) + ' 68h' + r(2 * R) + '" stroke="' + MAR + '" stroke-dasharray="3 3"/><text class="txt" x="85" y="62" text-anchor="middle">D = ' + D + '</text>';
+    s += '<text class="txt" x="255" y="' + r(68 + rv + 12) + '" text-anchor="middle">d = ' + d + '</text>';
+    s += '<text class="txt" x="85" y="144" text-anchor="middle">' + T("Avance: émbolo entero", "Aurrerakada: enbolo osoa") + '</text>';
+    s += '<text class="txt" x="255" y="144" text-anchor="middle">' + T("Retroceso: corona", "Atzerakada: koroa") + '</text>';
+    $("svg-f").innerHTML = s;
+  }
+  $("fp").addEventListener("input", fuerza);
+
+  /* =================== SÍMBOLOS =================== */
+  // Cilindro de doble efecto (símbolo): x,y = esquina; con amortiguación regulable si am = true
+  function simCil(x, y, w, h, xe, largo, am){
+    var s = '<rect class="s-l" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/><path class="s-l" d="M' + xe + ' ' + y + 'v' + h + '"/>';
+    s += '<rect class="s-f" x="' + xe + '" y="' + (y + h / 2 - 2) + '" width="' + largo + '" height="4"/>';
+    if (am) {
+      s += '<rect class="s-l" x="' + (xe - 9) + '" y="' + (y + h / 2 - 5) + '" width="9" height="10" stroke-width="1.6"/><rect class="s-l" x="' + xe + '" y="' + (y + h / 2 - 5) + '" width="9" height="10" stroke-width="1.6"/>';
+      s += '<path class="s-l" d="M' + (x + 2) + ' ' + (y + h + 5) + 'l12-' + (h + 10) + 'M' + (x + w - 14) + ' ' + (y + h + 5) + 'l12-' + (h + 10) + '" stroke-width="1.3"/>';
+      s += '<path class="s-f" d="M' + (x + 14) + ' ' + (y - 5) + 'l-5 2 4 3zM' + (x + w - 2) + ' ' + (y - 5) + 'l-5 2 4 3z"/>';
+    }
+    return s;
+  }
+  // Regulador unidireccional (símbolo) en vertical, centrado en (x, yc); el antirretorno deja pasar hacia arriba
+  function simReg(x, yc){
+    return '<path class="s-l" d="M' + x + ' ' + (yc - 22) + 'v44M' + x + ' ' + (yc - 16) + 'h16v32h-16"/>' +
+      '<path class="s-l" d="M' + (x - 9) + ' ' + (yc - 8) + 'q6 8 0 16M' + (x + 9) + ' ' + (yc - 8) + 'q-6 8 0 16"/>' +
+      '<path class="s-l" d="M' + (x - 10) + ' ' + (yc + 10) + 'l18-20" stroke-width="1.6"/><path class="s-f" d="M' + (x + 10) + ' ' + (yc - 12) + 'l-6 1.5 4 4z"/>' +
+      '<path class="s-l" d="M' + (x + 11) + ' ' + (yc - 1) + 'l5 7 5-7" stroke-width="1.6"/><circle class="s-l" cx="' + (x + 16) + '" cy="' + (yc - 3) + '" r="3.6" stroke-width="1.6"/>' +
+      '<rect class="s-d" x="' + (x - 13) + '" y="' + (yc - 22) + '" width="36" height="44"/>';
+  }
+  // Válvula 5/2 biestable con pulsadores (símbolo). x = izquierda, y = arriba, b = lado de la casilla
+  function simVal52(x, y, b){
+    var k = b / 48, s = "";
+    function P(px){ return r(px * k); }
+    s += '<rect class="s-l" x="' + x + '" y="' + y + '" width="' + b + '" height="' + b + '"/><rect class="s-l" x="' + (x + b) + '" y="' + y + '" width="' + b + '" height="' + b + '"/>';
+    var c1 = x, c2 = x + b;
+    function fl(x1, y1, x2, y2){
+      var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, cx = x2 - ux * 7, cy = y2 - uy * 7;
+      return '<path class="s-l" d="M' + r(x1) + ' ' + r(y1) + 'L' + r(cx) + ' ' + r(cy) + '" stroke-width="1.6"/><path class="s-f" d="M' + r(x2) + ' ' + r(y2) + 'L' + r(cx - uy * 3.4) + ' ' + r(cy + ux * 3.4) + 'L' + r(cx + uy * 3.4) + ' ' + r(cy - ux * 3.4) + 'Z"/>';
+    }
+    function tp(px){ return '<path class="s-l" d="M' + px + ' ' + (y + b) + 'v-9M' + (px - 5) + ' ' + (y + b - 9) + 'h10" stroke-width="1.6"/>'; }
+    s += fl(c1 + P(24), y + b - 2, c1 + P(14), y + 2) + fl(c1 + P(34), y + 2, c1 + P(38), y + b - 2) + tp(c1 + P(10));
+    s += fl(c2 + P(24), y + b - 2, c2 + P(34), y + 2) + fl(c2 + P(14), y + 2, c2 + P(10), y + b - 2) + tp(c2 + P(38));
+    var ym = y + b / 2;
+    s += '<path class="s-l" d="M' + x + ' ' + ym + 'h-9M' + (x - 9) + ' ' + (ym - 7) + 'v14M' + (x - 9) + ' ' + (ym - 7) + 'a7 7 0 0 0 0 14"/>';
+    s += '<path class="s-l" d="M' + (x + 2 * b) + ' ' + ym + 'h9M' + (x + 2 * b + 9) + ' ' + (ym - 7) + 'v14M' + (x + 2 * b + 9) + ' ' + (ym - 7) + 'a7 7 0 0 1 0 14"/>';
+    return s;
+  }
+  function simbolos(){
+    var C = [
+      ['<svg viewBox="0 0 120 90">' + simCil(12, 32, 72, 24, 34, 76, false) + '<path class="s-l" d="M18 56v16M78 56v16"/></svg>', "Doble efecto", "Efektu bikoitza", "dos tomas: A (sale) y B (entra)", "bi sarrera: A (irten) eta B (sartu)"],
+      ['<svg viewBox="0 0 120 90">' + simCil(12, 32, 72, 24, 40, 70, true) + '<path class="s-l" d="M18 56v16M78 56v16"/></svg>', "Con amortiguación regulable", "Amortiguazio erregulagarriarekin", "rectángulos: amortiguación; flecha: regulable", "laukizuzenak: amortiguazioa; gezia: erregulagarria"],
+      ['<svg viewBox="0 0 120 90">' + simReg(52, 45) + '<path class="s-l" d="M52 23v-12M52 67v12"/></svg>', "Regulador de caudal unidireccional", "Norabide bakarreko emari-erregulagailua", "estrangulador + antirretorno", "itogailua + atzera-ezina"],
+      ['<svg viewBox="0 0 120 90">' + simVal52(28, 22, 32) + '</svg>', "Válvula 5/2 biestable", "5/2 balbula biegonkorra", "con pulsador a cada lado", "sakagailu bana alde bakoitzean"]
+    ];
+    $("simbs").innerHTML = C.map(function(c){ return '<div class="simbolo">' + c[0] + '<b>' + T(c[1], c[2]) + '</b><small>' + T(c[3], c[4]) + '</small></div>'; }).join("");
+    // circuito completo
+    var s = simCil(60, 18, 130, 34, 86, 120, true);
+    s += '<text class="s-t" x="226" y="14" style="font-size:12px">1.0</text>';
+    s += '<path class="s-l" d="M68 52v26M182 52v26"/>' + simReg(68, 100) + simReg(182, 100);
+    s += '<text class="s-t" x="94" y="104" style="font-size:11px">1.01</text><text class="s-t" x="208" y="104" style="font-size:11px">1.02</text>';
+    // válvula: casilla derecha en (150,180) con lado 38 → vías 4 = 161, 2 = 177 (arriba); 5 = 158, 1 = 169, 3 = 180 (abajo)
+    s += simVal52(112, 180, 38);
+    s += '<path class="s-l" d="M68 122v34h93v24M182 122v20h-5v38"/>';
+    s += '<path class="s-l" d="M169 218v22M158 218v5M180 218v5"/><path class="s-l" d="M154 223h8l-4 6zM176 223h8l-4 6z" stroke-width="1.4"/>';
+    s += '<circle class="s-l" cx="169" cy="250" r="9"/><circle class="s-f" cx="169" cy="250" r="2.6"/>';
+    s += '<text class="s-t" x="150" y="176" style="font-size:11px">4</text><text class="s-t" x="181" y="176" style="font-size:11px">2</text>';
+    s += '<text class="s-t" x="146" y="232" style="font-size:11px">5</text><text class="s-t" x="173" y="236" style="font-size:11px">1</text><text class="s-t" x="187" y="232" style="font-size:11px">3</text>';
+    s += '<text class="s-t" x="218" y="204" style="font-size:12px">1.1</text>';
+    s += '<text class="s-t" x="56" y="70" style="font-size:11px">A</text><text class="s-t" x="190" y="70" style="font-size:11px">B</text>';
+    $("svg-c").innerHTML = s;
+  }
+
+  /* =================== ARRANQUE =================== */
+  var ult = performance.now();
+  function bucle(now){
+    var dt = Math.min((now - ult) / 1000, 0.1); ult = now;
+    if (!$("sim").closest(".panel").hidden) {
+      paso(dt, now);
+      if (S.golpe > 0) S.golpe = Math.max(0, S.golpe - dt);
+      pintar(now / 1000); textos();
+    }
+    requestAnimationFrame(bucle);
+  }
+  function todo(){ botonesDiam(); fuerza(); amortiguacion(); simbolos(); pintar(performance.now() / 1000); textos(); }
+  alCambiarIdioma(todo);
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

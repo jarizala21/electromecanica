@@ -53,6 +53,18 @@ CAP = {  # simulaciones HTML: centro x, centro y, lado (fracciones del ancho de 
     'dibujo/vistas-pieza-a-vistas': (0.5, 0.5, 0.9, 'koloreak'),
     'dibujo/vistas-vistas-a-pieza': (0.5, 0.5, 0.9, 'erlazionatu'),
     'dibujo/vistas-practica': (0.5, 0.5, 0.8, 'praktika'),
+    'neumatica/cilindro-simple-efecto': (0.42, 0.22, 0.5, 'simulagailua'),
+    'neumatica/cilindro-doble-efecto': (0.42, 0.25, 0.55, 'simulagailua'),
+    # tipos-cilindros: miniatura hecha a mano con el dibujo del cilindro tándem (svg#d-tandem); no la regeneres con este script
+    'neumatica/actuadores-giro': (0.33, 0.42, 0.6, 'paleta'),
+    'neumatica/pinzas-neumaticas': (0.5, 0.58, 0.72, 'atalak'),
+    'neumatica/ventosas': (0.5, 0.48, 0.6, 'zer-da'),
+    'neumatica/unidad-mantenimiento': (0.5, 0.5, 0.6, 'zer-da'),
+    'neumatica/finales-carrera': (0.62, 0.3, 0.36, 'neumatikoa'),
+    'neumatica/circuitos-basicos': (0.5, 0.5, 0.9, 'irakurri'),
+    'mecanica/rodamientos': (0.5, 0.37, 0.68, 'biraketa'),
+    'soldadura/procesos': (0.77, 0.235, 0.44, 'elektrodoa'),
+    'soldadura/epis-soldadura': (0.5, 0.45, 0.82, 'soldatzailea'),
 }
 GIF = {  # fotograma (fracción del total), centro x, centro y, lado (fracción del ancho)
     'acoplamiento-fuelle': (0.3, 0.36, 0.52, 0.32), 'acoplamiento-jaw': (0.3, 0.75, 0.6, 0.36),

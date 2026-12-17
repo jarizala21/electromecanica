@@ -20,15 +20,15 @@ area({
      tema: nombre del apartado en castellano. Reúne las fichas que tienen ese mismo «tema».
      id: enlace directo del apartado (…/#herramientas/id). No lo cambies. */
   submenu: [
-    { id: "manuales", tema: "Manuales", icono: "simulacion",
+    { id: "manuales", tema: "Manuales", imagen: "aleatoria", icono: "simulacion",
       es: { descripcion: "Martillos, llaves, alicates, medir, marcar, cortar, limar, roscar y remachar." },
       eu: { nombre: "Eskuzkoak",
             descripcion: "Mailuak, giltzak, alikateak, neurtu, markatu, moztu, limatu, harizkatu eta errematxatu." } },
-    { id: "neumaticas", tema: "Neumáticas", icono: "simulacion",
+    { id: "neumaticas", tema: "Neumáticas", imagen: "aleatoria", icono: "simulacion",
       es: { descripcion: "Funcionan con aire comprimido: taladro, amoladora, llave de impacto, remachadora…" },
       eu: { nombre: "Neumatikoak",
             descripcion: "Aire konprimituarekin dabiltza: zulagailua, arteska, inpaktu-giltza, errematxagailua…" } },
-    { id: "electricas", tema: "Eléctricas", icono: "simulacion",
+    { id: "electricas", tema: "Eléctricas", imagen: "aleatoria", icono: "simulacion",
       es: { descripcion: "Con cable o con batería: taladro, amoladora, atornillador, sierras, pistola de calor…" },
       eu: { nombre: "Elektrikoak",
             descripcion: "Kablearekin edo bateriarekin: zulagailua, arteska, torlojugailua, zerrak, bero-pistola…" } }

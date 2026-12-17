@@ -649,7 +649,8 @@ self.CATALOGO = {
         "Válvulas": "Balbulak",
         "Vacío": "Hutsa",
         "Mando por presión": "Presio bidezko agintea",
-        "Actuadores": "Eragingailuak"
+        "Actuadores": "Eragingailuak",
+        "Circuitos": "Zirkuituak"
       },
       "submenu": [
         {
@@ -668,10 +669,10 @@ self.CATALOGO = {
           "tema": "Producción y tratamiento",
           "imagen": "imagenes/sub-neumatica-produccion.webp",
           "icono": "simulacion",
-          "descripcion": "Compresor, secadores y lubricador.",
+          "descripcion": "Compresor, secadores, lubricador y unidad de mantenimiento.",
           "eu": {
             "nombre": "Ekoizpena eta tratamendua",
-            "descripcion": "Konpresorea, lehorgailuak eta lubrikadorea."
+            "descripcion": "Konpresorea, lehorgailuak, lubrikadorea eta mantentze-unitatea."
           }
         },
         {
@@ -732,11 +733,23 @@ self.CATALOGO = {
         {
           "id": "actuadores",
           "tema": "Actuadores",
+          "imagen": "aleatoria",
           "icono": "simulacion",
-          "descripcion": "Motores neumáticos de paletas y de pistones.",
+          "descripcion": "Cilindros, actuadores de giro, pinzas, ventosas y motores.",
           "eu": {
             "nombre": "Eragingailuak",
-            "descripcion": "Paleta- eta pistoi-motor neumatikoak."
+            "descripcion": "Zilindroak, biraketa-eragingailuak, pintzak, bentosak eta motorrak."
+          }
+        },
+        {
+          "id": "circuitos",
+          "tema": "Circuitos",
+          "imagen": "aleatoria",
+          "icono": "simulacion",
+          "descripcion": "Finales de carrera y circuitos básicos: mando directo, indirecto y automático.",
+          "eu": {
+            "nombre": "Zirkuituak",
+            "descripcion": "Ibilbide-amaierak eta oinarrizko zirkuituak: agintze zuzena, zeharkakoa eta automatikoa."
           }
         }
       ],
@@ -823,6 +836,18 @@ self.CATALOGO = {
           "eu": {
             "titulo": "Lubrikadorea",
             "descripcion": "Venturi efektua: erregulatu olio-tantak."
+          }
+        },
+        {
+          "archivo": "unidad-mantenimiento.html",
+          "id": "unidad-mantenimiento",
+          "tema": "Producción y tratamiento",
+          "icono": "simulacion",
+          "titulo": "Unidad de mantenimiento (FRL)",
+          "descripcion": "Filtro, regulador y lubricador: simulador del filtro con purga y cartucho que se ensucia.",
+          "eu": {
+            "titulo": "Mantentze-unitatea (FRL)",
+            "descripcion": "Iragazkia, erreguladorea eta lubrikadorea: iragazkiaren simulagailua, purgarekin eta zikintzen den kartutxoarekin."
           }
         },
         {
@@ -970,6 +995,78 @@ self.CATALOGO = {
           }
         },
         {
+          "archivo": "cilindro-simple-efecto.html",
+          "id": "cilindro-simple-efecto",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "titulo": "Cilindro de simple efecto",
+          "descripcion": "Partes, simulador con válvula 3/2 y pulsador, símbolo y usos.",
+          "eu": {
+            "titulo": "Efektu bakuneko zilindroa",
+            "descripcion": "Zatiak, simulagailua 3/2 balbularekin eta sakagailuarekin, sinboloa eta erabilerak."
+          }
+        },
+        {
+          "archivo": "cilindro-doble-efecto.html",
+          "id": "cilindro-doble-efecto",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "titulo": "Cilindro de doble efecto",
+          "descripcion": "Partes, amortiguación, simulador con válvula 5/2 y reguladores de caudal, fuerza y símbolo.",
+          "eu": {
+            "titulo": "Efektu bikoitzeko zilindroa",
+            "descripcion": "Zatiak, amortiguazioa, simulagailua 5/2 balbularekin eta emari-erregulagailuekin, indarra eta sinboloa."
+          }
+        },
+        {
+          "archivo": "tipos-cilindros.html",
+          "id": "tipos-cilindros",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "titulo": "Tipos de cilindros",
+          "descripcion": "Compacto, doble vástago, sin vástago, tándem, telescópico, de fuelle… y test: ¿qué cilindro usarías?",
+          "eu": {
+            "titulo": "Zilindro motak",
+            "descripcion": "Trinkoa, zurtoin bikoitzekoa, zurtoinik gabea, tandema, teleskopikoa, hauspoduna… eta testa: zein zilindro erabiliko zenuke?"
+          }
+        },
+        {
+          "archivo": "actuadores-giro.html",
+          "id": "actuadores-giro",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "titulo": "Actuadores de giro",
+          "descripcion": "De piñón-cremallera y de paleta: simulador con topes regulables. Giro limitado frente a motor.",
+          "eu": {
+            "titulo": "Biraketa-eragingailuak",
+            "descripcion": "Pinoi-kremailerakoak eta paletakoak: simulagailua tope erregulagarriekin. Biraketa mugatua motorraren aurrean."
+          }
+        },
+        {
+          "archivo": "pinzas-neumaticas.html",
+          "id": "pinzas-neumaticas",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "titulo": "Pinzas neumáticas",
+          "descripcion": "Paralelas y angulares: partes, simulador de agarre exterior e interior y fuerza de agarre.",
+          "eu": {
+            "titulo": "Pintza neumatikoak",
+            "descripcion": "Paraleloak eta angeluarrak: atalak, kanpoko eta barneko helduera-simulagailua eta heltze-indarra."
+          }
+        },
+        {
+          "archivo": "ventosas.html",
+          "id": "ventosas",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "titulo": "Ventosas",
+          "descripcion": "Cómo agarran, tipos y materiales. Calcula F = Δp · A con coeficiente de seguridad: ¿aguanta la pieza?",
+          "eu": {
+            "titulo": "Bentosak",
+            "descripcion": "Nola heltzen duten, motak eta materialak. Kalkulatu F = Δp · A segurtasun-koefizientearekin: eusten dio piezari?"
+          }
+        },
+        {
           "archivo": "motores-neumaticos.html",
           "id": "motores-neumaticos",
           "tema": "Actuadores",
@@ -979,6 +1076,30 @@ self.CATALOGO = {
           "eu": {
             "titulo": "Motor neumatikoak",
             "descripcion": "Paletadunak eta pistoidunak: simulagailua emariarekin, balaztarekin eta biraketa-noranzkoarekin."
+          }
+        },
+        {
+          "archivo": "finales-carrera.html",
+          "id": "finales-carrera",
+          "tema": "Circuitos",
+          "icono": "simulacion",
+          "titulo": "Finales de carrera y detectores",
+          "descripcion": "Neumáticos de rodillo, eléctricos NA/NC y magnéticos: simulador con a0 y a1.",
+          "eu": {
+            "titulo": "Ibilbide-amaierak eta detektagailuak",
+            "descripcion": "Arraboladun neumatikoak, NA/NC elektrikoak eta magnetikoak: simulagailua a0 eta a1ekin."
+          }
+        },
+        {
+          "archivo": "circuitos-basicos.html",
+          "id": "circuitos-basicos",
+          "tema": "Circuitos",
+          "icono": "simulacion",
+          "titulo": "Circuitos neumáticos básicos",
+          "descripcion": "Cómo se lee un esquema y circuitos interactivos: mando directo e indirecto, O, Y, ida y vuelta y velocidad.",
+          "eu": {
+            "titulo": "Oinarrizko zirkuitu neumatikoak",
+            "descripcion": "Eskema bat nola irakurri eta zirkuitu interaktiboak: aginte zuzena eta zeharkakoa, EDO, ETA, joan-etorria eta abiadura."
           }
         },
         {
@@ -1022,6 +1143,7 @@ self.CATALOGO = {
       "temas_eu": {
         "Elementos de unión": "Lotura-elementuak",
         "Guías de deslizamiento": "Irristatze-gidak",
+        "Rodamientos": "Errodamenduak",
         "Acoplamientos flexibles": "Akoplamendu malguak",
         "Embragues": "Enbrageak",
         "Transformadores de movimiento": "Mugimendu-eraldatzaileak",
@@ -1049,6 +1171,17 @@ self.CATALOGO = {
           "eu": {
             "nombre": "Irristatze-gidak",
             "descripcion": "Biribila, laua, prismatikoa eta enara-buztana."
+          }
+        },
+        {
+          "id": "rodamientos",
+          "tema": "Rodamientos",
+          "imagen": "aleatoria",
+          "icono": "engranaje",
+          "descripcion": "Partes, tipos, designación, montaje y fallos.",
+          "eu": {
+            "nombre": "Errodamenduak",
+            "descripcion": "Zatiak, motak, izendapena, muntaketa eta matxurak."
           }
         },
         {
@@ -1202,6 +1335,18 @@ self.CATALOGO = {
           "eu": {
             "titulo": "Enara-buztan gida",
             "descripcion": "Profil trapezoidala, jokoa doitzeko erregleta konikoarekin."
+          }
+        },
+        {
+          "archivo": "rodamientos.html",
+          "id": "rodamientos",
+          "tema": "Rodamientos",
+          "icono": "simulacion",
+          "titulo": "Rodamientos",
+          "descripcion": "Partes, tipos según la carga, designación (6205-2RS), montaje, lubricación y fallos.",
+          "eu": {
+            "titulo": "Errodamenduak",
+            "descripcion": "Atalak, motak kargaren arabera, izendapena (6205-2RS), muntaketa, lubrifikazioa eta matxurak."
           }
         },
         {
@@ -1584,14 +1729,25 @@ self.CATALOGO = {
     {
       "carpeta": "soldadura",
       "nombre": "Soldadura",
-      "descripcion": "Preparación, parámetros y defectos de la soldadura.",
+      "descripcion": "Seguridad, preparación, procesos, parámetros y defectos.",
       "imagen": "imagenes/area-soldadura.webp",
       "icono": "simulacion",
       "eu": {
         "nombre": "Soldadura",
-        "descripcion": "Soldaduraren prestaketa, parametroak eta akatsak."
+        "descripcion": "Segurtasuna, prestaketa, prozesuak, parametroak eta akatsak."
       },
       "simulaciones": [
+        {
+          "archivo": "epis-soldadura.html",
+          "id": "soldadura-epis",
+          "icono": "simulacion",
+          "titulo": "EPIs y seguridad en soldadura",
+          "descripcion": "Riesgos, EPIs del soldador, tono del filtro según el proceso y los amperios, y normas.",
+          "eu": {
+            "titulo": "Soldadurako NBEak eta segurtasuna",
+            "descripcion": "Arriskuak, soldatzailearen NBEak, iragazkiaren tonua prozesuaren eta anpereen arabera, eta arauak."
+          }
+        },
         {
           "archivo": "preparacion.html",
           "id": "soldadura-preparacion",
@@ -1601,6 +1757,17 @@ self.CATALOGO = {
           "eu": {
             "titulo": "Gainazalen prestaketa",
             "descripcion": "Garbiketa, ertzak lodieraren arabera, lotura motak eta puntuazioa."
+          }
+        },
+        {
+          "archivo": "procesos.html",
+          "id": "soldadura-procesos",
+          "icono": "simulacion",
+          "titulo": "Procesos de soldadura",
+          "descripcion": "Electrodo revestido, MIG/MAG y TIG: equipo, arco animado, ventajas y comparativa.",
+          "eu": {
+            "titulo": "Soldadura-prozesuak",
+            "descripcion": "Elektrodo estalia, MIG/MAG eta TIG: ekipoa, arku animatua, abantailak eta konparaketa."
           }
         },
         {
@@ -1646,6 +1813,7 @@ self.CATALOGO = {
         {
           "id": "manuales",
           "tema": "Manuales",
+          "imagen": "aleatoria",
           "icono": "simulacion",
           "descripcion": "Martillos, llaves, alicates, medir, marcar, cortar, limar, roscar y remachar.",
           "eu": {
@@ -1656,6 +1824,7 @@ self.CATALOGO = {
         {
           "id": "neumaticas",
           "tema": "Neumáticas",
+          "imagen": "aleatoria",
           "icono": "simulacion",
           "descripcion": "Funcionan con aire comprimido: taladro, amoladora, llave de impacto, remachadora…",
           "eu": {
@@ -1666,6 +1835,7 @@ self.CATALOGO = {
         {
           "id": "electricas",
           "tema": "Eléctricas",
+          "imagen": "aleatoria",
           "icono": "simulacion",
           "descripcion": "Con cable o con batería: taladro, amoladora, atornillador, sierras, pistola de calor…",
           "eu": {
@@ -2113,6 +2283,28 @@ self.CATALOGO = {
 };
 
 self.VERSIONES = [
+  {
+    "version": "0.8",
+    "fecha": "17/12/2026",
+    "es": [
+      "Neumática › Actuadores: nuevas fichas de cilindro de simple efecto, cilindro de doble efecto, tipos de cilindros, actuadores de giro, pinzas neumáticas y ventosas.",
+      "Neumática: nuevo apartado «Circuitos» con finales de carrera y circuitos básicos (mando directo, indirecto y automático).",
+      "Neumática: nueva ficha «Unidad de mantenimiento (FRL)».",
+      "Motores neumáticos: las paletas se ven mejor y hay un simulador nuevo de pistones axiales (paralelos al eje, con plato inclinado), como el motor de la foto.",
+      "Mecánica: nuevo apartado «Rodamientos».",
+      "Soldadura: nuevas fichas «Procesos de soldadura» (electrodo, MIG/MAG y TIG) y «EPIs y seguridad en soldadura».",
+      "Herramientas: la imagen de Manuales, Neumáticas y Eléctricas es una herramienta al azar cada vez que entras."
+    ],
+    "eu": [
+      "Pneumatika › Eragingailuak: fitxa berriak: efektu bakuneko zilindroa, efektu bikoitzeko zilindroa, zilindro motak, biraketa-eragingailuak, pintza neumatikoak eta bentosak.",
+      "Pneumatika: «Zirkuituak» atal berria, ibilbide-amaierekin eta oinarrizko zirkuituekin (agintze zuzena, zeharkakoa eta automatikoa).",
+      "Pneumatika: «Mantentze-unitatea (FRL)» fitxa berria.",
+      "Motor neumatikoak: paletak hobeto ikusten dira eta pistoi axialeko simulagailu berria dago (ardatzarekiko paraleloak, plater inklinatuarekin), argazkiko motorra bezala.",
+      "Mekanika: «Errodamenduak» atal berria.",
+      "Soldadura: «Soldadura-prozesuak» (elektrodoa, MIG/MAG eta TIG) eta «Soldadurako NBEak eta segurtasuna» fitxa berriak.",
+      "Erremintak: Eskuzkoak, Neumatikoak eta Elektrikoak ataletako irudia erreminta bat da, sartzen zaren bakoitzean ausaz aukeratua."
+    ]
+  },
   {
     "version": "0.7",
     "fecha": "17/12/2026",

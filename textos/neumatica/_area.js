@@ -18,7 +18,8 @@ area({
     "Válvulas": "Balbulak",
     "Vacío": "Hutsa",
     "Mando por presión": "Presio bidezko agintea",
-    "Actuadores": "Eragingailuak"
+    "Actuadores": "Eragingailuak",
+    "Circuitos": "Zirkuituak"
   },
 
   /* Submenú: apartados que salen al entrar en el área.
@@ -30,9 +31,9 @@ area({
       eu: { nombre: "Magnitudeak",
             descripcion: "Presioa, emaria, indarra, tenperatura eta hezetasuna." } },
     { id: "produccion", tema: "Producción y tratamiento", imagen: "imagenes/sub-neumatica-produccion.webp", icono: "simulacion",
-      es: { descripcion: "Compresor, secadores y lubricador." },
+      es: { descripcion: "Compresor, secadores, lubricador y unidad de mantenimiento." },
       eu: { nombre: "Ekoizpena eta tratamendua",
-            descripcion: "Konpresorea, lehorgailuak eta lubrikadorea." } },
+            descripcion: "Konpresorea, lehorgailuak, lubrikadorea eta mantentze-unitatea." } },
     { id: "regulacion", tema: "Regulación", imagen: "imagenes/sub-neumatica-regulacion.webp", icono: "regulador",
       es: { descripcion: "Regulador y limitador de presión, regulador de caudal." },
       eu: { nombre: "Erregulazioa",
@@ -53,23 +54,29 @@ area({
       es: { descripcion: "Presostato." },
       eu: { nombre: "Presio bidezko agintea",
             descripcion: "Presostatoa." } },
-    { id: "actuadores", tema: "Actuadores", icono: "simulacion",
-      es: { descripcion: "Motores neumáticos de paletas y de pistones." },
+    { id: "actuadores", tema: "Actuadores", imagen: "aleatoria", icono: "simulacion",
+      es: { descripcion: "Cilindros, actuadores de giro, pinzas, ventosas y motores." },
       eu: { nombre: "Eragingailuak",
-            descripcion: "Paleta- eta pistoi-motor neumatikoak." } }
+            descripcion: "Zilindroak, biraketa-eragingailuak, pintzak, bentosak eta motorrak." } },
+    { id: "circuitos", tema: "Circuitos", imagen: "aleatoria", icono: "simulacion",
+      es: { descripcion: "Finales de carrera y circuitos básicos: mando directo, indirecto y automático." },
+      eu: { nombre: "Zirkuituak",
+            descripcion: "Ibilbide-amaierak eta oinarrizko zirkuituak: agintze zuzena, zeharkakoa eta automatikoa." } }
   ],
 
   /* Orden de las fichas en la lista y en Anterior / Siguiente (nombre de su archivo de textos).
      Una ficha que no esté aquí sale al final. */
   orden: [
     "presion", "caudal", "fuerza", "temperatura-humedad",   // Magnitudes
-    "compresor", "secadores", "lubricador",   // Producción y tratamiento
+    "compresor", "secadores", "lubricador", "unidad-mantenimiento",   // Producción y tratamiento
     "regulador", "limitador-presion", "regulador-caudal",   // Regulación
     "tubos", "racores",   // Distribución
     "valvulas-bloqueo", "valvulas-distribuidoras", "construye-valvula", "procesadores-senal",   // Válvulas
     "eyector", "vacuostato",   // Vacío
     "presostato_interactivo",   // Mando por presión
-    "motores-neumaticos",   // Actuadores
+    "cilindro-simple-efecto", "cilindro-doble-efecto", "tipos-cilindros",
+    "actuadores-giro", "pinzas-neumaticas", "ventosas", "motores-neumaticos",   // Actuadores
+    "finales-carrera", "circuitos-basicos",   // Circuitos
     "magnitudes-neumaticas",   // Magnitudes
     "regulador_presion"   // Regulación
   ]

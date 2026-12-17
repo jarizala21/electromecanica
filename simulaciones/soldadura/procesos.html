@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Procesos de soldadura</title>
+<meta name="description" content="Soldadura por arco con electrodo revestido (111), MIG/MAG (131/135) y TIG (141): equipo, cómo se forma y se protege el baño, ventajas, inconvenientes y comparativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+/* Rótulos de los dibujos: con un borde blanco para que se lean aunque pasen por encima de un cable */
+.txt{font-size:9.5px;fill:#242d5f;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.txt-b{font-size:9px;fill:#fff;font-weight:700}
+.guia{stroke:#5d6382;stroke-width:.8;fill:none}
+.cable{fill:none;stroke:#2d3340;stroke-width:3.5;stroke-linecap:round}
+/* Corriente que circula por el circuito (puntos amarillos que avanzan) */
+.corr{fill:none;stroke:#ffd257;stroke-width:1.8;stroke-dasharray:2 8;stroke-linecap:round;animation:corr .7s linear infinite}
+@keyframes corr{to{stroke-dashoffset:-10}}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:12.5px;color:var(--muted);margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
+.ico svg{width:100%;height:84px;display:block;background:#fff;border-radius:14px;margin-bottom:8px}
+.card a{color:inherit;text-decoration:none}
+.card a h3{text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:3px}
+.num{display:inline-block;background:var(--naranja-soft);color:var(--naranja-osc);font-weight:700;border-radius:8px;padding:0 7px;font-size:13px;margin-left:4px}
+.pro h3{color:var(--verde)}.contra h3{color:var(--rojo)}
+td.si{color:var(--verde);font-weight:600}td.no{color:var(--rojo);font-weight:600}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Soldadura" data-eu="Soldadura"></p>
+      <h1 data-es="Procesos de soldadura" data-eu="Soldadura-prozesuak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- Definiciones comunes: brillo del arco -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="gbrillo"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#fffbe0"/><stop offset=".55" stop-color="#ffe27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd257" stop-opacity="0"/></radialGradient>
+  </defs></svg>
+
+  <!-- 1. El arco eléctrico -->
+  <section class="panel" data-tab="arkua" data-es="Soldar por arco" data-eu="Arku bidez soldatu">
+    <div class="card">
+      <p class="es">En los tres procesos la corriente salta entre el <b>electrodo</b> y la <b>pieza</b> formando un <span class="clave">arco eléctrico</span>: una chispa continua a varios miles de grados. El arco funde los bordes de las piezas y el material de aportación, y se forma un pequeño charco de metal líquido: el <b>baño de fusión</b>. Al enfriarse queda el <b>cordón</b>.</p>
+      <p class="eu">Hiru prozesuetan korrontea <b>elektrodoaren</b> eta <b>piezaren</b> artean jauzi egiten du <span class="clave">arku elektrikoa</span> sortuz: milaka graduko txinparta etengabea. Arkuak piezen ertzak eta ekarpen-materiala urtzen ditu, eta metal likidozko putzu txiki bat sortzen da: <b>urtze-bainua</b>. Hoztean <b>kordoia</b> geratzen da.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">1 · El circuito</h3><h3 class="eu">1 · Zirkuitua</h3><p class="es">Fuente → cable → pinza o antorcha → electrodo → <b>arco</b> → pieza → pinza de masa → cable → fuente. Si la masa no hace buen contacto, no hay arco.</p><p class="eu">Iturria → kablea → pintza edo zuzia → elektrodoa → <b>arkua</b> → pieza → masa-pintza → kablea → iturria. Masak kontaktu ona egiten ez badu, ez dago arkurik.</p></div>
+      <div class="card"><h3 class="es">2 · El aporte</h3><h3 class="eu">2 · Ekarpena</h3><p class="es">Metal que se añade para rellenar la unión: el propio electrodo (revestido, MIG/MAG) o una varilla aparte (TIG).</p><p class="eu">Lotura betetzeko gehitzen den metala: elektrodoa bera (estalia, MIG/MAG) edo aparteko hagatxo bat (TIG).</p></div>
+      <div class="card"><h3 class="es">3 · La protección</h3><h3 class="eu">3 · Babesa</h3><p class="es">El aire (oxígeno y nitrógeno) estropea el metal líquido: poros y soldadura frágil. Hay que taparlo con <b>gas</b> o con <b>escoria</b>.</p><p class="eu">Aireak (oxigenoak eta nitrogenoak) metal likidoa hondatzen du: poroak eta soldadura hauskorra. <b>Gasarekin</b> edo <b>zeparekin</b> estali behar da.</p></div>
+    </div>
+    <div class="rejilla">
+      <div class="card ico"><a href="#elektrodoa"><svg viewBox="0 0 160 84" aria-hidden="true"><rect x="0" y="62" width="160" height="22" fill="#cfd6e0"/><g transform="rotate(15 80 56)"><rect x="73" y="-10" width="14" height="60" fill="#d9c9a0" stroke="#242d5f" stroke-width="1.4"/><rect x="77" y="-10" width="6" height="58" fill="#8d99a6"/></g><path d="M20 58h50" stroke="#6b5a45" stroke-width="6" stroke-linecap="round"/><circle cx="82" cy="58" r="14" fill="url(#gbrillo)"/></svg>
+        <h3 class="es">Electrodo revestido <span class="num">111</span></h3><h3 class="eu">Elektrodo estalia <span class="num">111</span></h3>
+        <p class="es">Varilla con revestimiento. Sencillo, sirve al aire libre. Deja escoria.</p><p class="eu">Estaldura duen hagatxoa. Sinplea, kanpoan ere balio du. Zepa uzten du.</p></a></div>
+      <div class="card ico"><a href="#mig"><svg viewBox="0 0 160 84" aria-hidden="true"><rect x="0" y="62" width="160" height="22" fill="#cfd6e0"/><path d="M62 0h36v20l-6 24H68l-6-24z" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.4"/><path d="M80 44v12" stroke="#c87a3e" stroke-width="2.5"/><path d="M68 44h24l10 18H58z" fill="#7fb3e6" opacity=".35"/><path d="M20 59h48" stroke="#9aa3b2" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="58" r="13" fill="url(#gbrillo)"/></svg>
+        <h3 class="es">MIG / MAG <span class="num">131 / 135</span></h3><h3 class="eu">MIG / MAG <span class="num">131 / 135</span></h3>
+        <p class="es">Hilo continuo y gas de botella. Rápido y fácil. El más usado en taller.</p><p class="eu">Hari jarraitua eta botilako gasa. Azkarra eta erraza. Tailerrean erabiliena.</p></a></div>
+      <div class="card ico"><a href="#tig"><svg viewBox="0 0 160 84" aria-hidden="true"><rect x="0" y="62" width="160" height="22" fill="#cfd6e0"/><path d="M66 0h28v20l-4 22H70l-4-22z" fill="#e9b7a1" stroke="#242d5f" stroke-width="1.4"/><path d="M78 42v8l2 4 2-4v-8z" fill="#b7bec9" stroke="#242d5f"/><path d="M150 26L92 58" stroke="#aeb6c2" stroke-width="3"/><path d="M20 59h48" stroke="#9aa3b2" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="58" r="12" fill="url(#gbrillo)"/></svg>
+        <h3 class="es">TIG <span class="num">141</span></h3><h3 class="eu">TIG <span class="num">141</span></h3>
+        <p class="es">Tungsteno que no se funde, argón y varilla a mano. Muy limpio y preciso.</p><p class="eu">Urtzen ez den wolframioa, argoia eta hagatxoa eskuz. Oso garbia eta zehatza.</p></a></div>
+    </div>
+    <p class="nota es">Los números (111, 131, 135, 141) son los de la norma ISO 4063: así aparecen en los planos y en los procedimientos de soldadura.</p>
+    <p class="nota eu">Zenbakiak (111, 131, 135, 141) ISO 4063 arauarenak dira: horrela agertzen dira planoetan eta soldadura-prozeduretan.</p>
+  </section>
+
+  <!-- 2. Electrodo revestido -->
+  <section class="panel" data-tab="elektrodoa" data-es="Electrodo (111)" data-eu="Elektrodoa (111)" hidden>
+    <div class="card">
+      <p class="es">El electrodo tiene un <b>alma</b> de metal y un <b>revestimiento</b> por fuera. En el arco, el alma se funde y cae en gotas al baño (es el aporte). El revestimiento se quema: suelta <b>gases</b> que apartan el aire y forma <b>escoria</b>, que flota y tapa el cordón mientras se enfría.</p>
+      <p class="eu">Elektrodoak metalezko <b>arima</b> bat du eta kanpoan <b>estaldura</b> bat. Arkuan arima urtu eta tantaka erortzen da bainura (hori da ekarpena). Estaldura erre egiten da: airea aldentzen duten <b>gasak</b> askatzen ditu eta <b>zepa</b> sortzen du, kordoiaren gainean flotatu eta hozten den bitartean estaltzen duena.</p>
+    </div>
+    <figure class="fig"><svg id="svg-e" viewBox="0 42 340 202" role="img" aria-label="Equipo de soldadura con electrodo revestido y arco ampliado"></svg>
+      <figcaption data-es="Los puntos amarillos son la corriente que recorre el circuito" data-eu="Puntu horiak zirkuituan zehar doan korrontea dira"></figcaption></figure>
+    <p class="ley"><span><i style="background:#8d99a6"></i><span data-es="alma" data-eu="arima"></span></span><span><i style="background:#d9c9a0"></i><span data-es="revestimiento" data-eu="estaldura"></span></span><span><i style="background:#c9ced6"></i><span data-es="gases" data-eu="gasak"></span></span><span><i style="background:#fff0a8"></i><span data-es="baño de fusión" data-eu="urtze-bainua"></span></span><span><i style="background:#f39200"></i><span data-es="cordón caliente" data-eu="kordoi beroa"></span></span><span><i style="background:#6b5a45"></i><span data-es="escoria" data-eu="zepa"></span></span></p>
+    <div class="card"><h3 class="es">Paso a paso</h3><h3 class="eu">Urratsez urrats</h3>
+      <ol class="es">
+        <li>Pon la <b>pinza de masa</b> en la pieza, en una zona limpia y cerca de la unión.</li>
+        <li>Coloca el electrodo en la pinza y ajusta la <b>intensidad</b> según su diámetro (unos 35-40 A por mm).</li>
+        <li>Baja la careta y <b>ceba el arco</b>: rasca la pieza con la punta como una cerilla y levántala un poco.</li>
+        <li>Mantén un <b>arco corto</b> (más o menos el diámetro del electrodo), con el electrodo inclinado unos 15° hacia atrás.</li>
+        <li>Avanza a <b>velocidad constante</b> y ve bajando la mano: el electrodo se gasta.</li>
+        <li>Al acabar, rellena el cráter. Cuando enfríe, <b>pica la escoria</b> con gafas y cepilla el cordón.</li>
+      </ol>
+      <ol class="eu">
+        <li>Jarri <b>masa-pintza</b> piezan, eremu garbi batean eta loturatik gertu.</li>
+        <li>Jarri elektrodoa pintzan eta doitu <b>intentsitatea</b> bere diametroaren arabera (35-40 A inguru mm bakoitzeko).</li>
+        <li>Jaitsi maskara eta <b>piztu arkua</b>: igurtzi pieza puntarekin pospolo bat bezala eta jaso pixka bat.</li>
+        <li>Mantendu <b>arku laburra</b> (elektrodoaren diametroa gutxi gorabehera), elektrodoa 15° inguru atzerantz okertuta.</li>
+        <li>Aurreratu <b>abiadura konstantean</b> eta jaitsi eskua pixkanaka: elektrodoa gastatu egiten da.</li>
+        <li>Amaitzean, bete kraterra. Hoztutakoan, <b>kendu zepa</b> betaurrekoekin eta eskuilatu kordoia.</li>
+      </ol></div>
+    <div class="rejilla">
+      <div class="card pro"><h3 class="es">Ventajas</h3><h3 class="eu">Abantailak</h3><ul class="es"><li>Equipo sencillo, barato y fácil de llevar.</li><li>Sirve <b>al aire libre</b>, con viento.</li><li>En todas las posiciones.</li></ul><ul class="eu"><li>Ekipo sinplea, merkea eta eramateko erraza.</li><li><b>Kanpoan</b> balio du, haizearekin.</li><li>Posizio guztietan.</li></ul></div>
+      <div class="card contra"><h3 class="es">Inconvenientes</h3><h3 class="eu">Desabantailak</h3><ul class="es"><li>Lento: hay que parar a cambiar de electrodo.</li><li>Escoria que picar, humo y proyecciones.</li><li>Difícil en chapa fina (menos de 2 mm).</li><li>Los electrodos se estropean con la humedad.</li></ul><ul class="eu"><li>Motela: elektrodoz aldatzeko gelditu behar da.</li><li>Kendu beharreko zepa, kea eta proiekzioak.</li><li>Zaila txapa mehean (2 mm baino gutxiago).</li><li>Elektrodoak hezetasunarekin hondatzen dira.</li></ul></div>
+      <div class="card"><h3 class="es">Dónde se usa</h3><h3 class="eu">Non erabiltzen den</h3><p class="es">Acero en estructuras, obra, reparaciones y mantenimiento; también inoxidable y fundición con su electrodo. Electrodo de <b>rutilo</b> (fácil) o <b>básico</b> (más resistente, hay que guardarlo seco).</p><p class="eu">Altzairua egituretan, obretan, konponketetan eta mantentze-lanetan; baita herdoilgaitza eta burdinurtua ere, bere elektrodoarekin. <b>Rutilozko</b> elektrodoa (erraza) edo <b>basikoa</b> (sendoagoa, lehor gorde behar da).</p></div>
+    </div>
+  </section>
+
+  <!-- 3. MIG/MAG -->
+  <section class="panel" data-tab="mig" data-es="MIG/MAG (131/135)" data-eu="MIG/MAG (131/135)" hidden>
+    <div class="card">
+      <p class="es">Una <b>devanadora</b> empuja un <b>hilo</b> desde la bobina hasta la antorcha. En el <b>tubo de contacto</b> el hilo coge la corriente y en la punta salta el arco: el hilo se va fundiendo y es el aporte. A la vez, por la <b>boquilla</b> sale <b>gas de una botella</b> que rodea el arco y protege el baño. Casi no hay escoria.</p>
+      <p class="eu"><b>Hari-elikagailu</b> batek <b>haria</b> bobinatik zuziraino bultzatzen du. <b>Kontaktu-hodian</b> hariak korrontea hartzen du eta puntan arkua jauzten da: haria urtzen joaten da eta hori da ekarpena. Aldi berean, <b>ahokotik botila bateko gasa</b> ateratzen da, arkua inguratu eta bainua babesten duena. Ia ez dago zeparik.</p>
+    </div>
+    <figure class="fig"><svg id="svg-m" viewBox="0 42 340 202" role="img" aria-label="Equipo MIG/MAG y arco ampliado"></svg>
+      <figcaption data-es="Los puntos amarillos son la corriente; los azules o verdes, el gas" data-eu="Puntu horiak korrontea dira; urdinak edo berdeak, gasa"></figcaption></figure>
+    <div class="chips" id="m-gas">
+      <button type="button" data-g="mig" aria-pressed="false" data-es="MIG · gas inerte (argón)" data-eu="MIG · gas geldoa (argoia)"></button>
+      <button type="button" data-g="mag" aria-pressed="true" data-es="MAG · gas activo (argón + CO₂)" data-eu="MAG · gas aktiboa (argoia + CO₂)"></button>
+    </div>
+    <div class="estado" id="m-txt"></div>
+    <p class="ley"><span><i style="background:#c87a3e"></i><span data-es="hilo y tubo de contacto" data-eu="haria eta kontaktu-hodia"></span></span><span><i style="background:#9aa3b2"></i><span data-es="boquilla" data-eu="ahokoa"></span></span><span><i id="m-ley-gas" style="background:#8fd19e"></i><span data-es="gas de protección" data-eu="babes-gasa"></span></span><span><i style="background:#fff0a8"></i><span data-es="baño de fusión" data-eu="urtze-bainua"></span></span><span><i style="background:#f39200"></i><span data-es="cordón caliente" data-eu="kordoi beroa"></span></span></p>
+    <div class="card"><h3 class="es">Paso a paso</h3><h3 class="eu">Urratsez urrats</h3>
+      <ol class="es">
+        <li>Abre la botella y regula el <b>caudal de gas</b> (unos 10-15 l/min).</li>
+        <li>Comprueba que el rodillo de la devanadora y el tubo de contacto son del <b>diámetro del hilo</b>. Ajusta tensión (V) y velocidad del hilo.</li>
+        <li>Pinza de masa en la pieza limpia.</li>
+        <li>Antorcha a unos <b>10-15 mm</b> de la pieza, algo inclinada.</li>
+        <li>Aprieta el gatillo: salen <b>gas, hilo y corriente</b> a la vez. Avanza a velocidad constante.</li>
+        <li>Al soltar el gatillo, deja la antorcha un momento quieta (el gas sigue saliendo). Limpia la boquilla de proyecciones.</li>
+      </ol>
+      <ol class="eu">
+        <li>Ireki botila eta erregulatu <b>gas-emaria</b> (10-15 l/min inguru).</li>
+        <li>Egiaztatu hari-elikagailuaren arrabola eta kontaktu-hodia <b>hariaren diametrokoak</b> direla. Doitu tentsioa (V) eta hariaren abiadura.</li>
+        <li>Masa-pintza pieza garbian.</li>
+        <li>Zuzia piezatik <b>10-15 mm</b>-ra, pixka bat okertuta.</li>
+        <li>Sakatu katua: <b>gasa, haria eta korrontea</b> batera ateratzen dira. Aurreratu abiadura konstantean.</li>
+        <li>Katua askatzean, utzi zuzia une batez geldirik (gasak irteten jarraitzen du). Garbitu ahokoa proiekzioetatik.</li>
+      </ol></div>
+    <div class="rejilla">
+      <div class="card pro"><h3 class="es">Ventajas</h3><h3 class="eu">Abantailak</h3><ul class="es"><li><b>Rápido</b>: no hay que cambiar de electrodo.</li><li>Fácil de aprender.</li><li>Casi sin escoria.</li><li>Chapa fina y gruesa. Se puede robotizar.</li></ul><ul class="eu"><li><b>Azkarra</b>: ez da elektrodoz aldatu behar.</li><li>Ikasteko erraza.</li><li>Ia zeparik gabe.</li><li>Txapa mehea eta lodia. Robotizatu daiteke.</li></ul></div>
+      <div class="card contra"><h3 class="es">Inconvenientes</h3><h3 class="eu">Desabantailak</h3><ul class="es"><li>El <b>viento</b> se lleva el gas → poros. Mal al aire libre.</li><li>Equipo más caro y pesado (botella).</li><li>Más mantenimiento: rodillos, funda, boquilla.</li></ul><ul class="eu"><li><b>Haizeak</b> gasa eramaten du → poroak. Gaizki kanpoan.</li><li>Ekipo garestiagoa eta astunagoa (botila).</li><li>Mantentze gehiago: arrabolak, zorroa, ahokoa.</li></ul></div>
+      <div class="card"><h3 class="es">Dónde se usa</h3><h3 class="eu">Non erabiltzen den</h3><p class="es"><b>MAG</b> (CO₂ o argón + CO₂): acero al carbono, el más común. <b>MIG</b> (argón): aluminio y cobre. Inoxidable con mezclas especiales. Carrocería, calderería, estructuras, fabricación en serie.</p><p class="eu"><b>MAG</b> (CO₂ edo argoia + CO₂): karbono-altzairua, ohikoena. <b>MIG</b> (argoia): aluminioa eta kobrea. Herdoilgaitza nahasketa berezietekin. Karrozeria, galdaragintza, egiturak, serieko fabrikazioa.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. TIG -->
+  <section class="panel" data-tab="tig" data-es="TIG (141)" data-eu="TIG (141)" hidden>
+    <div class="card">
+      <p class="es">El arco salta entre un electrodo de <b>tungsteno</b> (wolframio) y la pieza. El tungsteno aguanta más de 3000 °C y <b>no se funde</b>: solo hace de «soplete eléctrico». El material se añade <b>a mano</b> con una <b>varilla</b>, metiéndola en el borde del baño. El gas <b>argón</b> protege el tungsteno y el baño.</p>
+      <p class="eu">Arkua <b>wolframiozko</b> elektrodo baten eta piezaren artean jauzten da. Wolframioak 3000 °C baino gehiago jasaten ditu eta <b>ez da urtzen</b>: «soplete elektriko» gisa bakarrik jokatzen du. Materiala <b>eskuz</b> gehitzen da <b>hagatxo</b> batekin, bainuaren ertzean sartuz. <b>Argoi</b> gasak wolframioa eta bainua babesten ditu.</p>
+    </div>
+    <figure class="fig"><svg id="svg-t" viewBox="0 42 340 202" role="img" aria-label="Equipo TIG y arco ampliado"></svg>
+      <figcaption data-es="Con una mano la antorcha, con la otra la varilla; el pedal regula la intensidad" data-eu="Esku batekin zuzia, bestearekin hagatxoa; pedalak intentsitatea erregulatzen du"></figcaption></figure>
+    <p class="ley"><span><i style="background:#b7bec9"></i><span data-es="tungsteno" data-eu="wolframioa"></span></span><span><i style="background:#e9b7a1"></i><span data-es="boquilla cerámica" data-eu="ahoko zeramikoa"></span></span><span><i style="background:#9fc8ef"></i><span data-es="argón" data-eu="argoia"></span></span><span><i style="background:#aeb6c2"></i><span data-es="varilla de aporte" data-eu="ekarpen-hagatxoa"></span></span><span><i style="background:#fff0a8"></i><span data-es="baño de fusión" data-eu="urtze-bainua"></span></span></p>
+    <div class="card"><h3 class="es">Paso a paso</h3><h3 class="eu">Urratsez urrats</h3>
+      <ol class="es">
+        <li><b>Afila</b> el tungsteno en punta y deja que sobresalga unos 3-5 mm de la boquilla.</li>
+        <li>Elige la corriente: <b>continua</b> (electrodo al −) para acero e inoxidable, <b>alterna</b> para aluminio. Abre el argón (6-10 l/min).</li>
+        <li>Masa en la pieza, que tiene que estar <b>muy limpia</b>: el TIG no perdona la suciedad.</li>
+        <li>Ceba el arco <b>sin tocar</b> la pieza con el tungsteno (alta frecuencia o «lift»).</li>
+        <li>Forma el baño y mete la <b>varilla</b> en su borde, a pequeños toques. Si el tungsteno toca el baño, se contamina: hay que volver a afilarlo.</li>
+        <li>Al terminar, baja la intensidad poco a poco con el pedal y deja salir el gas unos segundos.</li>
+      </ol>
+      <ol class="eu">
+        <li><b>Zorroztu</b> wolframioa puntan eta utzi ahokotik 3-5 mm inguru ateratzen.</li>
+        <li>Aukeratu korrontea: <b>zuzena</b> (elektrodoa −-ra) altzairurako eta herdoilgaitzerako, <b>alternoa</b> aluminiorako. Ireki argoia (6-10 l/min).</li>
+        <li>Masa piezan; pieza <b>oso garbi</b> egon behar da: TIGek ez du zikinkeria barkatzen.</li>
+        <li>Piztu arkua wolframioarekin pieza <b>ukitu gabe</b> (maiztasun altua edo «lift»).</li>
+        <li>Sortu bainua eta sartu <b>hagatxoa</b> bere ertzean, ukitu txikietan. Wolframioak bainua ukitzen badu, kutsatu egiten da: berriro zorroztu behar da.</li>
+        <li>Amaitzean, jaitsi intentsitatea poliki pedalarekin eta utzi gasa segundo batzuetan irteten.</li>
+      </ol></div>
+    <div class="rejilla">
+      <div class="card pro"><h3 class="es">Ventajas</h3><h3 class="eu">Abantailak</h3><ul class="es"><li>Cordones <b>muy limpios</b> y bonitos, sin escoria ni proyecciones.</li><li>Muy preciso: chapa muy fina.</li><li>Casi todos los metales.</li></ul><ul class="eu"><li>Kordoi <b>oso garbiak</b> eta politak, zeparik eta proiekziorik gabe.</li><li>Oso zehatza: txapa oso mehea.</li><li>Ia metal guztiak.</li></ul></div>
+      <div class="card contra"><h3 class="es">Inconvenientes</h3><h3 class="eu">Desabantailak</h3><ul class="es"><li><b>Lento</b> y <b>difícil</b>: dos manos y un pie a la vez.</li><li>Equipo caro.</li><li>Piezas muy limpias y sin viento.</li></ul><ul class="eu"><li><b>Motela</b> eta <b>zaila</b>: bi esku eta oin bat aldi berean.</li><li>Ekipo garestia.</li><li>Pieza oso garbiak eta haizerik gabe.</li></ul></div>
+      <div class="card"><h3 class="es">Dónde se usa</h3><h3 class="eu">Non erabiltzen den</h3><p class="es">Inoxidable (tuberías de alimentación y farmacia), aluminio, titanio, cobre, chapa fina y la primera pasada (raíz) de tuberías.</p><p class="eu">Herdoilgaitza (elikadura- eta farmazia-hodiak), aluminioa, titanioa, kobrea, txapa mehea eta hodien lehen pasaldia (erroa).</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Comparativa -->
+  <section class="panel" data-tab="konparaketa" data-es="Comparativa" data-eu="Konparaketa" hidden>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th data-es="Electrodo" data-eu="Elektrodoa"></th><th>MIG/MAG</th><th>TIG</th></tr></thead>
+      <tbody id="c-tabla"></tbody>
+    </table></div>
+    <div class="recuerda">
+      <h2 data-es="Para acordarte" data-eu="Gogoratzeko"></h2>
+      <p class="es" style="margin:0"><b>Electrodo</b>: fuera y reparaciones. <b>MIG/MAG</b>: rápido, en el taller. <b>TIG</b>: fino, limpio y bonito.</p>
+      <p class="eu" style="margin:0"><b>Elektrodoa</b>: kanpoan eta konponketak. <b>MIG/MAG</b>: azkarra, tailerrean. <b>TIG</b>: fina, garbia eta polita.</p>
+    </div>
+  </section>
+
+  <!-- 6. Test -->
+  <section class="panel" data-tab="ariketa" data-es="¿Qué proceso usarías?" data-eu="Zein prozesu erabiliko zenuke?" hidden>
+    <div class="estado" id="q-res"></div>
+    <div id="quiz" style="display:grid;gap:12px"></div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MAR = "#242d5f";
+
+  /* ===================== DIBUJOS DEL EQUIPO (parte izquierda) =====================
+     Cada proceso tiene su equipo dibujado una vez. A la derecha va un círculo con el arco
+     ampliado («visto de cerca»), que se redibuja en cada fotograma (animación). */
+  function rot(x, y, es, eu, ancla){ return '<text class="txt" x="' + x + '" y="' + y + '"' + (ancla ? ' text-anchor="' + ancla + '"' : '') + ' data-es="' + es + '" data-eu="' + eu + '"></text>'; }
+  // Banco con la pieza (desde x0 hasta 188) y pinza de masa a la derecha
+  function banco(x0){
+    return '<rect x="' + (x0 - 4) + '" y="186" width="' + (196 - x0) + '" height="6" fill="#8d99a6" stroke="' + MAR + '" stroke-width="1.2"/>' +
+      '<rect x="' + x0 + '" y="192" width="6" height="40" fill="#8d99a6" stroke="' + MAR + '"/><rect x="180" y="192" width="6" height="40" fill="#8d99a6" stroke="' + MAR + '"/>' +
+      '<rect x="' + x0 + '" y="177" width="' + (188 - x0) + '" height="9" fill="#cfd6e0" stroke="' + MAR + '" stroke-width="1.2"/>' +
+      '<path d="M174 170h12l2 8h-16z" fill="#c87a3e" stroke="' + MAR + '"/><path d="M176 186h10l-2 6h-6z" fill="#c87a3e" stroke="' + MAR + '"/>';
+  }
+  // Círculo del zoom + líneas de la lupa desde el punto del arco (ax, ay)
+  function lupa(id, ax, ay){
+    return '<circle cx="' + ax + '" cy="' + ay + '" r="9" fill="none" stroke="' + MAR + '" stroke-dasharray="3 2"/>' +
+      '<path class="guia" d="M' + (ax + 7) + ' ' + (ay - 6) + 'L198 96M' + (ax + 8) + ' ' + (ay + 5) + 'L204 162"/>' +
+      '<defs><clipPath id="clip-' + id + '"><circle cx="262" cy="122" r="69"/></clipPath></defs>' +
+      '<circle cx="262" cy="122" r="70" fill="#fff"/><g clip-path="url(#clip-' + id + ')" id="z-' + id + '"></g>' +
+      '<circle cx="262" cy="122" r="70" fill="none" stroke="' + MAR + '" stroke-width="2"/>' +
+      rot(262, 207, "visto de cerca", "gertutik ikusita", "middle") +
+      '<circle class="chispa" cx="' + ax + '" cy="' + ay + '" r="10" fill="url(#gbrillo)"/>';
+  }
+  function fuente(y, txt){
+    return '<rect x="6" y="' + y + '" width="66" height="' + (194 - y) + '" rx="6" fill="#2f7fd0" stroke="' + MAR + '" stroke-width="1.6"/>' +
+      '<rect x="14" y="' + (y + 8) + '" width="50" height="20" rx="3" fill="#1d4f85"/><text class="txt-b" x="39" y="' + (y + 22) + '" text-anchor="middle">' + txt + '</text>' +
+      '<rect x="10" y="194" width="10" height="4" fill="' + MAR + '"/><rect x="58" y="194" width="10" height="4" fill="' + MAR + '"/>';
+  }
+  function borne(x, y, signo){
+    return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + (signo === "+" ? "#c62f2f" : "#2d3340") + '" stroke="' + MAR + '"/>' +
+      '<text class="txt-b" x="' + (x - 12) + '" y="' + (y + 3) + '" text-anchor="middle" style="font-size:10px">' + (signo === "+" ? "+" : "−") + '</text>';
+  }
+
+  // --- Electrodo revestido ---
+  var MASA = 'M178 192C180 238 60 240 54 ';   // cable de masa (desde la pinza hasta el borne)
+  var s = fuente(118, "120 A") + '<circle cx="26" cy="168" r="8" fill="#fff" stroke="' + MAR + '"/><path d="M26 168l4-5" stroke="' + MAR + '" stroke-width="1.5"/>' +
+    borne(54, 166, "+") + borne(54, 182, "−") + banco(96);
+  s += '<path class="cable" d="M54 166C92 160 46 70 100 74"/><path class="cable" d="' + MASA + '182"/>';
+  s += '<g transform="rotate(35 112 84)"><rect x="94" y="78" width="28" height="12" rx="5" fill="#2d3340" stroke="' + MAR + '"/><rect x="122" y="79" width="10" height="10" rx="2" fill="#c87a3e" stroke="' + MAR + '"/></g>';
+  s += '<path d="M128 96L145 171" stroke="#d9c9a0" stroke-width="5.5" stroke-linecap="butt"/><path d="M128 96L145 171" stroke="#8d99a6" stroke-width="1.8"/>';
+  s += '<path class="corr" d="M54 166C92 160 46 70 100 74"/><path class="corr" d="M128 96L145 171"/><path class="corr" d="M146 181H178"/><path class="corr" d="' + MASA + '182"/>';
+  s += lupa("e", 146, 174);
+  s += rot(8, 212, "fuente de corriente", "korronte-iturria") + rot(72, 60, "pinza portaelectrodos", "elektrodo-pintza") + rot(132, 134, "electrodo", "elektrodoa", "end") +
+    rot(104, 171, "pieza", "pieza") + rot(194, 228, "pinza de masa", "masa-pintza", "end");
+  $("svg-e").innerHTML = s;
+
+  // --- MIG/MAG ---
+  s = fuente(108, "19 V") + '<rect x="12" y="140" width="40" height="34" rx="3" fill="#dfe9f5" stroke="' + MAR + '"/>' +
+    '<g id="m-bobina"><circle cx="30" cy="157" r="13" fill="#c87a3e" stroke="' + MAR + '"/><circle cx="30" cy="157" r="4" fill="#fff" stroke="' + MAR + '"/><path d="M30 145v8M30 161v8M18 157h8M34 157h8" stroke="#7a4a20" stroke-width="1.5"/></g>' +
+    '<circle cx="46" cy="148" r="3.4" fill="#5c6575"/><circle cx="46" cy="155" r="3.4" fill="#5c6575"/><path d="M30 144L46 151.5L72 151.5" stroke="#c87a3e" stroke-width="1.2" fill="none"/>' +
+    borne(62, 184, "−");
+  s += '<rect x="80" y="100" width="18" height="94" rx="8" fill="#8d99a6" stroke="' + MAR + '" stroke-width="1.4"/><path id="m-hombro" d="M80 112v-4a9 9 0 0 1 18 0v4z" fill="#5fae5f" stroke="' + MAR + '"/>' +
+    '<rect x="86" y="92" width="6" height="8" fill="#5c6575"/><circle cx="96" cy="90" r="5" fill="#fff" stroke="' + MAR + '"/><path d="M96 90l2-3" stroke="' + MAR + '"/>';
+  s += '<path d="M86 94C76 90 80 112 72 116" fill="none" stroke="#2b6cb0" stroke-width="2"/>';
+  s += banco(112);
+  s += '<path class="cable" d="M72 152C118 150 98 62 132 70" style="stroke-width:5"/><path class="cable" d="M178 192C180 238 64 240 62 184"/>';
+  s += '<path d="M130 68L144 94" stroke="#2d3340" stroke-width="9" stroke-linecap="round"/><path d="M144 94Q154 118 150 158" stroke="#5c6575" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M150 156L151 168" stroke="#9aa3b2" stroke-width="9"/>';
+  s += '<path class="corr" d="M72 152C118 150 98 62 132 70"/><path class="corr" d="M144 94Q154 118 150 158"/><path class="corr" d="M152 181H178"/><path class="corr" d="M178 192C180 238 64 240 62 184"/>';
+  s += lupa("m", 152, 174);
+  s += rot(8, 212, "fuente y devanadora", "iturria eta hari-elikagailua") + rot(8, 104, "bobina de hilo", "hari-bobina") + rot(89, 80, "botella de gas", "gas-botila", "middle") +
+    rot(150, 52, "antorcha (pistola)", "zuzia (pistola)") + rot(126, 171, "pieza", "pieza") + rot(194, 228, "pinza de masa", "masa-pintza", "end");
+  $("svg-m").innerHTML = s;
+
+  // --- TIG ---
+  s = fuente(118, "DC 90 A") + '<text class="txt-b" x="39" y="160" text-anchor="middle" style="fill:#fff">HF</text>' + borne(54, 168, "−") + borne(54, 184, "+");
+  s += '<rect x="80" y="100" width="18" height="94" rx="8" fill="#8d99a6" stroke="' + MAR + '" stroke-width="1.4"/><path d="M80 112v-4a9 9 0 0 1 18 0v4z" fill="#2e6b3a" stroke="' + MAR + '"/>' +
+    '<rect x="86" y="92" width="6" height="8" fill="#5c6575"/><circle cx="96" cy="90" r="5" fill="#fff" stroke="' + MAR + '"/><path d="M96 90l2-3" stroke="' + MAR + '"/>' +
+    '<path d="M86 94C76 90 80 120 72 124" fill="none" stroke="#2b6cb0" stroke-width="2"/>';
+  s += '<path d="M14 232l28 0 -4 -8 -20 0z" fill="#2d3340" stroke="' + MAR + '"/><path d="M30 224C30 210 24 206 24 198" fill="none" stroke="#2d3340" stroke-width="2"/>';
+  s += banco(112);
+  s += '<path class="cable" d="M54 168C100 170 98 64 132 70"/><path class="cable" d="M178 192C180 238 60 240 54 184"/>';
+  s += '<path d="M130 68L144 92" stroke="#2d3340" stroke-width="8" stroke-linecap="round"/><path d="M144 92L150 152" stroke="#5c6575" stroke-width="6" stroke-linecap="round"/><path d="M150 150L151.5 164" stroke="#e9b7a1" stroke-width="8"/>';
+  s += '<path d="M186 122L156 172" stroke="#aeb6c2" stroke-width="2.6" stroke-linecap="round"/>';
+  s += '<path class="corr" d="M54 168C100 170 98 64 132 70"/><path class="corr" d="M144 92L150 152"/><path class="corr" d="M152 181H178"/><path class="corr" d="M178 192C180 238 60 240 54 184"/>';
+  s += lupa("t", 152, 174);
+  s += rot(8, 212, "fuente de corriente", "korronte-iturria") + rot(46, 236, "pedal", "pedala") + rot(89, 80, "botella de argón", "argoi-botila", "middle") +
+    rot(150, 52, "antorcha TIG", "TIG zuzia") + rot(176, 116, "varilla", "hagatxoa", "middle") + rot(126, 171, "pieza", "pieza") + rot(194, 228, "pinza de masa", "masa-pintza", "end");
+  $("svg-t").innerHTML = s;
+
+  /* ===================== ZOOM DEL ARCO (animación) =====================
+     El electrodo o la antorcha avanza de izquierda a derecha y va dejando el cordón,
+     que pasa de amarillo (muy caliente) a gris (frío). La pieza está en y = 150. */
+  var X0 = 205, X1 = 312, CICLO = 7;   // tramo que recorre y segundos que tarda
+  var gas = "mag";
+  var GAS = { mig: "#7fb3e6", mag: "#8fd19e" };
+  function colorCordon(d){ return d < 14 ? "#ffe08a" : d < 28 ? "#ffb938" : d < 44 ? "#f39200" : d < 62 ? "#c25e00" : "#9aa3b2"; }
+  function zoom(p, t){
+    var u = (t % CICLO) / CICLO, px = X0 + 10 + u * (X1 - X0 - 22);
+    var z = '<rect x="180" y="150" width="170" height="70" fill="#cfd6e0" stroke="' + MAR + '" stroke-width="1.2"/>';
+    // cordón (y la escoria encima en el electrodo revestido)
+    for (var x = X0; x < px - 7; x += 3) {
+      var d = px - x;
+      z += '<rect x="' + x + '" y="145" width="3.4" height="5" fill="' + colorCordon(d) + '"/>';
+      if (p === "e" && d > 12) z += '<rect x="' + x + '" y="141.5" width="3.4" height="3.6" fill="#6b5a45"/>';
+    }
+    if (px - 7 > X0) z += '<path d="M' + X0 + ' 145H' + (px - 7) + '" stroke="#8a6d3b" stroke-width=".8"/>';
+    // baño de fusión
+    z += '<ellipse cx="' + px.toFixed(1) + '" cy="150.5" rx="9" ry="4.6" fill="#fff0a8" stroke="#f39200" stroke-width="1"/>';
+    // electrodo / antorcha: se dibuja con el origen en el punto del arco y se inclina
+    var ang = p === "e" ? 15 : -12;
+    z += '<g transform="translate(' + px.toFixed(1) + ' 150) rotate(' + ang + ')">' + antorcha(p, t) + '</g>';
+    // varilla de aporte (TIG): entra y sale del baño a pequeños toques
+    if (p === "t") {
+      var c = (t * 1.1) % 1, dentro = c < 0.35;
+      var tx = px + (dentro ? 8 : 15), ty = dentro ? 148.5 : 141;
+      z += '<path d="M' + (px + 75) + ' 104L' + tx.toFixed(1) + ' ' + ty + '" stroke="#aeb6c2" stroke-width="3.4" stroke-linecap="round"/>';
+      if (dentro) z += '<circle cx="' + tx.toFixed(1) + '" cy="' + ty + '" r="2.4" fill="#ffe08a"/>';
+    }
+    // proyecciones en MAG
+    if (p === "m" && gas === "mag") for (var k = 0; k < 3; k++) if (Math.random() < 0.5) {
+      var a = -Math.PI * (0.15 + 0.7 * Math.random()), r1 = 10 + 18 * Math.random();
+      z += '<path d="M' + (px + r1 * Math.cos(a)).toFixed(1) + ' ' + (146 + r1 * Math.sin(a)).toFixed(1) + 'l' + (4 * Math.cos(a)).toFixed(1) + ' ' + (4 * Math.sin(a)).toFixed(1) + '" stroke="#ffb938" stroke-width="2" stroke-linecap="round"/>';
+    }
+    // brillo del arco (parpadea)
+    var f = 0.75 + Math.random() * 0.25;
+    z += '<circle cx="' + px.toFixed(1) + '" cy="143" r="' + (18 + 7 * f).toFixed(1) + '" fill="url(#gbrillo)" opacity="' + f.toFixed(2) + '"/>';
+    return { svg: z, f: f };
+  }
+  function antorcha(p, t){
+    var a = "", k;
+    if (p === "e") {
+      // gases del revestimiento que suben alrededor del arco
+      for (k = 0; k < 6; k++) {
+        var v = ((t * 0.9 + k / 6) % 1);
+        a += '<circle cx="' + ((k % 2 ? 1 : -1) * (9 + v * 10)).toFixed(1) + '" cy="' + (-4 - v * 34).toFixed(1) + '" r="' + (3 + v * 4).toFixed(1) + '" fill="#c9ced6" opacity="' + (0.7 - v * 0.6).toFixed(2) + '"/>';
+      }
+      a += '<rect x="-7" y="-130" width="14" height="119" fill="#d9c9a0" stroke="' + MAR + '" stroke-width="1.2"/>';
+      a += '<rect x="-3" y="-130" width="6" height="117" fill="#8d99a6"/>';
+      a += '<path d="M-3 -12H3L7 0H-7Z" fill="#eef8ff" opacity=".95"/>';
+      a += '<circle cx="0" cy="' + (-12 + ((t * 2.5) % 1) * 10).toFixed(1) + '" r="2" fill="#ffd257"/>';
+    } else if (p === "m") {
+      a += '<path d="M-10 -24H10L24 0H-24Z" fill="' + GAS[gas] + '" opacity=".3"/>';
+      for (k = 0; k < 8; k++) {
+        var w = (t * 1.6 + k / 8) % 1;
+        a += '<circle cx="' + ((k - 3.5) * 2.4 * (1 + w * 1.5)).toFixed(1) + '" cy="' + (-24 + w * 23).toFixed(1) + '" r="1.6" fill="' + GAS[gas] + '"/>';
+      }
+      a += '<path d="M-15 -130H15V-60L11 -24H-11L-15 -60Z" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.2"/>';
+      a += '<path d="M-6 -60H6L5 -24H-5Z" fill="#5c6575"/><rect x="-4" y="-34" width="8" height="12" fill="#c87a3e" stroke="' + MAR + '" stroke-width=".8"/>';
+      a += '<path d="M0 -22V-8" stroke="#c87a3e" stroke-width="2.4"/><path d="M-1.2 ' + (-22 + ((t * 3) % 1) * 13).toFixed(1) + 'h2.4" stroke="#fff" stroke-width="1.2"/>';
+      a += '<path d="M-1.5 -8H1.5L7 0H-7Z" fill="#eef8ff" opacity=".95"/>';
+      a += '<circle cx="0" cy="' + (-8 + ((t * 6) % 1) * 7).toFixed(1) + '" r="1.5" fill="#ffd257"/>';
+    } else {
+      a += '<path d="M-9 -22H9L20 0H-20Z" fill="#9fc8ef" opacity=".3"/>';
+      for (k = 0; k < 7; k++) {
+        var g = (t * 1.3 + k / 7) % 1;
+        a += '<circle cx="' + ((k - 3) * 2.4 * (1 + g * 1.4)).toFixed(1) + '" cy="' + (-22 + g * 21).toFixed(1) + '" r="1.5" fill="#7fb3e6"/>';
+      }
+      a += '<path d="M-12 -130H12V-58L9 -22H-9L-12 -58Z" fill="#e9b7a1" stroke="' + MAR + '" stroke-width="1.2"/>';
+      a += '<path d="M-5 -58H5L4 -22H-4Z" fill="#8a6a5a"/>';
+      a += '<path d="M-2 -60V-15L0 -10L2 -15V-60Z" fill="#b7bec9" stroke="' + MAR + '" stroke-width=".8"/>';
+      a += '<path d="M-1 -10H1L9 0H-9Z" fill="#eef8ff" opacity=".9"/>';
+    }
+    return a;
+  }
+
+  var PROC = [["e", "svg-e"], ["m", "svg-m"], ["t", "svg-t"]];
+  var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var giro = 0, ult = performance.now();
+  function bucle(now){
+    var dt = Math.min((now - ult) / 1000, 0.1); ult = now;
+    var t = quieto ? 3.5 : now / 1000;
+    PROC.forEach(function(p){
+      var svg = $(p[1]);
+      if (svg.closest(".panel").hidden) return;      // solo se anima la pestaña que se ve
+      var r = zoom(p[0], t);
+      $("z-" + p[0]).innerHTML = r.svg;
+      svg.querySelector(".chispa").setAttribute("opacity", r.f.toFixed(2));
+    });
+    if (!quieto) { giro += dt * 120; $("m-bobina").setAttribute("transform", "rotate(" + giro.toFixed(1) + " 30 157)"); }
+    requestAnimationFrame(bucle);
+  }
+  requestAnimationFrame(bucle);
+
+  /* ===================== MIG o MAG ===================== */
+  function textoGas(){
+    $("m-txt").textContent = gas === "mig"
+      ? T("MIG = Metal Inert Gas. El argón (o helio) no reacciona con el baño. Para aluminio, cobre y sus aleaciones. Arco tranquilo, casi sin proyecciones.", "MIG = Metal Inert Gas. Argoiak (edo helioak) ez du bainuarekin erreakzionatzen. Aluminiorako, kobrerako eta haien aleazioetarako. Arku lasaia, ia proiekziorik gabe.")
+      : T("MAG = Metal Active Gas. El CO₂ reacciona con el baño: más penetración y más barato, pero más proyecciones. Para acero al carbono.", "MAG = Metal Active Gas. CO₂-ak bainuarekin erreakzionatzen du: barneratze handiagoa eta merkeagoa, baina proiekzio gehiago. Karbono-altzairurako.");
+    $("m-hombro").setAttribute("fill", gas === "mig" ? "#2e6b3a" : "#5fae5f");
+    $("m-ley-gas").style.background = GAS[gas];
+  }
+  $("m-gas").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    gas = b.getAttribute("data-g");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    textoGas();
+  });
+
+  /* ===================== COMPARATIVA ===================== */
+  // Cada fila: [nombre], [electrodo], [MIG/MAG], [TIG]; la clase "si"/"no" pinta la celda de verde o rojo
+  var C = [
+    [["Norma ISO 4063", "ISO 4063 araua"], ["111"], ["131 (MIG) · 135 (MAG)"], ["141"]],
+    [["Electrodo", "Elektrodoa"], ["Varilla revestida: se funde", "Hagatxo estalia: urtu egiten da"], ["Hilo continuo: se funde", "Hari jarraitua: urtu egiten da"], ["Tungsteno: no se funde", "Wolframioa: ez da urtzen"]],
+    [["Aporte", "Ekarpena"], ["El propio electrodo", "Elektrodoa bera"], ["El propio hilo", "Haria bera"], ["Varilla aparte, a mano", "Aparteko hagatxoa, eskuz"]],
+    [["Protección del baño", "Bainuaren babesa"], ["Gases y escoria del revestimiento", "Estalduraren gasak eta zepa"], ["Gas de botella", "Botilako gasa"], ["Argón de botella", "Botilako argoia"]],
+    [["Escoria", "Zepa"], ["Sí: hay que picarla", "Bai: kendu egin behar da", "no"], ["Casi nada", "Ia batere ez", "si"], ["No", "Ez", "si"]],
+    [["Velocidad", "Abiadura"], ["Media", "Ertaina"], ["Rápida", "Azkarra", "si"], ["Lenta", "Motela", "no"]],
+    [["Dificultad", "Zailtasuna"], ["Media", "Ertaina"], ["Fácil", "Erraza", "si"], ["Difícil", "Zaila", "no"]],
+    [["Chapa fina", "Txapa mehea"], ["Difícil", "Zaila", "no"], ["Bien", "Ondo", "si"], ["Muy bien", "Oso ondo", "si"]],
+    [["Al aire libre (viento)", "Kanpoan (haizea)"], ["Muy bien", "Oso ondo", "si"], ["Mal", "Gaizki", "no"], ["Mal", "Gaizki", "no"]],
+    [["Acabado", "Akabera"], ["Escoria y proyecciones", "Zepa eta proiekzioak", "no"], ["Algunas proyecciones", "Proiekzio batzuk"], ["Muy limpio", "Oso garbia", "si"]],
+    [["Equipo", "Ekipoa"], ["Sencillo y barato", "Sinplea eta merkea", "si"], ["Medio: devanadora y botella", "Ertaina: hari-elikagailua eta botila"], ["Caro", "Garestia", "no"]],
+    [["Materiales típicos", "Material ohikoak"], ["Acero, inoxidable, fundición", "Altzairua, herdoilgaitza, burdinurtua"], ["Acero (MAG); aluminio, cobre (MIG)", "Altzairua (MAG); aluminioa, kobrea (MIG)"], ["Inoxidable, aluminio, titanio, cobre", "Herdoilgaitza, aluminioa, titanioa, kobrea"]]
+  ];
+  function tabla(){
+    $("c-tabla").innerHTML = C.map(function(f){
+      return '<tr><th>' + T(f[0][0], f[0][1]) + '</th>' + f.slice(1).map(function(c){
+        return '<td' + (c[2] ? ' class="' + c[2] + '"' : '') + '>' + (c.length > 1 ? T(c[0], c[1]) : c[0]) + '</td>';
+      }).join("") + '</tr>';
+    }).join("");
+  }
+
+  /* ===================== TEST ===================== */
+  var OPS = [["Electrodo", "Elektrodoa"], ["MIG/MAG", "MIG/MAG"], ["TIG", "TIG"]];
+  var Q = [
+    { s: ["Reparar la valla de una finca, al aire libre y con viento.", "Baserri bateko hesia konpondu, kanpoan eta haizearekin."], ok: 0,
+      p: ["El viento se lleva el gas del MIG/MAG y del TIG. El electrodo se protege con su revestimiento.", "Haizeak MIG/MAG eta TIGen gasa eramaten du. Elektrodoa bere estaldurarekin babesten da."] },
+    { s: ["Soldar 200 soportes de acero de 4 mm en el taller, rápido.", "Tailerrean 4 mm-ko 200 altzairuzko euskarri soldatu, azkar."], ok: 1,
+      p: ["MAG: hilo continuo, sin parar a cambiar de electrodo y sin picar escoria.", "MAG: hari jarraitua, elektrodoz aldatzeko gelditu gabe eta zepa kendu gabe."] },
+    { s: ["Tubería de acero inoxidable de una fábrica de alimentos: tiene que quedar perfecta.", "Elikagai-fabrika bateko altzairu herdoilgaitzezko hodia: perfektua geratu behar du."], ok: 2,
+      p: ["TIG: cordón muy limpio, sin escoria ni proyecciones.", "TIG: kordoi oso garbia, zeparik eta proiekziorik gabe."] },
+    { s: ["Un robot que suelda piezas de coche en una cadena de montaje.", "Muntaketa-kate batean autoko piezak soldatzen dituen robot bat."], ok: 1,
+      p: ["MIG/MAG: el hilo sale solo y sin parar, ideal para automatizar.", "MIG/MAG: haria bakarrik eta gelditu gabe ateratzen da, automatizatzeko aproposa."] },
+    { s: ["Chapa de aluminio de 1 mm con un acabado muy bonito.", "1 mm-ko aluminiozko txapa, akabera oso politarekin."], ok: 2,
+      p: ["TIG con corriente alterna: muy preciso en chapa fina y en aluminio.", "TIG korronte alternoarekin: oso zehatza txapa mehean eta aluminioan."] },
+    { s: ["Una estructura de perfiles de 10 mm en una obra, sin enchufe cerca (grupo electrógeno).", "10 mm-ko profilezko egitura bat obra batean, entxuferik gertu gabe (talde elektrogenoa)."], ok: 0,
+      p: ["El equipo de electrodo es ligero, sirve con grupo electrógeno y al aire libre.", "Elektrodo-ekipoa arina da, talde elektrogenoarekin eta kanpoan balio du."] },
+    { s: ["Soldar con hilo un depósito de aluminio: ¿qué gas?", "Aluminiozko depositu bat hariarekin soldatu: zein gas?"], ops: [["MIG: argón", "MIG: argoia"], ["MAG: argón + CO₂", "MAG: argoia + CO₂"], ["Sin gas", "Gasik gabe"]], ok: 0,
+      p: ["El aluminio se suelda con gas inerte (argón): MIG.", "Aluminioa gas geldoarekin (argoia) soldatzen da: MIG."] }
+  ];
+  var R = {};
+  function quiz(){
+    var hechas = Object.keys(R).length, bien = Object.keys(R).filter(function(k){ return R[k] === Q[k].ok; }).length;
+    $("q-res").className = "estado" + (hechas === Q.length ? (bien === hechas ? " ok" : " mal") : "");
+    $("q-res").textContent = hechas ? T("Aciertos: ", "Asmatuak: ") + bien + " / " + Q.length : T("Lee cada caso y elige el proceso más adecuado.", "Irakurri kasu bakoitza eta aukeratu prozesu egokiena.");
+    $("quiz").innerHTML = Q.map(function(q, i){
+      var r = R[i], res = r === undefined ? "" : '<p class="' + (r === q.ok ? "ok" : "mal") + '" style="margin:6px 0 0">' + (r === q.ok ? T("¡Bien! ", "Ondo! ") : T("No es el mejor. ", "Ez da onena. ")) + T(q.p[0], q.p[1]) + '</p>';
+      return '<div class="card"><h3>' + (i + 1) + '. ' + T(q.s[0], q.s[1]) + '</h3><div class="chips">' + (q.ops || OPS).map(function(o, j){
+        return '<button type="button" data-q="' + i + '" data-j="' + j + '" aria-pressed="' + (r === j) + '">' + T(o[0], o[1]) + '</button>';
+      }).join("") + '</div>' + res + '</div>';
+    }).join("");
+  }
+  $("quiz").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; R[+b.getAttribute("data-q")] = +b.getAttribute("data-j"); quiz(); });
+
+  alCambiarIdioma(function(){ textoGas(); tabla(); quiz(); });
+})();
+</script>
+</body>
+</html>

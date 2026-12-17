@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tipos de cilindros</title>
+<meta name="description" content="Tipos de cilindros neumáticos: compacto, doble vástago, sin vástago, tándem, telescópico, de fuelle, con guías y multiposición. Dibujos animados, símbolos y test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:10px;fill:#242d5f;font-weight:600}
+/* Tarjeta de cada tipo: dibujo animado arriba, texto y símbolo abajo */
+.tipo{display:grid;gap:8px;align-content:start}
+.tipo .dib{display:block;width:100%;height:auto;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.tipo p{margin:0}
+.tipo .pie-s{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.tipo .pie-s svg{width:96px;height:56px;flex:none;background:#fff;border-radius:10px}
+.tipo .pie-s small{color:var(--muted);font-size:12px;line-height:1.35}
+/* Test */
+.preg .ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.preg .ops button{border:0;border-radius:999px;padding:7px 13px;background:var(--superficie-2);color:var(--marino-txt);font-weight:600;font-size:13.5px;cursor:pointer}
+.preg .ops button.ok{background:var(--verde);color:#fff}
+.preg .ops button.mal{background:var(--rojo);color:#fff}
+.preg .ops button:disabled{cursor:default}
+.preg .expl{margin:8px 0 0;font-size:13.5px}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Actuadores" data-eu="Pneumatika · Eragingailuak"></p>
+      <h1 data-es="Tipos de cilindros" data-eu="Zilindro motak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. MOTAK ============ -->
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak">
+    <div class="card">
+      <p class="es">Casi todos funcionan como un cilindro de <b>doble efecto</b>, pero cambian de forma para resolver un problema: <b>poco sitio</b>, <b>más fuerza</b>, <b>carrera larga</b>, que <b>no gire</b>… Mira cómo se mueve cada uno (naranja = cámara con presión).</p>
+      <p class="eu">Ia denek <b>efektu bikoitzeko</b> zilindro batek bezala funtzionatzen dute, baina forma aldatzen dute arazo bat konpontzeko: <b>leku gutxi</b>, <b>indar gehiago</b>, <b>ibilbide luzea</b>, <b>ez biratzea</b>… Begiratu nola mugitzen den bakoitza (laranja = presioa duen ganbera).</p>
+    </div>
+    <div class="rejilla" id="tipos"></div>
+  </section>
+
+  <!-- ============ 2. LABURPENA ============ -->
+  <section class="panel" data-tab="laburpena" data-es="Resumen" data-eu="Laburpena" hidden>
+    <div class="tabla"><table id="tabla"></table></div>
+    <div class="recuerda">
+      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
+      <p class="es">Antes de elegir, pregúntate: ¿cuánta <b>fuerza</b>? ¿cuánta <b>carrera</b>? ¿cuánto <b>sitio</b> hay? ¿hay <b>cargas laterales</b> o tiene que <b>no girar</b>? ¿cuántas <b>posiciones</b>?</p>
+      <p class="eu">Aukeratu aurretik, galdetu zeure buruari: zenbat <b>indar</b>? zenbat <b>ibilbide</b>? zenbat <b>leku</b> dago? <b>alboko kargarik</b> dago edo <b>ez du biratu</b> behar? zenbat <b>posizio</b>?</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. TESTA ============ -->
+  <section class="panel" data-tab="testa" data-es="¿Cuál usarías?" data-eu="Zein erabiliko zenuke?" hidden>
+    <div class="card">
+      <p class="es"><b>¿Qué cilindro usarías?</b> Lee cada caso y elige. Al contestar verás la explicación.</p>
+      <p class="eu"><b>Zein zilindro erabiliko zenuke?</b> Irakurri kasu bakoitza eta aukeratu. Erantzutean azalpena ikusiko duzu.</p>
+    </div>
+    <div id="test" style="display:grid;gap:12px"></div>
+    <div class="estado" id="nota"></div>
+    <div class="mandos"><button type="button" class="boton" id="repetir" data-es="Volver a empezar" data-eu="Berriro hasi"></button></div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var NAR = "#ffc98a", AZU = "#dbe9f8", MAR = "#242d5f", GRIS = "#9aa3b2", CUE = "#c9cfd8";
+  function r(v){ return Math.round(v * 10) / 10; }
+  function rect(x, y, w, h, fill, extra){ return '<rect x="' + r(x) + '" y="' + r(y) + '" width="' + r(Math.max(0, w)) + '" height="' + r(Math.max(0, h)) + '" fill="' + fill + '" stroke="' + MAR + '" stroke-width="1.4"' + (extra || "") + '/>'; }
+  function rectSin(x, y, w, h, fill){ return '<rect x="' + r(x) + '" y="' + r(y) + '" width="' + r(Math.max(0, w)) + '" height="' + r(Math.max(0, h)) + '" fill="' + fill + '"/>'; }
+
+  /* Cilindro en corte, horizontal: cuerpo de x1 a x2 (alto y1–y2), émbolo en xp.
+     sale = true si está saliendo (la cámara de detrás tiene presión). Devuelve el SVG. */
+  function cuerpo(x1, x2, y1, y2, xp, sale){
+    var s = rectSin(x1, y1, xp - x1, y2 - y1, sale ? NAR : AZU) + rectSin(xp + 8, y1, x2 - xp - 8, y2 - y1, sale ? AZU : NAR);
+    s += '<rect x="' + x1 + '" y="' + y1 + '" width="' + (x2 - x1) + '" height="' + (y2 - y1) + '" fill="none" stroke="' + MAR + '" stroke-width="4"/>';
+    s += rect(xp, y1 + 2, 8, y2 - y1 - 4, GRIS);
+    return s;
+  }
+  function vastago(xa, xb, yc, grueso){ grueso = grueso || 10; return rect(xa, yc - grueso / 2, xb - xa, grueso, "#dfe4ea") + rect(xb - 3, yc - grueso / 2 - 3, 6, grueso + 6, "#5c6575"); }
+
+  /* ---------- DIBUJOS ANIMADOS (x: 0 = dentro, 1 = fuera; sale: sentido) ---------- */
+  var DIB = {
+    compacto: function(x, sale){
+      var xp = 52 + 22 * x, s = cuerpo(44, 112, 18, 72, xp, sale) + vastago(xp + 8, 132 + 22 * x, 45, 12);
+      // agujeros de fijación en el cuerpo
+      s += '<circle cx="50" cy="24" r="2.5" fill="' + MAR + '"/><circle cx="106" cy="24" r="2.5" fill="' + MAR + '"/><circle cx="50" cy="66" r="2.5" fill="' + MAR + '"/><circle cx="106" cy="66" r="2.5" fill="' + MAR + '"/>';
+      s += '<path d="M44 84h68" stroke="' + MAR + '" stroke-width="1"/><text class="txt" x="78" y="82" text-anchor="middle">' + T("corto", "laburra") + '</text>';
+      return s;
+    },
+    doble: function(x, sale){
+      // el mismo vástago sale por los dos lados: los dos extremos se mueven juntos
+      var xp = 60 + 52 * x;
+      return cuerpo(52, 128, 26, 64, xp, sale) + rect(xp - 50, 40, 50, 10, "#dfe4ea") + rect(xp - 53, 37, 6, 16, "#5c6575") + vastago(xp + 8, xp + 60, 45);
+    },
+    sinvastago: function(x, sale){
+      var xp = 24 + 142 * x, s = "";
+      s += cuerpo(14, 186, 52, 72, xp, sale);
+      s += '<path d="M16 52H184" stroke="#5c6575" stroke-width="2" stroke-dasharray="6 3"/>';   // banda que cierra la ranura
+      s += rect(xp - 16, 30, 40, 18, "#f39200") + rect(xp - 8, 14, 24, 16, "#d4b06a");          // carro y carga
+      s += rect(xp, 46, 8, 8, "#5c6575");
+      s += '<text class="txt" x="100" y="88" text-anchor="middle">' + T("el carro va por encima del tubo", "orga hodiaren gainetik doa") + '</text>';
+      return s;
+    },
+    tandem: function(x, sale){
+      var p1 = 18 + 40 * x, p2 = 90 + 40 * x, s = "";
+      s += cuerpo(10, 80, 22, 68, p1, sale) + cuerpo(82, 152, 22, 68, p2, sale);
+      s += rect(p1 + 8, 41, p2 - p1 - 8, 8, "#dfe4ea") + rect(p1 + 2, 24, 8, 42, GRIS) + rect(p2, 24, 8, 42, GRIS);
+      s += vastago(p2 + 8, p2 + 52, 45);
+      s += rect(78, 20, 6, 50, "#5c6575");
+      s += '<text class="txt" x="80" y="86" text-anchor="middle">' + T("2 émbolos = el doble de fuerza", "2 enbolo = indarra bikoitza") + '</text>';
+      return s;
+    },
+    telescopico: function(x, sale){
+      var s1 = Math.min(1, 2 * x), s2 = Math.max(0, 2 * x - 1), s = "";
+      var e1 = 45 * s1, e2 = e1 + 45 * s2;
+      s += rect(30 + e2, 37, 70, 16, "#dfe4ea") + rect(97 + e2, 34, 6, 22, "#5c6575");   // etapa 2 (la más fina)
+      s += rect(20 + e1, 29, 70, 32, "#b9c1cc");                                           // etapa 1
+      s += rectSin(10, 20, 70, 50, sale ? NAR : AZU) + '<rect x="10" y="20" width="70" height="50" fill="none" stroke="' + MAR + '" stroke-width="4"/>';
+      s += '<text class="txt" x="45" y="84" text-anchor="middle">' + T("cuerpo corto", "gorputz laburra") + '</text><text class="txt" x="150" y="84" text-anchor="middle">' + T("sale por etapas", "etapaka irteten da") + '</text>';
+      return s;
+    },
+    fuelle: function(x, sale){
+      var h = 24 + 26 * x, yb = 74, yt = yb - h, cx = 100, s = "";
+      // fuelle de goma con dos pliegues
+      var w = 34 - 6 * x, m = (yt + yb) / 2;
+      var d = "M" + (cx - 30) + " " + yt + "Q" + (cx - 30 - w / 2) + " " + ((yt + m) / 2) + " " + (cx - 28) + " " + m + "Q" + (cx - 30 - w / 2) + " " + ((m + yb) / 2) + " " + (cx - 30) + " " + yb +
+              "H" + (cx + 30) + "Q" + (cx + 30 + w / 2) + " " + ((m + yb) / 2) + " " + (cx + 28) + " " + m + "Q" + (cx + 30 + w / 2) + " " + ((yt + m) / 2) + " " + (cx + 30) + " " + yt + "Z";
+      s += '<path d="' + d + '" fill="' + (sale ? NAR : "#ffe3c2") + '" stroke="#2d3340" stroke-width="3"/>';
+      s += '<path d="M' + (cx - 28) + ' ' + m + 'H' + (cx + 28) + '" stroke="#2d3340" stroke-width="3"/>';
+      s += rect(cx - 44, yt - 7, 88, 7, "#5c6575") + rect(cx - 44, yb, 88, 7, "#5c6575");
+      s += rect(cx - 30, yt - 27, 60, 20, "#d4b06a");
+      s += '<text class="txt" x="160" y="' + r(yt + 2) + '">' + T("carga", "karga") + '</text><text class="txt" x="160" y="60">' + T("goma", "goma") + '</text>';
+      return s;
+    },
+    guias: function(x, sale){
+      var xp = 46 + 46 * x, pl = 134 + 46 * x, s = "";
+      s += rect(pl - 100, 13, 100, 6, "#dfe4ea") + rect(pl - 100, 71, 100, 6, "#dfe4ea");   // varillas guía (van unidas a la placa)
+      s += rect(24, 8, 96, 16, CUE) + rect(24, 66, 96, 16, CUE);                       // bloque con casquillos guía
+      s += cuerpo(36, 112, 28, 62, xp, sale) + rect(xp + 8, 40, pl - xp - 8, 10, "#dfe4ea");
+      s += rect(pl, 4, 10, 82, "#f39200");                                               // placa delantera
+      return s;
+    },
+    multiposicion: function(a, b, sale){
+      // dos cilindros unidos por detrás; el vástago del izquierdo va fijo a la pared
+      var o = 40 * a, s = "";
+      s += '<path d="M6 10V80" stroke="' + MAR + '" stroke-width="3"/><path d="M6 14l-5 5M6 26l-5 5M6 38l-5 5M6 50l-5 5M6 62l-5 5M6 74l-5 5" stroke="' + MAR + '" stroke-width="1.2"/>';
+      s += rect(6, 41, 56, 8, "#dfe4ea");
+      s += cuerpo(12 + o, 72 + o, 26, 64, 60, false).replace(/fill="#ffc98a"|fill="#dbe9f8"/g, 'fill="' + AZU + '"');
+      var xp2 = 82 + o + 20 * b;
+      s += rect(72 + o, 22, 6, 46, "#5c6575");
+      s += cuerpo(78 + o, 132 + o, 26, 64, xp2, true).replace(/fill="#ffc98a"|fill="#dbe9f8"/g, 'fill="' + AZU + '"');
+      s += vastago(xp2 + 8, xp2 + 50, 45);
+      var pos = 1 + 2 * Math.round(a) + Math.round(b);
+      s += '<text class="txt" x="190" y="14" text-anchor="end">' + T("posición ", "posizioa ") + pos + '/4</text>';
+      return s;
+    }
+  };
+
+  /* ---------- SÍMBOLOS (viewBox 0 0 120 70) ---------- */
+  function cil(x, y, w, h, xe){ return '<rect class="s-l" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/><path class="s-l" d="M' + xe + ' ' + y + 'v' + h + '"/>'; }
+  function vas(x1, x2, yc){ return '<rect class="s-f" x="' + x1 + '" y="' + (yc - 2) + '" width="' + (x2 - x1) + '" height="4"/>'; }
+  var SIM = {
+    compacto: cil(16, 24, 60, 22, 32) + vas(32, 100, 35) + '<path class="s-l" d="M22 46v12M70 46v12"/>',
+    doble: cil(30, 24, 60, 22, 56) + vas(8, 112, 35) + '<path class="s-l" d="M36 46v12M84 46v12"/>',
+    sinvastago: '<rect class="s-l" x="12" y="30" width="96" height="20"/><path class="s-l" d="M60 30v20M52 30v-12h16v12M18 50v10M102 50v10"/>',
+    tandem: cil(8, 24, 46, 22, 22) + cil(54, 24, 46, 22, 70) + vas(22, 116, 35) + '<path class="s-l" d="M14 46v12M48 46v12M60 46v12M94 46v12"/>',
+    telescopico: '<rect class="s-l" x="10" y="20" width="50" height="30"/><path class="s-l" d="M24 20v30"/><rect class="s-l" x="24" y="27" width="56" height="16"/><path class="s-l" d="M38 27v16"/>' + vas(38, 108, 35) + '<path class="s-l" d="M16 50v12"/>',
+    fuelle: '<path class="s-l" d="M36 14h48M36 56h48"/><path class="s-l" d="M44 14q-12 10 0 21q-12 10 0 21M76 14q12 10 0 21q12 10 0 21M44 35h32"/><path class="s-l" d="M60 56v10"/>',
+    guias: cil(10, 24, 56, 22, 26) + vas(26, 96, 35) + '<path class="s-l" d="M22 16h74M22 54h74M96 12v46M22 12v8M22 50v8M16 46v12M60 46v12" stroke-width="1.8"/>',
+    multiposicion: cil(10, 24, 46, 22, 40) + cil(56, 24, 46, 22, 70) + vas(2, 40, 35) + vas(70, 118, 35) + '<path class="s-l" d="M16 46v10M50 46v10M62 46v10M96 46v10"/>'
+  };
+
+  /* ---------- TEXTOS DE CADA TIPO ---------- */
+  var TIPOS = [
+    { id: "compacto", es: "Compacto", eu: "Trinkoa",
+      uso: ["Muy corto y ancho, con carrera pequeña (5-50 mm). Para utillajes, sujeción y sitios estrechos.", "Oso laburra eta zabala, ibilbide txikikoa (5-50 mm). Tresnerietarako, eusteko eta leku estuetarako."],
+      sim: ["mismo símbolo que el de doble efecto", "efektu bikoitzekoaren sinbolo bera"] },
+    { id: "doble", es: "De doble vástago", eu: "Zurtoin bikoitzekoa",
+      uso: ["El vástago sale por los dos lados. Misma fuerza y velocidad en los dos sentidos; mejor guiado; un lado puede accionar levas o detectores.", "Zurtoina bi aldeetatik ateratzen da. Indar eta abiadura bera bi noranzkoetan; gidatze hobea; alde batek kamak edo detektagailuak eragin ditzake."],
+      sim: ["vástago a los dos lados", "zurtoina bi aldeetan"] },
+    { id: "sinvastago", es: "Sin vástago (de banda o magnético)", eu: "Zurtoinik gabea (bandaduna edo magnetikoa)",
+      uso: ["Un carro se mueve por encima del tubo, arrastrado por una banda o por imanes. Carreras muy largas en poco sitio: puertas, transportes.", "Orga bat hodiaren gainetik mugitzen da, banda batek edo imanek arrastatuta. Ibilbide oso luzeak leku gutxian: ateak, garraioak."],
+      sim: ["el carro sale por arriba", "orga goitik ateratzen da"] },
+    { id: "tandem", es: "Tándem", eu: "Tandema",
+      uso: ["Dos cilindros en fila con un solo vástago: casi el doble de fuerza con el mismo diámetro. Para cuando no cabe uno más gordo.", "Bi zilindro ilaran, zurtoin bakarrarekin: ia indar bikoitza diametro berarekin. Lodiagorik sartzen ez denerako."],
+      sim: ["dos cilindros, un vástago", "bi zilindro, zurtoin bat"] },
+    { id: "telescopico", es: "Telescópico", eu: "Teleskopikoa",
+      uso: ["Tubos metidos unos dentro de otros que salen por etapas. Carrera larga con cuerpo corto: volquetes, elevadores.", "Batzuk besteen barruan sartutako hodiak, etapaka irteten direnak. Ibilbide luzea gorputz laburrarekin: irauli-kamioiak, jasogailuak."],
+      sim: ["vástagos uno dentro de otro", "zurtoinak bata bestearen barruan"] },
+    { id: "fuelle", es: "De fuelle (muelle neumático)", eu: "Hauspoduna (malguki pneumatikoa)",
+      uso: ["Un fuelle de goma que se infla. Sin juntas ni rozamiento, aguanta suciedad y desalineación. Mucha fuerza y poca carrera; suspensiones y aislar vibraciones.", "Puztu egiten den gomazko hauspoa. Junturarik eta marruskadurarik gabe, zikinkeria eta lerrokatze txarra jasaten ditu. Indar handia eta ibilbide txikia; esekidurak eta bibrazioak isolatzea."],
+      sim: ["fuelle entre dos placas", "hauspoa bi plaken artean"] },
+    { id: "guias", es: "Con guías (antigiro)", eu: "Gidaduna (biratzen ez dena)",
+      uso: ["Dos varillas guía unidas a una placa: el vástago no gira y aguanta cargas laterales. Para empujar o levantar piezas con precisión.", "Plaka bati lotutako bi gida-hagatxo: zurtoinak ez du biratzen eta alboko kargak jasaten ditu. Piezak zehaztasunez bultzatzeko edo altxatzeko."],
+      sim: ["doble efecto + unidad de guía (simplificado)", "efektu bikoitza + gida-unitatea (sinplifikatua)"] },
+    { id: "multiposicion", es: "Multiposición", eu: "Posizio anitzekoa",
+      uso: ["Dos cilindros de distinta carrera unidos por detrás. Combinando cuál sale, el vástago se para en 4 posiciones.", "Ibilbide desberdineko bi zilindro atzetik lotuta. Zein ateratzen den konbinatuz, zurtoina 4 posiziotan gelditzen da."],
+      sim: ["dos cilindros espalda con espalda", "bi zilindro bizkarrez bizkar"] }
+  ];
+
+  function tarjetas(){
+    $("tipos").innerHTML = TIPOS.map(function(t){
+      return '<div class="card tipo"><svg class="dib" id="d-' + t.id + '" viewBox="0 0 200 92" role="img" aria-label="' + t.es + '"></svg>' +
+        '<h3>' + T(t.es, t.eu) + '</h3><p>' + T(t.uso[0], t.uso[1]) + '</p>' +
+        '<div class="pie-s"><svg viewBox="0 0 120 70" aria-hidden="true">' + SIM[t.id] + '</svg><small><b>' + T("Símbolo", "Sinboloa") + '</b><br>' + T(t.sim[0], t.sim[1]) + '</small></div></div>';
+    }).join("");
+  }
+
+  var RES = {
+    compacto: [["Ocupa muy poco", "Oso leku gutxi hartzen du"], ["Pinzas y sujeciones en utillajes", "Tresnerietako pintzak eta euskarriak"]],
+    doble: [["Igual en los dos sentidos", "Berdina bi noranzkoetan"], ["Mesas que van y vienen, accionar dos cosas", "Joan-etorriko mahaiak, bi gauza eragitea"]],
+    sinvastago: [["Carrera larga en poco largo", "Ibilbide luzea luzera gutxian"], ["Puertas correderas, transportes", "Ate lerragarriak, garraioak"]],
+    tandem: [["Doble fuerza, mismo diámetro", "Indar bikoitza, diametro bera"], ["Prensas, remachadoras", "Prentsak, errematxagailuak"]],
+    telescopico: [["Carrera larga, cuerpo corto", "Ibilbide luzea, gorputz laburra"], ["Volquetes, elevadores", "Irauli-kamioiak, jasogailuak"]],
+    fuelle: [["Sin juntas, mucha fuerza", "Junturarik gabe, indar handia"], ["Suspensiones, mesas elevadoras", "Esekidurak, mahai jasotzaileak"]],
+    guias: [["No gira, aguanta cargas laterales", "Ez du biratzen, alboko kargak jasaten ditu"], ["Empujar y levantar piezas", "Piezak bultzatu eta altxatu"]],
+    multiposicion: [["Varias posiciones con aire", "Hainbat posizio airearekin"], ["Seleccionar alturas o pasos", "Altuerak edo urratsak hautatu"]]
+  };
+  function tabla(){
+    var h = '<thead><tr><th>' + T("Tipo", "Mota") + '</th><th>' + T("Lo bueno", "Onena") + '</th><th>' + T("Ejemplo de uso", "Erabilera-adibidea") + '</th></tr></thead><tbody>';
+    TIPOS.forEach(function(t){ var x = RES[t.id]; h += '<tr><td><b>' + T(t.es, t.eu) + '</b></td><td>' + T(x[0][0], x[0][1]) + '</td><td>' + T(x[1][0], x[1][1]) + '</td></tr>'; });
+    $("tabla").innerHTML = h + '</tbody>';
+  }
+
+  /* ---------- TEST: ¿QUÉ CILINDRO USARÍAS? ---------- */
+  var PREG = [
+    { q: ["Hay que abrir una puerta corredera de 1,5 m y no hay sitio a los lados para un vástago tan largo.", "1,5 m-ko ate lerragarri bat ireki behar da eta alboetan ez dago lekurik hain zurtoin luzerako."],
+      ops: ["sinvastago", "telescopico", "compacto"], ok: "sinvastago",
+      exp: ["Sin vástago: el carro se mueve sobre el tubo y no sobresale nada por los extremos.", "Zurtoinik gabea: orga hodiaren gainean mugitzen da eta muturretatik ez da ezer ateratzen."] },
+    { q: ["Una prensa necesita el doble de fuerza, pero no cabe un cilindro de más diámetro.", "Prentsa batek indar bikoitza behar du, baina diametro handiagoko zilindrorik ez da sartzen."],
+      ops: ["doble", "tandem", "fuelle"], ok: "tandem",
+      exp: ["Tándem: dos émbolos empujan el mismo vástago, así que suman su fuerza.", "Tandema: bi enbolok zurtoin bera bultzatzen dute, beraz indarrak batzen dira."] },
+    { q: ["Hay que levantar la caja de un volquete: mucho recorrido, pero el cilindro recogido tiene que ser corto.", "Irauli-kamioi baten kaxa altxatu behar da: ibilbide handia, baina bilduta zilindroak laburra izan behar du."],
+      ops: ["telescopico", "sinvastago", "tandem"], ok: "telescopico",
+      exp: ["Telescópico: las etapas salen una tras otra y recogido ocupa poco.", "Teleskopikoa: etapak bata bestearen atzetik ateratzen dira eta bilduta leku gutxi hartzen du."] },
+    { q: ["Sujetar una pieza en un utillaje: 10 mm de carrera y muy poco sitio.", "Pieza bati eutsi tresneria batean: 10 mm-ko ibilbidea eta leku oso gutxi."],
+      ops: ["multiposicion", "compacto", "telescopico"], ok: "compacto",
+      exp: ["Compacto: es corto, ancho y pensado para carreras pequeñas.", "Trinkoa: laburra eta zabala da, ibilbide txikietarako pentsatua."] },
+    { q: ["El vástago empuja una herramienta que no debe girar y recibe fuerzas de lado.", "Zurtoinak biratu behar ez duen eta alboko indarrak jasotzen dituen erreminta bat bultzatzen du."],
+      ops: ["guias", "doble", "compacto"], ok: "guias",
+      exp: ["Con guías: las varillas guía impiden el giro y aguantan la carga lateral.", "Gidaduna: gida-hagatxoek biraketa galarazten dute eta alboko karga jasaten dute."] },
+    { q: ["Levantar una mesa muy pesada solo 40 mm, en un sitio con polvo y sin rozamientos.", "Mahai oso astun bat 40 mm bakarrik altxatu, hautsa dagoen leku batean eta marruskadurarik gabe."],
+      ops: ["tandem", "fuelle", "sinvastago"], ok: "fuelle",
+      exp: ["De fuelle: mucha fuerza, poca carrera, sin juntas que se ensucien.", "Hauspoduna: indar handia, ibilbide txikia, zikintzen den junturarik gabe."] },
+    { q: ["Un brazo tiene que pararse en 4 alturas distintas solo con aire.", "Beso batek 4 altuera desberdinetan gelditu behar du airearekin bakarrik."],
+      ops: ["multiposicion", "doble", "telescopico"], ok: "multiposicion",
+      exp: ["Multiposición: con dos cilindros de distinta carrera hay 4 combinaciones.", "Posizio anitzekoa: ibilbide desberdineko bi zilindrorekin 4 konbinazio daude."] }
+  ];
+  var resp = {};   // respuestas dadas: índice de pregunta → id elegido
+  function nombre(id){ for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i].id === id) return T(TIPOS[i].es, TIPOS[i].eu).replace(/ \(.*\)$/, ""); return id; }
+  function test(){
+    $("test").innerHTML = PREG.map(function(p, i){
+      var r0 = resp[i], h = '<div class="card preg"><p class="enunciado">' + (i + 1) + '. ' + T(p.q[0], p.q[1]) + '</p><div class="ops">';
+      p.ops.forEach(function(o){
+        var cl = r0 ? (o === p.ok ? "ok" : (o === r0 ? "mal" : "")) : "";
+        h += '<button type="button" data-i="' + i + '" data-o="' + o + '" class="' + cl + '"' + (r0 ? " disabled" : "") + '>' + nombre(o) + '</button>';
+      });
+      h += '</div>';
+      if (r0) h += '<p class="expl"><span class="' + (r0 === p.ok ? "ok" : "mal") + '">' + (r0 === p.ok ? T("¡Bien! ", "Ondo! ") : T("No. ", "Ez. ")) + '</span>' + T(p.exp[0], p.exp[1]) + '</p>';
+      return h + '</div>';
+    }).join("");
+    var n = Object.keys(resp).length, bien = 0;
+    Object.keys(resp).forEach(function(i){ if (resp[i] === PREG[i].ok) bien++; });
+    var e = $("nota");
+    e.className = "estado" + (n === PREG.length ? (bien >= PREG.length - 1 ? " ok" : (bien < PREG.length / 2 ? " mal" : "")) : "");
+    e.textContent = T("Aciertos: ", "Asmatuak: ") + bien + " / " + PREG.length + (n < PREG.length ? T("  (faltan " + (PREG.length - n) + ")", "  (" + (PREG.length - n) + " falta dira)") : "");
+  }
+  $("test").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-o]"); if (!b || b.disabled) return;
+    resp[b.getAttribute("data-i")] = b.getAttribute("data-o"); test();
+  });
+  $("repetir").addEventListener("click", function(){ resp = {}; test(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---------- ANIMACIÓN ----------
+     Todos los cilindros salen y entran a la vez (ciclo de 3,2 s). El multiposición
+     cambia de posición cada 1,1 s: 1 → 2 → 3 → 4 → 3 → 2 … */
+  var mp = { a: 0, b: 0 };
+  var SEC = [[0, 0], [0, 1], [1, 0], [1, 1], [1, 0], [0, 1]];
+  function animar(t){
+    var fase = (t / 3.2) % 1, x = 0.5 - 0.5 * Math.cos(2 * Math.PI * fase), sale = fase < 0.5;
+    ["compacto", "doble", "sinvastago", "tandem", "telescopico", "fuelle", "guias"].forEach(function(id){
+      var el = $("d-" + id); if (el) el.innerHTML = DIB[id](x, sale);
+    });
+    var obj = SEC[Math.floor(t / 1.1) % SEC.length];
+    mp.a += (obj[0] - mp.a) * 0.12; mp.b += (obj[1] - mp.b) * 0.12;
+    var el = $("d-multiposicion"); if (el) el.innerHTML = DIB.multiposicion(mp.a, mp.b, true);
+  }
+  function bucle(now){
+    if (!$("tipos").closest(".panel").hidden) animar(now / 1000);
+    requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(function(){ tarjetas(); tabla(); test(); animar(performance.now() / 1000); });
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

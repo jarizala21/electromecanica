@@ -5,13 +5,13 @@ area({
   imagen: "imagenes/area-soldadura.webp",   // foto del botón del área (con fondo transparente)
   icono: "simulacion",   // se usa si no hay foto
   es: { nombre: "Soldadura",
-        descripcion: "Preparación, parámetros y defectos de la soldadura." },
+        descripcion: "Seguridad, preparación, procesos, parámetros y defectos." },
   eu: { nombre: "Soldadura",
-        descripcion: "Soldaduraren prestaketa, parametroak eta akatsak." },
+        descripcion: "Segurtasuna, prestaketa, prozesuak, parametroak eta akatsak." },
 
   /* Orden de las fichas en la lista y en Anterior / Siguiente (nombre de su archivo de textos).
      Una ficha que no esté aquí sale al final. */
   orden: [
-    "preparacion", "parametros", "defectos"
+    "epis-soldadura", "preparacion", "procesos", "parametros", "defectos"
   ]
 });

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinzas neumáticas</title>
+<meta name="description" content="Pinzas neumáticas paralelas y angulares: partes, agarre exterior e interior (simulador), fuerza de agarre con coeficiente de seguridad y símbolo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9.5px;fill:#5d6382;font-weight:500}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
+.fila-chips{display:flex;flex-wrap:wrap;gap:8px 18px}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Elementos neumáticos" data-eu="Elementu neumatikoak"></p>
+      <h1 data-es="Pinzas neumáticas" data-eu="Pintza neumatikoak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ¿QUÉ ES? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Una <span class="clave">pinza neumática</span> es la «mano» de un robot o de una máquina: con aire comprimido <b>abre y cierra unos dedos</b> para coger piezas, moverlas y soltarlas.</p>
+      <p class="eu"><span class="clave">Pintza neumatikoa</span> robot edo makina baten «eskua» da: aire konprimituarekin <b>atzamar batzuk ireki eta ixten ditu</b> piezak hartzeko, mugitzeko eta askatzeko.</p>
+      <p class="es">Por dentro tiene un <b>émbolo</b>, como un cilindro. El movimiento del émbolo se pasa a los dedos, y en los dedos se atornillan las <b>mordazas</b>, que son las que tocan la pieza.</p>
+      <p class="eu">Barruan <b>enbolo</b> bat du, zilindro batek bezala. Enboloaren mugimendua atzamarretara pasatzen da, eta atzamarretan <b>masailak</b> torlojutzen dira, pieza ukitzen dutenak.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Paralela</h3><h3 class="eu">Paraleloa</h3><p class="es">Los dedos se mueven <b>en línea recta</b>, sin girar: las mordazas siempre quedan paralelas. La más usada.</p><p class="eu">Atzamarrak <b>lerro zuzenean</b> mugitzen dira, biratu gabe: masailak beti paralelo geratzen dira. Gehien erabiltzen dena.</p></div>
+      <div class="card"><h3 class="es">Angular</h3><h3 class="eu">Angeluarra</h3><p class="es">Los dedos <b>giran</b> alrededor de un eje, como unas tenazas. Sencilla y barata. Si se abre hasta 180° se llama <b>radial</b>.</p><p class="eu">Atzamarrak ardatz baten inguruan <b>biratzen</b> dira, kurrikak bezala. Sinplea eta merkea. 180° arte irekitzen bada <b>erradiala</b> deitzen da.</p></div>
+      <div class="card"><h3 class="es">De tres dedos</h3><h3 class="eu">Hiru atzamarrekoa</h3><p class="es">Tres dedos a 120° que se cierran a la vez: <b>centran</b> piezas redondas (ejes, tapones), como el plato de un torno.</p><p class="eu">120°-ra dauden hiru atzamar, aldi berean ixten direnak: pieza biribilak <b>zentratzen</b> dituzte (ardatzak, tapoiak), tornu baten platerak bezala.</p></div>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Doble efecto</h3><h3 class="eu">Efektu bikoitzekoa</h3><p class="es">Abre con aire por una toma y cierra con aire por la otra. Es lo normal.</p><p class="eu">Hartune batetik airea emanda irekitzen da eta bestetik emanda ixten da. Ohikoena da.</p></div>
+      <div class="card"><h3 class="es">Simple efecto</h3><h3 class="eu">Efektu bakunekoa</h3><p class="es">Hace un movimiento con aire y el otro con un <b>muelle</b>. Si se va el aire, el muelle sigue apretando la pieza: no se cae.</p><p class="eu">Mugimendu bat airearekin egiten du eta bestea <b>malguki</b> batekin. Airea joaten bada, malgukiak pieza estutzen jarraitzen du: ez da erortzen.</p></div>
+      <div class="card"><h3 class="es">Agarre exterior e interior</h3><h3 class="eu">Kanpoko eta barneko helduera</h3><p class="es"><b>Exterior</b>: las mordazas se cierran por fuera de la pieza. <b>Interior</b>: entran en un agujero y se abren contra sus paredes.</p><p class="eu"><b>Kanpokoa</b>: masailak piezaren kanpoaldetik ixten dira. <b>Barnekoa</b>: zulo batean sartu eta haren hormen kontra irekitzen dira.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. PARTES ============ -->
+  <section class="panel" data-tab="atalak" data-es="Partes" data-eu="Atalak" hidden>
+    <div class="dos">
+      <figure class="fig">
+        <svg id="svg-z" viewBox="0 0 300 230" role="img" aria-label="Partes de una pinza paralela">
+          <g class="resaltable" data-parte="cuerpo"><rect x="30" y="30" width="240" height="90" rx="8" fill="#c9cfd8" stroke="#242d5f" stroke-width="2"/><rect x="44" y="52" width="212" height="40" fill="#eef1f5" stroke="#242d5f" stroke-width="1.2"/><rect x="40" y="116" width="220" height="8" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.2"/></g>
+          <g class="resaltable" data-parte="tomas"><path d="M62 52V14M150 52V14" stroke="#242d5f" stroke-width="10"/><path d="M62 52V14M150 52V14" stroke="#dbe9f8" stroke-width="6"/><path d="M62 40H238V52" fill="none" stroke="#242d5f" stroke-width="1.4" stroke-dasharray="4 3"/><text class="txt-s" x="70" y="16">1</text><text class="txt-s" x="158" y="16">2</text></g>
+          <g class="resaltable" data-parte="embolo"><rect x="84" y="53" width="14" height="38" rx="2" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/><rect x="202" y="53" width="14" height="38" rx="2" fill="#9aa3b2" stroke="#242d5f" stroke-width="1.5"/><path d="M88 53v38M212 53v38" stroke="#2d3340" stroke-width="2"/></g>
+          <g class="resaltable" data-parte="dedos"><rect x="87" y="91" width="8" height="30" fill="#7d8696" stroke="#242d5f"/><rect x="205" y="91" width="8" height="30" fill="#7d8696" stroke="#242d5f"/><rect x="70" y="124" width="42" height="16" rx="2" fill="#7d8696" stroke="#242d5f" stroke-width="1.5"/><rect x="188" y="124" width="42" height="16" rx="2" fill="#7d8696" stroke="#242d5f" stroke-width="1.5"/></g>
+          <g class="resaltable" data-parte="mordazas"><path d="M94 140h18v70h-18z" fill="#ebb400" stroke="#242d5f" stroke-width="1.5"/><path d="M188 140h18v70h-18z" fill="#ebb400" stroke="#242d5f" stroke-width="1.5"/><circle cx="103" cy="148" r="3" fill="#242d5f"/><circle cx="197" cy="148" r="3" fill="#242d5f"/></g>
+          <g class="resaltable" data-parte="pieza"><rect x="113" y="165" width="74" height="55" rx="4" fill="#f39200" opacity=".85" stroke="#242d5f" stroke-width="1.5"/></g>
+        </svg>
+        <figcaption data-es="Pinza paralela de dos émbolos, cortada" data-eu="Bi enboloko pintza paraleloa, ebakita"></figcaption>
+      </figure>
+      <ul class="partes" data-svg="svg-z">
+        <li><button data-parte="cuerpo"><span class="n">1</span><span><b class="es">Cuerpo</b><b class="eu">Gorputza</b><small class="es">De aluminio. Dentro está el cilindro y abajo la guía por la que corren los dedos.</small><small class="eu">Aluminiozkoa. Barruan zilindroa dago eta behean atzamarrak irristatzen diren gida.</small></span></button></li>
+        <li><button data-parte="embolo"><span class="n">2</span><span><b class="es">Émbolos</b><b class="eu">Enboloak</b><small class="es">El aire los empuja. En esta pinza hay dos; en otras, uno solo con una cuña o unas palancas.</small><small class="eu">Aireak bultzatzen ditu. Pintza honetan bi daude; beste batzuetan bakarra, ziri edo palanka batzuekin.</small></span></button></li>
+        <li><button data-parte="dedos"><span class="n">3</span><span><b class="es">Dedos (correderas)</b><b class="eu">Atzamarrak (lerragailuak)</b><small class="es">Van unidos a los émbolos y se deslizan por la guía sin holgura.</small><small class="eu">Enboloei lotuta doaz eta gidan zehar irristatzen dira, lasaierarik gabe.</small></span></button></li>
+        <li><button data-parte="mordazas"><span class="n">4</span><span><b class="es">Mordazas intercambiables</b><b class="eu">Masail aldagarriak</b><small class="es">Se atornillan a los dedos. Se hacen a medida de la pieza y se cambian si cambia la pieza.</small><small class="eu">Atzamarrei torlojutzen zaizkie. Piezaren neurrira egiten dira eta pieza aldatzen bada aldatu egiten dira.</small></span></button></li>
+        <li><button data-parte="tomas"><span class="n">5</span><span><b class="es">Tomas de aire</b><b class="eu">Aire-hartuneak</b><small class="es">Por la 1 cierra (el aire va a las cámaras de fuera); por la 2 abre (cámara del centro).</small><small class="eu">1etik ixten da (airea kanpoko ganberetara doa); 2tik irekitzen da (erdiko ganbera).</small></span></button></li>
+        <li><button data-parte="pieza"><span class="n">6</span><span><b class="es">Pieza</b><b class="eu">Pieza</b><small class="es">Se sujeta por rozamiento entre las dos mordazas.</small><small class="eu">Bi masailen artean marruskaduraz eusten zaio.</small></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. SIMULADOR ============ -->
+  <section class="panel" data-tab="simulagailua" data-es="Simulador" data-eu="Simulagailua" hidden>
+    <p class="intro-s es">Baja la pinza, agarra la pieza y súbela. Ojo: si bajas con las mordazas mal colocadas, <b>chocan</b> con la pieza.</p>
+    <p class="intro-s eu">Jaitsi pintza, heldu pieza eta igo. Kontuz: masailak gaizki jarrita jaisten badituzu, piezaren kontra <b>talka</b> egiten dute.</p>
+    <div class="fila-chips">
+      <div class="chips" id="s-tipo"><button type="button" data-v="par" aria-pressed="true" data-es="Paralela" data-eu="Paraleloa"></button><button type="button" data-v="ang" aria-pressed="false" data-es="Angular" data-eu="Angeluarra"></button></div>
+      <div class="chips" id="s-agarre"><button type="button" data-v="ext" aria-pressed="true" data-es="Agarre exterior" data-eu="Kanpoko helduera"></button><button type="button" data-v="int" aria-pressed="false" data-es="Agarre interior" data-eu="Barneko helduera"></button></div>
+    </div>
+    <figure class="fig"><svg id="svg-s" viewBox="0 0 340 260" role="img" aria-label="Simulación de la pinza"></svg></figure>
+    <p class="ley"><span><i style="background:#ffc98a"></i><span data-es="aire a presión" data-eu="presiodun airea"></span></span><span><i style="background:#dbe9f8"></i><span data-es="aire al escape" data-eu="ihesera doan airea"></span></span></p>
+    <div class="estado" id="s-estado"></div>
+    <div class="mando-fijo">
+      <div class="mandos">
+        <button class="boton naranja" id="s-cerrar" data-es="Cerrar (aire por 1)" data-eu="Itxi (airea 1etik)"></button>
+        <button class="boton naranja" id="s-abrir" data-es="Abrir (aire por 2)" data-eu="Ireki (airea 2tik)"></button>
+        <button class="boton" id="s-mover"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. FUERZA DE AGARRE ============ -->
+  <section class="panel" data-tab="indarra" data-es="Fuerza de agarre" data-eu="Heltze-indarra" hidden>
+    <div class="card">
+      <p class="es">La pinza aprieta la pieza de lado y la pieza no se cae gracias al <b>rozamiento</b>. El rozamiento que hace cada mordaza es su fuerza por el <b>coeficiente de rozamiento μ</b> (metal liso ≈ 0,1: resbala mucho; goma ≈ 0,5).</p>
+      <p class="eu">Pintzak alboetatik estutzen du pieza eta pieza ez da erortzen <b>marruskadurari</b> esker. Masail bakoitzak egiten duen marruskadura bere indarra bider <b>marruskadura-koefizientea μ</b> da (metal leuna ≈ 0,1: asko irristatzen da; gomazkoa ≈ 0,5).</p>
+      <p class="es">Además se usa un <b>coeficiente de seguridad S = 2</b>: la pinza tiene que poder con el doble del peso, porque al moverse el robot hay sacudidas, y puede haber aceite o polvo.</p>
+      <p class="eu">Gainera <b>segurtasun-koefizientea S = 2</b> erabiltzen da: pintzak pisuaren bikoitzarekin ahal izan behar du, robota mugitzean astinduak daudelako, eta olioa edo hautsa egon daitekeelako.</p>
+      <div class="formula">F<sub>mordaza</sub> = m · g · S / (2 · μ)</div>
+    </div>
+    <div class="card">
+      <h2 data-es="Mejor: agarre por forma" data-eu="Hobe: forma bidezko helduera"></h2>
+      <p class="es">Si las mordazas tienen la <b>forma de la pieza</b> (un escalón, una V para ejes), la pieza se apoya en ellas y no depende solo del rozamiento: hace falta mucha menos fuerza y es más seguro.</p>
+      <p class="eu">Masailek <b>piezaren forma</b> badute (koska bat, V bat ardatzetarako), pieza haietan bermatzen da eta ez dago marruskaduraren menpe bakarrik: indar askoz txikiagoa behar da eta seguruagoa da.</p>
+    </div>
+    <div class="chips" id="f-mu"><button type="button" data-v="0.1" aria-pressed="true" data-es="Metal liso μ ≈ 0,1" data-eu="Metal leuna μ ≈ 0,1"></button><button type="button" data-v="0.2" aria-pressed="false" data-es="Metal estriado μ ≈ 0,2" data-eu="Metal ildaskatua μ ≈ 0,2"></button><button type="button" data-v="0.5" aria-pressed="false" data-es="Con goma μ ≈ 0,5" data-eu="Gomarekin μ ≈ 0,5"></button></div>
+    <figure class="fig"><svg id="svg-f" viewBox="0 0 340 210" role="img" aria-label="Fuerzas sobre la pieza"></svg></figure>
+    <div class="estado" id="f-estado"></div>
+    <div class="mando-fijo">
+      <div class="deslizador"><label><span data-es="Masa de la pieza" data-eu="Piezaren masa"></span><output id="f-mt"></output></label><input id="f-m" type="range" min="0.1" max="5" step="0.1" value="1"></div>
+      <div class="deslizador"><label><span data-es="Fuerza de cada mordaza" data-eu="Masail bakoitzaren indarra"></span><output id="f-pt"></output></label><input id="f-p" type="range" min="20" max="400" step="10" value="150"></div>
+      <div class="lectura-g"><div><small data-es="Peso" data-eu="Pisua"></small><b id="f-w"></b></div><div><small data-es="Necesaria (S = 2)" data-eu="Beharrezkoa (S = 2)"></small><b id="f-n"></b></div><div><small data-es="Margen" data-eu="Tartea"></small><b id="f-s"></b></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SÍMBOLO ============ -->
+  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M30 22h60v24H30zM56 22v24"/><path class="s-l" d="M42 22V6M78 22V6"/><path class="s-l" d="M44 46v28h8M76 46v28h-8"/><path class="s-l" d="M20 60h12M100 60H88"/><path class="s-f" d="M20 60l7-4v8zM100 60l-7-4v8z"/></svg><b data-es="Pinza paralela, doble efecto" data-eu="Pintza paraleloa, efektu bikoitzekoa"></b><small data-es="dedos rectos que se acercan" data-eu="hurbiltzen diren atzamar zuzenak"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M30 16h60v24H30zM56 16v24"/><path class="s-l" d="M42 16V2M78 16V2"/><circle class="s-l" cx="50" cy="48" r="3"/><circle class="s-l" cx="70" cy="48" r="3"/><path class="s-l" d="M50 51l-8 26 8 4M70 51l8 26-8 4"/><path class="s-l" d="M28 70A30 30 0 0 1 34 56M92 70A30 30 0 0 0 86 56"/></svg><b data-es="Pinza angular, doble efecto" data-eu="Pintza angeluarra, efektu bikoitzekoa"></b><small data-es="dedos que giran en un eje" data-eu="ardatz batean biratzen diren atzamarrak"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M30 22h60v24H30zM56 22v24"/><path class="s-l" d="M60 26l4 4-4 4 4 4-4 4 4 4" /><path class="s-l" d="M42 22V6"/><path class="s-l" d="M44 46v28h8M76 46v28h-8"/></svg><b data-es="Pinza de simple efecto" data-eu="Efektu bakuneko pintza"></b><small data-es="una sola toma y muelle" data-eu="hartune bakarra eta malgukia"></small></div>
+    </div>
+    <p class="nota es">La pinza se dibuja como un <b>cilindro</b> (rectángulo con el émbolo) con los <b>dedos</b> debajo. Cada fabricante lo dibuja un poco distinto, pero siempre se reconocen el cuerpo, las tomas de aire y los dedos.</p>
+    <p class="nota eu">Pintza <b>zilindro</b> baten moduan marrazten da (laukizuzena enboloarekin) eta <b>atzamarrak</b> azpian. Fabrikatzaile bakoitzak apur bat desberdin marrazten du, baina beti ezagutzen dira gorputza, aire-hartuneak eta atzamarrak.</p>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var NAR = "#ffc98a", AZU = "#dbe9f8", MAR = "#242d5f", GRIS = "#eef1f5", RAD = Math.PI / 180;
+  function n(v, d){ return v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function chips(id, fn){
+    var c = $(id);
+    c.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      [].forEach.call(c.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      fn(b.getAttribute("data-v"));
+    });
+  }
+
+  /* =================== SIMULADOR DE LA PINZA ===================
+     u: apertura de los dedos (0 = cerrados del todo, 1 = abiertos del todo).
+     alt: altura de la pinza (0 = arriba, 1 = abajo, en la pieza).
+     Paralela: distancia del centro a la cara interior de cada mordaza g = 6 + 44·u (px).
+     Angular: ángulo de cada dedo α = −5° + 35°·u (positivo = hacia fuera).
+     Pieza exterior: bloque de 70 px de ancho (mitad 35). Pieza interior: tubo con agujero de 86 px (mitad 43).
+     uC: apertura a la que las mordazas tocan la pieza. */
+  var CX = 170, SUELO = 246, PIEZA_H = 50, YB_ARR = 30, YB_ABA = 107, MORD = 16, LDEDO = 74;
+  var S = { tipo: "par", agarre: "ext", u: 1, alt: 0, objAlt: 0, aire: "abrir", coge: false, py: 0, vy: 0, choque: false };
+  function uContacto(){
+    if (S.tipo === "par") return S.agarre === "ext" ? (35 - 6) / 44 : (43 - MORD - 6) / 44;
+    // angular: la punta del dedo (a 74 px del eje, que está a 18 px del centro) toca la pieza
+    var sen = S.agarre === "ext" ? (35 - 18 + 7) / LDEDO : (43 - 18 - 7) / LDEDO;
+    return (Math.asin(sen) / RAD + 5) / 35;
+  }
+  // ¿se puede bajar sin chocar? exterior: abierta más que la pieza; interior: cerrada más que el agujero
+  function bajaLibre(){ var c = uContacto(); return S.agarre === "ext" ? S.u > c + 0.04 : S.u < c - 0.04; }
+  function reiniciar(){
+    S.u = S.agarre === "ext" ? 1 : 0; S.aire = S.agarre === "ext" ? "abrir" : "cerrar";
+    S.alt = 0; S.objAlt = 0; S.coge = false; S.py = 0; S.vy = 0; S.choque = false;
+  }
+
+  function paso(dt){
+    var c = uContacto(), abajo = S.alt > 0.999;
+    // 1) dedos: van hacia abierto o cerrado según la toma con aire
+    var obj = S.aire === "abrir" ? 1 : 0;
+    var nu = S.u + Math.sign(obj - S.u) * Math.min(Math.abs(obj - S.u), 2.2 * dt);
+    // si la pinza está abajo (o lleva la pieza), las mordazas se paran al tocarla
+    var enPieza = abajo || S.coge;
+    if (enPieza && S.agarre === "ext" && S.u >= c - 0.001 && nu < c) nu = c;
+    if (enPieza && S.agarre === "int" && S.u <= c + 0.001 && nu > c) nu = c;
+    S.u = nu;
+    // 2) ¿la pieza está agarrada? (mordazas apretando contra ella)
+    var aprieta = S.agarre === "ext" ? (S.aire === "cerrar" && Math.abs(S.u - c) < 0.002) : (S.aire === "abrir" && Math.abs(S.u - c) < 0.002);
+    if (abajo && aprieta) S.coge = true;
+    if (!aprieta && S.coge) S.coge = false;            // se ha soltado (si está en el aire, cae)
+    // 3) subir y bajar; si va a chocar, se para encima de la pieza
+    var limite = 1;
+    S.choque = false;
+    var tocaArriba = (SUELO - PIEZA_H - 2 - 130 - YB_ARR) / (YB_ABA - YB_ARR);   // altura a la que la punta de las mordazas toca la parte de arriba de la pieza
+    // solo cuenta si las mordazas todavía están por encima de la pieza (si ya la rodean, pueden abrir o cerrar)
+    if (!S.coge && S.py === 0 && !bajaLibre() && S.alt <= tocaArriba + 0.001) {
+      limite = tocaArriba;
+      if (S.objAlt === 1 && S.alt >= limite - 0.001) S.choque = true;
+    }
+    var objA = Math.min(S.objAlt, limite);
+    S.alt += Math.sign(objA - S.alt) * Math.min(Math.abs(objA - S.alt), 1.3 * dt);
+    if (S.alt > limite) S.alt = limite;
+    // 4) pieza: si está agarrada va con la pinza; si no, cae hasta el suelo (gravedad)
+    var yb = YB_ARR + (YB_ABA - YB_ARR) * S.alt;
+    if (S.coge) { S.py = yb - YB_ABA; S.vy = 0; }
+    else if (S.py < 0) {
+      S.vy += 1600 * dt; S.py = Math.min(0, S.py + S.vy * dt);
+      if (S.py === 0) S.vy = 0;
+    }
+    return yb;
+  }
+
+  function pintaS(yb){
+    var s = "", c1 = S.aire === "cerrar" ? NAR : AZU, c2 = S.aire === "abrir" ? NAR : AZU;
+    // suelo, brazo del robot
+    s += '<path d="M10 ' + SUELO + 'H330" stroke="' + MAR + '" stroke-width="2"/><path d="M10 ' + (SUELO + 1) + 'H330V260H10Z" fill="#e3e8ef"/>';
+    s += '<rect x="' + (CX - 9) + '" y="0" width="18" height="' + yb + '" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.5"/>';
+    // pieza (detrás de las mordazas)
+    var py = SUELO - PIEZA_H + S.py;
+    if (S.agarre === "ext") s += '<rect x="' + (CX - 35) + '" y="' + py + '" width="70" height="' + PIEZA_H + '" rx="3" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/>';
+    else s += '<path d="M' + (CX - 66) + ' ' + py + 'h23v' + PIEZA_H + 'h-23zM' + (CX + 43) + ' ' + py + 'h23v' + PIEZA_H + 'h-23z" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/><rect x="' + (CX - 43) + '" y="' + py + '" width="86" height="' + PIEZA_H + '" fill="#f39200" opacity=".18"/>';
+    // tomas de aire (arriba del cuerpo): 1 cierra, 2 abre
+    [[CX - 40, "1", c1], [CX + 40, "2", c2]].forEach(function(p){
+      s += '<path d="M' + p[0] + ' ' + yb + 'V' + (yb - 18) + '" stroke="' + MAR + '" stroke-width="9"/><path d="M' + p[0] + ' ' + (yb + 2) + 'V' + (yb - 18) + '" stroke="' + p[2] + '" stroke-width="5"/>';
+      s += '<text class="txt-s" x="' + (p[0] + 8) + '" y="' + (yb - 10) + '">' + p[1] + '</text>';
+    });
+    if (S.tipo === "par") {
+      var g = 6 + 44 * S.u;
+      // cuerpo con dos émbolos horizontales
+      s += '<rect x="' + (CX - 72) + '" y="' + yb + '" width="144" height="50" rx="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+      s += '<rect x="' + (CX - 64) + '" y="' + (yb + 10) + '" width="128" height="26" fill="' + c1 + '"/>';
+      s += '<rect x="' + (CX - g - 4 + 5) + '" y="' + (yb + 10) + '" width="' + (2 * g - 2) + '" height="26" fill="' + c2 + '"/>';
+      [-1, 1].forEach(function(l){
+        var xp = CX + l * (g + 4);                       // centro del émbolo
+        s += '<rect x="' + (xp - 5) + '" y="' + (yb + 10) + '" width="10" height="26" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.2"/>';
+        s += '<rect x="' + (xp - 3) + '" y="' + (yb + 36) + '" width="6" height="16" fill="#7d8696" stroke="' + MAR + '"/>';
+        // dedo (corredera) y mordaza
+        var xi = CX + l * g, xo = CX + l * (g + MORD);
+        var x1 = Math.min(xp - 6, xi, xo), x2 = Math.max(xp + 6, xi, xo);
+        s += '<rect x="' + x1 + '" y="' + (yb + 50) + '" width="' + (x2 - x1) + '" height="10" fill="#7d8696" stroke="' + MAR + '"/>';
+        s += '<rect x="' + Math.min(xi, xo) + '" y="' + (yb + 56) + '" width="' + MORD + '" height="74" rx="2" fill="#ebb400" stroke="' + MAR + '" stroke-width="1.5"/>';
+      });
+      s += '<rect x="' + (CX - 72) + '" y="' + (yb + 46) + '" width="144" height="5" fill="#9aa3b2" stroke="' + MAR + '"/>';
+    } else {
+      var a = (-5 + 35 * S.u) * RAD, yp = yb + 14 + 16 * S.u;   // el émbolo baja al abrir
+      s += '<rect x="' + (CX - 40) + '" y="' + yb + '" width="80" height="60" rx="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+      s += '<rect x="' + (CX - 24) + '" y="' + (yb + 6) + '" width="48" height="' + (yp - yb - 6) + '" fill="' + c2 + '"/>';
+      s += '<rect x="' + (CX - 24) + '" y="' + yp + '" width="48" height="' + (yb + 40 - yp) + '" fill="' + c1 + '"/>';
+      s += '<rect x="' + (CX - 24) + '" y="' + (yp - 4) + '" width="48" height="8" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.2"/>';
+      s += '<rect x="' + (CX - 3) + '" y="' + (yp + 4) + '" width="6" height="' + (yb + 50 - yp) + '" fill="#7d8696" stroke="' + MAR + '"/>';
+      [-1, 1].forEach(function(l){
+        // dedo: gira en su eje (a 18 px del centro); el brazo corto va al vástago, el largo es la mordaza
+        var px = CX + l * 18, pyv = yb + 56, sx = l * Math.sin(a), cy = Math.cos(a);
+        var tx = px + sx * LDEDO, ty = pyv + cy * LDEDO, nx = cy * 7, ny = -sx * 7;   // punta y medio ancho
+        s += '<path d="M' + (px - l * 7) + ' ' + pyv + 'L' + (CX + l * 2) + ' ' + (yb + 50 + 10 * S.u - 6) + '" stroke="#7d8696" stroke-width="5" stroke-linecap="round"/>';
+        s += '<path d="M' + (px + nx) + ' ' + (pyv + ny) + 'L' + (tx + nx) + ' ' + (ty + ny) + 'L' + (tx - nx) + ' ' + (ty - ny) + 'L' + (px - nx) + ' ' + (pyv - ny) + 'Z" fill="#ebb400" stroke="' + MAR + '" stroke-width="1.5"/>';
+        s += '<circle cx="' + px + '" cy="' + pyv + '" r="4" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.5"/>';
+      });
+    }
+    // aviso de choque
+    if (S.choque) s += '<text x="' + CX + '" y="' + (SUELO - PIEZA_H - 8) + '" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#c62f2f">✕</text>';
+    s += '<text class="txt-s" x="14" y="' + (SUELO - 6) + '">' + T("pieza", "pieza") + '</text>';
+    $("svg-s").innerHTML = s;
+  }
+  function textosS(){
+    var e = $("s-estado"), ext = S.agarre === "ext";
+    $("s-mover").textContent = S.objAlt === 1 ? T("Subir ↑", "Igo ↑") : T("Bajar ↓", "Jaitsi ↓");
+    var m, cl = "estado";
+    if (S.choque) { cl = "estado mal"; m = ext ? T("¡Las mordazas chocan con la pieza! Ábrelas antes de bajar.", "Masailek piezaren kontra talka egiten dute! Ireki itzazu jaitsi aurretik.") : T("¡Las mordazas chocan con el borde! Ciérralas para que entren en el agujero.", "Masailek ertzaren kontra talka egiten dute! Itxi itzazu zulora sar daitezen."); }
+    else if (S.py < 0 && !S.coge) { cl = "estado mal"; m = T("¡La has soltado en el aire y se ha caído!", "Airean askatu duzu eta erori egin da!"); }
+    else if (S.coge && S.alt < 0.02) { cl = "estado ok"; m = ext ? T("La pinza sujeta la pieza por fuera, apretando sus lados.", "Pintzak pieza kanpotik eusten du, haren alboak estutuz.") : T("La pinza sujeta el tubo por dentro, empujando sus paredes.", "Pintzak hodia barrutik eusten du, haren hormak bultzatuz."); }
+    else if (S.coge) { cl = "estado ok"; m = T("Pieza agarrada. Ya puedes subirla.", "Pieza helduta. Orain igo dezakezu."); }
+    else if (S.alt > 0.999) m = ext ? T("Abajo. Ahora cierra la pinza (aire por 1).", "Behean. Orain itxi pintza (airea 1etik).") : T("Abajo. Ahora abre la pinza (aire por 2) contra las paredes.", "Behean. Orain ireki pintza (airea 2tik) hormen kontra.");
+    else m = ext ? T("Agarre exterior: baja con la pinza abierta.", "Kanpoko helduera: jaitsi pintza irekita.") : T("Agarre interior: baja con la pinza cerrada para que entre en el agujero.", "Barneko helduera: jaitsi pintza itxita zulora sar dadin.");
+    e.className = cl; e.textContent = m;
+  }
+  $("s-cerrar").addEventListener("click", function(){ S.aire = "cerrar"; });
+  $("s-abrir").addEventListener("click", function(){ S.aire = "abrir"; });
+  $("s-mover").addEventListener("click", function(){ S.objAlt = S.objAlt === 1 ? 0 : 1; });
+  chips("s-tipo", function(v){ S.tipo = v; reiniciar(); });
+  chips("s-agarre", function(v){ S.agarre = v; reiniciar(); });
+
+  /* =================== FUERZA DE AGARRE ===================
+     Con 2 mordazas: rozamiento total = 2 · μ · F. Para no resbalar: 2 · μ · F ≥ m · g · S. */
+  var Fz = { mu: 0.1, dy: 0, vy: 0 }, G = 9.81, SEG = 2;
+  function calculo(){
+    var m = +$("f-m").value, F = +$("f-p").value;
+    var peso = m * G, nec = peso * SEG / (2 * Fz.mu), roz = 2 * Fz.mu * F;
+    return { m: m, F: F, peso: peso, nec: nec, roz: roz, margen: roz / peso };
+  }
+  function flecha(x1, y1, x2, y2, col){
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 3) return "";
+    var ux = dx / L, uy = dy / L;
+    return '<path d="M' + x1 + ' ' + y1 + 'L' + (x2 - ux * 8) + ' ' + (y2 - uy * 8) + '" stroke="' + col + '" stroke-width="3.5"/>' +
+      '<path d="M' + x2 + ' ' + y2 + 'L' + (x2 - ux * 10 - uy * 6) + ' ' + (y2 - uy * 10 + ux * 6) + 'L' + (x2 - ux * 10 + uy * 6) + ' ' + (y2 - uy * 10 - ux * 6) + 'Z" fill="' + col + '"/>';
+  }
+  function pintaF(){
+    var r = calculo(), s = "", X = 150, Y = 40, dy = Fz.dy;
+    s += '<path d="M10 200H330" stroke="' + MAR + '" stroke-width="2"/>';
+    // cuerpo de la pinza y mordazas
+    s += '<rect x="' + (X - 70) + '" y="10" width="140" height="28" rx="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="' + (X - 56) + '" y="38" width="16" height="74" rx="2" fill="#ebb400" stroke="' + MAR + '" stroke-width="1.5"/><rect x="' + (X + 40) + '" y="38" width="16" height="74" rx="2" fill="#ebb400" stroke="' + MAR + '" stroke-width="1.5"/>';
+    // pieza (cae si resbala)
+    var py = Y + 20 + dy;
+    s += '<rect x="' + (X - 40) + '" y="' + py + '" width="80" height="50" rx="3" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<text class="txt" x="' + X + '" y="' + (py + 29) + '" text-anchor="middle">' + n(r.m, 1) + ' kg</text>';
+    // flechas: apriete (naranja oscuro), rozamiento (verde, hacia arriba), peso (rojo, hacia abajo)
+    var k = 46 / Math.max(r.peso, r.roz, 1);              // escala común para peso y rozamiento
+    var la = 14 + 30 * Math.min(1, r.F / 400);
+    s += flecha(X - 56 - la - 6, 70, X - 58, 70, "#b45f00") + flecha(X + 56 + la + 6, 70, X + 58, 70, "#b45f00");
+    if (dy === 0) {
+      var lr = Math.min(r.roz, r.peso) * k / 2 + 6;        // si aguanta, el rozamiento iguala al peso
+      s += flecha(X - 46, py + 40, X - 46, py + 40 - lr, "#1f8a4c") + flecha(X + 46, py + 40, X + 46, py + 40 - lr, "#1f8a4c");
+    }
+    s += flecha(X, py + 50, X, py + 50 + r.peso * k + 6, "#c62f2f");
+    // leyenda
+    s += '<text class="txt" x="238" y="56" style="fill:#b45f00">' + T("apriete F", "estutzea F") + '</text>';
+    s += '<text class="txt" x="238" y="74" style="fill:#1f8a4c">' + T("rozamiento", "marruskadura") + '</text>';
+    s += '<text class="txt" x="238" y="92" style="fill:#c62f2f">' + T("peso", "pisua") + '</text>';
+    s += '<text class="txt-s" x="238" y="116">μ = ' + n(Fz.mu, 1) + '</text>';
+    $("svg-f").innerHTML = s;
+  }
+  function textosF(){
+    var r = calculo(), e = $("f-estado");
+    $("f-mt").textContent = n(r.m, 1) + " kg"; $("f-pt").textContent = r.F + " N";
+    $("f-w").textContent = Math.round(r.peso) + " N"; $("f-n").textContent = Math.round(r.nec) + " N"; $("f-s").textContent = "×" + n(r.margen, 1);
+    if (r.F >= r.nec) { e.className = "estado ok"; e.textContent = T("Aguanta con margen: la pinza aprieta lo necesario con el coeficiente de seguridad.", "Tarte nahikoarekin eusten dio: pintzak segurtasun-koefizientearekin behar dena estutzen du."); }
+    else if (r.roz >= r.peso) { e.className = "estado"; e.textContent = T("Quieta aguanta, pero sin margen: con una sacudida del robot o un poco de aceite, la pieza resbala.", "Geldi eusten dio, baina tarterik gabe: robotaren astindu batekin edo olio pixka batekin, pieza irristatu egiten da."); }
+    else { e.className = "estado mal"; e.textContent = T("¡Resbala! El rozamiento no llega al peso de la pieza. Aprieta más, usa mordazas de goma o agarra por forma.", "Irristatu egiten da! Marruskadura ez da piezaren pisura iristen. Estutu gehiago, erabili gomazko masailak edo heldu forma bidez."); }
+  }
+  ["f-m", "f-p"].forEach(function(id){ $(id).addEventListener("input", function(){ Fz.dy = 0; Fz.vy = 0; textosF(); }); });
+  chips("f-mu", function(v){ Fz.mu = +v; Fz.dy = 0; Fz.vy = 0; textosF(); });
+
+  alCambiarIdioma(function(){ textosS(); textosF(); pintaF(); });
+  textosF();
+  var ult = performance.now();
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.05); ult = t;
+    // Solo se anima la pestaña que se ve
+    if (!$("svg-s").closest(".panel").hidden) { var yb = paso(dt); pintaS(yb); textosS(); }
+    if (!$("svg-f").closest(".panel").hidden) {
+      var r = calculo();
+      // si resbala, la pieza cae con la gravedad hasta el suelo
+      if (r.roz < r.peso && Fz.dy < 90) { Fz.vy += 900 * dt; Fz.dy = Math.min(90, Fz.dy + Fz.vy * dt); }
+      pintaF();
+    }
+    requestAnimationFrame(bucle);
+  }
+  pintaS(paso(0)); textosS(); pintaF();
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

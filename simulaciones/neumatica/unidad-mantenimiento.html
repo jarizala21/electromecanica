@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unidad de mantenimiento (FRL)</title>
+<meta name="description" content="Unidad de mantenimiento FRL: filtro (simulación con purga y cartucho que se ensucia), regulador y lubricador, orden F-R-L, válvula de corte y de arranque progresivo, símbolos y mantenimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:10.5px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9px;fill:#5d6382;font-weight:600}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
+.mando-fijo .chips{justify-content:center}
+.simbolo.ancho{grid-column:1 / -1}
+.simbolo.ancho svg{height:120px}
+.plan td:first-child{white-space:nowrap;font-weight:600;color:var(--marino-txt)}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Producción y tratamiento" data-eu="Pneumatika · Ekoizpena eta tratamendua"></p>
+      <h1 data-es="Unidad de mantenimiento (FRL)" data-eu="Mantentze-unitatea (FRL)"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">La <span class="clave">unidad de mantenimiento</span> (o <b>FRL</b>) prepara el aire comprimido <b>justo antes de entrar en cada máquina</b>. Son tres aparatos unidos en un solo bloque:</p>
+      <p class="eu"><span class="clave">Mantentze-unitateak</span> (edo <b>FRL</b>-k) aire konprimitua prestatzen du <b>makina bakoitzean sartu baino lehen</b>. Hiru tresna dira, bloke bakarrean elkartuta:</p>
+      <ol class="es"><li><b>F · Filtro</b>: quita la suciedad y el agua.</li><li><b>R · Regulador</b>: baja la presión y la deja fija.</li><li><b>L · Lubricador</b>: añade una niebla de aceite.</li></ol>
+      <ol class="eu"><li><b>F · Iragazkia</b>: zikinkeria eta ura kentzen ditu.</li><li><b>R · Erreguladorea</b>: presioa jaisten du eta finko uzten du.</li><li><b>L · Lubrikadorea</b>: olio-laino bat gehitzen du.</li></ol>
+    </div>
+    <figure class="fig"><svg id="svg-u" viewBox="0 0 340 220" role="img" aria-label="Unidad de mantenimiento FRL"></svg>
+      <figcaption data-es="El aire pasa por el filtro, el regulador y el lubricador, siempre en este orden" data-eu="Airea iragazkitik, erreguladoretik eta lubrikadoretik igarotzen da, beti ordena honetan"></figcaption></figure>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">F · Filtro</h3><h3 class="eu">F · Iragazkia</h3>
+        <p class="es">Lo estudias en la pestaña siguiente, con simulador.</p><p class="eu">Hurrengo atalean ikasiko duzu, simulagailuarekin.</p></div>
+      <div class="card"><h3 class="es">R · Regulador</h3><h3 class="eu">R · Erreguladorea</h3>
+        <p class="es">La red está a 7-8 bar y la máquina trabaja, por ejemplo, a 6 bar. Lleva <b>manómetro</b>. Más en la ficha del <a href="regulador.html">regulador de presión</a>.</p>
+        <p class="eu">Sarea 7-8 bar-etan dago eta makinak, adibidez, 6 bar-etan lan egiten du. <b>Manometroa</b> du. Gehiago <a href="regulador.html">presio erreguladorearen</a> fitxan.</p></div>
+      <div class="card"><h3 class="es">L · Lubricador</h3><h3 class="eu">L · Lubrikadorea</h3>
+        <p class="es">Gotas de aceite que se convierten en niebla (efecto Venturi). Más en la ficha del <a href="lubricador.html">lubricador</a>.</p>
+        <p class="eu">Olio-tantak, laino bihurtzen direnak (Venturi efektua). Gehiago <a href="lubricador.html">lubrikadorearen</a> fitxan.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. IRAGAZKIA ============ -->
+  <section class="panel" data-tab="iragazkia" data-es="El filtro" data-eu="Iragazkia" hidden>
+    <div class="card">
+      <p class="es">El aire entra y choca con el <b>deflector</b> (unas aletas inclinadas), que lo hace <b>girar</b> dentro del <b>vaso</b>. Al girar, las gotas de agua y las partículas gordas salen despedidas contra la pared (<b>centrifugado</b>) y caen al fondo. Luego el aire atraviesa el <b>cartucho filtrante</b>, que retiene la suciedad fina, y sale por el centro. El agua del fondo se saca por la <b>purga</b>.</p>
+      <p class="eu">Airea sartu eta <b>deflektorearekin</b> (hegats inklinatu batzuk) talka egiten du, eta horrek <b>biraraziten</b> du <b>ontziaren</b> barruan. Biratzean, ur-tantak eta partikula lodiak hormaren kontra jaurtitzen dira (<b>zentrifugazioa</b>) eta hondora erortzen dira. Gero aireak <b>iragazki-kartutxoa</b> zeharkatzen du, zikinkeria fina atxikitzen duena, eta erditik ateratzen da. Hondoko ura <b>purgatik</b> ateratzen da.</p>
+    </div>
+    <figure class="fig"><svg id="svg-f" viewBox="0 0 340 270" role="img" aria-label="Simulación del filtro"></svg></figure>
+    <p class="ley"><span><i style="background:#cfe3fb"></i><span data-es="aire" data-eu="airea"></span></span><span><i style="background:#2b6cb0"></i><span data-es="agua" data-eu="ura"></span></span><span><i style="background:#8a5a2b"></i><span data-es="suciedad" data-eu="zikinkeria"></span></span></p>
+    <div class="lectura-g"><div><small data-es="Entrada" data-eu="Sarrera"></small><b id="l-pe"></b></div><div><small data-es="Salida" data-eu="Irteera"></small><b id="l-ps"></b></div><div><small data-es="Caída Δp" data-eu="Jaitsiera Δp"></small><b id="l-dp"></b></div><div><small data-es="Agua en el vaso" data-eu="Ura ontzian"></small><b id="l-ag"></b></div></div>
+    <div class="estado" id="estado"></div>
+    <div class="mando-fijo">
+      <div class="chips" id="modo">
+        <button type="button" data-m="manual" aria-pressed="true" data-es="Purga manual" data-eu="Eskuzko purga"></button>
+        <button type="button" data-m="auto" aria-pressed="false" data-es="Purga automática" data-eu="Purga automatikoa"></button>
+      </div>
+      <div class="chips">
+        <button type="button" id="b-purga"></button>
+        <button type="button" id="b-cart" data-es="Cambiar el cartucho" data-eu="Kartutxoa aldatu"></button>
+      </div>
+      <div class="deslizador"><label><span data-es="Horas de trabajo del cartucho" data-eu="Kartutxoaren lan-orduak"></span><output id="h-t"></output></label><input id="h" type="range" min="0" max="4000" step="100" value="300"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ORDENA ETA BALBULAK ============ -->
+  <section class="panel" data-tab="ordena" data-es="Orden y válvulas" data-eu="Ordena eta balbulak" hidden>
+    <div class="card">
+      <h2 data-es="¿Por qué F → R → L?" data-eu="Zergatik F → R → L?"></h2>
+      <ol class="es">
+        <li><b>Filtro primero</b>: el agua y la suciedad estropearían la membrana y el asiento del regulador.</li>
+        <li><b>Regulador en medio</b>: así el lubricador recibe una presión fija y gotea siempre igual.</li>
+        <li><b>Lubricador el último</b>: si fuera antes, el filtro le quitaría el aceite al aire. Además, el aceite tiene que llegar a la máquina.</li>
+      </ol>
+      <ol class="eu">
+        <li><b>Iragazkia lehenengo</b>: urak eta zikinkeriak erreguladorearen mintza eta eserlekua hondatuko lituzkete.</li>
+        <li><b>Erreguladorea erdian</b>: horrela lubrikadoreak presio finkoa jasotzen du eta beti berdin ematen ditu tantak.</li>
+        <li><b>Lubrikadorea azkena</b>: lehenago balego, iragazkiak olioa kenduko lioke aireari. Gainera, olioak makinara iritsi behar du.</li>
+      </ol>
+      <p class="nota es">El aire entra siempre en el sentido de la flecha que lleva marcada el cuerpo. Si lo montas al revés, no filtra.</p>
+      <p class="nota eu">Airea gorputzean markatuta dagoen geziaren noranzkoan sartzen da beti. Alderantziz muntatzen baduzu, ez du iragazten.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Válvula de corte</h3><h3 class="eu">Itxiera-balbula</h3>
+        <p class="es">Va <b>a la entrada</b>. Es una 3/2 manual: corta el aire de la red y <b>vacía (escapa)</b> el aire de la máquina. Se puede bloquear con <b>candado</b> para trabajar sin peligro.</p>
+        <p class="eu"><b>Sarreran</b> doa. Eskuzko 3/2 bat da: sareko airea mozten du eta makinako airea <b>husten du (ihesera)</b>. <b>Giltzarrapoarekin</b> blokea daiteke, arriskurik gabe lan egiteko.</p></div>
+      <div class="card"><h3 class="es">Válvula de arranque progresivo</h3><h3 class="eu">Abiarazte progresiboko balbula</h3>
+        <p class="es">Va <b>después del FRL</b>. Al dar aire, llena la instalación <b>poco a poco</b>; cuando la presión llega a la mitad, abre del todo. Así los cilindros no pegan un golpe al arrancar.</p>
+        <p class="eu"><b>FRLaren ondoren</b> doa. Airea ematean, instalazioa <b>poliki-poliki</b> betetzen du; presioa erdira iristen denean, guztiz irekitzen da. Horrela zilindroek ez dute kolperik ematen abiatzean.</p></div>
+      <div class="card"><h3 class="es">Filtro-regulador (FR)</h3><h3 class="eu">Iragazki-erreguladorea (FR)</h3>
+        <p class="es">Filtro y regulador en un solo cuerpo. Se usa mucho, porque hoy muchos elementos <b>no necesitan aceite</b>.</p>
+        <p class="eu">Iragazkia eta erreguladorea gorputz bakarrean. Asko erabiltzen da, gaur egun elementu askok <b>ez dutelako oliorik behar</b>.</p></div>
+      <div class="card"><h3 class="es">Unidad modular</h3><h3 class="eu">Unitate modularra</h3>
+        <p class="es">Cada aparato es un módulo que se une a los demás con bridas. Se pueden añadir módulos: presostato, toma de aire extra…</p>
+        <p class="eu">Tresna bakoitza modulu bat da, besteekin bridaz lotzen dena. Moduluak gehi daitezke: presostatoa, aire-hartune gehigarria…</p></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Orden completo a la entrada de la máquina" data-eu="Makinaren sarrerako ordena osoa"></h2>
+      <p class="es">Válvula de corte → Filtro → Regulador (con manómetro) → Lubricador → Arranque progresivo → máquina.</p>
+      <p class="eu">Itxiera-balbula → Iragazkia → Erreguladorea (manometroarekin) → Lubrikadorea → Abiarazte progresiboa → makina.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. SINBOLOAK ============ -->
+  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+    <div class="simbolos">
+      <div class="simbolo ancho"><svg viewBox="0 0 300 110">
+        <rect class="s-d" x="30" y="8" width="240" height="96" rx="4"/>
+        <path class="s-l" d="M4 56h36M40 56l22-22 22 22-22 22zM84 56h22"/><path class="s-d" d="M62 37v34"/>
+        <rect class="s-l" x="106" y="32" width="48" height="48"/><path class="s-l" d="M108 56h38"/><path class="s-f" d="M152 56l-9-5v10z"/><path class="s-l" d="M130 80l-7 3 14 4-14 4 7 3"/><path class="s-d" d="M160 56V22H130v10"/>
+        <path class="s-l" d="M154 56h12M182 56h16"/><circle class="s-l" cx="174" cy="40" r="10"/><path class="s-l" d="M174 50v6M168 46l12-12"/>
+        <path class="s-l" d="M198 56l22-22 22 22-22 22zM220 78V58"/><circle class="s-f" cx="220" cy="53" r="3.5"/><path class="s-l" d="M242 56h54"/>
+        <text class="s-t" x="56" y="102" style="font-size:12px">F</text><text class="s-t" x="125" y="102" style="font-size:12px">R</text><text class="s-t" x="215" y="102" style="font-size:12px">L</text>
+      </svg><b data-es="Unidad de mantenimiento: símbolo detallado" data-eu="Mantentze-unitatea: sinbolo xehatua"></b><small data-es="filtro + regulador con manómetro + lubricador, dentro de un recuadro de trazos" data-eu="iragazkia + erreguladorea manometroarekin + lubrikadorea, marra etenezko lauki baten barruan"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M6 45h30M84 45h30"/><rect class="s-l" x="36" y="17" width="48" height="56"/><path class="s-l" d="M60 26l15 15-15 15-15-15z"/><path class="s-l" d="M60 26v30"/><path class="s-l" d="M50 64h20"/></svg><b data-es="Unidad de mantenimiento: símbolo simplificado" data-eu="Mantentze-unitatea: sinbolo sinplifikatua"></b><small data-es="el que se usa en los esquemas (0.1)" data-eu="eskemetan erabiltzen dena (0.1)"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M8 40h22M90 40h22M30 40L60 10 90 40 60 70z"/><path class="s-d" d="M60 13v54"/></svg><b data-es="Filtro" data-eu="Iragazkia"></b><small data-es="la línea de trazos es el cartucho" data-eu="marra etena kartutxoa da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M8 38h22M90 38h22M30 38L60 8 90 38 60 68z"/><path class="s-d" d="M60 11v32"/><path class="s-l" d="M44 52h32M60 68v8"/><path class="s-l" d="M54 76h12l-6 7z"/></svg><b data-es="Filtro con purga manual" data-eu="Iragazkia eskuzko purgarekin"></b><small data-es="la raya de abajo es el agua; la purga, abajo del todo" data-eu="beheko marra ura da; purga, behean-behean"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M8 36h22M90 36h22M30 36L60 6 90 36 60 66z"/><path class="s-d" d="M60 9v30"/><path class="s-l" d="M44 50h32M60 66v6"/><circle class="s-l" cx="60" cy="52" r="5"/><path class="s-l" d="M54 72h12l-6 7z"/></svg><b data-es="Filtro con purga automática" data-eu="Iragazkia purga automatikoarekin"></b><small data-es="el círculo es el flotador" data-eu="zirkulua flotagailua da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="35" y="20" width="50" height="50"/><path class="s-l" d="M10 45h25M85 45h25M38 45h40"/><path class="s-f" d="M83 45l-9-5v10z"/><path class="s-l" d="M60 70l-8 3 16 4-16 4 8 3"/><path class="s-l" d="M46 88l28-16"/><path class="s-f" d="M76 71l-8 0 4 6z"/><path class="s-d" d="M97 45V8H60V20"/></svg><b data-es="Regulador de presión" data-eu="Presio erreguladorea"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M8 45h22M90 45h22M30 45L60 15 90 45 60 75z"/><path class="s-l" d="M60 75V50"/><circle class="s-f" cx="60" cy="44" r="4"/></svg><b data-es="Lubricador" data-eu="Lubrikadorea"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="60" cy="38" r="20"/><path class="s-l" d="M60 58v26M48 50l24-24"/><path class="s-f" d="M72 26l-9 2 7 7z"/></svg><b data-es="Manómetro" data-eu="Manometroa"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="40" y="24" width="32" height="32"/><rect class="s-l" x="72" y="24" width="32" height="32"/><path class="s-l" d="M51 56V29M83 56v14M93 56v8"/><path class="s-f" d="M51 26l-4 8h8zM93 56l-6-8 7-1z"/><path class="s-l" d="M83 24l10 32M61 56v-7M57 49h8M83 56v-7M79 49h8"/><path class="s-l" d="M89 64h8l-4 6z"/><path class="s-l" d="M83 24V10M40 40H30l-10-12"/><circle class="s-f" cx="19" cy="27" r="3"/><path class="s-l" d="M50 18h44M60 18l3-4 3 4M82 18l3-4 3 4M85 18v-8"/></svg><b data-es="Válvula de corte 3/2" data-eu="3/2 itxiera-balbula"></b><small data-es="manual, con enclavamiento: se bloquea con candado" data-eu="eskuzkoa, blokeoarekin: giltzarrapoarekin blokeatzen da"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="44" y="20" width="28" height="28"/><rect class="s-l" x="72" y="20" width="28" height="28"/><path class="s-l" d="M58 46V25"/><path class="s-f" d="M58 22l-4 7h8z"/><path class="s-l" d="M86 20v6M82 26h8M86 48v-6M82 42h8"/><path class="s-l" d="M100 34l3-6 4 12 4-12 4 12 3-6"/><path class="s-l" d="M6 74h80V48M86 20V8h28M20 74V8h66"/><circle class="s-f" cx="20" cy="74" r="2.5"/><circle class="s-f" cx="20" cy="8" r="2.5"/><path class="s-d" d="M34 8v26h6"/><path class="s-f" d="M44 34l-7-4v8z"/><path class="s-l" d="M14 30c5 5 5 13 0 18M26 30c-5 5-5 13 0 18M10 52l20-26"/><path class="s-f" d="M30 26l-7 3 5 4z"/></svg><b data-es="Arranque progresivo" data-eu="Abiarazte progresiboa"></b><small data-es="primero llena por el estrangulador; con media presión abre la 2/2" data-eu="lehenik itogailutik betetzen du; presio erdiarekin 2/2a irekitzen da"></small></div>
+    </div>
+    <p class="nota es">El símbolo simplificado puede variar un poco según el fabricante o el libro. Compáralo con la tabla de símbolos de clase.</p>
+    <p class="nota eu">Sinbolo sinplifikatua apur bat alda daiteke fabrikatzailearen edo liburuaren arabera. Alderatu klaseko sinbolo-taularekin.</p>
+  </section>
+
+  <!-- ============ 5. MANTENTZEA ============ -->
+  <section class="panel" data-tab="mantentzea" data-es="Mantenimiento" data-eu="Mantentzea" hidden>
+    <div class="tabla">
+      <table class="plan">
+        <thead><tr><th data-es="Cuándo" data-eu="Noiz"></th><th data-es="Qué hay que comprobar o hacer" data-eu="Zer egiaztatu edo egin behar den"></th></tr></thead>
+        <tbody>
+          <tr><td data-es="Cada día" data-eu="Egunero"></td><td><span class="es">Purgar el agua del filtro (si la purga es manual). Mirar que el agua no pase de la marca de máximo.</span><span class="eu">Iragazkiaren ura purgatu (purga eskuzkoa bada). Begiratu ura maximoaren marka baino gorago ez dagoela.</span></td></tr>
+          <tr><td data-es="Cada día" data-eu="Egunero"></td><td><span class="es">Mirar el manómetro: la presión tiene que ser la de trabajo.</span><span class="eu">Manometroari begiratu: presioak lan-presioa izan behar du.</span></td></tr>
+          <tr><td data-es="Cada semana" data-eu="Astero"></td><td><span class="es">Nivel de aceite del lubricador y goteo en el visor. Rellenar con aceite para neumática.</span><span class="eu">Lubrikadorearen olio-maila eta ikusgailuko tantak. Neumatikarako olioz bete.</span></td></tr>
+          <tr><td data-es="Cada semana" data-eu="Astero"></td><td><span class="es">Fugas: escuchar silbidos en racores y juntas (con agua jabonosa salen burbujas).</span><span class="eu">Ihesak: rakorretan eta junturetan txistu-hotsak entzun (ur xaboitsuarekin burbuilak ateratzen dira).</span></td></tr>
+          <tr><td data-es="Cuando Δp > 0,5 bar" data-eu="Δp > 0,5 bar denean"></td><td><span class="es">Cambiar el cartucho filtrante (o como mucho una vez al año). La caída de presión se ve comparando los manómetros antes y después.</span><span class="eu">Iragazki-kartutxoa aldatu (edo gehienez urtean behin). Presio-jaitsiera aurreko eta ondorengo manometroak alderatuz ikusten da.</span></td></tr>
+          <tr><td data-es="Al cambiarlo" data-eu="Aldatzean"></td><td><span class="es">Limpiar los vasos <b>solo con agua y jabón</b>. Revisar que no tengan grietas y cambiar las juntas tóricas.</span><span class="eu">Ontziak <b>urarekin eta xaboiarekin bakarrik</b> garbitu. Pitzadurarik ez dutela begiratu eta O-eraztunak aldatu.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rejilla">
+      <div class="card aviso-h"><h3 class="es">Nunca con disolventes</h3><h3 class="eu">Inoiz ez disolbatzaileekin</h3>
+        <p class="es">Los vasos son de <b>policarbonato</b> (plástico transparente). La gasolina, la acetona o algunos aceites los agrietan y pueden <b>reventar</b> con la presión.</p>
+        <p class="eu">Ontziak <b>polikarbonatozkoak</b> dira (plastiko gardena). Gasolinak, azetonak edo olio batzuek pitzatu egiten dituzte eta presioarekin <b>lehertu</b> egin daitezke.</p></div>
+      <div class="card aviso-h"><h3 class="es">Sin presión</h3><h3 class="eu">Presiorik gabe</h3>
+        <p class="es">Antes de abrir un vaso: <b>cerrar la válvula de corte</b>, comprobar que el manómetro marca 0 y bloquearla con candado.</p>
+        <p class="eu">Ontzi bat ireki aurretik: <b>itxiera-balbula itxi</b>, manometroak 0 adierazten duela egiaztatu eta giltzarrapoarekin blokeatu.</p></div>
+      <div class="card"><h3 class="es">Purga automática</h3><h3 class="eu">Purga automatikoa</h3>
+        <p class="es">Un <b>flotador</b> abre la purga solo cuando hay agua. Hay que comprobar de vez en cuando que no está atascada.</p>
+        <p class="eu"><b>Flotagailu</b> batek purga irekitzen du ura dagoenean bakarrik. Noizean behin egiaztatu behar da ez dagoela buxatuta.</p></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MAR = "#242d5f", GRIS = "#c9cfd8", AIRE = "#cfe3fb", AGUA = "#2b6cb0", SUC = "#8a5a2b";
+  function r(v){ return Math.round(v * 10) / 10; }
+  function f1(v){ return v.toFixed(1).replace(".", ","); }
+
+  /* Manómetro redondo: centro (x,y), radio R, presión p (escala 0-10 bar) */
+  function manometro(x, y, R, p, txt){
+    var a = (-210 + 240 * Math.min(p, 10) / 10) * Math.PI / 180, s = "";
+    s += '<path d="M' + x + ' ' + (y + R) + 'v14" stroke="' + MAR + '" stroke-width="5"/>';
+    s += '<circle cx="' + x + '" cy="' + y + '" r="' + R + '" fill="#fff" stroke="' + MAR + '" stroke-width="2.2"/>';
+    for (var k = 0; k <= 10; k += 2) {     // rayitas de la escala cada 2 bar
+      var b = (-210 + 24 * k) * Math.PI / 180;
+      s += '<path d="M' + r(x + (R - 2) * Math.cos(b)) + ' ' + r(y + (R - 2) * Math.sin(b)) + 'L' + r(x + (R - 6) * Math.cos(b)) + ' ' + r(y + (R - 6) * Math.sin(b)) + '" stroke="' + MAR + '" stroke-width="1.2"/>';
+    }
+    s += '<path d="M' + x + ' ' + y + 'L' + r(x + (R - 4) * Math.cos(a)) + ' ' + r(y + (R - 4) * Math.sin(a)) + '" stroke="#c62f2f" stroke-width="2.2" stroke-linecap="round"/>';
+    s += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="' + MAR + '"/>';
+    if (txt) s += '<text class="txt" x="' + x + '" y="' + (y + R - 4) + '" text-anchor="middle" style="font-size:8.5px">' + txt + '</text>';
+    return s;
+  }
+
+  /* ---------- Dibujo fijo de la pestaña 1: las tres piezas juntas ---------- */
+  function dibujoFRL(){
+    var s = "";
+    // tubo de entrada y de salida
+    s += '<rect x="0" y="62" width="340" height="16" fill="' + AIRE + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<path d="M8 70h26M26 64l8 6-8 6" stroke="' + MAR + '" stroke-width="2" fill="none"/><path d="M306 70h26M324 64l8 6-8 6" stroke="' + MAR + '" stroke-width="2" fill="none"/>';
+    var X = [70, 170, 270];
+    X.forEach(function(x, i){
+      // cabeza (cuerpo metálico)
+      s += '<rect x="' + (x - 40) + '" y="50" width="80" height="40" rx="5" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="2"/>';
+      s += '<rect x="' + (x - 32) + '" y="88" width="64" height="8" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.5"/>';
+      if (i === 0 || i === 2) {
+        // vaso transparente
+        s += '<path d="M' + (x - 28) + ' 96h56v74a20 20 0 0 1-20 20h-16a20 20 0 0 1-20-20z" fill="#eef5fd" stroke="' + MAR + '" stroke-width="2"/>';
+      }
+      if (i === 0) {
+        s += '<rect x="' + (x - 12) + '" y="100" width="24" height="52" rx="3" fill="#f1e6c8" stroke="' + MAR + '" stroke-width="1.5"/>';
+        for (var k = 0; k < 6; k++) s += '<path d="M' + (x - 12) + ' ' + (106 + k * 8) + 'h24" stroke="#c9b27a" stroke-width="1"/>';
+        s += '<path d="M' + (x - 26) + ' 168h52v4a18 18 0 0 1-18 18h-16a18 18 0 0 1-18-18z" fill="' + AGUA + '" opacity=".75"/>';
+        s += '<path d="M' + x + ' 190v12M' + (x - 5) + ' 202h10" stroke="' + MAR + '" stroke-width="2.5"/>';
+      }
+      if (i === 1) {
+        // pomo arriba y manómetro delante
+        s += '<rect x="' + (x - 14) + '" y="26" width="28" height="24" rx="5" fill="#2d3340" stroke="' + MAR + '" stroke-width="2"/>';
+        for (k = 0; k < 4; k++) s += '<path d="M' + (x - 9 + k * 6) + ' 30v16" stroke="#5c6575" stroke-width="2"/>';
+        s += manometro(x, 136, 22, 6, "bar");
+        s += '<path d="M' + x + ' 96v18" stroke="' + MAR + '" stroke-width="5"/>';
+      }
+      if (i === 2) {
+        s += '<path d="M' + (x - 26) + ' 130h52v40a18 18 0 0 1-18 18h-16a18 18 0 0 1-18-18z" fill="#f2c94c" opacity=".8"/>';
+        s += '<path d="M' + x + ' 186V96" stroke="#5c6575" stroke-width="3"/>';
+        s += '<path d="M' + (x - 14) + ' 50c0-22 28-22 28 0" fill="#e8f4ff" stroke="' + MAR + '" stroke-width="2"/><ellipse cx="' + x + '" cy="40" rx="2.5" ry="3.5" fill="#d4a017"/>';
+      }
+      s += '<circle cx="' + x + '" cy="70" r="15" fill="#fff" stroke="' + MAR + '" stroke-width="2"/>';
+      s += '<text x="' + x + '" y="76" text-anchor="middle" style="font:700 16px Poppins,sans-serif;fill:#b45f00">' + "FRL"[i] + '</text>';
+    });
+    s += '<text class="txt" x="70" y="214" text-anchor="middle">' + T("filtro", "iragazkia") + '</text>';
+    s += '<text class="txt" x="170" y="178" text-anchor="middle">' + T("regulador", "erreguladorea") + '</text>';
+    s += '<text class="txt" x="270" y="214" text-anchor="middle">' + T("lubricador", "lubrikadorea") + '</text>';
+    s += '<text class="txt-s" x="2" y="40">' + T("de la red", "saretik") + '</text><text class="txt-s" x="338" y="40" text-anchor="end">' + T("a la máquina", "makinara") + '</text>';
+    $("svg-u").innerHTML = s;
+  }
+
+  /* ---------- SIMULADOR DEL FILTRO ----------
+     Vaso: de x=118 a x=222, centro CX=170. Cartucho: de y=104 a y=176.
+     Pantalla (separa el agua quieta del aire que gira): y=184. Fondo del vaso: y=234. */
+  var CX = 170, YP = 184, YF = 232, PE = 6.3;     // PE: presión de la red (bar)
+  var modo = "manual", purgaAbierta = false, agua = 0.25, parts = [], ult = performance.now(), crea = 0, goteo = [];
+
+  function horas(){ return +$("h").value; }
+  function sucio(){ return horas() / 4000; }                       // 0 limpio … 1 muy sucio
+  function caida(){ return 0.1 + 0.9 * Math.pow(sucio(), 1.6); }   // caída de presión del cartucho (bar)
+  function yAgua(){ return YF - agua * (YF - YP - 4); }             // altura de la superficie del agua
+  function mezcla(c1, c2, u){
+    var a = [1, 3, 5].map(function(i){ return parseInt(c1.substr(i, 2), 16); }), b = [1, 3, 5].map(function(i){ return parseInt(c2.substr(i, 2), 16); });
+    return "rgb(" + a.map(function(v, i){ return Math.round(v + (b[i] - v) * u); }).join(",") + ")";
+  }
+
+  /* Cada partícula: k = "a" aire, "w" agua, "s" suciedad; fase y posición */
+  function nueva(){
+    var u = Math.random(), k = u < 0.62 ? "a" : u < 0.84 ? "w" : "s";
+    return { k: k, f: 0, x: -4, y: 66 + Math.random() * 8, th: Math.PI, yy: 100, R: 40, fin: 112 + Math.random() * 56, op: 1 };
+  }
+  function mover(p, dt){
+    var v = 90;
+    if (p.f === 0) {                    // por el tubo de entrada hasta el deflector
+      p.x += v * dt;
+      if (p.x >= 128) { p.f = 1; p.th = Math.PI; p.yy = 98; }
+    } else if (p.f === 1) {             // girando alrededor del cartucho (espiral que baja)
+      p.th += 5.5 * dt; p.yy += 22 * dt;
+      if (p.k === "w") p.R = Math.min(50, p.R + 14 * dt);      // el agua sale despedida hacia la pared
+      if (p.k === "s") p.R = Math.max(21, p.R - 12 * dt);      // la suciedad se queda pegada al cartucho
+      p.x = CX + p.R * Math.cos(p.th); p.y = p.yy + 6 * Math.sin(p.th);
+      if (p.k === "w" && p.R >= 50) { p.f = 5; }
+      if (p.k === "s" && p.R <= 21) { p.f = 6; }
+      if (p.k === "a" && p.yy >= p.fin) { p.f = 2; }
+    } else if (p.f === 2) {             // atraviesa el cartucho hacia el centro
+      p.x += (CX - p.x) * Math.min(1, 6 * dt); p.y -= 4 * dt;
+      if (Math.abs(p.x - CX) < 1.5) { p.f = 3; p.x = CX; }
+    } else if (p.f === 3) {             // sube por el centro
+      p.y -= v * dt;
+      if (p.y <= 70) { p.y = 70; p.f = 4; }
+    } else if (p.f === 4) {             // sale por el tubo de salida
+      p.x += v * dt;
+      if (p.x > 344) p.muerta = true;
+    } else if (p.f === 5) {             // la gota resbala por la pared hasta el fondo
+      p.y += 70 * dt;
+      if (p.y >= yAgua()) {
+        p.muerta = true;
+        agua = Math.min(1, agua + 0.004);
+      }
+    } else if (p.f === 6) {             // suciedad pegada: desaparece poco a poco
+      p.op -= dt * 0.8; if (p.op <= 0) p.muerta = true;
+    }
+  }
+
+  function pintarFiltro(t){
+    var d = sucio(), dp = caida(), ps = PE - dp, yA = yAgua(), s = "";
+    var desbordado = agua >= 0.98;
+    // tubos de entrada y salida (cortados) con su cuerpo
+    s += '<rect x="0" y="62" width="108" height="16" fill="' + AIRE + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="232" y="62" width="108" height="16" fill="' + AIRE + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += manometro(46, 30, 20, PE, "bar") + manometro(294, 30, 20, ps, "bar");
+    s += '<text class="txt" x="72" y="22">' + T("antes", "aurretik") + '</text><text class="txt" x="268" y="22" text-anchor="end">' + T("después", "ondoren") + '</text>';
+    // cabeza
+    s += '<rect x="104" y="46" width="132" height="44" rx="5" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<path d="M104 62h20v28h-8V78h-12z" fill="' + AIRE + '"/>';                     // canal de entrada (baja al vaso por fuera)
+    s += '<path d="M162 90V62h74v16h-66v12z" fill="' + AIRE + '"/>';                    // canal de salida (sube por el centro)
+    // vaso transparente
+    s += '<path d="M118 90h104v126a20 20 0 0 1-20 20h-64a20 20 0 0 1-20-20z" fill="#f3f8fe" stroke="' + MAR + '" stroke-width="2.2"/>';
+    // agua del fondo
+    s += '<path d="M120 ' + r(yA) + 'h100V216a18 18 0 0 1-18 18h-64a18 18 0 0 1-18-18z" fill="' + AGUA + '" opacity=".72"/>';
+    // marca de máximo
+    s += '<path d="M118 196h10M212 196h10" stroke="#c62f2f" stroke-width="2"/><text class="txt-s" x="226" y="199" style="fill:#c62f2f">máx</text>';
+    // deflector: aletas inclinadas a los dos lados
+    for (var k = 0; k < 4; k++) {
+      s += '<path d="M' + (124 + k * 6) + ' 92l6 8M' + (198 + k * 6) + ' 92l6 8" stroke="' + MAR + '" stroke-width="2"/>';
+    }
+    // cartucho filtrante: se va oscureciendo con las horas
+    var col = mezcla("#f6efd9", "#6b4a2a", d);
+    s += '<rect x="149" y="100" width="42" height="78" rx="3" fill="' + col + '" stroke="' + MAR + '" stroke-width="1.8"/>';
+    for (k = 0; k < 9; k++) s += '<path d="M149 ' + (106 + k * 8) + 'h42" stroke="' + mezcla("#c9b27a", "#3d2a17", d) + '" stroke-width="1"/>';
+    s += '<rect x="164" y="100" width="12" height="78" fill="' + AIRE + '" opacity=".85"/>';  // hueco central
+    // flechas de giro (el aire da vueltas alrededor del cartucho)
+    [124, 156].forEach(function(y){
+      s += '<path d="M132 ' + y + 'a38 7 0 0 0 76 0" fill="none" stroke="#f39200" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M208 ' + y + 'l-1-7 6 4z" fill="#f39200"/>';
+    });
+    // pantalla y vástago central
+    s += '<path d="M170 178V' + YP + '" stroke="' + MAR + '" stroke-width="3"/><path d="M134 ' + YP + 'h72" stroke="' + MAR + '" stroke-width="3.5" stroke-linecap="round"/>';
+    // purga en el fondo
+    var abierta = purgaAbierta;
+    s += '<rect x="162" y="234" width="16" height="12" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.5"/>';
+    if (modo === "manual") s += '<rect x="154" y="246" width="32" height="7" rx="3" fill="#2d3340" transform="rotate(' + (abierta ? 25 : 0) + ' 170 249)"/>';
+    else {
+      // flotador: sube con el agua
+      var yfl = Math.min(yA, 224) - 2;
+      s += '<path d="M170 234V' + r(yfl + 6) + '" stroke="#5c6575" stroke-width="1.5"/><ellipse cx="170" cy="' + r(yfl) + '" rx="9" ry="6" fill="#ffb938" stroke="' + MAR + '" stroke-width="1.5"/>';
+    }
+    // agua que sale por la purga
+    goteo.forEach(function(g){ s += '<ellipse cx="' + r(g.x) + '" cy="' + r(g.y) + '" rx="2.4" ry="3.2" fill="' + AGUA + '"/>'; });
+    // partículas (las de detrás del cartucho, más claras)
+    parts.forEach(function(p){
+      var detras = p.f === 1 && Math.sin(p.th) < 0 && Math.abs(p.x - CX) < 21;
+      var c = p.k === "a" ? "#7fb0ec" : p.k === "w" ? AGUA : SUC;
+      var rr = p.k === "w" ? 3 : p.k === "s" ? 2.2 : 2;
+      s += '<circle cx="' + r(p.x) + '" cy="' + r(p.y) + '" r="' + rr + '" fill="' + c + '" opacity="' + r((detras ? 0.25 : 1) * p.op) + '"/>';
+    });
+    // rótulos
+    s += '<text class="txt" x="8" y="96">' + T("aire sucio", "aire zikina") + '</text><text class="txt" x="8" y="108">' + T("y húmedo", "eta hezea") + '</text>';
+    s += '<text class="txt" x="332" y="96" text-anchor="end">' + T("aire limpio", "aire garbia") + '</text>';
+    s += '<text class="txt-s" x="10" y="140">' + T("deflector", "deflektorea") + '</text><path d="M58 137L122 98" stroke="#5d6382" stroke-width=".8"/>';
+    s += '<text class="txt-s" x="10" y="162">' + T("cartucho", "kartutxoa") + '</text><path d="M52 159h96" stroke="#5d6382" stroke-width=".8"/>';
+    s += '<text class="txt-s" x="10" y="186">' + T("pantalla", "pantaila") + '</text><path d="M50 183h82" stroke="#5d6382" stroke-width=".8"/>';
+    s += '<text class="txt-s" x="10" y="222">' + T("vaso", "ontzia") + '</text><path d="M34 219h84" stroke="#5d6382" stroke-width=".8"/>';
+    s += '<text class="txt-s" x="194" y="262">' + T("purga", "purga") + (modo === "auto" ? T(" automática", " automatikoa") : "") + '</text><path d="M192 259l-10-8" stroke="#5d6382" stroke-width=".8"/>';
+    if (desbordado) s += '<text class="txt" x="286" y="112" text-anchor="middle" style="fill:#c62f2f">' + T("¡sale agua!", "ura ateratzen da!") + '</text>';
+    $("svg-f").innerHTML = s;
+    // lecturas
+    $("l-pe").textContent = f1(PE) + " bar";
+    $("l-ps").textContent = f1(ps) + " bar";
+    $("l-dp").textContent = dp.toFixed(2).replace(".", ",") + " bar";
+    $("l-ag").textContent = Math.round(agua * 100) + " %";
+  }
+
+  var estadoPrevio = "";
+  function estado(){
+    var dp = caida(), e = $("estado"), cls = "estado ok", txt;
+    if (agua >= 0.98) { cls = "estado mal"; txt = T("El agua ha llegado a la pantalla: el aire la arrastra a la máquina. ¡Purga ya!", "Ura pantailara iritsi da: aireak makinara eramaten du. Purgatu orain!"); }
+    else if (purgaAbierta && modo === "manual" && agua <= 0.01) { cls = "estado mal"; txt = T("Ya no queda agua: cierra la purga, se está escapando aire.", "Ez da urik geratzen: itxi purga, airea ihes egiten ari da."); }
+    else if (dp > 0.5) { cls = "estado mal"; txt = T("Cartucho colmatado: la presión cae " + dp.toFixed(2).replace(".", ",") + " bar. Hay que cambiar el cartucho.", "Kartutxoa buxatuta: presioa " + dp.toFixed(2).replace(".", ",") + " bar jaisten da. Kartutxoa aldatu behar da."); }
+    else if (agua > 0.75 && modo === "manual") { cls = "estado"; txt = T("El agua pasa de la marca de máximo: abre la purga.", "Ura maximoaren marka gainditzen ari da: ireki purga."); }
+    else if (dp > 0.3) { cls = "estado"; txt = T("El cartucho se está ensuciando: vigila la caída de presión.", "Kartutxoa zikintzen ari da: zaindu presio-jaitsiera."); }
+    else txt = T("Bien: el filtro separa el agua y la suciedad y la presión casi no cae.", "Ondo: iragazkiak ura eta zikinkeria bereizten ditu eta presioa ia ez da jaisten.");
+    if (txt !== estadoPrevio) { e.textContent = txt; estadoPrevio = txt; }
+    e.className = cls;
+  }
+
+  function textos(){
+    var h = horas();
+    $("h-t").textContent = h.toLocaleString("es-ES") + " h";
+    var b = $("b-purga");
+    b.hidden = modo !== "manual";
+    b.textContent = purgaAbierta ? T("Cerrar la purga", "Purga itxi") : T("Abrir la purga", "Purga ireki");
+    b.setAttribute("aria-pressed", purgaAbierta ? "true" : "false");
+    estadoPrevio = ""; estado();
+  }
+
+  $("h").addEventListener("input", textos);
+  $("b-purga").addEventListener("click", function(){ purgaAbierta = !purgaAbierta; textos(); });
+  $("b-cart").addEventListener("click", function(){ $("h").value = 0; textos(); });
+  $("modo").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    modo = b.getAttribute("data-m"); purgaAbierta = false;
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    textos();
+  });
+
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t;
+    if (!$("svg-f").closest(".panel").hidden) {
+      // nuevas partículas: menos caudal si el cartucho está muy sucio
+      crea += dt * 14 * (1 - 0.5 * sucio());
+      while (crea >= 1) { crea -= 1; parts.push(nueva()); }
+      parts.forEach(function(p){ mover(p, dt); });
+      parts = parts.filter(function(p){ return !p.muerta; });
+      // purga automática: el flotador abre al subir el agua y cierra cuando casi no queda
+      if (modo === "auto") { if (agua > 0.5) purgaAbierta = true; else if (agua < 0.08) purgaAbierta = false; }
+      if (purgaAbierta) {
+        if (agua > 0) { agua = Math.max(0, agua - 0.22 * dt); if (Math.random() < 0.6) goteo.push({ x: 170 + (Math.random() - 0.5) * 4, y: 248 }); }
+      }
+      goteo.forEach(function(g){ g.y += 110 * dt; });
+      goteo = goteo.filter(function(g){ return g.y < 272; });
+      pintarFiltro(t / 1000);
+      estado();
+      if (modo === "auto" && $("b-purga").hidden === false) textos();
+    }
+    requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(function(){ dibujoFRL(); textos(); pintarFiltro(0); });
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circuitos neumáticos básicos</title>
+<meta name="description" content="Esquemas neumáticos básicos interactivos: cómo se lee un esquema, mando directo e indirecto, mando desde dos puntos (O) y a dos manos (Y), ida y vuelta automática y regulación de velocidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.c-n{font:600 10px Poppins,sans-serif;fill:#242d5f}
+.c-id{font:700 10.5px Poppins,sans-serif;fill:#b45f00}
+.c-b{font:700 9.5px Poppins,sans-serif;fill:#5d6382;letter-spacing:.04em}
+.c-s{font:600 8.5px Poppins,sans-serif;fill:#5d6382}
+.circ [data-v]{cursor:pointer}
+.circ,.pulsador{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.circ{touch-action:manipulation}
+.mando-fijo .chips{justify-content:center}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Circuitos" data-eu="Pneumatika · Zirkuituak"></p>
+      <h1 data-es="Circuitos neumáticos básicos" data-eu="Oinarrizko zirkuitu neumatikoak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. NOLA IRAKURRI ============ -->
+  <section class="panel" data-tab="irakurri" data-es="Cómo se lee" data-eu="Nola irakurri">
+    <div class="card">
+      <p class="es">Un <span class="clave">esquema neumático</span> se dibuja <b>por pisos</b>, siguiendo el camino de la señal: <b>abajo</b> la alimentación de aire, encima los elementos que dan las señales (pulsadores, finales de carrera), luego las válvulas que mandan, y <b>arriba</b> los cilindros.</p>
+      <p class="eu"><span class="clave">Eskema neumatikoa</span> <b>solairuka</b> marrazten da, seinalearen bideari jarraituz: <b>behean</b> aire-hornidura, haren gainean seinaleak ematen dituzten elementuak (sakagailuak, ibilbide-amaierak), gero agintzen duten balbulak, eta <b>goian</b> zilindroak.</p>
+    </div>
+    <figure class="fig"><svg id="c-lee" class="circ" viewBox="0 0 400 290" role="img" aria-label="Esquema de ejemplo con sus pisos"></svg>
+      <figcaption data-es="Mando indirecto de un cilindro de doble efecto, dibujado en reposo" data-eu="Efektu bikoitzeko zilindro baten zeharkako agintea, atsedenean marraztuta"></figcaption></figure>
+    <div class="card">
+      <h2 data-es="Numeración" data-eu="Zenbakiak"></h2>
+      <div class="tabla"><table>
+        <tr><th data-es="Número" data-eu="Zenbakia"></th><th data-es="Qué es" data-eu="Zer da"></th></tr>
+        <tr><td><b>0.1</b></td><td><span class="es">Alimentación: unidad de mantenimiento (grupo 0).</span><span class="eu">Hornidura: mantentze-unitatea (0 taldea).</span></td></tr>
+        <tr><td><b>1.0</b></td><td><span class="es">El cilindro (actuador) del grupo 1. El segundo cilindro sería 2.0.</span><span class="eu">1 taldeko zilindroa (eragingailua). Bigarren zilindroa 2.0 litzateke.</span></td></tr>
+        <tr><td><b>1.1</b></td><td><span class="es">La válvula que manda el cilindro (distribuidora).</span><span class="eu">Zilindroa agintzen duen balbula (banaketakoa).</span></td></tr>
+        <tr><td><b>1.2 · 1.4 …</b></td><td><span class="es">Números <b>pares</b>: elementos que hacen <b>salir</b> el cilindro.</span><span class="eu">Zenbaki <b>bikoitiak</b>: zilindroa <b>irtenarazten</b> duten elementuak.</span></td></tr>
+        <tr><td><b>1.3 · 1.5 …</b></td><td><span class="es">Números <b>impares</b>: elementos que lo hacen <b>entrar</b>.</span><span class="eu">Zenbaki <b>bakoitiak</b>: <b>sarrarazten</b> dutenak.</span></td></tr>
+        <tr><td><b>1.01 · 1.02</b></td><td><span class="es">Elementos entre la válvula y el cilindro (reguladores de caudal). 1.02 actúa al salir, 1.01 al entrar.</span><span class="eu">Balbularen eta zilindroaren arteko elementuak (emari-erregulagailuak). 1.02k irtetean eragiten du, 1.01ek sartzean.</span></td></tr>
+      </table></div>
+      <p class="nota es">En algunos libros y en FluidSIM verás otra forma: 1A (cilindro), 1V1 (válvula), 1S1 (pulsador), 0Z (unidad de mantenimiento).</p>
+      <p class="nota eu">Liburu batzuetan eta FluidSIMen beste modu bat ikusiko duzu: 1A (zilindroa), 1V1 (balbula), 1S1 (sakagailua), 0Z (mantentze-unitatea).</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Siempre en reposo</h3><h3 class="eu">Beti atsedenean</h3><p class="es">El esquema se dibuja con todo <b>sin accionar</b> y los cilindros dentro. Los tubos se unen a la casilla de reposo de cada válvula.</p><p class="eu">Eskema <b>ezer eragin gabe</b> marrazten da, zilindroak barruan direla. Tutuak balbula bakoitzaren atseden-laukira lotzen dira.</p></div>
+      <div class="card"><h3 class="es">Líneas</h3><h3 class="eu">Lerroak</h3><p class="es">Línea continua: tubo de trabajo. Línea de <b>trazos</b>: tubo de pilotaje (señal). Un <b>punto</b> indica que dos tubos están unidos; si se cruzan sin punto, no lo están.</p><p class="eu">Lerro jarraitua: lan-tutua. Lerro <b>etena</b>: pilotaje-tutua (seinalea). <b>Puntu</b> batek bi tutu lotuta daudela adierazten du; punturik gabe gurutzatzen badira, ez daude lotuta.</p></div>
+      <div class="card"><h3 class="es">Colores en esta ficha</h3><h3 class="eu">Koloreak fitxa honetan</h3><p class="es"><b style="color:#3a7bd5">Azul</b>: tubo con presión. <b style="color:#7d8594">Gris</b>: sin presión (abierto a escape). Las rayitas blancas que corren indican aire en movimiento.</p><p class="eu"><b style="color:#3a7bd5">Urdina</b>: presiodun tutua. <b style="color:#7d8594">Grisa</b>: presiorik gabe (ihesera irekita). Mugitzen diren marra zuriek airea mugitzen ari dela adierazten dute.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. AGINTE ZUZENA ============ -->
+  <section class="panel" data-tab="zuzena" data-es="Mando directo" data-eu="Aginte zuzena" hidden>
+    <div class="card">
+      <p class="es">El pulsador 3/2 <b>1.1</b> manda <b>directamente</b> el cilindro de simple efecto <b>1.0</b>: mientras lo aprietas, el aire pasa de 1 a 2 y el cilindro sale; al soltarlo, el aire escapa por 3 y el muelle lo hace entrar. Solo sirve para cilindros pequeños y cerca del operario.</p>
+      <p class="eu"><b>1.1</b> 3/2 sakagailuak efektu bakuneko <b>1.0</b> zilindroa <b>zuzenean</b> agintzen du: sakatzen duzun bitartean, airea 1etik 2ra igarotzen da eta zilindroa irteten da; askatzean, airea 3tik ihes egiten du eta malgukiak sarrarazten du. Zilindro txikietarako eta operariotik gertu daudenetarako bakarrik balio du.</p>
+    </div>
+    <figure class="fig"><svg id="c-zuz" class="circ" viewBox="0 0 340 225" role="img" aria-label="Mando directo de un cilindro de simple efecto"></svg></figure>
+    <div class="estado" id="e-zuz"></div>
+    <div class="mando-fijo"><div class="chips"><button type="button" class="pulsador" data-c="zuz" data-v="1.1" data-es="Mantén apretado 1.1" data-eu="Eutsi sakatuta 1.1"></button></div></div>
+  </section>
+
+  <!-- ============ 3. ZEHARKAKO AGINTEA ============ -->
+  <section class="panel" data-tab="zeharkakoa" data-es="Mando indirecto" data-eu="Zeharkako agintea" hidden>
+    <div class="card">
+      <p class="es">Los pulsadores no mueven el cilindro: solo mandan una <b>señal de aire</b> (línea de trazos) que <b>pilota</b> la válvula 5/2 <b>1.1</b>. Esta válvula es la que da el aire grande al cilindro. Es <b>biestable</b>: se queda en la última posición aunque sueltes el pulsador (tiene <b>memoria</b>).</p>
+      <p class="eu">Sakagailuek ez dute zilindroa mugitzen: <b>aire-seinale</b> bat bakarrik bidaltzen dute (lerro etena), <b>1.1</b> 5/2 balbula <b>pilotatzen</b> duena. Balbula honek ematen dio aire nagusia zilindroari. <b>Biegonkorra</b> da: azken posizioan geratzen da sakagailua askatu arren (<b>memoria</b> du).</p>
+    </div>
+    <figure class="fig"><svg id="c-ind" class="circ" viewBox="0 0 340 285" role="img" aria-label="Mando indirecto de un cilindro de doble efecto"></svg></figure>
+    <div class="estado" id="e-ind"></div>
+    <div class="mando-fijo"><div class="chips">
+      <button type="button" class="pulsador" data-c="ind" data-v="1.2" data-es="1.2 · Salir" data-eu="1.2 · Irten"></button>
+      <button type="button" class="pulsador" data-c="ind" data-v="1.3" data-es="1.3 · Entrar" data-eu="1.3 · Sartu"></button>
+    </div></div>
+  </section>
+
+  <!-- ============ 4. BI PUNTUTATIK ETA BI ESKUZ ============ -->
+  <section class="panel" data-tab="o-eta" data-es="Dos puntos · Dos manos" data-eu="Bi puntu · Bi esku" hidden>
+    <div class="chips" id="tipo-oy">
+      <button type="button" data-t="O" aria-pressed="true" data-es="O: desde dos puntos" data-eu="EDO: bi puntutatik"></button>
+      <button type="button" data-t="Y" aria-pressed="false" data-es="Y: seguridad a dos manos" data-eu="ETA: bi eskuko segurtasuna"></button>
+    </div>
+    <div class="card">
+      <p class="es" id="oy-es"></p>
+      <p class="eu" id="oy-eu"></p>
+      <p class="nota es">En esta pestaña cada toque <b>aprieta o suelta</b> el pulsador, para poder tener los dos apretados con el ratón.</p>
+      <p class="nota eu">Atal honetan ukitu bakoitzak sakagailua <b>sakatu edo askatzen</b> du, saguarekin biak sakatuta eduki ahal izateko.</p>
+    </div>
+    <figure class="fig"><svg id="c-oy" class="circ" viewBox="0 0 340 300" role="img" aria-label="Mando desde dos puntos o a dos manos"></svg></figure>
+    <div class="estado" id="e-oy"></div>
+    <div class="mando-fijo">
+      <div class="chips">
+        <button type="button" class="pulsador" data-c="oy" data-v="1.2" data-es="Pulsador 1.2" data-eu="1.2 sakagailua"></button>
+        <button type="button" class="pulsador" data-c="oy" data-v="1.4" data-es="Pulsador 1.4" data-eu="1.4 sakagailua"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. JOAN-ETORRI AUTOMATIKOA ============ -->
+  <section class="panel" data-tab="automatikoa" data-es="Ida y vuelta" data-eu="Joan-etorria" hidden>
+    <div class="card">
+      <p class="es">Con un toque en <b>1.2</b> el cilindro sale. Al llegar al final, su leva pisa el <b>final de carrera a1</b> (válvula de rodillo <b>1.3</b>), que pilota la 5/2 por el otro lado: el cilindro <b>vuelve solo</b>.</p>
+      <p class="eu"><b>1.2</b> behin sakatuta zilindroa irteten da. Amaierara iristean, bere espekak <b>a1 ibilbide-amaiera</b> (<b>1.3</b> arrabola-balbula) zapaltzen du, eta horrek 5/2a beste aldetik pilotatzen du: zilindroa <b>bakarrik itzultzen da</b>.</p>
+    </div>
+    <figure class="fig"><svg id="c-aut" class="circ" viewBox="0 0 340 285" role="img" aria-label="Ida y vuelta automática con final de carrera a1"></svg></figure>
+    <div class="estado" id="e-aut"></div>
+    <div class="mando-fijo"><div class="chips"><button type="button" class="pulsador" data-c="aut" data-v="1.2" data-es="1.2 · Marcha" data-eu="1.2 · Martxa"></button></div></div>
+    <div class="recuerda">
+      <h2 data-es="Prueba esto" data-eu="Probatu hau"></h2>
+      <p class="es">Mantén apretado 1.2 todo el rato: el cilindro se queda fuera, porque la 5/2 recibe señal por los dos lados (14 y 12) y no cambia. Vuelve cuando sueltas. Por eso a veces se usa un <a href="finales-carrera.html#neumatikoa">rodillo abatible</a>, que solo da un pulso.</p>
+      <p class="eu">Eutsi 1.2 sakatuta denbora guztian: zilindroa kanpoan geratzen da, 5/2ak bi aldeetatik (14 eta 12) jasotzen duelako seinalea eta ez delako aldatzen. Askatzean itzultzen da. Horregatik batzuetan <a href="finales-carrera.html#neumatikoa">arrabola tolesgarria</a> erabiltzen da, pultsu bat bakarrik ematen duena.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. ABIADURA ============ -->
+  <section class="panel" data-tab="abiadura" data-es="Velocidad" data-eu="Abiadura" hidden>
+    <div class="card">
+      <p class="es">La velocidad se regula con <b>reguladores de caudal unidireccionales</b> (estrangulador + antirretorno) entre la válvula y el cilindro. Se colocan para frenar el <b>aire que sale</b> del cilindro: el aire entra libre por el antirretorno y sale frenado por el estrangulador. <b>1.02</b> regula la salida y <b>1.01</b> la entrada.</p>
+      <p class="eu">Abiadura <b>norabide bakarreko emari-erregulagailuekin</b> (itogailua + atzera-ezina) erregulatzen da, balbularen eta zilindroaren artean. Zilindrotik <b>ateratzen den airea</b> balaztatzeko jartzen dira: airea libre sartzen da atzera-ezinetik eta balaztatuta ateratzen da itogailutik. <b>1.02</b>k irteera erregulatzen du eta <b>1.01</b>ek sarrera.</p>
+    </div>
+    <figure class="fig"><svg id="c-vel" class="circ" viewBox="0 0 340 280" role="img" aria-label="Regulación de velocidad de un cilindro de doble efecto"></svg></figure>
+    <div class="lectura-g"><div><small data-es="Tiempo de salida" data-eu="Irteera-denbora"></small><b id="l-ts"></b></div><div><small data-es="Tiempo de entrada" data-eu="Sarrera-denbora"></small><b id="l-te"></b></div></div>
+    <div class="estado" id="e-vel"></div>
+    <div class="mando-fijo">
+      <div class="chips"><button type="button" class="pulsador" data-c="vel" data-v="1.1" data-es="Mover la palanca de 1.1" data-eu="1.1en palanka mugitu"></button></div>
+      <div class="deslizador"><label><span data-es="1.02 · regula la salida" data-eu="1.02 · irteera erregulatzen du"></span><output id="r2-t"></output></label><input id="r2" type="range" min="5" max="100" step="5" value="40"></div>
+      <div class="deslizador"><label><span data-es="1.01 · regula la entrada" data-eu="1.01 · sarrera erregulatzen du"></span><output id="r1-t"></output></label><input id="r1" type="range" min="5" max="100" step="5" value="100"></div>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MAR = "#242d5f", AZUL = "#3a7bd5", GRIS = "#9aa3b2", NAR = "#f39200";
+  function r(v){ return Math.round(v * 10) / 10; }
+
+  /* =====================================================================
+     MINI-MOTOR DE ESQUEMAS NEUMÁTICOS
+     Las válvulas se dibujan igual que en valvulas.js (casillas, flechas, «T»),
+     pero más pequeñas, para que quepa un circuito entero.
+     · Cada tubo pertenece a una «red» (net). La red "P" es la alimentación.
+     · Si una casilla activa tiene una flecha 1 → k, la red de 1 pasa presión a la de k.
+     · Con la presión de cada red se decide la posición de las válvulas pilotadas
+       y hacia dónde se mueve el cilindro.
+     ===================================================================== */
+
+  // Dónde está cada vía en una casilla, como fracción del lado (y=1 abajo: 1, 3, 5; y=0 arriba: 2, 4)
+  var PUERTOS = {
+    3: { 1: [1 / 3, 1], 3: [2 / 3, 1], 2: [1 / 3, 0] },
+    5: { 5: [0.2, 1], 1: [0.5, 1], 3: [0.8, 1], 4: [0.3, 0], 2: [0.7, 0] }
+  };
+  // f = flechas (de vía a vía), b = vías tapadas
+  var CASILLAS = {
+    paso: { f: [[1, 2]], b: [3] },          escape3: { f: [[2, 3]], b: [1] },
+    a5: { f: [[1, 2], [4, 5]], b: [3] },    b5: { f: [[1, 4], [2, 3]], b: [5] }
+  };
+  // Accionamientos (los mismos dibujos que valvulas.js), hacia la derecha desde (0,0)
+  var ACC = {
+    muelle:   '<path d="M0 0l4-8 6 16 6-16 6 16 6-16 4 8"/>',
+    pulsador: '<path d="M0 0h14M14-9v18"/><path class="cab-p" d="M14-9a9 9 0 0 1 0 18"/>',
+    palanca:  '<path d="M0 0h10l14-14"/><circle cx="26" cy="-16" r="3" fill="' + MAR + '"/>',
+    rodillo:  '<path d="M0 0h12"/><circle class="cab-p" cx="20" cy="0" r="8"/>',
+    piloto:   '<path d="M10 0h18" stroke-dasharray="4 3"/><path d="M10-6L0 0l10 6z" fill="' + MAR + '"/>'
+  };
+
+  function puerto(v, k){ var f = PUERTOS[v.vias][k]; return [r(v.xr + f[0] * v.b), r(v.y + f[1] * v.b)]; }
+
+  function flecha(x1, y1, x2, y2){
+    var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L;
+    var ax = x1 + ux * 3, ay = y1 + uy * 3, bx = x2 - ux * 3, by = y2 - uy * 3, h = 6, w = 3;
+    var cx = bx - ux * h, cy = by - uy * h;
+    return '<path d="M' + r(ax) + ' ' + r(ay) + 'L' + r(cx) + ' ' + r(cy) + '" stroke="' + MAR + '" stroke-width="1.6"/>' +
+           '<path d="M' + r(bx) + ' ' + r(by) + 'L' + r(cx - uy * w) + ' ' + r(cy + ux * w) + 'L' + r(cx + uy * w) + ' ' + r(cy - ux * w) + 'z" fill="' + MAR + '"/>';
+  }
+
+  /* ---- Válvula ---- */
+  function dibujaValvula(v, C){
+    var s = "", b = v.b, k = b / 60, P = PUERTOS[v.vias], n = v.cas.length;
+    var x0 = v.xr - v.reposo * b;
+    // vías fijas: rabillo y escape (triángulo) en 3 y 5
+    Object.keys(P).forEach(function(num){
+      var p = puerto(v, num);
+      if (P[num][1] === 1) {
+        s += '<path d="M' + p[0] + ' ' + p[1] + 'v6" stroke="' + MAR + '" stroke-width="1.6"/>';
+        if (num == 3 || num == 5) s += '<path d="M' + (p[0] - 4) + ' ' + (p[1] + 6) + 'h8l-4 6z" fill="#fff" stroke="' + MAR + '" stroke-width="1.4"/>';
+        s += '<text class="c-s" x="' + (p[0] + 2) + '" y="' + (p[1] + 21) + '">' + num + '</text>';
+      } else {
+        s += '<text class="c-s" x="' + (p[0] + 2) + '" y="' + (p[1] - 3) + '">' + num + '</text>';
+      }
+    });
+    // cuerpo móvil: se desplaza para poner la casilla activa encima de las vías
+    s += '<g transform="translate(' + r(v.off) + ' 0)">';
+    v.cas.forEach(function(nom, i){
+      var bx = x0 + i * b, c = CASILLAS[nom];
+      s += '<rect x="' + bx + '" y="' + v.y + '" width="' + b + '" height="' + b + '" fill="' + (i === v.i ? "#e3eefa" : "#fff") + '" stroke="' + MAR + '" stroke-width="1.8"/>';
+      // las vías de esta casilla (dibujo interior)
+      function q(num){ var f = P[num]; return [bx + f[0] * b, v.y + f[1] * b]; }
+      (c.f || []).forEach(function(par){ var a = q(par[0]), z = q(par[1]); s += flecha(a[0], a[1], z[0], z[1]); });
+      (c.b || []).forEach(function(num){
+        var p = q(num), yy = v.y + (P[num][1] === 0 ? b * 0.22 : b * 0.78);
+        s += '<path d="M' + r(p[0]) + ' ' + (P[num][1] === 0 ? v.y : v.y + b) + 'V' + r(yy) + 'M' + r(p[0] - 4) + ' ' + r(yy) + 'h8" stroke="' + MAR + '" stroke-width="1.6"/>';
+      });
+    });
+    function acc(tipo, x, lado){
+      var kk = tipo === "rodillo" ? k * 1.1 : k;
+      var pulsado = (tipo === "pulsador" || tipo === "rodillo") && v.i === 0;
+      return '<g transform="translate(' + x + ' ' + (v.y + b / 2) + ') scale(' + (lado * kk) + ' ' + kk + ')" stroke="' + MAR + '" stroke-width="' + r(1.8 / kk) + '" fill="none">' +
+             ACC[tipo].replace('class="cab-p"', 'fill="' + (pulsado ? NAR : "#fff") + '"') + '</g>';
+    }
+    s += acc(v.izq, x0, -1) + acc(v.der, x0 + n * b, 1);
+    s += '</g>';
+    // zona que se puede tocar (pulsadores y palancas)
+    if (v.toca) s = '<g data-v="' + v.id + '">' + '<rect x="' + (x0 - 22) + '" y="' + (v.y - 8) + '" width="' + (n * b + 44) + '" height="' + (b + 16) + '" fill="transparent"/>' + s + '</g>';
+    s += '<text class="c-id" x="' + v.etq[0] + '" y="' + v.etq[1] + '"' + (v.etq[2] ? ' text-anchor="' + v.etq[2] + '"' : '') + '>' + v.id + (v.nombre ? " " + v.nombre : "") + '</text>';
+    return s;
+  }
+
+  /* ---- Cilindro ----  cuerpo de x a x+w; émbolo de 10; vástago hasta x+w+10 (dentro) o x+w+10+S (fuera) */
+  function dibujaCilindro(c, C){
+    var s = "", x = c.x, y = c.y, w = c.w, h = c.h, S = w - 18, px = x + 4 + c.pos * S, punta = px + 10 + w - 4;
+    var pt = C.P[c.tras], pv = c.del && C.P[c.del];
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#f4f6f9" stroke="' + MAR + '" stroke-width="2.2"/>';
+    s += '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + r(px - x - 2) + '" height="' + (h - 4) + '" fill="#bcd4f6" opacity="' + (pt ? 1 : 0.25) + '"/>';
+    if (c.del) s += '<rect x="' + r(px + 10) + '" y="' + (y + 2) + '" width="' + r(x + w - 2 - px - 10) + '" height="' + (h - 4) + '" fill="#bcd4f6" opacity="' + (pv ? 1 : 0.25) + '"/>';
+    else {
+      // simple efecto: muelle delante del émbolo y respiradero
+      var a = px + 10, z = x + w - 2, d = "M" + r(a) + " " + (y + h / 2);
+      for (var k = 1; k <= 8; k++) d += "L" + r(a + (z - a) * k / 8) + " " + (k % 2 ? y + 5 : y + h - 5);
+      s += '<path d="' + d + '" stroke="' + MAR + '" stroke-width="1.3" fill="none"/>';
+      s += '<path d="M' + (x + w - 10) + ' ' + (y + h) + 'v5" stroke="' + MAR + '" stroke-width="1.6"/>';
+    }
+    s += '<rect x="' + r(px) + '" y="' + (y + 2) + '" width="10" height="' + (h - 4) + '" fill="' + GRIS + '" stroke="' + MAR + '"/>';
+    s += '<rect x="' + r(px + 10) + '" y="' + (y + h / 2 - 4) + '" width="' + r(punta - px - 10) + '" height="8" fill="#c9cfd8" stroke="' + MAR + '"/>';
+    s += '<rect x="' + (x + w) + '" y="' + (y + h / 2 - 6) + '" width="3" height="12" fill="' + MAR + '"/>';
+    if (c.leva) s += '<path d="M' + r(punta) + ' ' + (y + h / 2 + 2) + 'h6v12h-6z" fill="' + NAR + '" stroke="' + MAR + '" stroke-width="1.2"/>';
+    // marcas de los finales de carrera (a1…)
+    (c.marcas || []).forEach(function(m){
+      var mx = x + w + 10 + m.pos * S + 3;
+      s += '<path d="M' + r(mx) + ' ' + (y + h / 2 + 18) + 'v14" stroke="' + MAR + '" stroke-width="1.8"/>';
+      s += '<text class="c-id" x="' + r(mx) + '" y="' + (y + h / 2 + 43) + '" text-anchor="middle">' + m.txt + '</text>';
+    });
+    s += '<text class="c-id" x="' + x + '" y="' + (y - 6) + '">1.0</text>';
+    return s;
+  }
+
+  /* ---- Procesador de señal O / Y ---- */
+  function dibujaProc(p, C){
+    var s = "", x = p.x, y = p.y, sx = C.P[p.ex], sy = C.P[p.ey];
+    s += '<rect x="' + (x - 25) + '" y="' + y + '" width="50" height="22" fill="#fff" stroke="' + MAR + '" stroke-width="1.8"/>';
+    if (p.tipo === "O") {
+      var bola = sx && !sy ? 9 : (!sx && sy ? -9 : p.bola || 0); p.bola = bola;
+      s += '<path d="M' + (x - 19) + ' ' + (y + 4) + 'l6 7-6 7M' + (x + 19) + ' ' + (y + 4) + 'l-6 7 6 7" stroke="' + MAR + '" stroke-width="1.5" fill="none"/>';
+      s += '<circle cx="' + (x + bola) + '" cy="' + (y + 11) + '" r="5.5" fill="#c62f2f" stroke="' + MAR + '" stroke-width="1.4"/>';
+    } else {
+      var c = sx && !sy ? 6 : (!sx && sy ? -6 : 0);
+      s += '<rect x="' + (x - 12 + c) + '" y="' + (y + 6) + '" width="24" height="10" fill="#c62f2f" stroke="' + MAR + '" stroke-width="1.4"/>';
+      s += '<path d="M' + (x - 19) + ' ' + (y + 3) + 'v16M' + (x + 19) + ' ' + (y + 3) + 'v16" stroke="' + MAR + '" stroke-width="1.5"/>';
+    }
+    s += '<text class="c-id" x="' + (x + 4) + '" y="' + (y - 4) + '">' + p.id + ' <tspan class="c-s">' + (p.tipo === "O" ? T("válvula O", "EDO balbula") : T("válvula Y", "ETA balbula")) + '</tspan></text>';
+    return s;
+  }
+
+  /* ---- Regulador de caudal unidireccional en un tubo vertical (x, yc) ----
+     El antirretorno (bola sobre su asiento) deja subir el aire libre hacia el cilindro;
+     el que baja tiene que pasar por el estrangulador. */
+  function dibujaRegulador(g, C){
+    var x = g.x, y = g.yc, s = '<g transform="translate(' + x + ' ' + y + ') scale(1.25) translate(' + (-x) + ' ' + (-y) + ')">', frena = g.frena;
+    s += '<path d="M' + x + ' ' + (y - 16) + 'H' + (x + 15) + 'V' + (y + 16) + 'H' + x + '" stroke="' + MAR + '" stroke-width="1.6" fill="none"/>';
+    s += '<path d="M' + (x - 6) + ' ' + (y - 9) + 'c5 4 5 14 0 18M' + (x + 6) + ' ' + (y - 9) + 'c-5 4-5 14 0 18" stroke="' + (frena ? NAR : MAR) + '" stroke-width="' + (frena ? 2.4 : 1.6) + '" fill="none"/>';
+    s += '<path d="M' + (x - 9) + ' ' + (y + 11) + 'L' + (x + 7) + ' ' + (y - 9) + '" stroke="' + MAR + '" stroke-width="1.4"/><path d="M' + (x + 9) + ' ' + (y - 12) + 'l-7 2 4 4z" fill="' + MAR + '"/>';
+    s += '<path d="M' + (x + 9) + ' ' + (y - 3) + 'L' + (x + 15) + ' ' + (y + 5) + 'L' + (x + 21) + ' ' + (y - 3) + '" stroke="' + MAR + '" stroke-width="1.5" fill="none"/>';
+    s += '<circle cx="' + (x + 15) + '" cy="' + (y - 3 - (g.libre ? 5 : 0)) + '" r="4" fill="#fff" stroke="' + MAR + '" stroke-width="1.5"/>';
+    s += '</g><text class="c-id" x="' + (x - 13) + '" y="' + (y + 4) + '" text-anchor="end">' + g.id + '</text>';
+    return s;
+  }
+
+  /* ---- Unidad de mantenimiento, símbolo simplificado ---- */
+  function dibujaFRL(x, y){
+    return '<rect x="' + (x - 12) + '" y="' + (y - 15) + '" width="24" height="30" fill="#fff" stroke="' + MAR + '" stroke-width="1.6"/>' +
+           '<path d="M' + x + ' ' + (y - 11) + 'l8 8-8 8-8-8z M' + x + ' ' + (y - 11) + 'v16 M' + (x - 5) + ' ' + (y + 9) + 'h10" stroke="' + MAR + '" stroke-width="1.4" fill="none"/>' +
+           '<path d="M' + (x + 12) + ' ' + y + 'h4" stroke="' + AZUL + '" stroke-width="3"/>' +
+           '<text class="c-id" x="' + (x - 12) + '" y="' + (y - 19) + '">0.1</text>';
+  }
+
+  /* ---- Resolver: presión de cada red y posición de cada válvula ---- */
+  function resolver(C){
+    for (var it = 0; it < 8; it++) {
+      var P = { P: true }, cambio = true;
+      while (cambio) {
+        cambio = false;
+        C.valv.forEach(function(v){
+          (CASILLAS[v.cas[v.i]].f || []).forEach(function(f){
+            var a = v.net[f[0]], b = v.net[f[1]];
+            if (a && b && P[a] && !P[b]) { P[b] = true; cambio = true; }
+          });
+        });
+        (C.proc || []).forEach(function(p){
+          var on = p.tipo === "O" ? (P[p.ex] || P[p.ey]) : (P[p.ex] && P[p.ey]);
+          if (on && !P[p.sa]) { P[p.sa] = true; cambio = true; }
+        });
+      }
+      C.P = P;
+      var otra = false;
+      C.valv.forEach(function(v){
+        var ni = v.i;
+        if (v.mando === "pulsador") ni = v.pulsado ? 0 : v.reposo;
+        else if (v.mando === "rodillo") ni = C.cil.pos >= 0.97 ? 0 : v.reposo;
+        else if (v.mando === "piloto") ni = P[v.p14] ? 0 : v.reposo;
+        else if (v.mando === "biestable") { var a = P[v.p14], z = P[v.p12]; if (a && !z) ni = 0; else if (z && !a) ni = 1; }
+        if (ni !== v.i) { v.i = ni; otra = true; }
+      });
+      if (!otra) break;
+    }
+  }
+
+  /* ---- Un paso de la simulación: mueve el cilindro y dibuja ---- */
+  function paso(C, dt, t){
+    resolver(C);
+    var c = C.cil, P = C.P, obj = c.pos, vel = 0.8;
+    if (c.del) {
+      if (P[c.tras] && !P[c.del]) { obj = 1; vel = C.velSalida ? C.velSalida() : 0.8; }
+      else if (P[c.del] && !P[c.tras]) { obj = 0; vel = C.velEntrada ? C.velEntrada() : 0.8; }
+    } else { obj = P[c.tras] ? 1 : 0; vel = P[c.tras] ? 0.8 : 1.0; }
+    var antes = c.pos;
+    c.pos += Math.max(-vel * dt, Math.min(vel * dt, obj - c.pos));
+    if (Math.abs(c.pos - obj) < 1e-4) c.pos = obj;
+    var dir = c.pos > antes ? 1 : c.pos < antes ? -1 : 0;
+    C.dir = dir;
+    // aire en movimiento: "pre" entra en una cámara, "esc" sale de la otra
+    C.flujo = {};
+    if (dir > 0) { C.flujo[c.tras] = "pre"; if (c.del) C.flujo[c.del] = "esc"; }
+    if (dir < 0) { if (c.del) { C.flujo[c.del] = "pre"; C.flujo[c.tras] = "esc"; } else C.flujo[c.tras] = "esc"; }
+    // el cuerpo de cada válvula se desliza hacia su casilla activa
+    C.valv.forEach(function(v){ var o = (v.reposo - v.i) * v.b; v.off += (o - v.off) * Math.min(1, dt * 16); if (Math.abs(o - v.off) < 0.2) v.off = o; });
+    dibujar(C, t);
+    if (C.alPaso) C.alPaso(C);
+  }
+
+  function dibujar(C, t){
+    var s = "", P = C.P, F = C.flujo || {};
+    if (C.fondo) s += C.fondo();
+    // tubos: primero el color, encima las rayitas que corren si el aire se mueve
+    C.tubos.forEach(function(tb){
+      var on = tb.net === "P" || P[tb.net];
+      s += '<path d="' + tb.d + '" stroke="' + (on ? AZUL : GRIS) + '" stroke-width="' + (tb.pil ? 2 : 3) + '" fill="none"' + (tb.pil ? ' stroke-dasharray="6 4"' : '') + ' stroke-linejoin="round"/>';
+      if (F[tb.net]) {
+        var off = (t * 36) % 16 * (F[tb.net] === "pre" ? -1 : 1);
+        s += '<path d="' + tb.d + '" stroke="#fff" stroke-width="1.3" fill="none" stroke-dasharray="4 12" stroke-dashoffset="' + r(off) + '"/>';
+      }
+    });
+    (C.puntos || []).forEach(function(p){ s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + AZUL + '"/>'; });
+    (C.regs || []).forEach(function(g){ s += dibujaRegulador(g, C); });
+    C.valv.forEach(function(v){
+      s += dibujaValvula(v, C);
+      // soplido en el escape por el que sale el aire del cilindro
+      (CASILLAS[v.cas[v.i]].f || []).forEach(function(f){
+        if ((f[1] === 3 || f[1] === 5) && F[v.net[f[0]]] === "esc") {
+          var p = puerto(v, f[1]), u = (t * 3) % 1;
+          s += '<path d="M' + (p[0] - 5) + ' ' + r(p[1] + 26 + u * 7) + 'q5 4 10 0" stroke="' + AZUL + '" stroke-width="1.4" fill="none" opacity="' + r(1 - u) + '"/>';
+        }
+      });
+    });
+    (C.proc || []).forEach(function(p){ s += dibujaProc(p, C); });
+    s += dibujaCilindro(C.cil, C);
+    s += dibujaFRL(C.frl[0], C.frl[1]);
+    if (C.extra) s += C.extra(C);
+    C.svg.innerHTML = s;
+  }
+
+  /* Crea una válvula con sus valores por defecto */
+  function V(o){
+    o.i = o.reposo = 1; o.off = 0;
+    return o;
+  }
+
+  /* =====================================================================
+     LOS CIRCUITOS
+     Cilindro: cuerpo 120×30. Toma trasera en x+10 y delantera en x+w−10 (abajo).
+     Válvula 5/2 de lado 36: vías 4 en xr+10.8, 2 en xr+25.2, 5/1/3 en xr+7.2 / 18 / 28.8.
+     Válvula 3/2 de lado 30: vías 1 y 2 en xr+10, 3 en xr+20.
+     ===================================================================== */
+  var CIR = {};
+
+  // ---- Mando directo: pulsador 3/2 → cilindro de simple efecto ----
+  CIR.zuz = {
+    svg: $("c-zuz"),
+    cil: { x: 50, y: 30, w: 120, h: 30, pos: 0, tras: "A" },
+    valv: [V({ id: "1.1", vias: 3, b: 36, xr: 118, y: 116, cas: ["paso", "escape3"], izq: "pulsador", der: "muelle", mando: "pulsador", toca: true,
+               net: { 1: "P", 2: "A" }, etq: [160, 110] })],
+    tubos: [{ net: "A", d: "M130 116V86H60V60" }, { net: "P", d: "M44 200H130V152" }],
+    frl: [30, 200],
+    alPaso: function(C){
+      var v = C.valv[0], e = $("e-zuz");
+      e.className = "estado" + (v.pulsado ? " ok" : "");
+      e.textContent = v.pulsado ? (C.cil.pos < 1 ? T("1.1 apretado: el aire pasa de 1 a 2 y llena el cilindro, que sale.", "1.1 sakatuta: airea 1etik 2ra igarotzen da eta zilindroa betetzen du, irteten da.") : T("Cilindro fuera mientras mantengas apretado 1.1.", "Zilindroa kanpoan, 1.1 sakatuta mantentzen duzun bitartean."))
+                                : (C.cil.pos > 0 ? T("Suelto: el muelle cierra 1.1, el aire del cilindro escapa por 3 y el muelle del cilindro lo hace entrar.", "Askatuta: malgukiak 1.1 ixten du, zilindroko airea 3tik ihes egiten du eta zilindroaren malgukiak sarrarazten du.") : T("En reposo: 1.1 cerrada (1 tapada) y el cilindro dentro. Toca el pulsador del dibujo y mantenlo apretado.", "Atsedenean: 1.1 itxita (1 itxita) eta zilindroa barruan. Ukitu marrazkiko sakagailua eta eutsi sakatuta."));
+    }
+  };
+
+  // ---- Mando indirecto: 1.2 y 1.3 pilotan la 5/2 biestable 1.1 ----
+  function indirecto(svg, conRodillo){
+    var C = {
+      svg: svg,
+      cil: { x: 50, y: 30, w: 120, h: 30, pos: 0, tras: "A", del: "B", leva: conRodillo, marcas: conRodillo ? [{ pos: 1, txt: "a1" }] : null },
+      valv: [
+        V({ id: "1.1", vias: 5, b: 36, xr: 150, y: 110, cas: ["b5", "a5"], izq: "piloto", der: "piloto", mando: "biestable", p14: "X", p12: "Y",
+            net: { 1: "P", 4: "A", 2: "B" }, etq: [212, 104] }),
+        V({ id: "1.2", vias: 3, b: 30, xr: 46, y: 196, cas: ["paso", "escape3"], izq: "pulsador", der: "muelle", mando: "pulsador", toca: true,
+            net: { 1: "P", 2: "X" }, etq: [16, 189] }),
+        V({ id: "1.3", vias: 3, b: 30, xr: 252, y: 196, cas: ["paso", "escape3"], izq: conRodillo ? "rodillo" : "pulsador", der: "muelle",
+            mando: conRodillo ? "rodillo" : "pulsador", toca: !conRodillo, nombre: conRodillo ? "(a1)" : "", net: { 1: "P", 2: "Y" }, etq: [222, 189] })
+      ],
+      tubos: [
+        { net: "A", d: "M160.8 110V90H60V60" }, { net: "B", d: "M175.2 110V76H160V60" },
+        { net: "X", pil: true, d: "M56 196V128H97" }, { net: "Y", pil: true, d: "M262 196V128H203" },
+        { net: "P", d: "M42 262H262V226M56 262V226M168 262V146" }
+      ],
+      puntos: [[56, 262], [168, 262]],
+      frl: [28, 262]
+    };
+    C.valv[0].i = 1;
+    return C;
+  }
+  CIR.ind = indirecto($("c-ind"), false);
+  CIR.ind.alPaso = function(C){
+    var v = C.valv[0], e = $("e-ind"), b2 = C.valv[1].pulsado, b3 = C.valv[2].pulsado, txt;
+    if (b2 && b3) txt = T("Señal por 14 y por 12 a la vez: la 5/2 no cambia, se queda como estaba.", "Seinalea 14tik eta 12tik batera: 5/2a ez da aldatzen, zegoen bezala geratzen da.");
+    else if (b2) txt = T("1.2 manda aire al pilotaje 14: la 5/2 pasa a 1 → 4 y el cilindro sale.", "1.2k airea bidaltzen dio 14 pilotajeari: 5/2a 1 → 4 posiziora pasatzen da eta zilindroa irteten da.");
+    else if (b3) txt = T("1.3 manda aire al pilotaje 12: la 5/2 pasa a 1 → 2 y el cilindro entra.", "1.3k airea bidaltzen dio 12 pilotajeari: 5/2a 1 → 2 posiziora pasatzen da eta zilindroa sartzen da.");
+    else if (v.i === 0) txt = T("Has soltado 1.2 pero el cilindro sigue fuera: la 5/2 biestable tiene memoria. Pulsa 1.3 para que entre.", "1.2 askatu duzu baina zilindroa kanpoan dago oraindik: 5/2 biegonkorrak memoria du. Sakatu 1.3 sar dadin.");
+    else txt = T("En reposo: la 5/2 da aire por 2 (lado del vástago) y el cilindro está dentro. Toca 1.2 en el dibujo.", "Atsedenean: 5/2ak airea 2tik ematen du (zurtoinaren aldea) eta zilindroa barruan dago. Ukitu 1.2 marrazkian.");
+    e.textContent = txt; e.className = "estado" + (b2 || b3 ? " ok" : "");
+  };
+
+  // ---- Ida y vuelta automática: 1.3 es un final de carrera de rodillo en a1 ----
+  CIR.aut = indirecto($("c-aut"), true);
+  CIR.aut.alPaso = function(C){
+    var v = C.valv[0], e = $("e-aut"), b2 = C.valv[1].pulsado, a1 = C.valv[2].i === 0, txt;
+    if (b2 && a1) txt = T("a1 pisado, pero 1.2 sigue apretado: la 5/2 tiene señal por los dos lados y no cambia. Suelta 1.2.", "a1 zapalduta, baina 1.2 sakatuta dago oraindik: 5/2ak bi aldeetatik du seinalea eta ez da aldatzen. Askatu 1.2.");
+    else if (a1) txt = T("La leva pisa a1 (1.3): señal al pilotaje 12, la 5/2 cambia y el cilindro vuelve solo.", "Espekak a1 (1.3) zapaltzen du: seinalea 12 pilotajera, 5/2a aldatzen da eta zilindroa bakarrik itzultzen da.");
+    else if (C.dir > 0) txt = T("El cilindro sale. Cuando llegue al final pisará a1.", "Zilindroa irteten ari da. Amaierara iristean a1 zapalduko du.");
+    else if (C.dir < 0) txt = T("El cilindro vuelve. Ya está listo para otro ciclo.", "Zilindroa itzultzen ari da. Beste ziklo baterako prest dago.");
+    else txt = T("En reposo. Toca el pulsador de marcha 1.2 (basta un toque).", "Atsedenean. Ukitu 1.2 martxa-sakagailua (behin nahikoa da).");
+    e.textContent = txt; e.className = "estado" + (a1 ? " ok" : "");
+  };
+
+  // ---- Dos puntos (O) o dos manos (Y): procesador 1.6 que pilota una 5/2 monoestable ----
+  CIR.oy = {
+    svg: $("c-oy"), toggle: true, tipo: "O",
+    cil: { x: 60, y: 30, w: 120, h: 30, pos: 0, tras: "A", del: "B" },
+    valv: [
+      V({ id: "1.1", vias: 5, b: 36, xr: 170, y: 110, cas: ["b5", "a5"], izq: "piloto", der: "muelle", mando: "piloto", p14: "S",
+          net: { 1: "P", 4: "A", 2: "B" }, etq: [236, 104] }),
+      V({ id: "1.2", vias: 3, b: 30, xr: 44, y: 212, cas: ["paso", "escape3"], izq: "pulsador", der: "muelle", mando: "pulsador", toca: true,
+          net: { 1: "P", 2: "X" }, etq: [14, 205] }),
+      V({ id: "1.4", vias: 3, b: 30, xr: 250, y: 212, cas: ["paso", "escape3"], izq: "pulsador", der: "muelle", mando: "pulsador", toca: true,
+          net: { 1: "P", 2: "Y" }, etq: [220, 205] })
+    ],
+    proc: [{ id: "1.6", tipo: "O", x: 96, y: 170, ex: "X", ey: "Y", sa: "S" }],
+    tubos: [
+      { net: "A", d: "M180.8 110V90H70V60" }, { net: "B", d: "M195.2 110V76H170V60" },
+      { net: "S", pil: true, d: "M96 170V128H117" },
+      { net: "X", d: "M54 212V181H71" }, { net: "Y", d: "M260 212V181H194A6 6 0 0 0 182 181H121" },
+      { net: "P", d: "M38 278H260V242M54 278V242M188 278V146" }
+    ],
+    puntos: [[54, 278], [188, 278]],
+    frl: [24, 278]
+  };
+  CIR.oy.valv[0].i = 1;
+  CIR.oy.alPaso = function(C){
+    var e = $("e-oy"), x = C.valv[1].pulsado, y = C.valv[2].pulsado, s = C.P.S, txt;
+    if (C.tipo === "O") txt = s ? T("Llega aire por 1.2 o por 1.4 (o por los dos): la válvula O da señal a 1.1 y el cilindro sale. La bola tapa la entrada que no sopla.", "Airea 1.2tik edo 1.4tik (edo bietatik) iristen da: EDO balbulak seinalea ematen dio 1.1i eta zilindroa irteten da. Bolak putz egiten ez duen sarrera ixten du.")
+                                : T("Ningún pulsador apretado: sin señal, el muelle deja 1.1 en reposo y el cilindro dentro.", "Sakagailurik sakatu gabe: seinalerik gabe, malgukiak 1.1 atsedenean uzten du eta zilindroa barruan.");
+    else txt = s ? T("Los dos pulsadores a la vez: la válvula Y da señal y el cilindro sale. Las dos manos están fuera de peligro.", "Bi sakagailuak batera: ETA balbulak seinalea ematen du eta zilindroa irteten da. Bi eskuak arriskutik kanpo daude.")
+                 : (x || y) ? T("Solo un pulsador: la válvula Y no deja pasar el aire. El cilindro no sale (o vuelve si ya estaba fuera).", "Sakagailu bakarra: ETA balbulak ez du airea igarotzen uzten. Zilindroa ez da irteten (edo itzultzen da kanpoan bazegoen).")
+                            : T("Ningún pulsador apretado: el cilindro está dentro.", "Sakagailurik sakatu gabe: zilindroa barruan dago.");
+    e.textContent = txt; e.className = "estado" + (s ? " ok" : "");
+  };
+  function textoOY(){
+    var t = CIR.oy.tipo;
+    $("oy-es").innerHTML = t === "O" ? "La <b>válvula O</b> (selectora) <b>1.6</b> deja mandar el cilindro desde <b>dos sitios</b>: vale con apretar 1.2 <b>o</b> 1.4. La bola de dentro impide que el aire se escape por el otro pulsador."
+                                     : "La <b>válvula Y</b> (simultaneidad) <b>1.6</b> solo da señal si se aprietan 1.2 <b>y</b> 1.4 <b>a la vez</b>. Se ponen separados, uno para cada mano: así nadie puede tener la mano debajo de la prensa.";
+    $("oy-eu").innerHTML = t === "O" ? "<b>1.6 EDO balbulak</b> (hautatzailea) zilindroa <b>bi lekutatik</b> agintzen uzten du: nahikoa da 1.2 <b>edo</b> 1.4 sakatzea. Barruko bolak airea beste sakagailutik ihes egitea eragozten du."
+                                     : "<b>1.6 ETA balbulak</b> (aldiberekotasunekoa) 1.2 <b>eta</b> 1.4 <b>batera</b> sakatzen badira bakarrik ematen du seinalea. Bereizita jartzen dira, bat esku bakoitzarentzat: horrela inork ezin du eskua prentsaren azpian eduki.";
+  }
+  $("tipo-oy").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    CIR.oy.tipo = CIR.oy.proc[0].tipo = b.getAttribute("data-t");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    textoOY();
+  });
+
+  // ---- Regulación de velocidad: 5/2 de palanca (biestable) y reguladores 1.01 y 1.02 ----
+  function apertura(id){ return +$(id).value / 100; }
+  CIR.vel = {
+    svg: $("c-vel"),
+    cil: { x: 60, y: 30, w: 120, h: 30, pos: 0, tras: "A", del: "B" },
+    valv: [V({ id: "1.1", vias: 5, b: 36, xr: 150, y: 156, cas: ["b5", "a5"], izq: "palanca", der: "palanca", mando: "palanca", toca: true,
+               net: { 1: "P", 4: "A", 2: "B" }, etq: [214, 150] })],
+    regs: [{ id: "1.01", x: 70, yc: 88 }, { id: "1.02", x: 170, yc: 82 }],
+    tubos: [{ net: "A", d: "M160.8 156V122H70V60" }, { net: "B", d: "M175.2 156V112H170V60" }, { net: "P", d: "M44 252H168V192" }],
+    frl: [30, 252],
+    // velocidad: la marca el regulador por el que SALE el aire
+    velSalida: function(){ return 0.9 * apertura("r2"); },
+    velEntrada: function(){ return 0.9 * apertura("r1"); }
+  };
+  CIR.vel.alPaso = function(C){
+    var g1 = C.regs[0], g2 = C.regs[1];
+    // al salir: entra libre por 1.01 (antirretorno abierto) y sale frenado por 1.02
+    g1.libre = C.dir > 0; g2.frena = C.dir > 0;
+    g2.libre = C.dir < 0; g1.frena = C.dir < 0;
+    var e = $("e-vel");
+    if (C.dir > 0) e.textContent = T("Sale: el aire entra libre por el antirretorno de 1.01 y el del lado del vástago sale frenado por el estrangulador de 1.02.", "Irteten: airea libre sartzen da 1.01en atzera-ezinetik eta zurtoinaren aldekoa 1.02ren itogailutik balaztatuta ateratzen da.");
+    else if (C.dir < 0) e.textContent = T("Entra: ahora el aire entra libre por 1.02 y sale frenado por 1.01.", "Sartzen: orain airea libre sartzen da 1.02tik eta 1.01etik balaztatuta ateratzen da.");
+    else e.textContent = T("Mueve la palanca de 1.1 (en el dibujo o con el botón) y cambia las barras para ver cómo cambia la velocidad.", "Mugitu 1.1en palanka (marrazkian edo botoiarekin) eta aldatu barrak abiadura nola aldatzen den ikusteko.");
+    e.className = "estado" + (C.dir ? " ok" : "");
+  };
+  function textosVel(){
+    $("r1-t").textContent = $("r1").value + " %"; $("r2-t").textContent = $("r2").value + " %";
+    $("l-ts").textContent = (1 / (0.9 * apertura("r2"))).toFixed(1).replace(".", ",") + " s";
+    $("l-te").textContent = (1 / (0.9 * apertura("r1"))).toFixed(1).replace(".", ",") + " s";
+  }
+  $("r1").addEventListener("input", textosVel); $("r2").addEventListener("input", textosVel);
+
+  // ---- Cómo se lee: el mando indirecto, quieto, con los «pisos» marcados ----
+  CIR.lee = indirecto($("c-lee"), false);
+  CIR.lee.valv.forEach(function(v){ v.toca = false; });
+  CIR.lee.fondo = function(){
+    var pisos = [[14, 64, T("ACTUADORES", "ERAGINGAILUAK"), "#fff0dc"], [96, 70, T("MANDO", "AGINTEA"), "#e3eefa"],
+                 [180, 64, T("SEÑALES", "SEINALEAK"), "#e2f4e9"], [246, 34, T("ALIMENTACIÓN", "HORNIDURA"), "#f1efea"]];
+    return pisos.map(function(p){
+      return '<rect x="0" y="' + p[0] + '" width="400" height="' + p[1] + '" fill="' + p[3] + '" opacity=".7"/>' +
+             '<text class="c-b" x="396" y="' + (p[0] + 14) + '" text-anchor="end">' + p[2] + '</text>';
+    }).join("") + '<path d="M330 236V44" stroke="#5d6382" stroke-width="1.4"/><path d="M330 38l-4 9h8z" fill="#5d6382"/>' +
+      '<text class="c-s" x="322" y="150" text-anchor="middle" transform="rotate(-90 322 150)">' + T("camino de la señal", "seinalearen bidea") + '</text>';
+  };
+
+  /* =====================================================================
+     PULSADORES: se aprietan tocando la válvula en el dibujo o con los botones.
+     Normalmente hay que MANTENERLOS apretados (como en la realidad).
+     En «Dos puntos · Dos manos» cada toque aprieta o suelta (para poder tener dos a la vez).
+     La palanca (biestable) cambia de posición con cada toque.
+     ===================================================================== */
+  function valvula(C, id){ return C.valv.filter(function(v){ return v.id === id; })[0]; }
+  function apretar(C, v){
+    if (!v) return;
+    if (v.mando === "palanca") { v.i = v.i === 0 ? 1 : 0; return; }
+    if (C.toggle) v.pulsado = !v.pulsado; else v.pulsado = true;
+    marcarBotones();
+  }
+  function soltarTodo(){
+    Object.keys(CIR).forEach(function(k){ var C = CIR[k]; if (!C.toggle) C.valv.forEach(function(v){ v.pulsado = false; }); });
+    marcarBotones();
+  }
+  function marcarBotones(){
+    [].forEach.call(document.querySelectorAll("button[data-c]"), function(b){
+      var v = valvula(CIR[b.getAttribute("data-c")], b.getAttribute("data-v"));
+      b.setAttribute("aria-pressed", v && (v.pulsado || (v.mando === "palanca" && v.i === 0)) ? "true" : "false");
+    });
+  }
+  Object.keys(CIR).forEach(function(k){
+    var C = CIR[k];
+    C.svg.addEventListener("pointerdown", function(ev){
+      var g = ev.target.closest("[data-v]"); if (!g) return;
+      ev.preventDefault();
+      apretar(C, valvula(C, g.getAttribute("data-v"))); marcarBotones();
+    });
+    C.svg.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
+  });
+  [].forEach.call(document.querySelectorAll("button[data-c]"), function(b){
+    var C = CIR[b.getAttribute("data-c")];
+    b.addEventListener("pointerdown", function(ev){ ev.preventDefault(); apretar(C, valvula(C, b.getAttribute("data-v"))); marcarBotones(); });
+    b.addEventListener("keydown", function(ev){ if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) { ev.preventDefault(); apretar(C, valvula(C, b.getAttribute("data-v"))); marcarBotones(); } });
+    b.addEventListener("keyup", function(ev){ if (ev.key === " " || ev.key === "Enter") soltarTodo(); });
+    b.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
+  });
+  window.addEventListener("pointerup", soltarTodo);
+  window.addEventListener("pointercancel", soltarTodo);
+  window.addEventListener("blur", soltarTodo);
+
+  /* ---- Bucle: solo se anima la pestaña que se ve ---- */
+  var ult = performance.now(), T0 = 0;
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t; T0 += dt;
+    Object.keys(CIR).forEach(function(k){
+      var C = CIR[k];
+      if (!C.svg.closest(".panel").hidden) paso(C, dt, T0);
+    });
+    requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(function(){
+    textoOY(); textosVel(); marcarBotones();
+    Object.keys(CIR).forEach(function(k){ paso(CIR[k], 0, T0); });
+  });
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

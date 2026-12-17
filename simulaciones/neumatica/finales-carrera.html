@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finales de carrera y detectores</title>
+<meta name="description" content="Cómo se detecta la posición de un cilindro: final de carrera neumático (rodillo y rodillo abatible), eléctrico (NA/NC) y detector magnético (reed). Nombres a0 y a1, simulador y símbolos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:10.5px;fill:#242d5f;font-weight:600}
+.txt-s{font-size:9px;fill:#5d6382;font-weight:600}
+.txt-g{font-size:12px;fill:#242d5f;font-weight:700}
+.mando-fijo .chips{justify-content:center}
+#svg-e{cursor:pointer}
+.senal{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Neumática · Circuitos" data-eu="Pneumatika · Zirkuituak"></p>
+      <h1 data-es="Finales de carrera y detectores" data-eu="Ibilbide-amaierak eta detektagailuak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- ============ 1. ZER DA? ============ -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Para que una máquina trabaje sola, tiene que <b>saber dónde está cada cilindro</b>: si está dentro, si ha llegado al final… Para eso se ponen <span class="clave">finales de carrera</span> y <span class="clave">detectores</span> en los extremos del recorrido. Cuando el cilindro llega, dan una <b>señal</b>.</p>
+      <p class="eu">Makina batek bakarrik lan egin dezan, <b>zilindro bakoitza non dagoen jakin</b> behar du: barruan dagoen, amaierara iritsi den… Horretarako <span class="clave">ibilbide-amaierak</span> eta <span class="clave">detektagailuak</span> jartzen dira ibilbidearen muturretan. Zilindroa iristen denean, <b>seinale</b> bat ematen dute.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Neumático</h3><h3 class="eu">Neumatikoa</h3>
+        <p class="es">Una válvula 3/2 con <b>rodillo</b>. La señal es <b>aire</b>.</p><p class="eu"><b>Arraboladun</b> 3/2 balbula bat. Seinalea <b>airea</b> da.</p></div>
+      <div class="card"><h3 class="es">Eléctrico</h3><h3 class="eu">Elektrikoa</h3>
+        <p class="es">Un interruptor con rodillo y contactos <b>NA / NC</b>. La señal es <b>corriente</b>.</p><p class="eu">Arraboladun etengailu bat, <b>NA / NC</b> kontaktuekin. Seinalea <b>korrontea</b> da.</p></div>
+      <div class="card"><h3 class="es">Magnético</h3><h3 class="eu">Magnetikoa</h3>
+        <p class="es">Va pegado a la camisa y detecta el <b>imán del émbolo</b> sin tocarlo.</p><p class="eu">Kamisari itsatsita doa eta <b>enboloaren imana</b> detektatzen du, ukitu gabe.</p></div>
+    </div>
+    <div class="card">
+      <h2 data-es="Cómo se llaman: a0 y a1" data-eu="Nola deitzen dira: a0 eta a1"></h2>
+      <p class="es">Los cilindros se nombran con letras mayúsculas: <b>A</b>, <b>B</b>, <b>C</b>… Sus finales de carrera, con la misma letra en minúscula y un número:</p>
+      <p class="eu">Zilindroak letra larriz izendatzen dira: <b>A</b>, <b>B</b>, <b>C</b>… Haien ibilbide-amaierak, letra bera minuskulaz eta zenbaki batekin:</p>
+      <ul class="es"><li><b>a0</b>: el cilindro A está <b>dentro</b> (atrás, en reposo).</li><li><b>a1</b>: el cilindro A está <b>fuera</b> (ha llegado al final).</li><li>Para el cilindro B: <b>b0</b> y <b>b1</b>, y así con todos.</li></ul>
+      <ul class="eu"><li><b>a0</b>: A zilindroa <b>barruan</b> dago (atzean, atsedenean).</li><li><b>a1</b>: A zilindroa <b>kanpoan</b> dago (amaierara iritsi da).</li><li>B zilindroarentzat: <b>b0</b> eta <b>b1</b>, eta horrela guztiekin.</li></ul>
+    </div>
+  </section>
+
+  <!-- ============ 2. NEUMATIKOA ============ -->
+  <section class="panel" data-tab="neumatikoa" data-es="Neumático" data-eu="Neumatikoa" hidden>
+    <div class="card">
+      <p class="es">Es una <b>válvula 3/2 normalmente cerrada</b> accionada por <b>rodillo</b> y con retorno por muelle. Cuando la <b>leva</b> del vástago pisa el rodillo, la válvula deja pasar aire de 1 a 2: esa es la señal. Al soltarlo, el muelle la cierra y la salida 2 se vacía por el escape 3.</p>
+      <p class="eu"><b>Arrabolaz</b> eragindako eta malgukiz itzultzen den <b>3/2 balbula normalean itxia</b> da. Zurtoineko <b>espekak</b> arrabola zapaltzen duenean, balbulak airea 1etik 2ra igarotzen uzten du: hori da seinalea. Askatzean, malgukiak ixten du eta 2 irteera 3 ihesetik husten da.</p>
+    </div>
+    <figure class="fig"><svg id="svg-n" viewBox="0 0 340 250" role="img" aria-label="Rodillo normal y rodillo abatible"></svg></figure>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Rodillo normal</h3><h3 class="eu">Arrabola arrunta</h3>
+        <p class="es">Se acciona cuando la leva pasa <b>en los dos sentidos</b>.</p><p class="eu">Espeka <b>bi noranzkoetan</b> igarotzean eragiten da.</p></div>
+      <div class="card"><h3 class="es">Rodillo abatible (escamoteable)</h3><h3 class="eu">Arrabola tolesgarria</h3>
+        <p class="es">La palanca tiene una <b>articulación</b>: en un sentido empuja la válvula, y en el otro <b>se dobla</b> y no la acciona. Da solo un pulso de aire, en un sentido. Se monta un poco antes del final, para que la leva pase por encima.</p>
+        <p class="eu">Palankak <b>artikulazio</b> bat du: noranzko batean balbula bultzatzen du, eta bestean <b>tolestu</b> egiten da eta ez du eragiten. Aire-pultsu bat bakarrik ematen du, noranzko batean. Amaiera baino pixka bat lehenago muntatzen da, espeka gainetik pasa dadin.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ELEKTRIKOA ============ -->
+  <section class="panel" data-tab="elektrikoa" data-es="Eléctrico" data-eu="Elektrikoa" hidden>
+    <div class="card">
+      <p class="es">Es un <b>interruptor de posición</b> con palanca y rodillo. Dentro tiene un contacto <b>conmutado</b>: una lámina común (C) que en reposo toca el contacto <b>NC</b> y, al pisar el rodillo, pasa al contacto <b>NA</b>. Se usa con <b>electroválvulas</b>.</p>
+      <p class="eu">Palanka eta arrabola dituen <b>posizio-etengailua</b> da. Barruan kontaktu <b>komutatu</b> bat du: xafla komun bat (C), atsedenean <b>NC</b> kontaktua ukitzen duena eta, arrabola zapaltzean, <b>NA</b> kontaktura pasatzen dena. <b>Elektrobalbulekin</b> erabiltzen da.</p>
+    </div>
+    <figure class="fig"><svg id="svg-e" viewBox="0 0 340 200" role="img" aria-label="Final de carrera eléctrico con dos lámparas"></svg></figure>
+    <div class="estado" id="e-est"></div>
+    <div class="mando-fijo"><div class="chips"><button type="button" id="b-pisa" aria-pressed="false" data-es="Pisar el rodillo" data-eu="Arrabola zapaldu"></button></div></div>
+    <div class="rejilla">
+      <div class="card"><h3>NA · 13-14</h3><p class="es"><b>Normalmente abierto</b>: deja pasar corriente <b>solo cuando se pisa</b>.</p><p class="eu"><b>Normalean irekia</b>: <b>zapaltzen denean bakarrik</b> uzten du korrontea igarotzen.</p></div>
+      <div class="card"><h3>NC · 11-12</h3><p class="es"><b>Normalmente cerrado</b>: deja pasar corriente <b>mientras no se pisa</b>. Se usa para seguridad (puertas, topes).</p><p class="eu"><b>Normalean itxia</b>: <b>zapaltzen ez den bitartean</b> uzten du korrontea igarotzen. Segurtasunerako erabiltzen da (ateak, topeak).</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. MAGNETIKOA ============ -->
+  <section class="panel" data-tab="magnetikoa" data-es="Magnéticos" data-eu="Magnetikoak" hidden>
+    <div class="card">
+      <p class="es">El <b>émbolo</b> lleva un <b>anillo imantado</b>. El detector se sujeta por fuera, en la ranura de la <b>camisa</b> (que es de aluminio, no magnética). Dentro tiene un <b>contacto reed</b>: dos láminas en una ampolla de vidrio que <b>se juntan cuando pasa el imán</b>. Se enciende su LED.</p>
+      <p class="eu"><b>Enboloak</b> <b>eraztun imantatu</b> bat darama. Detektagailua kanpotik lotzen da, <b>kamisaren</b> zirrikituan (aluminiozkoa da, ez magnetikoa). Barruan <b>reed kontaktua</b> du: beirazko anpulu batean dauden bi xafla, <b>imana pasatzean elkartzen direnak</b>. Bere LEDa pizten da.</p>
+    </div>
+    <figure class="fig"><svg id="svg-m" viewBox="0 0 340 180" role="img" aria-label="Detector magnético reed"></svg></figure>
+    <div class="mando-fijo"><div class="deslizador"><label><span data-es="Posición del émbolo" data-eu="Enboloaren posizioa"></span><output id="m-t"></output></label><input id="m" type="range" min="0" max="100" value="20"></div></div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Ventajas</h3><h3 class="eu">Abantailak</h3><p class="es">No tocan nada y no se gastan. Ocupan poco: no hace falta leva ni sitio delante del vástago.</p><p class="eu">Ez dute ezer ukitzen eta ez dira higatzen. Leku gutxi hartzen dute: ez da espekarik ezta zurtoinaren aurrean lekurik behar.</p></div>
+      <div class="card"><h3 class="es">Cómo se ajustan</h3><h3 class="eu">Nola doitzen dira</h3><p class="es">Con el cilindro al final, se desliza el detector por la ranura hasta que se enciende el LED, y se aprieta el tornillo.</p><p class="eu">Zilindroa amaieran dagoela, detektagailua zirrikituan zehar irristatzen da LEDa piztu arte, eta torlojua estutzen da.</p></div>
+      <div class="card"><h3 class="es">Reed o electrónico</h3><h3 class="eu">Reed edo elektronikoa</h3><p class="es">El <b>reed</b> es un contacto (2 hilos). El <b>electrónico</b> (sin láminas, 3 hilos, PNP) es más rápido y dura más. Mira también los <a href="../electrica/detectores.html">detectores</a>.</p><p class="eu"><b>Reed</b>-a kontaktu bat da (2 hari). <b>Elektronikoa</b> (xaflarik gabe, 3 hari, PNP) azkarragoa da eta gehiago irauten du. Begiratu <a href="../electrica/detectores.html">detektagailuak</a> ere.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. PROBATU ============ -->
+  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+    <div class="chips" id="tipo">
+      <button type="button" data-t="n" aria-pressed="true" data-es="Neumáticos" data-eu="Neumatikoak"></button>
+      <button type="button" data-t="e" aria-pressed="false" data-es="Eléctricos" data-eu="Elektrikoak"></button>
+      <button type="button" data-t="m" aria-pressed="false" data-es="Magnéticos" data-eu="Magnetikoak"></button>
+    </div>
+    <figure class="fig"><svg id="svg-p" viewBox="0 0 340 240" role="img" aria-label="Cilindro con sus finales de carrera a0 y a1"></svg></figure>
+    <div class="lectura-g"><div><small>a0</small><b id="l-a0" class="senal"></b></div><div><small>a1</small><b id="l-a1" class="senal"></b></div><div><small data-es="Cilindro" data-eu="Zilindroa"></small><b id="l-c"></b></div></div>
+    <div class="estado" id="p-est"></div>
+    <div class="mando-fijo"><div class="chips">
+      <button type="button" id="b-ret" data-es="◀ Retroceder" data-eu="◀ Atzera"></button>
+      <button type="button" id="b-av" data-es="Avanzar ▶" data-eu="Aurrera ▶"></button>
+    </div></div>
+  </section>
+
+  <!-- ============ 6. SINBOLOAK ============ -->
+  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="30" y="24" width="32" height="32"/><rect class="s-l" x="62" y="24" width="32" height="32"/><path class="s-l" d="M41 56V29M73 24l10 32M83 56v-6M79 50h8M73 56v-6M69 50h8"/><path class="s-f" d="M41 26l-4 8h8zM83 56l-6-7 7-2z"/><path class="s-l" d="M73 56v12M83 56v8M73 24V8M30 40H18"/><circle class="s-l" cx="12" cy="40" r="6"/><path class="s-l" d="M79 64h8l-4 6z"/><path class="s-l" d="M94 40l3-6 4 12 4-12 4 12 3-6"/><text class="s-t" x="76" y="84" style="font-size:9px">1</text><text class="s-t" x="88" y="84" style="font-size:9px">3</text><text class="s-t" x="77" y="10" style="font-size:9px">2</text></svg><b data-es="3/2 NC con rodillo" data-eu="3/2 NC arrabolarekin"></b><small data-es="final de carrera neumático" data-eu="ibilbide-amaiera neumatikoa"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="30" y="24" width="32" height="32"/><rect class="s-l" x="62" y="24" width="32" height="32"/><path class="s-l" d="M41 56V29M73 24l10 32M83 56v-6M79 50h8M73 56v-6M69 50h8"/><path class="s-f" d="M41 26l-4 8h8zM83 56l-6-7 7-2z"/><path class="s-l" d="M73 56v12M83 56v8M73 24V8M30 40H22l-8-10"/><circle class="s-l" cx="10" cy="25" r="6"/><circle class="s-f" cx="22" cy="40" r="2"/><path class="s-l" d="M8 46h12"/><path class="s-f" d="M22 46l-6-3v6z"/><path class="s-l" d="M79 64h8l-4 6z"/><path class="s-l" d="M94 40l3-6 4 12 4-12 4 12 3-6"/></svg><b data-es="3/2 NC con rodillo abatible" data-eu="3/2 NC arrabola tolesgarriarekin"></b><small data-es="la palanca articulada; la flecha marca el sentido en que acciona" data-eu="palanka artikulatua; geziak eragiten duen noranzkoa adierazten du"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M60 8v20M60 62v20M60 62l-16-30"/><path class="s-l" d="M52 47h-26M26 40v14"/><path class="s-l" d="M49 41l-7 6 7 6"/><text class="s-t" x="66" y="16" style="font-size:9px">13</text><text class="s-t" x="66" y="82" style="font-size:9px">14</text></svg><b data-es="Final de carrera eléctrico NA" data-eu="Ibilbide-amaiera elektrikoa NA"></b><small data-es="el triángulo indica que lo acciona una leva" data-eu="triangeluak espeka batek eragiten duela adierazten du"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M60 8v20M60 62v20M60 62l18-36M60 28h18"/><path class="s-l" d="M69 44H26M26 37v14"/><path class="s-l" d="M47 38l-7 6 7 6"/><text class="s-t" x="44" y="16" style="font-size:9px">11</text><text class="s-t" x="66" y="82" style="font-size:9px">12</text></svg><b data-es="Final de carrera eléctrico NC" data-eu="Ibilbide-amaiera elektrikoa NC"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M80 8v20M80 62v20M80 62l-14-30"/><path class="s-d" d="M73 47H44"/><path class="s-l" d="M30 33l14 14-14 14-14-14z"/><path class="s-l" d="M24 52v-8a6 6 0 0 1 12 0v8"/><path class="s-f" d="M22 50h4v4h-4zM34 50h4v4h-4z"/></svg><b data-es="Detector magnético (reed) NA" data-eu="Detektagailu magnetikoa (reed) NA"></b><small data-es="el rombo con imán: lo acciona un campo magnético" data-eu="erronboa imanarekin: eremu magnetiko batek eragiten du"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="8" y="40" width="56" height="26"/><path class="s-l" d="M22 40v26"/><rect class="s-f" x="19" y="44" width="6" height="18"/><path class="s-l" d="M22 53h58"/><path class="s-l" d="M16 66v10M56 66v10"/><path class="s-l" d="M80 34v-10M110 34v-10"/><text class="s-t" x="73" y="18" style="font-size:10px">a0</text><text class="s-t" x="102" y="18" style="font-size:10px">a1</text></svg><b data-es="Cilindro con émbolo magnético" data-eu="Zilindroa enbolo magnetikoarekin"></b><small data-es="las marcas a0 y a1 dicen dónde está cada final de carrera" data-eu="a0 eta a1 markek ibilbide-amaiera bakoitza non dagoen adierazten dute"></small></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="En el esquema" data-eu="Eskeman"></h2>
+      <p class="es">El final de carrera se dibuja <b>abajo</b>, con las demás válvulas de señal, y se le pone su nombre (a1). En el cilindro se marca con una raya <b>dónde</b> está colocado.</p>
+      <p class="eu">Ibilbide-amaiera <b>behean</b> marrazten da, beste seinale-balbulekin, eta bere izena jartzen zaio (a1). Zilindroan marra batekin markatzen da <b>non</b> dagoen jarrita.</p>
+    </div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MAR = "#242d5f", AZUL = "#3a7bd5", GRIS = "#9aa3b2", CLARO = "#c9cfd8", ROJO = "#c62f2f", VERDE = "#1f8a4c";
+  function r(v){ return Math.round(v * 10) / 10; }
+  function visible(id){ return !$(id).closest(".panel").hidden; }
+  var ult = performance.now(), T0 = 0;
+
+  /* ---------- 2. RODILLO NORMAL Y ABATIBLE ----------
+     La leva va y viene por encima de la válvula (x=170).
+     Fila de arriba: rodillo normal. Fila de abajo: rodillo abatible (acciona solo hacia la derecha). */
+  function fila(y0, cx, dir, abatible){
+    var s = "", sobre = Math.abs(cx - 170) < 20;
+    // ¿Se acciona la válvula? Normal: siempre que la leva esté encima. Abatible: solo yendo a la derecha.
+    var acciona = sobre && (!abatible || dir > 0), dobla = abatible && sobre && dir < 0;
+    // varilla con la leva (trapecio)
+    s += '<path d="M10 ' + y0 + 'H330" stroke="' + CLARO + '" stroke-width="8"/>';
+    s += '<path d="M' + r(cx - 26) + ' ' + (y0 + 3) + 'L' + r(cx - 16) + ' ' + (y0 + 13) + 'H' + r(cx + 16) + 'L' + r(cx + 26) + ' ' + (y0 + 3) + 'z" fill="#f39200" stroke="' + MAR + '" stroke-width="1.6"/>';
+    // flecha del sentido de la leva
+    s += '<path d="M' + r(cx - 10 * dir) + ' ' + (y0 - 10) + 'h' + (20 * dir) + '" stroke="' + MAR + '" stroke-width="2"/><path d="M' + r(cx + 14 * dir) + ' ' + (y0 - 10) + 'l' + (-7 * dir) + ' -4v8z" fill="' + MAR + '"/>';
+    // válvula: cuerpo y vástago del rodillo
+    var baja = acciona ? 5 : 0;
+    s += '<rect x="150" y="' + (y0 + 34) + '" width="40" height="34" rx="3" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="166" y="' + (y0 + 26 + baja) + '" width="8" height="12" fill="#5c6575" stroke="' + MAR + '"/>';
+    if (!abatible) {
+      s += '<circle cx="170" cy="' + (y0 + 20 + baja) + '" r="6.5" fill="#fff" stroke="' + MAR + '" stroke-width="2"/>';
+    } else {
+      // palanca articulada en (170, y0+28): si la leva va a la izquierda, se dobla
+      var ang = dobla ? -55 : 0, hy = y0 + 30 + baja;
+      s += '<g transform="rotate(' + ang + ' 170 ' + hy + ')"><path d="M170 ' + hy + 'V' + (hy - 10) + '" stroke="' + MAR + '" stroke-width="3"/><circle cx="170" cy="' + (hy - 10) + '" r="6.5" fill="#fff" stroke="' + MAR + '" stroke-width="2"/></g>';
+      s += '<circle cx="170" cy="' + hy + '" r="2.5" fill="' + ROJO + '"/>';
+    }
+    // conexiones: 1 entra aire (izquierda), 2 sale la señal (derecha), 3 escape (abajo)
+    var yc = y0 + 54;
+    s += '<path d="M100 ' + yc + 'H150" stroke="' + AZUL + '" stroke-width="4"/><text class="txt-s" x="104" y="' + (yc - 5) + '">1 · ' + T("aire", "airea") + '</text>';
+    s += '<path d="M190 ' + yc + 'H246" stroke="' + (acciona ? AZUL : GRIS) + '" stroke-width="4"/><text class="txt-s" x="196" y="' + (yc - 5) + '">2</text>';
+    s += '<path d="M170 ' + (y0 + 68) + 'v8" stroke="' + MAR + '" stroke-width="2"/><path d="M166 ' + (y0 + 76) + 'h8l-4 6z" fill="none" stroke="' + MAR + '" stroke-width="1.5"/><text class="txt-s" x="178" y="' + (y0 + 82) + '">3</text>';
+    // indicador de señal
+    s += '<circle cx="262" cy="' + yc + '" r="13" fill="' + (acciona ? AZUL : "#eef1f5") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<text class="txt" x="262" y="' + (yc + 4) + '" text-anchor="middle" style="fill:' + (acciona ? "#fff" : MAR) + '">' + (acciona ? "1" : "0") + '</text>';
+    s += '<text class="txt-s" x="282" y="' + (yc + 3) + '">' + T("señal", "seinalea") + '</text>';
+    return s;
+  }
+  function pintarN(t){
+    // la leva va de x=40 a x=300 a velocidad constante (3,25 s), se para 0,6 s y vuelve
+    var u = t % 7.7, cx, dir;
+    if (u < 3.25) { cx = 40 + 80 * u; dir = 1; }
+    else if (u < 3.85) { cx = 300; dir = 1; }
+    else if (u < 7.1) { cx = 300 - 80 * (u - 3.85); dir = -1; }
+    else { cx = 40; dir = -1; }
+    var s = '<text class="txt-g" x="10" y="16">' + T("Rodillo normal", "Arrabola arrunta") + '</text>';
+    s += fila(36, cx, dir, false);
+    s += '<text class="txt-g" x="10" y="140">' + T("Rodillo abatible (acciona solo hacia →)", "Arrabola tolesgarria (→ bakarrik eragiten du)") + '</text>';
+    s += fila(160, cx, dir, true);
+    $("svg-n").innerHTML = s;
+  }
+
+  /* ---------- 3. FINAL DE CARRERA ELÉCTRICO ---------- */
+  var pisado = false;
+  function lampara(x, y, on, nombre){
+    var s = on ? '<circle cx="' + x + '" cy="' + y + '" r="20" fill="#ffe27a" opacity=".55"/>' : "";
+    s += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + (on ? "#ffd257" : "#fff") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<path d="M' + (x - 9) + ' ' + (y - 9) + 'l18 18M' + (x + 9) + ' ' + (y - 9) + 'l-18 18" stroke="' + MAR + '" stroke-width="1.6"/>';
+    s += '<text class="txt" x="' + (x + 18) + '" y="' + (y + 4) + '">' + nombre + '</text>';
+    return s;
+  }
+  function pintarE(){
+    var s = "", p = pisado, on = "#c62f2f";
+    var cNC = !p, cNA = p;
+    // cables (rojo si llevan corriente)
+    s += '<path d="M60 150V184H14" stroke="' + on + '" stroke-width="2.4" fill="none"/><text class="txt" x="14" y="178">+24 V</text>';
+    s += '<path d="M164 150V160H220V119" stroke="' + (cNC ? on : MAR) + '" stroke-width="2.4" fill="none"/>';
+    s += '<path d="M120 150V174H292V119" stroke="' + (cNA ? on : MAR) + '" stroke-width="2.4" fill="none"/>';
+    s += '<path d="M220 91V44M292 91V44M220 44H332" stroke="' + MAR + '" stroke-width="2.4" fill="none"/><text class="txt" x="300" y="38">0 V</text>';
+    s += lampara(220, 105, cNC, "H1") + lampara(292, 105, cNA, "H2");
+    // caja del interruptor
+    s += '<rect x="40" y="70" width="132" height="80" rx="6" fill="#eef1f5" stroke="' + MAR + '" stroke-width="2.2"/>';
+    // palanca con rodillo (bisagra arriba a la izquierda) y pulsador interior
+    var a = p ? 9 : 0;
+    s += '<g transform="rotate(' + a + ' 48 62)"><path d="M48 62L150 50" stroke="' + MAR + '" stroke-width="4" stroke-linecap="round"/><circle cx="156" cy="49" r="8" fill="#fff" stroke="' + MAR + '" stroke-width="2"/></g>';
+    s += '<circle cx="48" cy="62" r="3" fill="' + MAR + '"/>';
+    s += '<rect x="100" y="' + (p ? 66 : 56) + '" width="10" height="' + (p ? 30 : 22) + '" fill="#5c6575" stroke="' + MAR + '"/>';
+    // contactos fijos NC (arriba) y NA (abajo) y lámina común
+    s += '<rect x="142" y="90" width="14" height="5" fill="' + MAR + '"/><path d="M156 92H164V150" stroke="' + MAR + '" stroke-width="2" fill="none"/>';
+    s += '<rect x="142" y="125" width="14" height="5" fill="' + MAR + '"/><path d="M142 128H120V150" stroke="' + MAR + '" stroke-width="2" fill="none"/>';
+    s += '<path d="M60 150V112" stroke="' + MAR + '" stroke-width="2"/><circle cx="60" cy="112" r="3" fill="' + MAR + '"/>';
+    s += '<path d="M60 112L150 ' + (p ? 124 : 96) + '" stroke="#b45f00" stroke-width="3.5" stroke-linecap="round"/>';
+    // bornes
+    [[60, "C"], [120, "NA"], [164, "NC"]].forEach(function(b){ s += '<circle cx="' + b[0] + '" cy="150" r="3.5" fill="#fff" stroke="' + MAR + '" stroke-width="1.5"/><text class="txt-s" x="' + (b[0] + 5) + '" y="146">' + b[1] + '</text>'; });
+    s += '<text class="txt-s" x="46" y="88">' + T("interruptor", "etengailua") + '</text>';
+    $("svg-e").innerHTML = s;
+    $("b-pisa").setAttribute("aria-pressed", p ? "true" : "false");
+    $("b-pisa").textContent = p ? T("Soltar el rodillo", "Arrabola askatu") : T("Pisar el rodillo", "Arrabola zapaldu");
+    var e = $("e-est");
+    e.className = "estado ok";
+    e.textContent = p ? T("Rodillo pisado: el contacto NA se cierra (H2 encendida) y el NC se abre (H1 apagada).", "Arrabola zapalduta: NA kontaktua ixten da (H2 piztuta) eta NC irekitzen da (H1 itzalita).")
+                      : T("En reposo: corriente por el contacto NC (H1 encendida). El NA está abierto (H2 apagada).", "Atsedenean: korrontea NC kontaktutik (H1 piztuta). NA irekita dago (H2 itzalita).");
+  }
+  function pisar(){ pisado = !pisado; pintarE(); }
+  $("b-pisa").addEventListener("click", pisar);
+  $("svg-e").addEventListener("click", pisar);
+
+  /* ---------- 4. DETECTOR MAGNÉTICO (REED) ---------- */
+  function pintarM(){
+    var v = +$("m").value / 100, s = "";
+    var px = 30 + v * 260;                   // centro del émbolo
+    var XS = 230, cerca = Math.abs(px - XS) < 26;
+    // camisa cortada
+    s += '<rect x="14" y="80" width="312" height="56" fill="#eef1f5" stroke="' + MAR + '" stroke-width="2.4"/>';
+    s += '<rect x="16" y="82" width="' + r(px - 16 - 14) + '" height="52" fill="#bcd4f6"/>';
+    // vástago y émbolo con su anillo magnético
+    s += '<rect x="' + r(px) + '" y="103" width="' + r(326 - px) + '" height="10" fill="' + CLARO + '" stroke="' + MAR + '"/>';
+    s += '<rect x="' + r(px - 14) + '" y="82" width="28" height="52" fill="' + GRIS + '" stroke="' + MAR + '" stroke-width="1.5"/>';
+    s += '<rect x="' + r(px - 5) + '" y="82" width="5" height="52" fill="' + ROJO + '"/><rect x="' + r(px) + '" y="82" width="5" height="52" fill="' + AZUL + '"/>';
+    s += '<text class="txt-s" x="' + r(px - 3) + '" y="152" text-anchor="middle">' + T("imán", "imana") + '</text>';
+    // líneas del campo magnético alrededor del imán
+    for (var k = 1; k <= 3; k++) s += '<ellipse cx="' + r(px) + '" cy="108" rx="' + (10 + k * 9) + '" ry="' + (20 + k * 12) + '" fill="none" stroke="' + ROJO + '" stroke-width=".8" stroke-dasharray="3 3" opacity="' + (0.6 - k * 0.15) + '"/>';
+    // detector en la ranura: cuerpo, ampolla y láminas
+    s += '<rect x="' + (XS - 42) + '" y="52" width="84" height="26" rx="5" fill="#2d3340" stroke="' + MAR + '" stroke-width="1.5"/>';
+    s += '<ellipse cx="' + XS + '" cy="65" rx="30" ry="8" fill="#e8f4ff" stroke="#9ec3ec" stroke-width="1.5"/>';
+    var g = cerca ? 0 : 3;
+    s += '<path d="M' + (XS - 34) + ' 65H' + (XS - 18) + 'L' + (XS + 3) + ' ' + (65 - g) + '" stroke="#d4a017" stroke-width="2.4" fill="none"/>';
+    s += '<path d="M' + (XS + 34) + ' 65H' + (XS + 18) + 'L' + (XS - 3) + ' ' + (65 + g) + '" stroke="#d4a017" stroke-width="2.4" fill="none"/>';
+    // LED y cable
+    s += '<circle cx="' + (XS + 34) + '" cy="56" r="' + (cerca ? 7 : 0) + '" fill="#ff8a7a" opacity=".5"/><circle cx="' + (XS + 34) + '" cy="56" r="3.5" fill="' + (cerca ? "#ff3b2f" : "#5c1d1d") + '"/>';
+    s += '<path d="M' + (XS + 42) + ' 65h16q12 0 12-14V30" stroke="#2d3340" stroke-width="4" fill="none"/>';
+    s += '<text class="txt" x="' + (XS - 40) + '" y="44">' + T("detector reed", "reed detektagailua") + '</text>';
+    s += '<text class="txt" x="20" y="72">' + T("camisa", "kamisa") + '</text>';
+    s += '<text class="txt" x="' + (XS + 10) + '" y="24" style="fill:' + (cerca ? VERDE : MAR) + '">' + (cerca ? T("señal: 1", "seinalea: 1") : T("señal: 0", "seinalea: 0")) + '</text>';
+    $("svg-m").innerHTML = s;
+    $("m-t").textContent = $("m").value + " %";
+  }
+  $("m").addEventListener("input", pintarM);
+
+  /* ---------- 5. PRUÉBALO: CILINDRO CON a0 Y a1 ----------
+     Cilindro de doble efecto. Émbolo: px = 34 + pos·110. Punta del vástago: 184 (dentro) a 294 (fuera).
+     Los rodillos están en x=188 (a0) y x=298 (a1); los magnéticos, en la camisa en x=40 (a0) y x=150 (a1). */
+  var tipo = "n", pos = 0, obj = 0;
+  function senales(){
+    if (tipo === "m") {
+      var c = 40 + pos * 110;   // centro del imán
+      return { a0: Math.abs(c - 40) < 7, a1: Math.abs(c - 150) < 7 };
+    }
+    var punta = 188 + pos * 110;  // centro de la leva
+    return { a0: Math.abs(punta - 188) < 7, a1: Math.abs(punta - 298) < 7 };
+  }
+  // final de carrera mecánico (neumático o eléctrico) en x, con su señal
+  function finMecanico(x, on, nombre){
+    var s = "", baja = on ? 4 : 0;
+    s += '<circle cx="' + x + '" cy="' + (128 + baja) + '" r="6" fill="#fff" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<rect x="' + (x - 3) + '" y="' + (134 + baja) + '" width="6" height="6" fill="#5c6575"/>';
+    if (tipo === "n") {
+      s += '<rect x="' + (x - 14) + '" y="140" width="28" height="26" rx="3" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.8"/>';
+      s += '<path d="M' + x + ' 166V196" stroke="' + (on ? AZUL : GRIS) + '" stroke-width="4"/>';
+      s += '<path d="M' + (x + 14) + ' 153H' + (x + 24) + '" stroke="' + AZUL + '" stroke-width="3"/><text class="txt-s" x="' + (x + 18) + '" y="148">1</text>';
+      s += '<circle cx="' + x + '" cy="208" r="12" fill="' + (on ? AZUL : "#eef1f5") + '" stroke="' + MAR + '" stroke-width="2"/>';
+    } else {
+      s += '<rect x="' + (x - 14) + '" y="140" width="28" height="26" rx="3" fill="#eef1f5" stroke="' + MAR + '" stroke-width="1.8"/>';
+      s += '<path d="M' + (x - 8) + ' 158l14 ' + (on ? -2 : -8) + '" stroke="#b45f00" stroke-width="2"/>';
+      s += '<path d="M' + x + ' 166V196" stroke="' + (on ? ROJO : MAR) + '" stroke-width="2"/>';
+      if (on) s += '<circle cx="' + x + '" cy="208" r="18" fill="#ffe27a" opacity=".55"/>';
+      s += '<circle cx="' + x + '" cy="208" r="11" fill="' + (on ? "#ffd257" : "#fff") + '" stroke="' + MAR + '" stroke-width="2"/><path d="M' + (x - 7) + ' 201l14 14M' + (x + 7) + ' 201l-14 14" stroke="' + MAR + '" stroke-width="1.4"/>';
+    }
+    s += '<text class="txt-g" x="' + (x + 17) + '" y="212">' + nombre + '</text>';
+    return s;
+  }
+  function pintarP(t){
+    var s = "", S = senales(), px = 34 + pos * 110, punta = 184 + pos * 110;
+    var sale = obj === 1, mov = pos !== obj;
+    // tubos de las dos cámaras (vienen de la válvula, abajo)
+    var off = -(t * 30) % 12;
+    [[40, sale], [160, !sale]].forEach(function(c){
+      s += '<path d="M' + c[0] + ' 110V226" stroke="' + (c[1] ? AZUL : GRIS) + '" stroke-width="4"/>';
+      if (mov && !c[1]) s += '<path d="M' + c[0] + ' 110V226" stroke="#fff" stroke-width="2" stroke-dasharray="4 8" stroke-dashoffset="' + r(-off) + '"/>';
+    });
+    s += '<text class="txt-s" x="46" y="224">' + (sale ? T("presión", "presioa") : T("escape", "ihesa")) + '</text>';
+    s += '<text class="txt-s" x="104" y="224">' + (sale ? T("escape", "ihesa") : T("presión", "presioa")) + '</text>';
+    // camisa y cámaras
+    s += '<rect x="30" y="70" width="140" height="40" fill="#f4f6f9" stroke="' + MAR + '" stroke-width="2.4"/>';
+    s += '<rect x="32" y="72" width="' + r(px - 32) + '" height="36" fill="' + (sale ? "#bcd4f6" : "#eef1f5") + '"/>';
+    s += '<rect x="' + r(px + 12) + '" y="72" width="' + r(168 - px - 12) + '" height="36" fill="' + (!sale ? "#bcd4f6" : "#eef1f5") + '"/>';
+    // émbolo (con anillo magnético si toca) y vástago con leva
+    s += '<rect x="' + r(px) + '" y="72" width="12" height="36" fill="' + GRIS + '" stroke="' + MAR + '"/>';
+    if (tipo === "m") s += '<rect x="' + r(px + 3) + '" y="72" width="6" height="36" fill="' + ROJO + '"/>';
+    s += '<rect x="' + r(px + 12) + '" y="85" width="' + r(punta - px - 12) + '" height="10" fill="' + CLARO + '" stroke="' + MAR + '"/>';
+    s += '<rect x="168" y="84" width="4" height="12" fill="' + MAR + '"/>';
+    if (tipo !== "m") s += '<path d="M' + r(punta - 4) + ' 95v14l4 9h8l4-9V95z" fill="#f39200" stroke="' + MAR + '" stroke-width="1.5"/>';
+    else s += '<rect x="' + r(punta) + '" y="82" width="6" height="16" fill="#5c6575" stroke="' + MAR + '"/>';
+    s += '<text class="txt" x="60" y="64">' + T("cilindro A", "A zilindroa") + '</text>';
+    if (tipo === "m") {
+      // detectores en la camisa
+      [[40, S.a0, "a0"], [150, S.a1, "a1"]].forEach(function(d){
+        s += '<rect x="' + (d[0] - 11) + '" y="58" width="22" height="12" rx="3" fill="#2d3340"/>';
+        if (d[1]) s += '<circle cx="' + (d[0] + 6) + '" cy="64" r="7" fill="#ff8a7a" opacity=".5"/>';
+        s += '<circle cx="' + (d[0] + 6) + '" cy="64" r="3" fill="' + (d[1] ? "#ff3b2f" : "#5c1d1d") + '"/>';
+        s += '<path d="M' + (d[0] - 6) + ' 58v-14" stroke="#2d3340" stroke-width="3"/>';
+        s += '<text class="txt-g" x="' + (d[0] - 4) + '" y="40" style="fill:' + (d[1] ? VERDE : MAR) + '">' + d[2] + '</text>';
+      });
+      s += '<text class="txt-s" x="198" y="64">' + T("detectores en la ranura", "detektagailuak zirrikituan") + '</text>';
+    } else {
+      s += finMecanico(188, S.a0, "a0") + finMecanico(298, S.a1, "a1");
+    }
+    $("svg-p").innerHTML = s;
+  }
+  function textosP(){
+    var S = senales();
+    $("l-a0").textContent = S.a0 ? "1" : "0"; $("l-a1").textContent = S.a1 ? "1" : "0";
+    $("l-a0").style.color = S.a0 ? "var(--verde)" : ""; $("l-a1").style.color = S.a1 ? "var(--verde)" : "";
+    $("l-c").textContent = pos === obj ? (pos === 1 ? T("Fuera", "Kanpoan") : T("Dentro", "Barruan")) : (obj === 1 ? T("Saliendo", "Irteten") : T("Entrando", "Sartzen"));
+    var que = tipo === "n" ? T("la válvula de rodillo da aire", "arrabola-balbulak airea ematen du") : tipo === "e" ? T("el contacto NA cierra y enciende la lámpara", "NA kontaktua ixten da eta lanpara pizten du") : T("el detector ve el imán y enciende su LED", "detektagailuak imana ikusten du eta bere LEDa pizten du");
+    var e = $("p-est");
+    if (S.a1) e.textContent = T("a1 = 1: el cilindro ha llegado al final y ", "a1 = 1: zilindroa amaierara iritsi da eta ") + que + ".";
+    else if (S.a0) e.textContent = T("a0 = 1: el cilindro está dentro y ", "a0 = 1: zilindroa barruan dago eta ") + que + ".";
+    else e.textContent = T("En medio del recorrido: a0 = 0 y a1 = 0. Ningún final de carrera da señal.", "Ibilbidearen erdian: a0 = 0 eta a1 = 0. Ibilbide-amaiera batek ere ez du seinalerik ematen.");
+    e.className = "estado" + (S.a0 || S.a1 ? " ok" : "");
+    $("b-av").setAttribute("aria-pressed", obj === 1 ? "true" : "false"); $("b-ret").setAttribute("aria-pressed", obj === 0 ? "true" : "false");
+  }
+  $("b-av").addEventListener("click", function(){ obj = 1; textosP(); });
+  $("b-ret").addEventListener("click", function(){ obj = 0; textosP(); });
+  $("tipo").addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    tipo = b.getAttribute("data-t");
+    [].forEach.call(this.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    textosP(); pintarP(0);
+  });
+
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t; T0 += dt;
+    if (visible("svg-n")) pintarN(T0);
+    if (visible("svg-p")) {
+      var antes = pos;
+      pos += Math.max(-0.45 * dt, Math.min(0.45 * dt, obj - pos));   // unos 2 s de recorrido
+      if (Math.abs(pos - obj) < 1e-4) pos = obj;
+      pintarP(T0);
+      if (antes !== pos) textosP();
+    }
+    requestAnimationFrame(bucle);
+  }
+  alCambiarIdioma(function(){ pintarE(); pintarM(); textosP(); pintarN(T0); pintarP(T0); });
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

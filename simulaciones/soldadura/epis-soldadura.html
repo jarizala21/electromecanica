@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EPIs y seguridad en soldadura</title>
+<meta name="description" content="Riesgos de la soldadura por arco, EPIs del soldador, tono del filtro de la careta según el proceso y los amperios, y normas de seguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:10px;fill:#242d5f;font-weight:600}
+.ico svg{width:100%;height:84px;display:block;background:#fff;border-radius:14px;margin-bottom:8px}
+/* Señales de EPI (mismo estilo que las fichas de herramientas) */
+.epis{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 10px;text-align:center}
+.epi svg{width:66px;height:66px;display:block;margin:0 auto 6px}
+.epi span{font-size:.85rem;font-weight:600;line-height:1.25;display:block}
+.aviso-h{background:var(--rojo-soft)}.aviso-h h3{color:var(--rojo)}
+/* Número de cada EPI en el dibujo del soldador */
+.nb circle{fill:#f39200;stroke:#242d5f;stroke-width:1.2}.nb text{font-size:9px;font-weight:700;fill:#242d5f;text-anchor:middle}
+.tono-g{font-size:clamp(26px,8vw,38px)}
+tr.actual td{background:var(--naranja-soft);font-weight:700;color:var(--marino-txt)}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Soldadura" data-eu="Soldadura"></p>
+      <h1 data-es="EPIs y seguridad en soldadura" data-eu="Soldadurako NBEak eta segurtasuna"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="gbrillo"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#fffbe0"/><stop offset=".55" stop-color="#ffe27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd257" stop-opacity="0"/></radialGradient>
+  </defs></svg>
+
+  <!-- 1. Riesgos -->
+  <section class="panel" data-tab="arriskuak" data-es="Riesgos" data-eu="Arriskuak">
+    <div class="card">
+      <p class="es">Soldar por arco tiene <b>muchos riesgos a la vez</b>: luz que quema, metal fundido que salta, humos, electricidad y fuego. Por eso el soldador va «vestido» de arriba abajo y el puesto se prepara antes de empezar.</p>
+      <p class="eu">Arku bidez soldatzeak <b>arrisku asko ditu aldi berean</b>: erretzen duen argia, jauzi egiten duen metal urtua, keak, elektrizitatea eta sua. Horregatik soldatzailea goitik behera «jantzita» doa eta lanpostua hasi aurretik prestatzen da.</p>
+    </div>
+    <div class="rejilla" id="r-lista"></div>
+  </section>
+
+  <!-- 2. El soldador equipado -->
+  <section class="panel" data-tab="soldatzailea" data-es="El soldador" data-eu="Soldatzailea" hidden>
+    <div class="card"><p class="es" style="margin:0">Toca cada EPI en el dibujo o en la lista para ver para qué sirve. Aquí tiene la careta <b>levantada</b> para picar la escoria: por eso se ven las gafas y la mascarilla.</p><p class="eu" style="margin:0">Ukitu NBE bakoitza marrazkian edo zerrendan, zertarako balio duen ikusteko. Hemen maskara <b>altxatuta</b> dauka zepa kentzeko: horregatik ikusten dira betaurrekoak eta maskarilla.</p></div>
+    <div class="dos">
+      <figure class="fig"><svg id="svg-s" viewBox="0 0 340 300" role="img" aria-label="Soldador con todos sus EPIs"></svg>
+        <figcaption data-es="Toca una parte para resaltarla" data-eu="Ukitu atal bat nabarmentzeko"></figcaption></figure>
+      <ul class="partes" data-svg="svg-s" id="s-lista"></ul>
+    </div>
+    <div class="card"><h3 class="es">Señales que verás en el taller de soldadura</h3><h3 class="eu">Soldadura-tailerrean ikusiko dituzun seinaleak</h3><div class="epis" id="s-senales"></div></div>
+  </section>
+
+  <!-- 3. Tono del filtro -->
+  <section class="panel" data-tab="tonua" data-es="Tono del filtro" data-eu="Iragazkiaren tonua" hidden>
+    <div class="card">
+      <p class="es">El cristal de la careta lleva un número: el <span class="clave">tono</span> o grado de protección (DIN). <b>Cuanto más alto, más oscuro.</b> Depende del <b>proceso</b> y de los <b>amperios</b>: a más intensidad, el arco brilla más y hace falta un tono más alto.</p>
+      <p class="eu">Maskararen kristalak zenbaki bat darama: <span class="clave">tonua</span> edo babes-maila (DIN). <b>Zenbat eta handiagoa, orduan eta ilunagoa.</b> <b>Prozesuaren</b> eta <b>anpereen</b> araberakoa da: intentsitate handiagoarekin arkuak gehiago distiratzen du eta tonu handiagoa behar da.</p>
+    </div>
+    <div class="chips" id="t-pro"></div>
+    <figure class="fig"><svg id="svg-t" viewBox="0 0 340 200" role="img" aria-label="Lo que se ve a través del filtro de la careta"></svg>
+      <figcaption data-es="Lo que ves a través del cristal de la careta" data-eu="Maskararen kristalaren bidez ikusten duzuna"></figcaption></figure>
+    <div class="lectura-g"><div><small data-es="Tono DIN" data-eu="DIN tonua"></small><b class="tono-g" id="t-tono"></b></div><div><small data-es="Proceso" data-eu="Prozesua"></small><b id="t-proc"></b></div><div><small data-es="Intensidad" data-eu="Intentsitatea"></small><b id="t-amp"></b></div></div>
+    <div class="estado" id="t-txt"></div>
+    <div class="mandos"><button type="button" class="boton claro" id="t-sin"></button></div>
+    <div class="deslizador"><label><span data-es="Intensidad de soldadura" data-eu="Soldadura-intentsitatea"></span><output id="t-at"></output></label><input id="t-a" type="range" min="10" max="500" step="5" value="120"></div>
+    <div class="tabla"><table><thead><tr><th data-es="Intensidad" data-eu="Intentsitatea"></th><th data-es="Tono" data-eu="Tonua"></th></tr></thead><tbody id="t-tabla"></tbody></table></div>
+    <p class="nota es">Tabla orientativa según la norma EN 169. Según la vista de cada persona y la luz del taller se puede usar el tono de al lado (uno más o uno menos). Mejor empezar oscuro y aclarar hasta ver bien el baño.</p>
+    <p class="nota eu">EN 169 arauaren araberako taula orientagarria. Pertsona bakoitzaren ikusmenaren eta tailerreko argiaren arabera, ondoko tonua erabil daiteke (bat gehiago edo bat gutxiago). Hobe ilunetik hastea eta argitzea bainua ondo ikusi arte.</p>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Careta de cristal fijo</h3><h3 class="eu">Kristal finkoko maskara</h3><p class="es">Siempre oscura: no se ve nada hasta que salta el arco. Hay que cebar «a ciegas» o bajar la careta con un golpe de cabeza.</p><p class="eu">Beti iluna: arkua jauzi arte ez da ezer ikusten. «Itsu-itsuan» piztu behar da edo maskara buru-kolpe batekin jaitsi.</p></div>
+      <div class="card"><h3 class="es">Careta automática</h3><h3 class="eu">Maskara automatikoa</h3><p class="es">Se ve clara (tono 3-4) y unos sensores la oscurecen al instante cuando salta el arco. El tono oscuro se elige con un botón (9-13). Protege de UV e IR siempre, también clara. Revisa pilas y sensores.</p><p class="eu">Argi ikusten da (3-4 tonua) eta sentsore batzuek berehala iluntzen dute arkua jauzten denean. Tonu iluna botoi batekin aukeratzen da (9-13). UV eta IRtik beti babesten du, argi dagoenean ere. Berrikusi pilak eta sentsoreak.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Normas -->
+  <section class="panel" data-tab="arauak" data-es="Normas" data-eu="Arauak" hidden>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Antes de soldar</h3><h3 class="eu">Soldatu aurretik</h3>
+        <ul class="es"><li>Revisa <b>cables y pinzas</b>: sin cortes ni empalmes. Masa bien apretada y cerca de la unión.</li><li>Quita todo lo que arda en <b>10 m</b> alrededor (papel, trapos, serrín, disolventes). Ten un <b>extintor</b> cerca.</li><li>Pon <b>mamparas o cortinas</b> para que la luz no llegue a los compañeros.</li><li>Enciende la <b>extracción de humos</b> y acércala al trabajo.</li><li>Botellas de gas <b>de pie y atadas</b>, lejos de las chispas.</li><li>Nunca sueldes depósitos o bidones que hayan tenido combustible.</li></ul>
+        <ul class="eu"><li>Berrikusi <b>kableak eta pintzak</b>: ebakidurarik eta loturarik gabe. Masa ondo estututa eta loturatik gertu.</li><li>Kendu inguruko <b>10 m</b>-tan erre daitekeen guztia (papera, trapuak, zerrautsa, disolbatzaileak). Izan <b>su-itzalgailu</b> bat gertu.</li><li>Jarri <b>mamparak edo gortinak</b>, argia lankideengana irits ez dadin.</li><li>Piztu <b>ke-erauzketa</b> eta hurbildu lanera.</li><li>Gas-botilak <b>zutik eta lotuta</b>, txinpartetatik urrun.</li><li>Ez soldatu inoiz erregaia izan duten deposituak edo bidoiak.</li></ul></div>
+      <div class="card"><h3 class="es">Mientras sueldas</h3><h3 class="eu">Soldatzen ari zarela</h3>
+        <ul class="es"><li>Baja la careta <b>antes</b> de cebar el arco y avisa: «¡Ojo, arco!».</li><li><b>Nunca mires el arco</b> sin careta, ni de reojo, ni el de un compañero.</li><li>Ropa y guantes <b>secos</b>. No te apoyes en la pieza ni pises agua.</li><li>No dejes la pinza con electrodo encima de la mesa metálica: deja el electrodo fuera.</li><li>Nada de mecheros ni latas en los bolsillos.</li><li>Cabeza <b>fuera del humo</b>: que la columna de humo no te pase por la cara.</li></ul>
+        <ul class="eu"><li>Jaitsi maskara arkua piztu <b>aurretik</b> eta abisatu: «Kontuz, arkua!».</li><li><b>Ez begiratu inoiz arkuari</b> maskararik gabe, ezta zeharka ere, ezta lankide batenari ere.</li><li>Arropa eta eskularruak <b>lehor</b>. Ez bermatu piezan eta ez zapaldu urik.</li><li>Ez utzi pintza elektrodoarekin mahai metalikoaren gainean: atera elektrodoa.</li><li>Ez eraman metxerorik edo latarik poltsikoetan.</li><li>Burua <b>ketik kanpo</b>: ke-zutabea ez dadila aurpegitik pasa.</li></ul></div>
+      <div class="card"><h3 class="es">Al terminar</h3><h3 class="eu">Amaitzean</h3>
+        <ul class="es"><li>Pica la escoria y cepilla <b>con gafas</b>.</li><li>No toques la pieza sin guantes: márcala con tiza, «<b>CALIENTE</b>».</li><li>Vigila la zona unos <b>30 minutos</b>: una chispa puede quedarse ardiendo sin llama.</li><li>Cierra la botella, apaga la máquina y recoge los cables.</li></ul>
+        <ul class="eu"><li>Kendu zepa eta eskuilatu <b>betaurrekoekin</b>.</li><li>Ez ukitu pieza eskularrurik gabe: markatu klariontzarekin, «<b>BEROA</b>».</li><li>Zaindu eremua <b>30 minutu</b> inguruz: txinparta bat sugarrik gabe erretzen gera daiteke.</li><li>Itxi botila, itzali makina eta jaso kableak.</li></ul></div>
+    </div>
+    <div class="recuerda">
+      <h2 data-es="Ojo de arco" data-eu="Arku-begia"></h2>
+      <p class="es" style="margin:0">Si miras el arco sin protección, aunque sea un momento, por la noche notarás <b>arenilla, dolor y lagrimeo</b>: es una quemadura de la córnea por los rayos UV. Si pasa, avisa al profesor y ve al médico.</p>
+      <p class="eu" style="margin:0">Arkuari babesik gabe begiratzen badiozu, une batez bada ere, gauean <b>harea, mina eta malkoak</b> nabarituko dituzu: UV izpiek korneari egindako erredura da. Gertatzen bada, abisatu irakasleari eta joan medikuarengana.</p>
+    </div>
+  </section>
+
+  <!-- 5. Test -->
+  <section class="panel" data-tab="ariketa" data-es="Test" data-eu="Testa" hidden>
+    <div class="estado" id="q-res"></div>
+    <div id="quiz" style="display:grid;gap:12px"></div>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var MAR = "#242d5f";
+
+  /* ================= 1. RIESGOS (señal triangular amarilla + explicación) ================= */
+  function triangulo(simbolo){
+    return '<svg viewBox="0 0 160 84" aria-hidden="true"><path d="M80 7L125 79H35Z" fill="#ffd257" stroke="#1b2147" stroke-width="4" stroke-linejoin="round"/>' + simbolo + '</svg>';
+  }
+  var N = "#1b2147";
+  var RIESGOS = [
+    { s: '<circle cx="80" cy="56" r="7" fill="' + N + '"/><path d="M80 40v6M80 66v6M64 56h6M90 56h6M69 45l4 4M87 63l4 4M91 45l-4 4M73 63l-4 4" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/>',
+      n: ["Radiación ultravioleta e infrarroja", "Erradiazio ultramorea eta infragorria"],
+      t: ["La luz del arco quema los ojos («ojo de arco») y la piel, como el sol pero mucho más fuerte. También a los que miran cerca.", "Arkuaren argiak begiak («arku-begia») eta azala erretzen ditu, eguzkiak bezala baina askoz indartsuago. Baita gertutik begira daudenak ere."] },
+    { s: '<path d="M70 70l-4-12M80 70V54M90 70l5-12" stroke="' + N + '" stroke-width="2.5" stroke-linecap="round"/><circle cx="64" cy="50" r="3" fill="' + N + '"/><circle cx="80" cy="46" r="3" fill="' + N + '"/><circle cx="97" cy="50" r="3" fill="' + N + '"/><circle cx="72" cy="40" r="2" fill="' + N + '"/><circle cx="89" cy="40" r="2" fill="' + N + '"/>',
+      n: ["Proyecciones y chispas", "Proiekzioak eta txinpartak"],
+      t: ["Gotas de metal fundido y chispas saltan varios metros. Al picar la escoria saltan trocitos calientes a los ojos.", "Metal urtuzko tantak eta txinpartak hainbat metro jauzten dira. Zepa kentzean zati beroak jauzten dira begietara."] },
+    { s: '<path d="M68 72c-6-6 6-10 0-16s6-10 0-16M80 72c-6-6 6-10 0-16s6-10 0-16M92 72c-6-6 6-10 0-16s6-10 0-16" fill="none" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/>',
+      n: ["Humos y gases", "Keak eta gasak"],
+      t: ["Partículas de metal y gases que se respiran. Galvanizado: humos de zinc («fiebre del soldador»). Inoxidable: cromo y níquel, muy tóxicos.", "Arnasten diren metal-partikulak eta gasak. Galbanizatua: zink-keak («soldatzailearen sukarra»). Herdoilgaitza: kromoa eta nikela, oso toxikoak."] },
+    { s: '<path d="M86 34L68 60h11l-6 18 20-28H82z" fill="' + N + '"/>',
+      n: ["Descarga eléctrica", "Deskarga elektrikoa"],
+      t: ["Con la máquina encendida hay tensión entre pinza y pieza (unos 50-80 V). Con guantes o ropa mojados, o pisando agua, da calambre. Cables pelados: peligro.", "Makina piztuta dagoenean tentsioa dago pintzaren eta piezaren artean (50-80 V inguru). Eskularru edo arropa bustiekin, edo ura zapalduz, deskarga ematen du. Kable biluziak: arriskua."] },
+    { s: '<path d="M80 36c4 10 14 14 14 26a14 14 0 0 1-28 0c0-6 4-10 6-12 0 6 3 8 5 8-2-8 3-14 3-22z" fill="' + N + '"/>',
+      n: ["Incendio y explosión", "Sutea eta leherketa"],
+      t: ["Las chispas prenden papel, trapos con aceite o serrín hasta a 10 m. Un depósito que tuvo combustible puede explotar.", "Txinpartek papera, olio-trapuak edo zerrautsa pizten dituzte 10 m-raino. Erregaia izan zuen depositu batek lehertu egin dezake."] },
+    { s: '<rect x="60" y="64" width="40" height="8" rx="2" fill="' + N + '"/><path d="M68 58c-4-4 4-6 0-12M80 58c-4-4 4-6 0-12M92 58c-4-4 4-6 0-12" fill="none" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/>',
+      n: ["Quemaduras", "Erredurak"],
+      t: ["La pieza sigue a cientos de grados aunque ya no esté roja. No la toques sin guantes.", "Piezak ehunka gradutan jarraitzen du gorri ez dagoenean ere. Ez ukitu eskularrurik gabe."] },
+    { s: '<rect x="72" y="42" width="16" height="32" rx="6" fill="' + N + '"/><rect x="77" y="34" width="6" height="8" fill="' + N + '"/>',
+      n: ["Botellas de gas", "Gas-botilak"],
+      t: ["Si una botella cae, se puede romper la válvula. El argón no se ve ni huele y en un sitio cerrado quita el oxígeno: asfixia.", "Botila bat erortzen bada, balbula hauts daiteke. Argoia ez da ikusten ezta usaintzen ere, eta leku itxi batean oxigenoa kentzen du: itomena."] }
+  ];
+  function riesgos(){
+    $("r-lista").innerHTML = RIESGOS.map(function(r){
+      return '<div class="card ico">' + triangulo(r.s) + '<h3>' + T(r.n[0], r.n[1]) + '</h3><p style="margin:0">' + T(r.t[0], r.t[1]) + '</p></div>';
+    }).join("");
+  }
+
+  /* ================= 2. EL SOLDADOR «VESTIBLE» =================
+     Cada EPI es un grupo class="resaltable" data-parte="…" (ficha.js se encarga de resaltarlo). */
+  var PIEL = "#f2c39b", CUERO = "#a8693d", GUANTE = "#d9a066";
+  var s = "";
+  s += '<path d="M0 292H340" stroke="' + MAR + '" stroke-width="2"/>';
+  // mampara / cortina
+  s += '<g class="resaltable" data-parte="mampara"><rect x="306" y="96" width="30" height="196" fill="#d64541" opacity=".55"/><path d="M313 98v192M321 98v192M329 98v192" stroke="#8f2a26" stroke-width="1" opacity=".7"/><path d="M304 96h34" stroke="' + MAR + '" stroke-width="3"/></g>';
+  // banco y pieza
+  s += '<rect x="186" y="172" width="114" height="8" fill="#8d99a6" stroke="' + MAR + '" stroke-width="1.4"/><rect x="192" y="180" width="7" height="112" fill="#8d99a6" stroke="' + MAR + '"/><rect x="286" y="180" width="7" height="112" fill="#8d99a6" stroke="' + MAR + '"/>';
+  s += '<rect x="198" y="165" width="70" height="7" fill="#cfd6e0" stroke="' + MAR + '"/>';
+  // extintor
+  s += '<g class="resaltable" data-parte="extintor"><rect x="256" y="250" width="16" height="40" rx="6" fill="#d64541" stroke="' + MAR + '" stroke-width="1.4"/><rect x="260" y="243" width="8" height="8" fill="#2d3340"/><path d="M268 246q12 2 10 22" fill="none" stroke="#2d3340" stroke-width="2.5"/><rect x="258" y="262" width="12" height="10" fill="#fff"/></g>';
+  // brazo de extracción de humos
+  s += '<g class="resaltable" data-parte="extraccion"><path d="M342 32H300L252 72L226 118" fill="none" stroke="#9aa3b2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M342 32H300L252 72L226 118" fill="none" stroke="' + MAR + '" stroke-width="1" stroke-dasharray="2 5"/><circle cx="300" cy="32" r="5" fill="#5c6575"/><circle cx="252" cy="72" r="5" fill="#5c6575"/>' +
+    '<path d="M214 116H240L250 140H202Z" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.4"/><g id="humo"></g></g>';
+  // --- soldador ---
+  // calzado
+  s += '<g class="resaltable" data-parte="calzado"><path d="M78 276h22v16H74q-4 0-4-4q0-6 8-12z" fill="#2d3340"/><path d="M110 276h22q8 6 8 12q0 4-4 4h-26z" fill="#2d3340"/><path d="M70 286h30M110 286h30" stroke="#5c6575" stroke-width="2"/></g>';
+  // pantalón (ropa ignífuga)
+  s += '<g class="resaltable" data-parte="ropa"><path d="M80 170H130L129 254H110L105 190L100 254H81Z" fill="#3d4f7a" stroke="' + MAR + '" stroke-width="1.2"/></g>';
+  // polainas
+  s += '<g class="resaltable" data-parte="polainas"><rect x="79" y="248" width="22" height="30" rx="3" fill="#b9844f" stroke="' + MAR + '"/><rect x="109" y="248" width="22" height="30" rx="3" fill="#b9844f" stroke="' + MAR + '"/><path d="M79 258h22M109 258h22" stroke="#7a5530" stroke-width="1"/></g>';
+  // cuello y cabeza
+  s += '<rect x="98" y="76" width="14" height="16" fill="' + PIEL + '"/><circle cx="105" cy="60" r="17" fill="' + PIEL + '" stroke="' + MAR + '" stroke-width="1.2"/>';
+  // chaqueta de cuero con mangas
+  s += '<g class="resaltable" data-parte="chaqueta"><path d="M76 92Q105 80 134 92L138 176H72Z" fill="' + CUERO + '" stroke="' + MAR + '" stroke-width="1.4"/>' +
+    '<path d="M96 86l9 10 9-10" fill="none" stroke="' + MAR + '" stroke-width="1.4"/><path d="M105 96v78" stroke="#7a4a26" stroke-width="1.2"/>' +
+    '<path d="M78 96Q62 100 60 128L56 172" fill="none" stroke="' + CUERO + '" stroke-width="15" stroke-linecap="round"/>' +
+    '<path d="M132 98L150 136L166 144" fill="none" stroke="' + CUERO + '" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  // guantes de soldador (manoplas largas)
+  s += '<g class="resaltable" data-parte="guantes"><path d="M48 164h18l2 30q-10 6-22 0z" fill="' + GUANTE + '" stroke="' + MAR + '" stroke-width="1.2"/><path d="M158 136l18 4q10 4 8 14q-8 4-26-2z" fill="' + GUANTE + '" stroke="' + MAR + '" stroke-width="1.2"/></g>';
+  // pistola de soldar en la mano y arco
+  s += '<path d="M178 148L200 162" stroke="#2d3340" stroke-width="5" stroke-linecap="round"/><path d="M200 162L204 166" stroke="#9aa3b2" stroke-width="6"/>';
+  s += '<circle id="chispa" cx="206" cy="166" r="14" fill="url(#gbrillo)"/>';
+  // mascarilla (protección respiratoria)
+  s += '<g class="resaltable" data-parte="respiracion"><path d="M92 66Q105 61 118 66L115 76Q105 83 95 76Z" fill="#fff" stroke="' + MAR + '" stroke-width="1.2"/><circle cx="105" cy="73" r="2.6" fill="#f39200"/><path d="M92 67L88 62M118 67L122 62" stroke="' + MAR + '"/></g>';
+  // gafas de seguridad
+  s += '<g class="resaltable" data-parte="gafas"><path d="M88 56L92 57M118 57L122 56" stroke="' + MAR + '" stroke-width="1.5"/><ellipse cx="99" cy="57.5" rx="6.5" ry="4.5" fill="#bfe3ff" stroke="' + MAR + '" stroke-width="1.2"/><ellipse cx="111" cy="57.5" rx="6.5" ry="4.5" fill="#bfe3ff" stroke="' + MAR + '" stroke-width="1.2"/><path d="M104.5 57h1" stroke="' + MAR + '"/></g>';
+  // careta levantada sobre la cabeza
+  s += '<g class="resaltable" data-parte="careta"><path d="M87 50C84 28 96 16 112 16C128 16 136 28 132 46L126 45C126 33 118 26 108 26C98 26 92 34 92 49Z" fill="#2d3340" stroke="' + MAR + '" stroke-width="1.2"/>' +
+    '<rect x="100" y="17" width="16" height="7" rx="1.5" fill="#1f6b4a" stroke="#0f3b22"/><path d="M88 50Q105 45 123 47" fill="none" stroke="#2d3340" stroke-width="2.5"/></g>';
+  // números de cada EPI (los mismos que en la lista)
+  var NUM = [[1, 140, 22], [2, 80, 52], [3, 126, 80], [4, 120, 130], [5, 40, 186], [6, 90, 220], [7, 144, 262], [8, 152, 286], [9, 274, 88], [10, 321, 116], [11, 246, 258]];
+  s += NUM.map(function(x){ return '<g class="nb"><circle cx="' + x[1] + '" cy="' + x[2] + '" r="7"/><text x="' + x[1] + '" y="' + (x[2] + 3) + '">' + x[0] + '</text></g>'; }).join("");
+  $("svg-s").innerHTML = s;
+
+  var PARTES = [
+    ["careta", ["Pantalla o careta de soldar", "Soldatzeko maskara (pantaila)"], ["Protege ojos y cara de la luz del arco (UV e IR) y de las chispas. Su cristal lleva el tono adecuado (pestaña «Tono del filtro»).", "Begiak eta aurpegia arkuaren argitik (UV eta IR) eta txinpartetatik babesten ditu. Bere kristalak tonu egokia darama («Iragazkiaren tonua» fitxa)."]],
+    ["gafas", ["Gafas de seguridad", "Segurtasun-betaurrekoak"], ["Debajo de la careta. Para picar y cepillar la escoria o amolar: saltan trocitos calientes.", "Maskararen azpian. Zepa kendu eta eskuilatzeko edo artezteko: zati beroak jauzten dira."]],
+    ["respiracion", ["Protección respiratoria", "Arnas-babesa"], ["Mascarilla FFP2 o FFP3 contra humos metálicos, o careta con aire filtrado. Siempre además de la extracción.", "FFP2 edo FFP3 maskarilla metal-keen aurka, edo aire iragazidun maskara. Beti ke-erauzketaz gain."]],
+    ["chaqueta", ["Chaqueta o mandil de cuero", "Larruzko jaka edo amantala"], ["El cuero no arde ni se funde con las chispas. Abrochada hasta el cuello y con las mangas puestas.", "Larrua ez da erretzen ezta txinpartekin urtzen ere. Lepoa arte lotuta eta mahukak jantzita."]],
+    ["guantes", ["Guantes de soldador", "Soldatzaile-eskularruak"], ["De cuero y largos (manopla) para tapar la muñeca. En TIG, más finos para tener tacto. Siempre secos.", "Larruzkoak eta luzeak (eskumuturra estaltzeko). TIGen, meheagoak, ukimena izateko. Beti lehor."]],
+    ["ropa", ["Ropa de algodón ignífuga", "Kotoizko arropa ignifugoa"], ["Nunca ropa sintética: se funde y se pega a la piel. Pantalón sin vueltas y por fuera de la bota, para que no entren gotas.", "Inoiz ez arropa sintetikoa: urtu eta azalari itsasten zaio. Galtzak tolesturarik gabe eta botaren gainetik, tantak sar ez daitezen."]],
+    ["polainas", ["Polainas", "Polainak"], ["De cuero, tapan el tobillo y el empeine: las gotas de metal no entran en la bota.", "Larruzkoak, orkatila eta oin-gaina estaltzen dituzte: metal-tantak ez dira botan sartzen."]],
+    ["calzado", ["Calzado de seguridad", "Segurtasun-oinetakoak"], ["Con puntera y suela aislante. Mejor sin cordones o con los cordones tapados por las polainas.", "Puntaduna eta zola isolatzailearekin. Hobe lokarririk gabe edo lokarriak polainek estalita."]],
+    ["extraccion", ["Extracción de humos", "Ke-erauzketa"], ["Brazo aspirante lo más cerca posible del arco, de forma que el humo no pase por tu cara.", "Arkutik ahalik eta gertuen dagoen xurgatze-besoa, kea zure aurpegitik pasa ez dadin."]],
+    ["mampara", ["Mampara o cortina", "Mampara edo gortina"], ["Protege a los compañeros de la luz del arco y de las chispas. Son de colores especiales que filtran la radiación.", "Lankideak arkuaren argitik eta txinpartetatik babesten ditu. Erradiazioa iragazten duten kolore berezietakoak dira."]],
+    ["extintor", ["Extintor a mano", "Su-itzalgailua eskura"], ["Siempre cerca del puesto de soldadura, por si prende algo.", "Beti soldadura-postutik gertu, zerbait pizten bada ere."]]
+  ];
+  function listaPartes(){
+    var pulsada = $("s-lista").querySelector('[aria-pressed="true"]'), id = pulsada && pulsada.getAttribute("data-parte");
+    $("s-lista").innerHTML = PARTES.map(function(p, i){
+      return '<li><button type="button" data-parte="' + p[0] + '" aria-pressed="' + (p[0] === id) + '"><span class="n">' + (i + 1) + '</span><span><b>' + T(p[1][0], p[1][1]) + '</b><small>' + T(p[2][0], p[2][1]) + '</small></span></button></li>';
+    }).join("");
+  }
+
+  /* Señales azules de obligación, como en las fichas de herramientas */
+  var AZ = "#1f5fa8", B = "#fff";
+  function disco(dentro){ return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + AZ + '"/><circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-width="1.5"/>' + dentro + '</svg>'; }
+  var guante = '<rect x="21" y="29" width="22" height="19" rx="5" fill="' + B + '"/>' +
+    '<rect x="21" y="15" width="5" height="18" rx="2.5" fill="' + B + '"/><rect x="26.8" y="12" width="5" height="21" rx="2.5" fill="' + B + '"/>' +
+    '<rect x="32.6" y="13" width="5" height="20" rx="2.5" fill="' + B + '"/><rect x="38.2" y="17" width="4.8" height="16" rx="2.4" fill="' + B + '"/>' +
+    '<rect x="41" y="31" width="5" height="13" rx="2.5" fill="' + B + '" transform="rotate(-38 43.5 37.5)"/>' +
+    '<rect x="22" y="47" width="20" height="7" rx="1.5" fill="' + B + '"/>';
+  var SENALES = [
+    [["Pantalla de soldar", "Soldatzeko maskara"], disco('<circle cx="27" cy="34" r="10" fill="#fff"/><path d="M12 56c3-10 22-10 26 0z" fill="#fff"/><path d="M30 14c12 0 20 8 20 20v8c0 4-4 6-8 6H34z" fill="#fff" stroke="' + AZ + '" stroke-width="1.5"/><rect x="40" y="26" width="8" height="10" rx="1.5" fill="' + AZ + '"/>')],
+    [["Gafas de protección", "Babes-betaurrekoak"], disco('<path d="M9 31c8-9 38-9 46 0" fill="none" stroke="#fff" stroke-width="3"/><rect x="12" y="26" width="18" height="15" rx="6" fill="#fff"/><rect x="34" y="26" width="18" height="15" rx="6" fill="#fff"/><rect x="28" y="30" width="8" height="5" fill="#fff"/>')],
+    [["Protección respiratoria", "Arnas-babesa"], disco('<circle cx="32" cy="25" r="13" fill="#fff"/><path d="M14 56c4-14 32-14 36 0z" fill="#fff"/><path d="M21 26c7-3 15-3 22 0v6c-7 8-15 8-22 0z" fill="' + AZ + '" stroke="#fff" stroke-width="1.5"/><path d="M21 28l-4-3M43 28l4-3" stroke="' + AZ + '" stroke-width="1.5"/>')],
+    [["Mandil o chaqueta de cuero", "Larruzko amantala edo jaka"], disco('<path d="M24 14h16v8l9 5v27H15V27l9-5z" fill="#fff"/><path d="M24 14c0-6 16-6 16 0" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 34h-5M49 34h5" stroke="#fff" stroke-width="2"/>')],
+    [["Guantes de soldador", "Soldatzaile-eskularruak"], disco(guante)],
+    [["Calzado de seguridad", "Segurtasun-oinetakoak"], disco('<path d="M21 11h13v23c0 1.5 1 2.5 2.5 3l11 4.5c5 2 8 5 8 9.5V54H17c-2 0-3-1-3-3V41c0-3 2-4 4-5l3-2z" fill="#fff"/><path d="M14 49h41.5M38 39.5c-2 4-2 7 0 9.5" fill="none" stroke="' + AZ + '" stroke-width="2"/>')]
+  ];
+  function senales(){
+    $("s-senales").innerHTML = SENALES.map(function(x){ return '<div class="epi">' + x[1] + '<span>' + T(x[0][0], x[0][1]) + '</span></div>'; }).join("");
+  }
+
+  /* ================= 3. TONO DEL FILTRO =================
+     Cada tramo: [amperios hasta los que vale, tono]. Tabla orientativa según EN 169. */
+  var TONO = {
+    ee:  { n: ["Electrodo revestido", "Elektrodo estalia"], t: [[40, 9], [80, 10], [175, 11], [300, 12], [500, 13]] },
+    mag: { n: ["MAG (acero)", "MAG (altzairua)"], t: [[40, 9], [80, 10], [125, 11], [175, 12], [300, 13], [500, 14]] },
+    mig: { n: ["MIG (aluminio)", "MIG (aluminioa)"], t: [[100, 10], [175, 11], [250, 12], [350, 13], [500, 14]] },
+    tig: { n: ["TIG", "TIG"], t: [[40, 9], [100, 10], [175, 11], [250, 12], [500, 13]] }
+  };
+  var pro = "ee", sin = false;
+  function tonoDe(p, a){ var t = TONO[p].t; for (var i = 0; i < t.length; i++) if (a <= t[i][0]) return t[i][1]; return t[t.length - 1][1]; }
+  function tono(){
+    var a = +$("t-a").value, n = tonoDe(pro, a);
+    $("t-pro").innerHTML = Object.keys(TONO).map(function(k){ return '<button type="button" data-p="' + k + '" aria-pressed="' + (k === pro) + '">' + T(TONO[k].n[0], TONO[k].n[1]) + '</button>'; }).join("");
+    $("t-at").textContent = a + " A";
+    $("t-tono").textContent = sin ? "—" : n;
+    $("t-proc").textContent = T(TONO[pro].n[0], TONO[pro].n[1]);
+    $("t-amp").textContent = a + " A";
+    $("t-sin").textContent = sin ? T("Poner el filtro", "Iragazkia jarri") : T("¿Y sin filtro?", "Eta iragazkirik gabe?");
+    $("t-txt").className = "estado" + (sin ? " mal" : "");
+    $("t-txt").textContent = sin ? T("¡Nunca! Sin filtro, la luz del arco quema la córnea en segundos («ojo de arco») y daña la retina.", "Inoiz ez! Iragazkirik gabe, arkuaren argiak kornea erretzen du segundo gutxitan («arku-begia») eta erretina kaltetzen du.")
+      : T("Para " + TONO[pro].n[0].toLowerCase() + " a " + a + " A: tono " + n + ". Si no ves bien el baño, puedes bajar uno; si te molesta la luz, sube uno.", TONO[pro].n[1] + " " + a + " A-rekin: " + n + " tonua. Bainua ondo ikusten ez baduzu, bat jaitsi dezakezu; argiak traba egiten badizu, igo bat.");
+    // tabla del proceso elegido
+    var prev = 0;
+    $("t-tabla").innerHTML = TONO[pro].t.map(function(x, i){
+      var rango = (i === 0 ? T("hasta ", "") + x[0] + T(" A", " A arte") : prev + " – " + x[0] + " A"), act = n === x[1] && a > prev && a <= x[0];
+      prev = x[0];
+      return '<tr' + (act ? ' class="actual"' : '') + '><td>' + rango + '</td><td>' + x[1] + '</td></tr>';
+    }).join("");
+    // dibujo: careta con su ventana; dentro, el arco y el baño; encima, el filtro verde oscuro
+    var r = 10 + a / 14, op = Math.min(0.96, 0.5 + (n - 8) * 0.065), s = "";
+    s += '<defs><clipPath id="ventana"><rect x="110" y="58" width="120" height="70" rx="6"/></clipPath></defs>';
+    s += '<path d="M70 30Q170 -6 270 30L282 150Q170 214 58 150Z" fill="#2d3340" stroke="' + MAR + '" stroke-width="2"/>';
+    s += '<path d="M90 160Q170 196 250 160" fill="none" stroke="#5c6575" stroke-width="2"/>';
+    s += '<g clip-path="url(#ventana)"><rect x="110" y="58" width="120" height="70" fill="' + (sin ? "#ffffff" : "#c9cfd8") + '"/>';
+    if (!sin) {
+      s += '<rect x="110" y="104" width="120" height="24" fill="#8d99a6"/><path d="M110 104H160" stroke="#c25e00" stroke-width="4"/>';
+      s += '<path d="M168 70L170 98" stroke="#d9c9a0" stroke-width="6"/><ellipse cx="171" cy="104" rx="10" ry="3" fill="#ffe08a"/>';
+      s += '<circle id="t-arco" cx="171" cy="100" r="' + r.toFixed(1) + '" fill="url(#gbrillo)"/>';
+      s += '<rect x="110" y="58" width="120" height="70" fill="#0f3b22" opacity="' + op.toFixed(2) + '"/>';
+      s += '<circle cx="171" cy="100" r="' + (r * 0.35).toFixed(1) + '" fill="#d8ffb8" opacity="' + (1 - op * 0.6).toFixed(2) + '"/>';
+    } else {
+      s += '<circle cx="171" cy="100" r="80" fill="url(#gbrillo)"/>';
+    }
+    s += '</g><rect x="110" y="58" width="120" height="70" rx="6" fill="none" stroke="#11141a" stroke-width="3"/>';
+    s += '<text x="170" y="150" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#fff">' + (sin ? "!!!" : "DIN " + n) + '</text>';
+    $("svg-t").innerHTML = s;
+  }
+  $("t-a").addEventListener("input", tono);
+  $("t-sin").addEventListener("click", function(){ sin = !sin; tono(); });
+  $("t-pro").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; pro = b.getAttribute("data-p"); tono(); });
+
+  /* ================= animación: brillo del arco y humo que va a la campana ================= */
+  var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function bucle(now){
+    var t = now / 1000;
+    if (!$("svg-s").closest(".panel").hidden) {
+      $("chispa").setAttribute("opacity", quieto ? 1 : (0.7 + Math.random() * 0.3).toFixed(2));
+      var h = "";
+      for (var k = 0; k < 6; k++) {
+        var u = quieto ? k / 6 : (t * 0.5 + k / 6) % 1;
+        h += '<circle cx="' + (206 + u * 18 + Math.sin(t * 3 + k) * 3).toFixed(1) + '" cy="' + (160 - u * 26).toFixed(1) + '" r="' + (2.5 + u * 3).toFixed(1) + '" fill="#9aa3b2" opacity="' + (0.65 - u * 0.5).toFixed(2) + '"/>';
+      }
+      $("humo").innerHTML = h;
+    }
+    var arco = $("t-arco");
+    if (arco && !quieto && !$("svg-t").closest(".panel").hidden) arco.setAttribute("opacity", (0.8 + Math.random() * 0.2).toFixed(2));
+    requestAnimationFrame(bucle);
+  }
+  requestAnimationFrame(bucle);
+
+  /* ================= 5. TEST ================= */
+  var Q = [
+    { s: ["¿Qué tono de filtro usarías con electrodo a 120 A?", "Zein iragazki-tonu erabiliko zenuke elektrodoarekin 120 A-tan?"], ops: [["5", "5"], ["11", "11"], ["15", "15"]], ok: 1,
+      p: ["Electrodo de 80 a 175 A: tono 11.", "Elektrodoa 80tik 175 A-ra: 11 tonua."] },
+    { s: ["¿Por qué no se suelda con ropa de poliéster?", "Zergatik ez da poliesterrezko arroparekin soldatzen?"], ops: [["Da mucho calor", "Bero handia ematen du"], ["Se funde y se pega a la piel", "Urtu eta azalari itsasten zaio"], ["Se ensucia más", "Gehiago zikintzen da"]], ok: 1,
+      p: ["Las fibras sintéticas se funden con las chispas. Algodón ignífugo o cuero.", "Zuntz sintetikoak txinpartekin urtzen dira. Kotoi ignifugoa edo larrua."] },
+    { s: ["Levantas la careta para picar la escoria. ¿Qué llevas en los ojos?", "Maskara altxatzen duzu zepa kentzeko. Zer daramazu begietan?"], ops: [["Nada, ya no hay arco", "Ezer ez, ez dago arkurik"], ["Gafas de seguridad", "Segurtasun-betaurrekoak"], ["Gafas de sol", "Eguzkitako betaurrekoak"]], ok: 1,
+      p: ["Al picar saltan trocitos de escoria calientes.", "Zepa kentzean zepa-zati beroak jauzten dira."] },
+    { s: ["Un compañero suelda a 2 m de ti sin mampara.", "Lankide bat zuregandik 2 m-ra soldatzen ari da mamparik gabe."], ops: [["Mirar un segundo no pasa nada", "Segundo batez begiratzeak ez du ezer egiten"], ["No mirar el arco y pedir una mampara", "Arkuari ez begiratu eta mampara bat eskatu"], ["Mirar con gafas de sol", "Eguzkitako betaurrekoekin begiratu"]], ok: 1,
+      p: ["Un momento basta para el «ojo de arco». Las gafas de sol no protegen.", "Une bat nahikoa da «arku-begia» izateko. Eguzkitako betaurrekoek ez dute babesten."] },
+    { s: ["Tienes que soldar chapa galvanizada.", "Txapa galbanizatua soldatu behar duzu."], ops: [["Quitar el zinc de la zona y usar extracción", "Eremuko zinka kendu eta erauzketa erabili"], ["Soldar rápido para que no humee", "Azkar soldatu ke egin ez dezan"], ["Mojar antes la pieza", "Pieza aurretik busti"]], ok: 0,
+      p: ["Los humos de zinc dan la «fiebre del soldador».", "Zink-keek «soldatzailearen sukarra» ematen dute."] },
+    { s: ["Has terminado y la pieza está en la mesa, ya sin color rojo.", "Amaitu duzu eta pieza mahaian dago, jada gorri kolorerik gabe."], ops: [["Ya se puede tocar", "Ukitu daiteke jada"], ["Marcarla «CALIENTE» y no tocarla sin guantes", "«BEROA» markatu eta eskularrurik gabe ez ukitu"], ["Enfriarla con la mano mojada", "Esku bustiarekin hoztu"]], ok: 1,
+      p: ["Sin estar roja puede estar a cientos de grados.", "Gorri egon gabe ehunka gradutan egon daiteke."] }
+  ];
+  var R = {};
+  function quiz(){
+    var hechas = Object.keys(R).length, bien = Object.keys(R).filter(function(k){ return R[k] === Q[k].ok; }).length;
+    $("q-res").className = "estado" + (hechas === Q.length ? (bien === hechas ? " ok" : " mal") : "");
+    $("q-res").textContent = hechas ? T("Aciertos: ", "Asmatuak: ") + bien + " / " + Q.length : T("Elige la respuesta correcta en cada pregunta.", "Aukeratu erantzun zuzena galdera bakoitzean.");
+    $("quiz").innerHTML = Q.map(function(q, i){
+      var r = R[i], res = r === undefined ? "" : '<p class="' + (r === q.ok ? "ok" : "mal") + '" style="margin:6px 0 0">' + (r === q.ok ? T("¡Bien! ", "Ondo! ") : T("No. ", "Ez. ")) + T(q.p[0], q.p[1]) + '</p>';
+      return '<div class="card"><h3>' + (i + 1) + '. ' + T(q.s[0], q.s[1]) + '</h3><div class="chips">' + q.ops.map(function(o, j){
+        return '<button type="button" data-q="' + i + '" data-j="' + j + '" aria-pressed="' + (r === j) + '">' + T(o[0], o[1]) + '</button>';
+      }).join("") + '</div>' + res + '</div>';
+    }).join("");
+  }
+  $("quiz").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; R[+b.getAttribute("data-q")] = +b.getAttribute("data-j"); quiz(); });
+
+  alCambiarIdioma(function(){ riesgos(); listaPartes(); senales(); tono(); quiz(); });
+})();
+</script>
+</body>
+</html>
