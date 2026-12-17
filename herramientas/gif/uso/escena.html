@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Página que usa herramientas/gif/uso.py para sacar los fotogramas de cada escena.
+     Para ver una escena en el navegador: escena.html?e=martillos&t=2.5 -->
+<style>
+html,body{margin:0;background:#f0f2f4}
+svg{display:block}
+text{font-family:"Segoe UI",Arial,sans-serif;font-weight:700}
+/* Mismas clases que los dibujos de las fichas: relleno + contorno azul marino */
+.hs,.hsl,.hsd,.hn,.hm,.ha,.hr,.hv,.hy,.hc,.hw,.hwd,.hb,.hp,.hg,.hx{stroke:#242d5f;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hs{fill:#c9cfd8}.hsl{fill:#e6e9ee}.hsd{fill:#8d99a6}.hn{fill:#2d3340}.hm{fill:#f39200}.ha{fill:#2f7fd0}
+.hr{fill:#d64541}.hv{fill:#3a9a5b}.hy{fill:#e0b13a}.hc{fill:#c87a3e}.hw{fill:#d9a066}.hwd{fill:#b9844f}
+.hb{fill:#ffffff}.hp{fill:#f2c39b}.hg{fill:#5f86b8}.hx{fill:#3d4f7a}
+.hl{fill:none;stroke:#242d5f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hf{fill:none;stroke:#242d5f;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330"></svg>
+<script src="comun.js"></script>
+<script>
+var ESC = null;
+function ESCENA(e){ ESC = e; }
+function script(src){
+  return new Promise(function(ok, mal){
+    var s = document.createElement("script");
+    s.src = src + "?" + Date.now();
+    s.onload = ok; s.onerror = function(){ mal("No se puede cargar " + src); };
+    document.head.appendChild(s);
+  });
+}
+/* Carga la escena (y los archivos comunes que pida en «usa») y devuelve duración, fps y tamaño */
+window.cargar = function(id){
+  return script(id + ".js").then(function(){
+    return (ESC.usa || []).reduce(function(p, u){ return p.then(function(){ return script(u + ".js"); }); }, Promise.resolve());
+  }).then(function(){ return E.info(ESC); });
+};
+window.pintar = function(t){ document.getElementById("s").innerHTML = E.cuadro(ESC, t); };
+
+var q = new URLSearchParams(location.search);
+if (q.get("e")) cargar(q.get("e")).then(function(){ pintar(+(q.get("t") || 0)); });
+</script>
+</body>
+</html>

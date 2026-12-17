@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atornillador y llave de impacto</title>
+<meta name="description" content="Llave de impacto de 1/2&quot;, atornillador neumático con embrague, carraca neumática y vasos de impacto: cómo se aprieta paso a paso y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas neumáticas" data-eu="Erreminta neumatikoak"></p>
+      <h1 data-es="Atornillador y llave de impacto" data-eu="Torlojugailua eta inpaktu-giltza"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): máquinas azules con empuñadura negra, de lado, con su manguera de aire */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Enchufe rápido en (x, y) hacia «a» grados + manguera amarilla que acaba en «fin» (fuera del dibujo) */
+function aire(x, y, a, fin){
+  var r = a * Math.PI / 180, ex = x + Math.cos(r) * 19, ey = y + Math.sin(r) * 19, cx = ex + Math.cos(r) * 16, cy = ey + Math.sin(r) * 16;
+  var d = 'M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + fin[0] + ' ' + fin[1];
+  return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="8" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#e0b13a" stroke-width="5" stroke-linecap="round"/>' +
+    '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><rect class="hsd" x="0" y="-3" width="5" height="6" style="stroke-width:1.5"/>' +
+    '<rect class="hsl" x="4" y="-4.5" width="11" height="9" rx="2" style="stroke-width:1.5"/><path class="hf" d="M7.5 -3v6M11 -3v6"/><rect class="hs" x="14.5" y="-3" width="5" height="6" style="stroke-width:1.5"/></g>';
+}
+/* Vaso de impacto negro, de pie: (x, abajo), ancho w, alto h */
+function vaso(x, y, w, h){
+  return '<rect class="hn" x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '" rx="2"/><path d="M' + (x + 2) + ' ' + (y - h * 0.62) + 'h' + (w - 4) + '" stroke="#59606e" stroke-width="2"/>' +
+    '<circle cx="' + (x + w / 2) + '" cy="' + (y - h * 0.8) + '" r="2.2" fill="#8d99a6"/>';
+}
+var TIPOS = [
+  { dib: dib('<rect class="hsd" x="70" y="46" width="6" height="12" rx="2"/><path class="hn" d="M52 42H72L66 74Q65 78 61 78H53Q48 78 49 74Z"/>' +
+      '<path class="ha" d="M36 20Q36 14 42 14H100Q110 14 110 24V36Q110 46 100 46H42Q36 46 36 40Z"/><rect class="hn" x="31" y="17" width="6" height="26" rx="2"/>' +
+      '<circle class="hsd" cx="47" cy="24" r="4"/><path class="hf" d="M72 23h16M72 30h16M72 37h16"/>' +
+      '<path class="hsd" d="M110 18H122Q126 18 126 22V38Q126 42 122 42H110Z"/><rect class="hs" x="126" y="25" width="7" height="10"/>' +
+      '<rect class="hn" x="131" y="18" width="22" height="24" rx="2"/><path d="M141 19v22" stroke="#59606e" stroke-width="2"/>' + aire(57, 78, 100, [30, 104])),
+    n: ["Llave de impacto de 1/2\"", "1/2\"-ko inpaktu-giltza"],
+    u: ["Un martillo de dentro da golpes de giro: tiene muchísima fuerza. Para tuercas grandes o agarrotadas: ruedas, chasis, bancadas.",
+        "Barruko mailu batek biraketa-kolpeak ematen ditu: indar handia du. Azkoin handi edo itsatsietarako: gurpilak, txasisak, bankadak."] },
+  { dib: dib('<path class="hsd" d="M32 39L72 36L74 40L34 42Z"/><path class="hn" d="M28 42Q24 42 24 46V54Q24 58 28 58H76V42Z"/>' +
+      '<path class="ha" d="M74 42H112Q116 42 116 46V54Q116 58 112 58H74Z"/><path class="hf" d="M84 47h18M84 53h18"/>' +
+      '<rect class="hy" x="116" y="40" width="9" height="20" rx="2"/><path class="hf" d="M118.5 43v14M122.5 43v14"/>' +
+      '<path class="hs" d="M125 44L134 46V54L125 56Z"/><rect class="hs" x="134" y="46.5" width="6" height="7"/>' +
+      '<rect class="hsl" x="140" y="48.5" width="11" height="3"/><path class="hsl" d="M151 47L156 50L151 53Z"/>' + aire(24, 50, 180, [10, 104])),
+    n: ["Atornillador con embrague", "Enbragedun torlojugailua"],
+    u: ["Para tornillos pequeños, en serie. El embrague (anillo amarillo) se suelta al llegar a la fuerza elegida: todos quedan igual de apretados.",
+        "Torloju txikietarako, seriean. Enbragea (eraztun horia) askatu egiten da aukeratutako indarrera iristean: denak berdin estututa geratzen dira."] },
+  { dib: dib('<path class="hsd" d="M38 41L70 38L72 42L40 44Z"/><path class="hn" d="M34 44Q30 44 30 48V54Q30 58 34 58H74V44Z"/>' +
+      '<path class="ha" d="M72 44H100L106 47V55L100 58H72Z"/><path class="hf" d="M80 49h14M80 53h14"/><path class="hs" d="M106 47H118V55H106Z"/>' +
+      '<rect class="hs" x="126" y="35" width="8" height="7" rx="1"/><rect class="hsd" x="114" y="41" width="32" height="20" rx="9"/><rect class="hs" x="126" y="61" width="8" height="8"/>' +
+      aire(30, 51, 180, [16, 104])),
+    n: ["Carraca neumática", "Karraka neumatikoa"],
+    u: ["Como una carraca de mano, pero gira sola. Entra en sitios estrechos. Tiene poca fuerza: sirve para acercar y aflojar.",
+        "Eskuzko karraka bat bezala, baina bakarrik biratzen du. Leku estuetan sartzen da. Indar gutxi du: hurbiltzeko eta askatzeko balio du."] },
+  { dib: dib('<path class="hf" d="M6 88h148"/>' + vaso(10, 88, 22, 30) + vaso(40, 88, 28, 38) + vaso(76, 88, 34, 48) +
+      '<rect class="hsl" x="124" y="54" width="26" height="34" rx="2"/><path class="hf" d="M126 74h22"/><path d="M129 60v22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="137" cy="36" r="10" fill="#c62f2f" stroke="#fff" stroke-width="2"/><path d="M133 32l8 8M141 32l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'),
+    n: ["Vasos de impacto (negros)", "Inpaktu-hodiak (beltzak)"],
+    u: ["De acero más grueso, que aguanta los golpes. Los vasos cromados normales se pueden romper y soltar trozos.",
+        "Altzairu lodiagokoak, kolpeak jasaten dituztenak. Hodi kromatu arruntak hautsi egin daitezke eta zatiak askatu."] }
+];
+
+fichaHerramienta({
+  que: ["Aprietan y aflojan tornillos y tuercas muy rápido. La <b>llave de impacto</b> da golpes de giro y tiene muchísima fuerza; el atornillador y la carraca, mucha menos.",
+        "Torlojuak eta azkoinak oso azkar estutu eta askatzen dituzte. <b>Inpaktu-giltzak</b> biraketa-kolpeak ematen ditu eta indar handia du; torlojugailuak eta karrakak, askoz gutxiago."],
+  tipos: TIPOS,
+  gif: "llave-impacto.gif",
+  alt: ["Animación: elegir el vaso de impacto negro, poner el selector para apretar, apretar la tuerca de la rueda a golpes y dar el apriete final con la llave dinamométrica.",
+        "Animazioa: inpaktu-hodi beltza aukeratu, hautagailua estutzeko jarri, gurpileko azkoina kolpeka estutu eta azken estutzea giltza dinamometrikoarekin eman."],
+  pasos: [
+    ["Pon un <b>vaso de impacto</b> (negro) de la medida de la tuerca. Nunca uno cromado normal.",
+     "Jarri azkoinaren neurriko <b>inpaktu-hodi</b> bat (beltza). Inoiz ez kromatu arrunt bat."],
+    ["Elige el <b>sentido de giro</b> con el selector: a derechas para apretar, a izquierdas para aflojar.",
+     "Aukeratu <b>biraketa-noranzkoa</b> hautagailuarekin: eskuinera estutzeko, ezkerrera askatzeko."],
+    ["Con la llave recta y bien sujeta, aprieta el gatillo: da <b>golpes de giro</b> y la tuerca avanza. Para cuando la tuerca apoye.",
+     "Giltza zuzen eta ondo helduta, sakatu katua: <b>biraketa-kolpeak</b> ematen ditu eta azkoinak aurrera egiten du. Gelditu azkoina bermatzen denean."],
+    ["Da el <b>apriete final</b> con la llave dinamométrica, al par que pide el fabricante, hasta que haga «clic».",
+     "Eman <b>azken estutzea</b> giltza dinamometrikoarekin, fabrikatzaileak eskatzen duen bihurduran, «klik» egin arte."]
+  ],
+  truco: ["Para aflojar tuercas muy agarrotadas, la llave de impacto es ideal. Para apretar, no te pases: puedes romper el tornillo.",
+          "Oso itsatsita dauden azkoinak askatzeko, inpaktu-giltza ezin hobea da. Estutzeko, ez pasatu: torlojua hauts dezakezu."],
+  epis: ["gafas", "oidos", "guantes", "calzado"],
+  normas: [
+    ["<b>Desconecta el aire</b> para cambiar el vaso.", "<b>Deskonektatu airea</b> hodia aldatzeko."],
+    ["Vaso bien encajado, con su pasador y su anilla: si sale disparado, golpea.", "Hodia ondo sartuta, bere ziri eta eraztunarekin: jaurtita ateratzen bada, kolpatu egiten du."],
+    ["Con la carraca, cuidado con los dedos: cuando la tuerca aprieta del todo, el mango gira de golpe.", "Karrakarekin, kontuz behatzekin: azkoina guztiz estutzen denean, heldulekua bat-batean biratzen da."],
+    ["Hacen mucho ruido: protección auditiva siempre.", "Zarata handia egiten dute: entzumen-babesa beti."],
+    ["El apriete final, siempre con la dinamométrica; nunca solo con la llave de impacto.", "Azken estutzea, beti dinamometrikoarekin; inoiz ez inpaktu-giltzarekin bakarrik."]
+  ]
+});
+</script>
+</body>
+</html>

@@ -17,7 +17,8 @@ area({
     "Distribución": "Banaketa",
     "Válvulas": "Balbulak",
     "Vacío": "Hutsa",
-    "Mando por presión": "Presio bidezko agintea"
+    "Mando por presión": "Presio bidezko agintea",
+    "Actuadores": "Eragingailuak"
   },
 
   /* Submenú: apartados que salen al entrar en el área.
@@ -51,7 +52,11 @@ area({
     { id: "mando", tema: "Mando por presión", imagen: "imagenes/sub-neumatica-mando.webp", icono: "presostato",
       es: { descripcion: "Presostato." },
       eu: { nombre: "Presio bidezko agintea",
-            descripcion: "Presostatoa." } }
+            descripcion: "Presostatoa." } },
+    { id: "actuadores", tema: "Actuadores", icono: "simulacion",
+      es: { descripcion: "Motores neumáticos de paletas y de pistones." },
+      eu: { nombre: "Eragingailuak",
+            descripcion: "Paleta- eta pistoi-motor neumatikoak." } }
   ],
 
   /* Orden de las fichas en la lista y en Anterior / Siguiente (nombre de su archivo de textos).
@@ -64,6 +69,7 @@ area({
     "valvulas-bloqueo", "valvulas-distribuidoras", "construye-valvula", "procesadores-senal",   // Válvulas
     "eyector", "vacuostato",   // Vacío
     "presostato_interactivo",   // Mando por presión
+    "motores-neumaticos",   // Actuadores
     "magnitudes-neumaticas",   // Magnitudes
     "regulador_presion"   // Regulación
   ]

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instrumentos de medida</title>
+<meta name="description" content="Flexómetro, regla, calibre (pie de rey), micrómetro, goniómetro y galgas de espesores: para qué sirve cada uno, cómo se lee el calibre y cuidados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Instrumentos de medida" data-eu="Neurtzeko tresnak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100) */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* rayas de escala: de x0 a x1 cada «paso», desde y hacia arriba (sube < 0) o hacia abajo */
+function rayas(x0, x1, paso, y, largo, cada, largo2){
+  var s = "", i = 0;
+  for (var x = x0; x <= x1 + 0.01; x += paso, i++) s += '<path class="hf" d="M' + x.toFixed(1) + ' ' + y + 'v' + (i % cada === 0 ? largo2 : largo) + '"/>';
+  return s;
+}
+var TIPOS = [
+  { dib: dib('<path class="hy" d="M60 70h86v12H60z"/>' + rayas(66, 144, 4, 70, 4, 5, 7) +
+      '<path class="hs" d="M146 66h6v22h-4v-10h-2z"/>' +
+      '<rect class="hm" x="10" y="20" width="64" height="66" rx="16"/><rect class="hn" x="18" y="28" width="48" height="50" rx="10"/>' +
+      '<circle class="hm" cx="42" cy="53" r="12"/><rect class="hn" x="62" y="14" width="14" height="10" rx="3"/>'),
+    n: ["Flexómetro", "Flexometroa"],
+    u: ["Cinta de acero que se enrolla sola. Para medidas largas (metros), con precisión de 1 mm. El gancho se apoya en el borde de la pieza.", "Bere kabuz biltzen den altzairuzko zinta. Neurri luzeetarako (metroak), 1 mm-ko doitasunarekin. Kakoa piezaren ertzean bermatzen da."] },
+  { dib: dib('<rect class="hsl" x="6" y="36" width="148" height="28" rx="2"/>' + rayas(12, 140, 3.2, 36, 5, 5, 9) +
+      '<circle class="hs" cx="146" cy="56" r="3.5"/>' +
+      '<text x="44" y="58" font-size="9" font-weight="700" fill="#242d5f" text-anchor="middle" font-family="Poppins,sans-serif">10</text>' +
+      '<text x="76" y="58" font-size="9" font-weight="700" fill="#242d5f" text-anchor="middle" font-family="Poppins,sans-serif">20</text>' +
+      '<text x="108" y="58" font-size="9" font-weight="700" fill="#242d5f" text-anchor="middle" font-family="Poppins,sans-serif">30</text>'),
+    n: ["Regla graduada", "Erregela graduatua"],
+    u: ["Regla de acero con una raya cada milímetro. Para medir y trazar rectas. Precisión de 0,5 a 1 mm.", "Milimetro bakoitzean marra bat duen altzairuzko erregela. Lerro zuzenak neurtu eta trazatzeko. Doitasuna: 0,5-1 mm."] },
+  { dib: dib('<rect class="hsl" x="8" y="30" width="146" height="14"/>' + rayas(28, 150, 3, 44, -3, 5, -6) +
+      '<path class="hs" d="M8 26h20v22H8z"/><path class="hs" d="M12 48h16v40l-3 6-5-14-8-26z"/><path class="hs" d="M21 26h7V12l-2-2-5 8z"/>' +
+      '<path class="hs" d="M62 26h44v22H78v4l-6 28-4 8-6-6z"/><path class="hs" d="M62 26h7V18l-5-8-2 2z"/>' +
+      '<rect class="hsl" x="63" y="44" width="22" height="6"/><circle class="hsd" cx="90" cy="54" r="5"/><rect class="hn" x="92" y="21" width="8" height="6" rx="2"/>'),
+    n: ["Calibre (pie de rey)", "Kalibrea"],
+    u: ["Mide exteriores (bocas de abajo), interiores (orejetas de arriba) y profundidades. Con el nonio lee décimas: 0,1 o 0,05 mm.", "Kanpoaldeak (beheko ahoak), barrualdeak (goiko belarritxoak) eta sakonerak neurtzen ditu. Nonioarekin hamarrenak irakurtzen dira: 0,1 edo 0,05 mm."] },
+  { dib: dib('<path class="hsd" d="M14 30h16v38a16 16 0 0 0 16 16h20a16 16 0 0 0 16-16V30h12v38a28 28 0 0 1-28 28H42A28 28 0 0 1 14 68z"/>' +
+      '<rect class="hn" x="38" y="66" width="34" height="10" rx="5"/>' +
+      '<rect class="hs" x="30" y="34" width="9" height="12"/><rect class="hs" x="43" y="35" width="51" height="10"/>' +
+      '<rect class="hsl" x="94" y="32" width="26" height="16"/><path class="hf" d="M94 40h26"/>' + rayas(97, 118, 3, 40, -3, 2, -5) +
+      '<path class="hs" d="M120 28h22v24h-22l-3-4V32z"/>' + rayas(124, 140, 4, 28, 5, 99, 5) +
+      '<rect class="hsd" x="142" y="32" width="12" height="16" rx="3"/>'),
+    n: ["Micrómetro", "Mikrometroa"],
+    u: ["Más preciso que el calibre: centésimas (0,01 mm). Cada uno mide un tramo (0-25, 25-50 mm…). Se cierra con el trinquete, no con el tambor.", "Kalibrea baino zehatzagoa: ehunenak (0,01 mm). Bakoitzak tarte bat neurtzen du (0-25, 25-50 mm…). Karrakarekin ixten da, ez danborrarekin."] },
+  { dib: dib('<path class="hsl" d="M18 84a62 62 0 0 1 124 0z"/>' +
+      (function(){ var s = ""; for (var a = 0; a <= 180; a += 10){ var r = a * Math.PI / 180, l = a % 30 === 0 ? 10 : 6;
+        s += '<path class="hf" d="M' + (80 - Math.cos(r) * 62).toFixed(1) + ' ' + (84 - Math.sin(r) * 62).toFixed(1) + 'L' + (80 - Math.cos(r) * (62 - l)).toFixed(1) + ' ' + (84 - Math.sin(r) * (62 - l)).toFixed(1) + '"/>'; } return s; })() +
+      '<rect class="hs" x="8" y="84" width="144" height="10" rx="2"/>' +
+      '<path class="hs" d="M76 88L134 12l7 5-59 76z"/><circle class="hn" cx="80" cy="88" r="6"/>'),
+    n: ["Goniómetro", "Goniometroa"],
+    u: ["Mide y traza ángulos, en grados (°). La regla gira sobre el transportador hasta apoyarse en la pieza.", "Angeluak neurtu eta trazatzen ditu, gradutan (°). Erregela garraiagailuaren gainean biratzen da piezan bermatu arte."] },
+  { dib: dib([-34, -26, -18, -10, -2].map(function(a, i){
+        return '<g transform="rotate(' + a + ' 26 72)"><path class="' + (i % 2 ? "hsl" : "hs") + '" d="M26 66h112a6 6 0 0 1 0 12H26z"/></g>'; }).join("") +
+      '<rect class="hsd" x="8" y="60" width="40" height="24" rx="10"/><circle class="hn" cx="26" cy="72" r="5"/>'),
+    n: ["Galgas de espesores", "Lodiera-galgak"],
+    u: ["Láminas de espesor conocido (de 0,05 a 1 mm). Miden holguras: la que entra justa, rozando, es la medida.", "Lodiera ezaguneko xaflak (0,05etik 1 mm-ra). Lasaierak neurtzen dituzte: estu-estu, igurtziz, sartzen dena da neurria."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para saber <b>cuánto mide</b> una pieza: largo, diámetro, profundidad, ángulo u holgura. Cada instrumento tiene su precisión: elige el adecuado.",
+        "Pieza batek <b>zenbat neurtzen duen</b> jakiteko balio dute: luzera, diametroa, sakonera, angelua edo lasaiera. Tresna bakoitzak bere doitasuna du: aukeratu egokia."],
+  tipos: TIPOS,
+  gif: "medir.gif",
+  alt: ["Animación: el calibre se cierra sobre un eje y la lupa enseña cómo se leen los milímetros en la regla y las décimas en el nonio: 24,4 mm.",
+        "Animazioa: kalibrea ardatz baten gainean ixten da eta luparekin ikusten da nola irakurtzen diren milimetroak erregelan eta hamarrenak nonioan: 24,4 mm."],
+  pasos: [
+    ["Abre el calibre, mete la pieza entre las bocas y ciérralo hasta que toque, <b>sin apretar</b>. Las bocas, rectas sobre la pieza.",
+     "Ireki kalibrea, sartu pieza ahoen artean eta itxi ukitu arte, <b>estutu gabe</b>. Ahoak piezaren gainean zuzen."],
+    ["Mira el <b>0 del nonio</b>: la raya de la regla que queda justo antes son los <b>milímetros enteros</b> (24 mm).",
+     "Begiratu <b>nonioaren 0a</b>: haren aurretik dagoen erregelako marra da <b>milimetro osoak</b> (24 mm)."],
+    ["Busca la raya del nonio que <b>coincide</b> con una raya de la regla: su número son las <b>décimas</b> (0,4). Medida: 24 + 0,4 = <b>24,4 mm</b>.",
+     "Bilatu erregelako marra batekin <b>bat datorren</b> nonioaren marra: haren zenbakia dira <b>hamarrenak</b> (0,4). Neurria: 24 + 0,4 = <b>24,4 mm</b>."]
+  ],
+  truco: ["Mide dos o tres veces, girando la pieza: si el eje está ovalado o gastado, lo verás.",
+          "Neurtu bizpahiru aldiz, pieza biratuz: ardatza obalatuta edo higatuta badago, ikusiko duzu."],
+  tarjetas: [
+    { tab: "erabilera", h: ["Cómo se lee el calibre", "Kalibrea nola irakurri"],
+      p: ["<b>1.</b> Milímetros enteros: la raya de la regla justo antes del 0 del nonio.<br><b>2.</b> Décimas: la raya del nonio que coincide con una raya de la regla.<br><b>3.</b> Suma las dos: 24 mm + 0,4 mm = <b>24,4 mm</b>.<br>Si el 0 del nonio coincide con una raya de la regla, no hay décimas: 24,0 mm. En el nonio de 20 rayas, cada raya vale 0,05 mm.",
+          "<b>1.</b> Milimetro osoak: nonioaren 0aren aurreko erregelako marra.<br><b>2.</b> Hamarrenak: erregelako marra batekin bat datorren nonioaren marra.<br><b>3.</b> Batu biak: 24 mm + 0,4 mm = <b>24,4 mm</b>.<br>Nonioaren 0a erregelako marra batekin bat badator, ez dago hamarrenik: 24,0 mm. 20 marrako nonioan, marra bakoitzak 0,05 mm balio du."] }
+  ],
+  epis: ["calzado", "ropa"],
+  normas: [
+    ["Nunca midas una pieza que gira o se mueve en la máquina: párala antes.", "Inoiz ez neurtu makinan biratzen edo mugitzen ari den pieza bat: gelditu makina lehenago."],
+    ["Son instrumentos de precisión: no los golpees, no los dejes caer y no los uses como martillo, llave o punta de trazar.", "Doitasun-tresnak dira: ez kolpatu, ez utzi erortzen eta ez erabili mailu, giltza edo trazatzeko punta gisa."],
+    ["Limpia la pieza y las bocas antes de medir: la viruta y la suciedad falsean la medida.", "Garbitu pieza eta ahoak neurtu aurretik: txirbilek eta zikinkeriak neurria faltsutzen dute."],
+    ["Mide las piezas frías: en caliente el metal se dilata y mide más.", "Neurtu piezak hotz daudenean: beroan metala dilatatu egiten da eta gehiago neurtzen du."],
+    ["Guárdalos limpios, en su estuche, y el micrómetro sin cerrar del todo.", "Gorde garbi, beren zorroan, eta mikrometroa guztiz itxi gabe."]
+  ]
+});
+</script>
+</body>
+</html>

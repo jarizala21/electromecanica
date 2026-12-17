@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Martillos y mazas</title>
+<meta name="description" content="Martillo de bola, de peña, maza, mazo de goma, de nailon, de cobre y de uña: para qué sirve cada uno, cómo se golpea y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Martillos y mazas" data-eu="Mailuak eta mazak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): mango a la izquierda y cabeza a la derecha */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var MADERA = '<path class="hw" d="M14 46q-6 0-6 6t6 6h92V46z"/><path class="hf" d="M22 52h70"/>';
+var FIBRA = '<path class="hm" d="M30 47h76v10H30z"/><rect class="hn" x="8" y="44" width="34" height="16" rx="7"/>';
+var CARA = '<rect class="hs" x="106" y="40" width="22" height="34"/><rect class="hs" x="104" y="72" width="26" height="8" rx="2"/>';
+var TIPOS = [
+  { dib: dib(MADERA + CARA + '<rect class="hs" x="111" y="28" width="12" height="13"/><circle class="hs" cx="117" cy="22" r="10"/>'),
+    n: ["Martillo de bola", "Bola-mailua"],
+    u: ["El martillo del mecánico. La cara plana golpea; la bola sirve para remachar y dar forma.", "Mekanikariaren mailua. Aurpegi lauak kolpatzen du; bolak errematxatzeko eta forma emateko balio du."] },
+  { dib: dib(MADERA + CARA + '<path class="hs" d="M106 40l7-28h8l7 28z"/>'),
+    n: ["Martillo de peña", "Pena-mailua"],
+    u: ["La peña (la cuña de arriba) estira y dobla la chapa y sirve para empezar clavos pequeños.", "Penak (goiko ziriak) txapa luzatu eta tolesten du, eta iltze txikiak hasteko balio du."] },
+  { dib: dib('<path class="hw" d="M14 45q-7 0-7 7t7 7h86V45z"/>' + '<path class="hs" d="M96 22h44l4 4v52l-4 4H96l-4-4V26z"/><path class="hf" d="M92 34h52M92 70h52"/>'),
+    n: ["Maza", "Maza"],
+    u: ["Pesada (1 a 2 kg). Golpes fuertes con cincel o botador, o para montar piezas grandes.", "Astuna (1-2 kg). Kolpe gogorrak zizelarekin edo bultzatzailearekin, edo pieza handiak muntatzeko."] },
+  { dib: dib(MADERA + '<rect class="hn" x="98" y="18" width="38" height="66" rx="12"/><path d="M104 30v42" stroke="#59606e" stroke-width="3" stroke-linecap="round"/>'),
+    n: ["Mazo de goma", "Gomazko mazoa"],
+    u: ["No marca ni abolla. Para montar piezas acabadas, encajar tapas o golpear chapa pintada.", "Ez du markatzen ezta zanpatzen ere. Akabatutako piezak muntatzeko, tapak sartzeko edo txapa margotua kolpatzeko."] },
+  { dib: dib(FIBRA + '<rect class="hs" x="106" y="34" width="22" height="36"/><rect class="hb" x="102" y="16" width="30" height="20" rx="5"/><rect class="hr" x="102" y="68" width="30" height="20" rx="5"/>'),
+    n: ["Martillo de nailon (sin rebote)", "Nylonezko mailua (errebote gabea)"],
+    u: ["Caras de plástico que se cambian cuando se gastan. Muchos llevan bolitas dentro y no rebotan.", "Higatzen direnean aldatzen diren plastikozko aurpegiak. Askok bolatxoak dituzte barruan eta ez dute errebotatzen."] },
+  { dib: dib(FIBRA + '<rect class="hc" x="104" y="22" width="26" height="60" rx="3"/><path class="hf" d="M104 34h26M104 70h26"/>'),
+    n: ["Martillo de cobre", "Kobrezko mailua"],
+    u: ["Más blando que el acero: no marca ejes ni chavetas y no hace chispas.", "Altzairua baino bigunagoa: ez ditu ardatzak ezta txabetak markatzen, eta ez du txinpartarik ateratzen."] },
+  { dib: dib(MADERA + '<rect class="hs" x="108" y="44" width="20" height="30"/><rect class="hs" x="105" y="72" width="26" height="8" rx="3"/><path class="hs" d="M108 44c-4-14-12-24-22-30l4-4c12 6 22 18 26 34z"/><path class="hs" d="M128 44c-2-16-8-28-18-36l4-3c12 8 18 22 20 39z"/>'),
+    n: ["Martillo de uña (carpintero)", "Atzapar-mailua (arotzarena)"],
+    u: ["Para clavar y sacar clavos en madera. En el taller de mecánica no se usa.", "Egurrean iltzeak sartu eta ateratzeko. Mekanika-tailerrean ez da erabiltzen."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para <b>golpear</b>: meter pasadores, enderezar, montar piezas a presión, granetear o dar forma a la chapa. Cada uno tiene la cabeza pensada para un trabajo.",
+        "<b>Kolpatzeko</b> balio dute: pasadoreak sartu, zuzendu, piezak presioz muntatu, puntzonatu edo txapari forma eman. Bakoitzak lan baterako pentsatutako burua du."],
+  tipos: TIPOS,
+  gif: "martillos.gif",
+  alt: ["Animación: cómo coger el martillo, cómo golpear con la cara plana, qué no hacer y cuándo usar el martillo blando.",
+        "Animazioa: mailua nola heldu, aurpegi lauarekin nola kolpatu, zer ez egin eta noiz erabili mailu biguna."],
+  pasos: [
+    ["Coge el martillo por el <b>final del mango</b>, no cerca de la cabeza.", "Heldu mailua <b>kirtenaren muturretik</b>, ez burutik gertu."],
+    ["Mira el punto donde golpeas y golpea con la <b>cara entera</b>, plana sobre la pieza. El golpe sale del codo y de la muñeca.",
+     "Begiratu kolpatzen duzun puntuari eta kolpatu <b>aurpegi osoarekin</b>, piezaren gainean lau. Kolpea ukondotik eta eskumuturretik dator."],
+    ["No golpees con el canto ni con la cara torcida: resbala, marca la pieza y saltan trozos.",
+     "Ez kolpatu ertzarekin ezta aurpegi okertuarekin ere: irristatu egiten da, pieza markatzen du eta zatiak jauzi egiten dira.", "mal"],
+    ["Si la pieza está acabada o es delicada, usa un <b>martillo blando</b> (nailon, goma o cobre).",
+     "Pieza akabatuta edo delikatua bada, erabili <b>mailu biguna</b> (nylona, goma edo kobrea)."]
+  ],
+  truco: ["Deja que el peso del martillo haga el trabajo: muchos golpes medianos y bien dirigidos valen más que uno muy fuerte.",
+          "Utzi mailuaren pisuari lana egiten: ondo zuzendutako kolpe ertain askok kolpe oso gogor batek baino gehiago balio dute."],
+  epis: ["gafas", "guantes", "calzado"],
+  normas: [
+    ["Mango sin grietas y bien encajado en la cabeza (con su cuña). Si la cabeza baila, no se usa.", "Kirtena arrakalarik gabe eta buruan ondo sartuta (bere ziriarekin). Burua dantzan badabil, ez da erabiltzen."],
+    ["Cabeza sin rebabas ni grietas: al golpear pueden saltar trozos.", "Burua bizarrik eta arrakalarik gabe: kolpatzean zatiak jauzi daitezke."],
+    ["Nunca golpees un martillo contra otro ni contra acero templado (limas, brocas): salta metralla.", "Inoiz ez kolpatu mailu bat beste baten kontra, ezta altzairu tenplatuaren kontra ere (limak, burginak): metraila jauzi egiten da."],
+    ["Mira que no haya nadie cerca, ni delante ni detrás del golpe.", "Begiratu inor ez dagoela gertu, ez kolpearen aurrean ez atzean."]
+  ]
+});
+</script>
+</body>
+</html>

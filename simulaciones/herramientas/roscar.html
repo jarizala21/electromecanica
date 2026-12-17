@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Machos y terrajas</title>
+<meta name="description" content="Juego de machos, macho de máquina, giramachos, terraja y portaterrajas: qué broca usar, cómo se rosca a mano y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Machos y terrajas" data-eu="Harizulatzaileak eta terrajak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100) */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Macho de lado, centrado en y: cabeza cuadrada a la izquierda (x0), parte roscada hasta x1.
+   cono: largo de la punta en cono (1.º largo, 3.º casi nada) · anillos: rayas en el mango (1, 2 o 3) */
+function macho(x0, x1, y, h, cono, anillos){
+  var xr = x0 + (x1 - x0) * 0.45, s = '<rect class="hsd" x="' + x0 + '" y="' + (y - h * 0.6) + '" width="10" height="' + (h * 1.2) + '" rx="1"/>' +
+    '<rect class="hs" x="' + (x0 + 10) + '" y="' + (y - h * 0.7) + '" width="' + (xr - x0 - 10) + '" height="' + (h * 1.4) + '"/>';
+  var d = 'M' + xr + ' ' + (y - h);
+  for (var x = xr; x < x1 - 3; x += 4){ var hh = x > x1 - cono ? h - (h * 0.45) * (x - (x1 - cono)) / cono : h; d += 'L' + (x + 2) + ' ' + (y - hh) + 'L' + (x + 4) + ' ' + (y - hh + 2); }
+  d += 'L' + x1 + ' ' + (y - h * 0.55) + 'V' + (y + h * 0.55);
+  for (x = x1 - 4; x >= xr; x -= 4){ hh = x > x1 - cono ? h - (h * 0.45) * (x - (x1 - cono)) / cono : h; d += 'L' + (x + 2) + ' ' + (y + hh - 2) + 'L' + x + ' ' + (y + hh); }
+  s += '<path class="hs" d="' + d + 'Z"/><path class="hf" d="M' + (xr + 2) + ' ' + y + 'H' + (x1 - 3) + '"/>';
+  for (var k = 0; k < anillos; k++) s += '<path class="hf" d="M' + (x0 + 18 + k * 5) + ' ' + (y - h * 0.7) + 'v' + (h * 1.4) + '"/>';
+  return s;
+}
+/* Barra con dos mangos negros (giramachos y portaterrajas), centrada en (80, y), media longitud m */
+function barra(y, m){
+  return '<rect class="hsd" x="' + (80 - m) + '" y="' + (y - 3) + '" width="' + (2 * m) + '" height="6" rx="2"/>' +
+    '<rect class="hn" x="4" y="' + (y - 6) + '" width="34" height="12" rx="5"/><rect class="hn" x="122" y="' + (y - 6) + '" width="34" height="12" rx="5"/>';
+}
+/* Terraja vista de frente: centro (cx, cy), radio r */
+function terraja(cx, cy, r){
+  var s = '<circle class="hsd" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/><circle class="hb" cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.32) + '"/>';
+  for (var k = 0; k < 4; k++){ var a = (45 + k * 90) * Math.PI / 180; s += '<circle class="hb" cx="' + (cx + Math.cos(a) * r * 0.52).toFixed(1) + '" cy="' + (cy + Math.sin(a) * r * 0.52).toFixed(1) + '" r="' + (r * 0.17) + '"/>'; }
+  return s + '<path class="hl" d="M' + cx + ' ' + (cy + r * 0.32) + 'V' + (cy + r) + '"/>';
+}
+var TIPOS = [
+  { dib: dib(macho(14, 146, 20, 9, 46, 1) + macho(14, 146, 50, 9, 22, 2) + macho(14, 146, 80, 9, 8, 3)),
+    n: ["Juego de machos (1.º, 2.º y 3.º)", "Harizulatzaile-jokoa (1., 2. eta 3.)"],
+    u: ["Tres machos que se pasan en orden. Se distinguen por los anillos del mango y por la punta: el 1.º es el más cónico; el 3.º da la medida final.", "Hiru harizulatzaile, ordenan pasatzen direnak. Kirteneko eraztunengatik eta puntagatik bereizten dira: 1.a da konikoena; 3.ak ematen du azken neurria."] },
+  { dib: dib(macho(8, 152, 50, 13, 18, 0) + '<path class="hf" d="M84 40l10 20M98 40l10 20M112 40l10 20M126 40l10 20"/>'),
+    n: ["Macho de máquina", "Makina-harizulatzailea"],
+    u: ["Un solo macho que hace la rosca de una pasada. Se usa en el taladro o en máquinas de roscar, a pocas vueltas.", "Pasada bakarrean haria egiten duen harizulatzaile bakarra. Zulagailuan edo hari-makinetan erabiltzen da, bira gutxitan."] },
+  { dib: dib(barra(50, 44) + '<rect class="hs" x="62" y="36" width="36" height="28" rx="4"/><path class="hsd" d="M72 42h16l-8 8z"/><path class="hsd" d="M72 58h16l-8-8z"/>'),
+    n: ["Giramachos", "Harizulatzaile-giltza"],
+    u: ["Sujeta la cabeza cuadrada del macho y sirve para girarlo con las dos manos. Hay que elegirlo del tamaño del macho.", "Harizulatzailearen buru karratuari eusten dio eta bi eskuekin biratzeko balio du. Harizulatzailearen tamainakoa aukeratu behar da."] },
+  { dib: dib(terraja(80, 50, 40)),
+    n: ["Terraja", "Terraja"],
+    u: ["Rosca ejes y varillas por fuera (rosca exterior), como la de un tornillo. Los agujeros de alrededor dejan salir la viruta.", "Ardatzak eta hagaxkak kanpotik hariztatzen ditu (kanpoko haria), torloju batena bezala. Inguruko zuloek txirbila ateratzen uzten dute."] },
+  { dib: dib(barra(50, 44) + '<circle class="hs" cx="80" cy="50" r="30"/>' + terraja(80, 50, 22) + '<rect class="hsd" x="76" y="14" width="8" height="8" rx="1"/>'),
+    n: ["Portaterrajas", "Terraja-euskarria"],
+    u: ["Mango con un alojamiento redondo donde se sujeta la terraja con tornillos. Sirve para girarla con las dos manos.", "Terraja torlojuekin lotzen den ostatu biribila duen kirtena. Bi eskuekin biratzeko balio du."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para hacer roscas a mano: con los <b>machos</b> se rosca un agujero por dentro (para que entre un tornillo) y con la <b>terraja</b>, un eje por fuera.",
+        "Eskuz hariak egiteko balio dute: <b>harizulatzaileekin</b> zulo bat barrutik hariztatzen da (torloju bat sar dadin) eta <b>terrajarekin</b>, ardatz bat kanpotik."],
+  tipos: TIPOS,
+  gif: "roscar.gif",
+  alt: ["Animación: se taladra el agujero; el macho entra recto con aceite; con el giramachos se da media vuelta adelante y un cuarto atrás; la terraja rosca una barra por fuera.",
+        "Animazioa: zuloa zulatzen da; harizulatzailea zuzen sartzen da olioarekin; harizulatzaile-giltzarekin bira erdi aurrera eta laurden bat atzera ematen da; terrajak barra bat kanpotik hariztatzen du."],
+  pasos: [
+    ["<b>Taladra</b> el agujero con la <b>broca correcta</b> para esa rosca (mira la tabla de abajo).", "<b>Zulatu</b> zuloa hari horretarako <b>burgina egokiarekin</b> (begiratu beheko taula)."],
+    ["Mete el macho <b>recto</b>, en línea con el agujero (compruébalo con la escuadra), y echa <b>aceite de corte</b>.", "Sartu harizulatzailea <b>zuzen</b>, zuloarekin lerroan (egiaztatu eskuairarekin), eta bota <b>ebaketa-olioa</b>."],
+    ["Gira el giramachos con las dos manos: <b>media vuelta adelante y un cuarto atrás</b>, para romper la viruta. Pasa los machos en orden: 1.º, 2.º y 3.º.", "Biratu harizulatzaile-giltza bi eskuekin: <b>bira erdi aurrera eta laurden bat atzera</b>, txirbila hausteko. Pasatu harizulatzaileak ordenan: 1.a, 2.a eta 3.a."],
+    ["La <b>terraja</b> rosca ejes por fuera: achaflana la punta del eje, pon la terraja recta y gira igual, adelante y atrás.", "<b>Terrajak</b> ardatzak kanpotik hariztatzen ditu: txaflanatu ardatzaren punta, jarri terraja zuzen eta biratu berdin, aurrera eta atzera."]
+  ],
+  tarjetas: [
+    { tab: "erabilera", h: ["Qué broca usar para cada rosca", "Zein burgina erabili hari bakoitzerako"],
+      p: ["Rosca métrica normal:<br><b>M6</b> → broca de 5 mm<br><b>M8</b> → broca de 6,8 mm<br><b>M10</b> → broca de 8,5 mm<br><b>M12</b> → broca de 10,2 mm<br>Regla: <b>broca = diámetro − paso</b>. Ejemplo: M8 tiene paso 1,25 → 8 − 1,25 = 6,75 ≈ 6,8 mm.",
+          "Hari metriko arrunta:<br><b>M6</b> → 5 mm-ko burgina<br><b>M8</b> → 6,8 mm-ko burgina<br><b>M10</b> → 8,5 mm-ko burgina<br><b>M12</b> → 10,2 mm-ko burgina<br>Araua: <b>burgina = diametroa − pausoa</b>. Adibidez: M8-k 1,25eko pausoa du → 8 − 1,25 = 6,75 ≈ 6,8 mm."] }
+  ],
+  truco: ["Si el macho se pone duro, no fuerces: gira hacia atrás, saca la viruta y echa más aceite. Un macho roto dentro del agujero es muy difícil de sacar.",
+          "Harizulatzailea gogortzen bada, ez behartu: biratu atzerantz, atera txirbila eta bota olio gehiago. Zulo barruan hautsitako harizulatzailea oso zaila da ateratzen."],
+  epis: ["gafas", "guantes", "calzado"],
+  normas: [
+    ["Sujeta bien la pieza en el tornillo de banco antes de roscar.", "Lotu ondo pieza banku-torlojuan hariztatu aurretik."],
+    ["Los machos son duros y frágiles: no los dobles ni los fuerces, se rompen y los trozos cortan.", "Harizulatzaileak gogorrak eta hauskorrak dira: ez tolestu eta ez behartu, hautsi egiten dira eta zatiek mozten dute."],
+    ["Quita las virutas con un cepillo, nunca con la mano ni soplando.", "Kendu txirbilak eskuila batekin, inoiz ez eskuarekin ezta putz eginez ere."],
+    ["Limpia el aceite que caiga al suelo: resbala.", "Garbitu lurrera erortzen den olioa: irristakorra da."]
+  ]
+});
+</script>
+</body>
+</html>

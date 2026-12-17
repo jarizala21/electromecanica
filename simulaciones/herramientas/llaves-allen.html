@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Llaves Allen y Torx</title>
+<meta name="description" content="Llave Allen en L, de bola, en T, Torx en L y puntas Allen y Torx para carraca: para qué sirve cada una, cómo se usa y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Llaves Allen y Torx" data-eu="Allen eta Torx giltzak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100), de lado. En el círculo, la huella del tornillo vista desde arriba. */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var HEX = '<circle class="hs" cx="128" cy="26" r="19"/><polygon class="hn" points="128,16 136.7,21 136.7,31 128,36 119.3,31 119.3,21"/>';
+var TORX = '<circle class="hs" cx="128" cy="26" r="19"/><polygon class="hn" points="128,14 131.5,20 138.4,20 135,26 138.4,32 131.5,32 128,38 124.5,32 117.6,32 121,26 117.6,20 124.5,20"/>';
+/* Llave en L: brazo largo horizontal y brazo corto hacia abajo a la izquierda. punta: dibujo del final del brazo largo */
+function ele(punta){
+  return '<path class="hn" d="M14 92V62Q14 52 24 52H118V62H24V92Z"/><path d="M24 57H112" stroke="#59606e" stroke-width="2" stroke-linecap="round"/>' + punta;
+}
+var TIPOS = [
+  { dib: dib(ele('<path class="hn" d="M118 52L124 54V60L118 62Z"/>') + HEX),
+    n: ["Allen en L", "L formako Allen giltza"],
+    u: ["Barra de 6 caras doblada en L. Medidas en milímetros (2, 2,5, 3, 4, 5, 6, 8…): la llave tiene que entrar justa en la huella.",
+        "L formaz tolestutako 6 aldeko barra. Neurriak milimetrotan (2, 2,5, 3, 4, 5, 6, 8…): giltzak justu sartu behar du aztarnan."] },
+  { dib: dib(ele('<path class="hn" d="M118 54.5L124 55.5V58.5L118 59.5Z"/><circle class="hn" cx="128" cy="57" r="6"/><path class="hf" d="M124 54l8 6M124 60l8-6"/>') + HEX.replace(/cy="26"/g, 'cy="24"').replace(/,(\d+(\.\d)?)/g, function(m, y){ return "," + (y - 2); })),
+    n: ["Allen de bola", "Bola-puntako Allen giltza"],
+    u: ["La punta en bola deja meter la llave inclinada (hasta 25°) en sitios difíciles. Para girar rápido; el apriete final, con la punta recta.",
+        "Bola-puntak giltza inklinatuta sartzen uzten du (25° arte) leku zailetan. Azkar biratzeko; azken estutzea, punta zuzenarekin."] },
+  { dib: dib('<rect class="hm" x="10" y="12" width="20" height="76" rx="9"/><rect class="hn" x="14" y="26" width="12" height="48" rx="5"/>' +
+      '<rect class="hn" x="30" y="45" width="110" height="10"/><path class="hn" d="M140 45L146 47V53L140 55Z"/><path d="M34 50H134" stroke="#59606e" stroke-width="2" stroke-linecap="round"/>'),
+    n: ["Allen en T", "T formako Allen giltza"],
+    u: ["Con mango en T: se gira rápido y con fuerza, y llega a tornillos hundidos.",
+        "T formako kirtenarekin: azkar eta indarrez biratzen da, eta sakon dauden torlojuetara iristen da."] },
+  { dib: dib(ele('<path class="hn" d="M118 52H124L126 54V60L124 62H118Z"/><path class="hf" d="M118 55h6M118 59h6"/>') + TORX),
+    n: ["Torx en L", "L formako Torx giltza"],
+    u: ["Punta de estrella de 6 puntas (T10, T20, T25, T30…). Agarra muy bien y no se sale: no la cambies por una Allen.",
+        "6 puntako izar-punta (T10, T20, T25, T30…). Oso ondo heltzen du eta ez da ateratzen: ez aldatu Allen batengatik."] },
+  { dib: dib('<rect class="hn" x="14" y="44" width="14" height="12"/><rect class="hs" x="26" y="32" width="58" height="36" rx="4"/><path class="hf" d="M38 32v36M46 32v36"/>' +
+      '<rect class="hn" x="84" y="44" width="44" height="12"/><path class="hn" d="M128 44L134 46V54L128 56Z"/><path d="M88 50H124" stroke="#59606e" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle class="hs" cx="128" cy="22" r="14"/><polygon class="hn" points="128,14.5 134.5,18.2 134.5,25.8 128,29.5 121.5,25.8 121.5,18.2"/>'),
+    n: ["Puntas para carraca", "Karrakarako puntak"],
+    u: ["Una punta Allen o Torx montada en un vaso. Con la carraca o la dinamométrica das el apriete exacto.",
+        "Hodi batean muntatutako Allen edo Torx punta. Karrakarekin edo giltza dinamometrikoarekin estutze zehatza ematen duzu."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para tornillos con <b>huella hexagonal</b> en la cabeza (Allen, o BTR) o con <b>estrella de 6 puntas</b> (Torx). Se usan mucho en máquinas: la cabeza es pequeña y aguanta mucho apriete.",
+        "Buruan <b>aztarna hexagonala</b> (Allen edo BTR) edo <b>6 puntako izarra</b> (Torx) duten torlojuetarako. Asko erabiltzen dira makinetan: burua txikia da eta estutze handia jasaten du."],
+  tipos: TIPOS,
+  gif: "llaves-allen.gif",
+  alt: ["Animación: la llave Allen entra hasta el fondo de la huella (se ve en la lupa); con el brazo corto dentro se gira el largo para apretar fuerte; con el brazo largo dentro se gira rápido con los dedos; al final, a medio meter, resbala y redondea la huella.",
+        "Animazioa: Allen giltza aztarnaren hondoraino sartzen da (lupan ikusten da); beso laburra barruan, luzea biratzen da indarrez estutzeko; beso luzea barruan, hatzekin azkar biratzen da; azkenik, erdi sartuta, irristatu egiten da eta aztarna biribiltzen du."],
+  pasos: [
+    ["Elige la medida justa y <b>mete la llave hasta el fondo</b> de la huella.", "Aukeratu neurri zehatza eta <b>sartu giltza aztarnaren hondoraino</b>."],
+    ["<b>Brazo corto dentro</b>: el brazo largo hace de palanca y aprietas fuerte. Así se afloja y se da el apriete final.",
+     "<b>Beso laburra barruan</b>: beso luzeak palanka egiten du eta indarrez estutzen duzu. Horrela askatzen da eta azken estutzea ematen da."],
+    ["<b>Brazo largo dentro</b>: giras rápido con los dedos, para sacar o meter el tornillo cuando ya está suelto.",
+     "<b>Beso luzea barruan</b>: hatzekin azkar biratzen duzu, torlojua askatuta dagoenean ateratzeko edo sartzeko."],
+    ["A medio meter, la llave resbala y redondea la huella: luego no hay manera de sacar el tornillo.",
+     "Erdi sartuta, giltza irristatu egiten da eta aztarna biribiltzen du: gero ezin da torlojua atera.", "mal"]
+  ],
+  truco: ["Limpia la huella antes de meter la llave: si hay suciedad o pintura, la llave no llega al fondo.",
+          "Garbitu aztarna giltza sartu aurretik: zikinkeria edo pintura badago, giltza ez da hondora iristen."],
+  epis: ["guantes", "gafas"],
+  normas: [
+    ["No uses una llave en pulgadas en un tornillo métrico (ni al revés): parecen iguales y redondean la huella.", "Ez erabili hazbeteko giltzarik torloju metriko batean (ezta alderantziz ere): berdinak dirudite eta aztarna biribiltzen dute."],
+    ["No alargues la llave con un tubo: se tuerce o se parte y te golpeas.", "Ez luzatu giltza hodi batekin: okertu edo hautsi egiten da eta kolpea hartzen duzu."],
+    ["Llave con la punta redondeada o torcida: retírala.", "Punta biribilduta edo okertuta duen giltza: kendu erabileratik."],
+    ["La punta de bola es débil: no la uses para aflojar tornillos muy apretados.", "Bola-punta ahula da: ez erabili oso estututa dauden torlojuak askatzeko."]
+  ]
+});
+</script>
+</body>
+</html>

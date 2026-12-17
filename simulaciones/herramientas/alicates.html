@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alicates</title>
+<meta name="description" content="Alicate universal, de puntas planas, de puntas redondas, de corte diagonal, pelacables y crimpadora: para qué sirve cada uno, cómo se corta un cable y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Alicates" data-eu="Alikateak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): un poco abiertos, mangos a la izquierda y boca a la derecha.
+   Media pieza = boca de arriba (d) + mango de abajo; la otra mitad es su reflejo. a: apertura en grados */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var EJE = '<circle class="hs" cx="66" cy="50" r="9"/><circle class="hsd" cx="66" cy="50" r="3"/>';
+function alic(c, d, extra, a, largo){
+  largo = largo || 62;
+  var mitad = '<g transform="rotate(8 66 50)"><rect class="hs" x="38" y="45" width="30" height="9"/><rect class="' + c + '" x="' + (66 - largo) + '" y="42" width="' + largo + '" height="15" rx="7"/></g>' +
+    '<path class="hs" d="' + d + '"/>' + (extra || '');
+  return '<g transform="rotate(' + (-a) + ' 66 50)">' + mitad + '</g>' +
+    '<g transform="rotate(' + a + ' 66 50) translate(0 100) scale(1 -1)">' + mitad + '</g>' + EJE;
+}
+function estrias(x0, x1){ var s = ""; for (var x = x0; x <= x1; x += 4) s += 'M' + x + ' 49.5l2-3'; return '<path class="hf" d="' + s + '"/>'; }
+var TIPOS = [
+  { dib: dib(alic("hm", "M58 37L100 39L132 44V50H102Q95 41 88 50H58Z", estrias(106, 128) + '<path class="hf" d="M74 48l10 1"/>', 6)),
+    n: ["Universal", "Unibertsala"],
+    u: ["El más completo: la punta plana sujeta y dobla, el hueco redondo agarra piezas redondas y el filo de atrás corta alambre.",
+        "Osatuena: punta lauak eutsi eta tolesten du, zulo biribilak pieza biribilei heltzen die eta atzeko ahoak alanbrea mozten du."] },
+  { dib: dib(alic("hm", "M58 38L90 42L152 47V50H58Z", estrias(98, 148), 5)),
+    n: ["De puntas planas", "Punta lauak"],
+    u: ["Puntas largas y finas para llegar a sitios estrechos, sujetar piezas pequeñas y doblar cables.",
+        "Punta luze eta meheak: leku estuetara iristeko, pieza txikiei eusteko eta kableak tolesteko."] },
+  { dib: dib(alic("hm", "M58 38L90 43L146 48.4Q151 49.3 150 50H58Z", "", 4) +
+      '<path d="M140 50c0-11 15-11 15 0s-15 11-15 0" fill="none" stroke="#c87a3e" stroke-width="2.8"/><path d="M142 58l-22 22" stroke="#c87a3e" stroke-width="2.8" stroke-linecap="round"/>'),
+    n: ["De puntas redondas", "Punta biribilak"],
+    u: ["Puntas cónicas y lisas: para hacer anillas y curvas en alambres y cables sin marcarlos.",
+        "Punta koniko eta leunak: alanbre eta kableetan begiztak eta kurbak egiteko, markatu gabe."] },
+  { dib: dib(alic("hr", "M58 35C82 29 108 35 124 50H58Z", '<path class="hf" d="M78 46l40 3"/>', 7)),
+    n: ["De corte diagonal", "Zeharkako ebakikoa"],
+    u: ["Solo corta: cables de cobre, bridas y alambre blando. No sirve para sujetar ni para alambre de acero duro.",
+        "Moztu bakarrik egiten du: kobrezko kableak, bridak eta alanbre biguna. Ez du balio eusteko ezta altzairu gogorrezko alanbrerako ere."] },
+  { dib: dib(alic("hy", "M58 37L136 42V50H58Z", '<path d="M80 50a6 6 0 0 1 12 0ZM97 50a4.5 4.5 0 0 1 9 0ZM111 50a3.5 3.5 0 0 1 7 0ZM122 50a2.5 2.5 0 0 1 5 0Z" fill="#fff" stroke="#242d5f" stroke-width="1.6"/>', 4)),
+    n: ["Pelacables", "Kable-zuritzailea"],
+    u: ["Tiene agujeros de varias medidas: cierras en el de tu cable, giras y tiras. Quita el aislante sin cortar el cobre.",
+        "Hainbat neurritako zuloak ditu: zure kablearenean itxi, biratu eta tira egiten duzu. Isolatzailea kentzen du kobrea moztu gabe."] },
+  { dib: dib(alic("ha", "M58 34L130 37V50H58Z", '<circle class="hr" cx="84" cy="43" r="4"/><circle class="ha" cx="100" cy="43.5" r="4"/><circle class="hy" cx="116" cy="44" r="4"/>', 3, 64) +
+      '<rect class="hr" x="136" y="44" width="15" height="12" rx="2"/><rect class="hs" x="151" y="47" width="7" height="6" rx="1"/>'),
+    n: ["Crimpadora de terminales", "Terminal-krinpagailua"],
+    u: ["Aprieta (crimpa) el terminal sobre el cable. Cada color de terminal (rojo, azul, amarillo) va en su hueco.",
+        "Terminala kablearen gainean estutzen (krinpatzen) du. Terminalaren kolore bakoitza (gorria, urdina, horia) bere zuloan doa."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para <b>sujetar, doblar, cortar y pelar</b> cables, alambres y piezas pequeñas. No son llaves: con ellos no se aprietan tuercas.",
+        "Kableak, alanbreak eta pieza txikiak <b>eutsi, tolestu, moztu eta zuritzeko</b> balio dute. Ez dira giltzak: ez dira azkoinak estutzeko."],
+  tipos: TIPOS,
+  gif: "alicates.gif",
+  alt: ["Animación: el alicate de corte se mete hasta que el cable queda cerca del eje, se cierran los mangos y el cable se corta; el trozo cae hacia abajo. Al final, un alicate universal resbala en una tuerca y le redondea las esquinas.",
+        "Animazioa: ebaki-alikatea kablea ardatzetik gertu geratu arte sartzen da, kirtenak ixten dira eta kablea mozten da; zatia behera erortzen da. Azkenik, alikate unibertsal bat azkoin batean irristatzen da eta ertzak biribiltzen dizkio."],
+  pasos: [
+    ["Mete el cable <b>cerca del eje</b>, en la parte de atrás del filo: así cortas con menos fuerza.", "Sartu kablea <b>ardatzetik gertu</b>, ahoaren atzealdean: horrela indar gutxiagorekin mozten duzu."],
+    ["<b>Cierra los mangos</b> con toda la mano, sin dejar dedos entre ellos.", "<b>Itxi kirtenak</b> esku osoarekin, hatzik haien artean utzi gabe."],
+    ["Corta con la boca <b>apuntando hacia abajo</b>: el trozo cae al suelo y no salta a la cara.", "Moztu ahoa <b>behera begira</b> duela: zatia lurrera erortzen da eta ez da aurpegira jauzten."],
+    ["No aflojes tuercas con alicates: resbalan y redondean las esquinas. Usa la llave de su medida.",
+     "Ez askatu azkoinik alikateekin: irristatu egiten dira eta ertzak biribiltzen dituzte. Erabili bere neurriko giltza.", "mal"]
+  ],
+  truco: ["Para cables gruesos usa un cortacables o el alicate más grande: si tienes que apretar con las dos manos, no es el alicate adecuado.",
+          "Kable lodietarako erabili kable-ebakigailua edo alikate handiena: bi eskuekin estutu behar baduzu, ez da alikate egokia."],
+  epis: ["gafas", "guantes"],
+  normas: [
+    ["Al cortar alambre, el trozo puede saltar: gafas puestas y sujeta el trozo o apunta hacia abajo.", "Alanbrea moztean, zatia jauzi daiteke: betaurrekoak jantzita eta eutsi zatiari edo begiratu behera."],
+    ["No cortes alambre de acero duro con alicates de corte: se mella el filo.", "Ez moztu altzairu gogorrezko alanbrerik ebaki-alikateekin: ahoa koskatu egiten da."],
+    ["No golpees con ellos ni los uses de martillo.", "Ez kolpatu haiekin eta ez erabili mailu gisa."],
+    ["En instalaciones eléctricas, solo alicates aislados de 1000 V y siempre sin tensión.", "Instalazio elektrikoetan, 1000 V-eko alikate isolatuak bakarrik eta beti tentsiorik gabe."],
+    ["Pon una gota de aceite en el eje de vez en cuando para que abra bien.", "Noizean behin, bota olio-tanta bat ardatzean ondo ireki dadin."]
+  ]
+});
+</script>
+</body>
+</html>

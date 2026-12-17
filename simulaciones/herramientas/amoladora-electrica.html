@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amoladora eléctrica</title>
+<meta name="description" content="Amoladora pequeña, grande y de batería; discos de corte, desbaste, láminas y cepillo: cómo se corta y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas eléctricas" data-eu="Erreminta elektrikoak"></p>
+      <h1 data-es="Amoladora eléctrica" data-eu="Arteska elektrikoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100). Las amoladoras, de lado, con el disco visto de canto (abajo a la derecha);
+   los discos, de frente y de canto (a la derecha), para ver su grueso. */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+function cable(d){ return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="6" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#2d3340" stroke-width="3.4" stroke-linecap="round"/>'; }
+var LED = '<rect x="12" y="44" width="3" height="3" fill="#8be0a4"/><rect x="12" y="50" width="3" height="3" fill="#8be0a4"/>';
+/* Cuerpo de la amoladora pequeña: motor azul, cabezal, empuñadura lateral arriba, protector y disco */
+var PEQUENA = '<path class="ha" d="M44 38h60l6 2v16l-6 2H44z"/><path class="hf" d="M56 42v12M62 42v12M68 42v12"/><rect class="hsd" x="74" y="34" width="16" height="5" rx="2"/>' +
+  '<path class="hn" d="M117 34V9q0-5 5-5t5 5v25z"/><path class="hsd" d="M110 34h22q6 0 6 6v18h-28z"/><rect class="hs" x="122" y="58" width="6" height="7"/>' +
+  '<path class="hsl" d="M94 72V64q0-4 4-4h40v4H99v8z"/><rect class="hn" x="96" y="65" width="58" height="4" rx="1"/><rect class="hs" x="119" y="69" width="12" height="3"/>';
+function disco(dentro, canto){ return dib('<circle class="hn" cx="58" cy="50" r="42"/>' + dentro + canto); }
+var CENTRO = '<circle class="hs" cx="58" cy="50" r="8"/><circle cx="58" cy="50" r="4" fill="#fff" stroke="#242d5f" stroke-width="1.5"/>';
+var LAMINAS = "";
+for (var i = 0; i < 18; i++) LAMINAS += '<path class="hc" d="M76 44l18 1v11l-18-2z" transform="rotate(' + (i * 20) + ' 58 50)"/>';
+var PUAS = "";
+for (var j = 0; j <= 16; j++){ var a = 52 + j * 3.5, b = 28 + j * 6.5; PUAS += "M" + a + " 44L" + b + " 92"; }
+
+var TIPOS = [
+  { dib: dib('<g transform="translate(0 8)">' + cable("M14 48H8q-5 0-5 6v32") + '<path class="hn" d="M16 39q-5 0-5 9t5 9h28V39z"/>' + PEQUENA + '</g>'),
+    n: ["Amoladora pequeña (115–125 mm)", "Arteska txikia (115–125 mm)"],
+    u: ["Disco de 115 o 125 mm. Ligera: es la más usada para cortar y desbastar piezas pequeñas. Siempre con las dos manos.",
+        "115 edo 125 mm-ko diskoa. Arina: erabiliena da pieza txikiak moztu eta arbastatzeko. Beti bi eskuekin."] },
+  { dib: dib(cable("M14 62q-4 16-12 30") + '<path class="hn" d="M40 32H22Q8 32 8 46v4q0 14 14 14h18V54H22q-5 0-5-6t5-6h18z"/><rect class="hn" x="26" y="42" width="6" height="12" rx="2"/>' +
+      '<path class="ha" d="M40 30h54l8 4v24l-8 4H40z"/><path class="hf" d="M52 36v20M59 36v20M66 36v20"/>' +
+      '<path class="hn" d="M107 30V7q0-5 5-5t5 5v23z"/><path class="hsd" d="M100 28h22q6 0 6 6v26h-28z"/><rect class="hs" x="110" y="60" width="7" height="7"/>' +
+      '<path class="hsl" d="M70 76V68q0-4 4-4h40v4H75v8z"/><rect class="hn" x="72" y="68" width="84" height="5" rx="1"/><rect class="hs" x="106" y="73" width="14" height="3"/>'),
+    n: ["Amoladora grande (230 mm)", "Arteska handia (230 mm)"],
+    u: ["Disco de 230 mm: más potencia y más profundidad de corte, para perfiles gruesos. Pesa más y da tirones más fuertes.",
+        "230 mm-ko diskoa: potentzia eta ebaketa-sakonera handiagoa, profil lodietarako. Astunagoa da eta tirakada gogorragoak ematen ditu."] },
+  { dib: disco('<circle cx="58" cy="50" r="19" fill="#2f7fd0" stroke="#242d5f" stroke-width="1.5"/>' + CENTRO,
+      '<rect class="hn" x="128" y="8" width="4" height="84"/><rect class="hs" x="126" y="42" width="8" height="16"/>'),
+    n: ["Disco de corte", "Ebaketa-diskoa"],
+    u: ["Fino (1 a 3 mm). Solo para <b>cortar</b>, con el disco recto. Nunca lo uses de lado para desbastar: se rompe.",
+        "Mehea (1-3 mm). <b>Mozteko</b> bakarrik, diskoa zuzen. Inoiz ez erabili alboz arbastatzeko: hautsi egiten da."] },
+  { dib: disco('<circle cx="58" cy="50" r="21" fill="#3a9a5b" stroke="#242d5f" stroke-width="1.5"/><path d="M30 34h2M84 40h2M36 72h2M80 70h2M58 14h2M46 88h2M24 54h2M92 56h2" stroke="#8d99a6" stroke-width="2" stroke-linecap="round"/>' + CENTRO,
+      '<path class="hn" d="M124 8h9v32l4 4v12l-4 4v32h-9V60l-4-4V44l4-4z"/>'),
+    n: ["Disco de desbaste", "Arbastatze-diskoa"],
+    u: ["Grueso (6 a 7 mm) y con el centro hundido. Para <b>quitar material</b>: rebajar soldaduras y rebabas, con el disco algo inclinado.",
+        "Lodia (6-7 mm) eta erdigunea hondoratuta. <b>Materiala kentzeko</b>: soldadurak eta bizarrak berdintzeko, diskoa apur bat inklinatuta."] },
+  { dib: dib('<circle class="hsd" cx="58" cy="50" r="40"/>' + LAMINAS + '<circle class="hsd" cx="58" cy="50" r="17"/>' + CENTRO +
+      '<path class="hsd" d="M124 8h3v84h-3z"/><path class="hc" d="M127 10l9 6v26h-9zM127 58h9v26l-9 6z"/><path class="hf" d="M127 20l9 4M127 30l9 4M127 66l9-4M127 76l9-4"/>'),
+    n: ["Disco de láminas", "Xafla-diskoa"],
+    u: ["Muchas láminas de lija solapadas. Desbasta y deja <b>buen acabado</b>: para igualar soldaduras y quitar óxido.",
+        "Lixa-xafla asko bata bestearen gainean. Arbastatu eta <b>akabera ona</b> uzten du: soldadurak berdintzeko eta herdoila kentzeko."] },
+  { dib: dib('<path d="' + PUAS + '" stroke="#59606e" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path class="hs" d="M56 22h48l10 22H46z"/><rect class="hsd" x="66" y="10" width="28" height="13" rx="2"/><rect class="hs" x="74" y="3" width="12" height="8"/>' +
+      '<path class="hf" d="M76 3v8M80 3v8M84 3v8"/>'),
+    n: ["Cepillo de alambre", "Alanbre-eskuila"],
+    u: ["De copa o de rueda, con púas de acero. Para quitar óxido, pintura y escoria. Suelta púas: gafas <b>y</b> pantalla.",
+        "Kopa edo gurpil formakoa, altzairuzko puekin. Herdoila, pintura eta zepa kentzeko. Puak askatzen ditu: betaurrekoak <b>eta</b> pantaila."] },
+  { dib: dib('<g transform="translate(0 8)"><rect class="hn" x="6" y="35" width="26" height="26" rx="4"/>' + LED + '<rect class="ha" x="30" y="37" width="6" height="22" rx="1"/>' +
+      '<path class="hn" d="M36 39h8v18h-8z"/>' + PEQUENA + '</g>'),
+    n: ["Amoladora de batería", "Bateriako arteska"],
+    u: ["Sin cable: para trabajar en obra o donde no hay enchufe. Disco pequeño y menos tiempo de trabajo con cada carga.",
+        "Kablerik gabe: obran edo entxuferik ez dagoen lekuetan lan egiteko. Disko txikia eta karga bakoitzarekin lan-denbora gutxiago."] }
+];
+
+fichaHerramienta({
+  que: ["Hace girar un <b>disco</b> muy deprisa (más de 10.000 vueltas por minuto) para <b>cortar</b>, <b>desbastar</b> o <b>cepillar</b> metal. Es la herramienta más peligrosa del taller.",
+        "<b>Disko</b> bat oso azkar biraratzen du (minutuko 10.000 bira baino gehiago) metala <b>mozteko</b>, <b>arbastatzeko</b> edo <b>eskuilatzeko</b>. Tailerreko erreminta arriskutsuena da."],
+  tipos: TIPOS,
+  gif: "amoladora-electrica.gif",
+  alt: ["Animación: poner la empuñadura lateral y el protector, arrancar con las dos manos sin tocar la pieza, cortar el tubo con las chispas hacia abajo y esperar a que el disco pare.",
+        "Animazioa: alboko heldulekua eta babesa jarri, bi eskuekin abiarazi pieza ukitu gabe, hodia moztu txinpartak beherantz doazela eta itxaron diskoa gelditu arte."],
+  pasos: [
+    ["Comprueba que la <b>empuñadura lateral</b> y el <b>protector</b> están puestos. El protector va entre el disco y tú.",
+     "Egiaztatu <b>alboko heldulekua</b> eta <b>babesa</b> jarrita daudela. Babesa diskoaren eta zure artean doa."],
+    ["Cógela con las <b>dos manos</b> y arranca en el aire. Deja que el disco coja toda la velocidad <b>antes de tocar</b> la pieza.",
+     "Heldu <b>bi eskuekin</b> eta abiarazi airean. Utzi diskoari abiadura osoa hartzen pieza <b>ukitu aurretik</b>."],
+    ["Corta sin forzar y <b>sin torcer el disco</b>. Las chispas, hacia el suelo y lejos de ti y de los demás.",
+     "Moztu behartu gabe eta <b>diskoa okertu gabe</b>. Txinpartak lurrerantz, zugandik eta besteengandik urrun."],
+    ["Suelta el interruptor y <b>espera a que el disco pare</b> del todo antes de dejarla.",
+     "Askatu etengailua eta <b>itxaron diskoa guztiz gelditu arte</b> utzi aurretik."]
+  ],
+  truco: ["Antes de montar un disco, mira su diámetro y su velocidad máxima: tienen que valer para tu amoladora. Al ponerlo, déjala girar en vacío unos segundos, sin nadie delante.",
+          "Disko bat muntatu aurretik, begiratu bere diametroa eta abiadura maximoa: zure arteskarako balio behar dute. Jartzean, utzi hutsean biratzen segundo batzuz, aurrean inor gabe."],
+  epis: ["pantalla", "gafas", "oidos", "guantes", "mascarilla", "calzado", "ropa"],
+  normas: [
+    ["Nunca quites el protector ni la empuñadura lateral.", "Inoiz ez kendu babesa ezta alboko heldulekua ere."],
+    ["Desenchufa o quita la batería para cambiar el disco. Aprieta la tuerca con su llave, sin golpearla.", "Deskonektatu edo kendu bateria diskoa aldatzeko. Estutu azkoina bere giltzarekin, kolpatu gabe."],
+    ["Disco agrietado, mojado, golpeado o caducado: no se usa.", "Diskoa arrakalatuta, bustita, kolpatuta edo iraungita badago: ez da erabiltzen."],
+    ["Mira adónde van las chispas: nada que pueda arder cerca y nadie delante.", "Begiratu txinpartak nora doazen: su har dezakeen ezer ez gertu eta inor ez aurrean."],
+    ["Si el disco se atasca, la amoladora da un tirón: sujétala fuerte y no te pongas en línea con el disco.", "Diskoa trabatzen bada, arteskak tirakada ematen du: ondo eutsi eta ez jarri diskoaren lerroan."],
+    ["Pieza siempre sujeta (tornillo de banco o sargentos), nunca con la mano.", "Pieza beti helduta (banku-torlojua edo sargentoak), inoiz ez eskuarekin."]
+  ]
+});
+</script>
+</body>
+</html>

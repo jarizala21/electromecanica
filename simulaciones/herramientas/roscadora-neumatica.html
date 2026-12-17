@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roscadora neumática</title>
+<meta name="description" content="Roscadora neumática de mano y de brazo articulado, cabezal con embrague y portamachos de cambio rápido: cómo se rosca paso a paso y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas neumáticas" data-eu="Erreminta neumatikoak"></p>
+      <h1 data-es="Roscadora neumática" data-eu="Harizkatzeko makina neumatikoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): máquinas azules con empuñadura negra, de lado, con su manguera de aire */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Enchufe rápido en (x, y) hacia «a» grados + manguera amarilla que acaba en «fin» (fuera del dibujo) */
+function aire(x, y, a, fin){
+  var r = a * Math.PI / 180, ex = x + Math.cos(r) * 19, ey = y + Math.sin(r) * 19, cx = ex + Math.cos(r) * 16, cy = ey + Math.sin(r) * 16;
+  var d = 'M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + fin[0] + ' ' + fin[1];
+  return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="8" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#e0b13a" stroke-width="5" stroke-linecap="round"/>' +
+    '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><rect class="hsd" x="0" y="-3" width="5" height="6" style="stroke-width:1.5"/>' +
+    '<rect class="hsl" x="4" y="-4.5" width="11" height="9" rx="2" style="stroke-width:1.5"/><path class="hf" d="M7.5 -3v6M11 -3v6"/><rect class="hs" x="14.5" y="-3" width="5" height="6" style="stroke-width:1.5"/></g>';
+}
+/* Macho de roscar desde (x, y) con largo l y radio r, hacia abajo (ang 0) o hacia la derecha (ang -90) */
+function macho(x, y, l, r, ang){
+  var cola = Math.round(l * 0.4), izq = [], der = [], k = 0;
+  for (var d = cola + 1; d <= l - 2; d += 1.5, k++){
+    var c = d > l - 7 ? (d - (l - 7)) / 7 * 1.6 : 0;
+    izq.push([-((k % 2 ? r : r - 1.5) - c), d]); der.push([(k % 2 ? r - 1.5 : r) - c, d]);
+  }
+  var pts = izq.concat([[-(r - 2.6), l], [r - 2.6, l]]).concat(der.reverse());
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (ang || 0) + ')"><rect class="hs" x="' + (-r * 0.6) + '" y="0" width="' + (r * 1.2) + '" height="' + (cola + 2) + '"/>' +
+    '<polygon class="hsl" style="stroke-width:1.2" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' +
+    '<path class="hf" d="M0 ' + (cola + 3) + 'V' + (l - 3) + '"/></g>';
+}
+function tramo(x1, y1, x2, y2){ return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="#242d5f" stroke-width="5" stroke-linecap="round"/><path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="#c9cfd8" stroke-width="2.4" stroke-linecap="round"/>'; }
+var TIPOS = [
+  { dib: dib('<rect class="hsd" x="63" y="42" width="6" height="12" rx="2"/><path class="hn" d="M46 38H65L58 68Q57 72 53 72H45Q40 72 41 68Z"/>' +
+      '<path class="ha" d="M30 18Q30 14 34 14H92Q100 14 100 22V32Q100 40 92 40H34Q30 40 30 36Z"/><rect class="hn" x="25" y="16" width="6" height="22" rx="2"/>' +
+      '<path class="hf" d="M68 21h14M68 27h14M68 33h14"/><circle class="hsd" cx="40" cy="27" r="4"/>' +
+      '<rect class="hsd" x="100" y="19" width="12" height="16" rx="2"/><rect class="hs" x="112" y="22" width="8" height="10" rx="1"/>' + macho(120, 27, 36, 5, -90) +
+      aire(49, 72, 100, [-6, 98])),
+    n: ["De mano", "Eskukoa"],
+    u: ["Como un taladro, pero gira a derechas y a izquierdas. Para pocas roscas o piezas que no se pueden mover. Hay que mantenerla recta a ojo.",
+        "Zulagailu baten antzekoa, baina eskuinera eta ezkerrera biratzen du. Hari gutxitarako edo mugitu ezin diren piezetarako. Begiz eutsi behar zaio zuzen."] },
+  { dib: dib('<rect class="hsd" x="10" y="88" width="44" height="8" rx="2"/><rect class="hs" x="27" y="36" width="10" height="52"/>' +
+      tramo(28, 34, 66, 14) + tramo(36, 40, 72, 20) + tramo(66, 14, 102, 34) + tramo(72, 20, 102, 42) +
+      '<circle class="hsd" cx="32" cy="37" r="5"/><circle class="hsd" cx="69" cy="17" r="5"/>' +
+      aire(117, 22, -90, [117, -8]) + '<rect class="hsd" x="96" y="32" width="10" height="12" rx="1"/><rect class="ha" x="104" y="22" width="26" height="34" rx="5"/>' +
+      '<rect class="hn" x="130" y="32" width="22" height="10" rx="4"/><rect class="hsd" x="110" y="56" width="14" height="9" rx="1"/>' + macho(117, 65, 26, 4.5, 0) +
+      '<rect class="hs" x="94" y="90" width="52" height="8"/>'),
+    n: ["De brazo articulado", "Beso artikulatukoa"],
+    u: ["El brazo aguanta el peso y mantiene el macho siempre perpendicular. Para hacer muchas roscas iguales y rectas.",
+        "Besoak pisuari eusten dio eta harizulatzailea beti perpendikular mantentzen du. Hari berdin eta zuzen asko egiteko."] },
+  { dib: dib(aire(80, 22, -90, [80, -8]) + '<rect class="ha" x="56" y="22" width="48" height="30" rx="6"/><rect class="hn" x="104" y="30" width="36" height="12" rx="5"/>' +
+      '<rect class="hy" x="58" y="52" width="44" height="18" rx="3"/><rect x="65" y="55" width="30" height="12" rx="2" fill="#fff" stroke="#242d5f" stroke-width="1.5"/>' +
+      '<path d="M66 61h3l3-4 3 8 3-8 3 8 3-8 3 8 3-4h3" fill="none" stroke="#242d5f" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<rect class="hs" x="68" y="70" width="24" height="8" rx="1"/>' + macho(80, 78, 22, 4.5, 0) +
+      '<path d="M44 52q-8 9 0 18" fill="none" stroke="#f39200" stroke-width="3" stroke-linecap="round"/><path d="M40 72l9 2-4-8z" fill="#f39200"/>'),
+    n: ["Cabezal con embrague", "Enbragedun burua"],
+    u: ["Si el macho se atasca o toca el fondo, el embrague patina y no lo rompe. La fuerza (el par) se regula con el anillo.",
+        "Harizulatzailea trabatzen bada edo hondoa jotzen badu, enbrageak irristatu egiten du eta ez du hausten. Indarra (bihurdura) eraztunarekin erregulatzen da."] },
+  { dib: dib('<rect class="ha" x="60" y="0" width="40" height="18" rx="4"/><rect class="hsd" x="66" y="18" width="28" height="12" rx="2"/><rect class="hs" x="63" y="21" width="34" height="6" rx="2"/>' +
+      '<rect class="hy" x="72" y="30" width="16" height="12" rx="2"/>' + macho(80, 42, 40, 5.5, 0) +
+      '<rect class="hy" x="20" y="40" width="14" height="10" rx="2"/>' + macho(27, 50, 30, 4, 0) +
+      '<rect class="hy" x="126" y="36" width="18" height="12" rx="2"/>' + macho(135, 48, 46, 7, 0) +
+      '<path d="M40 44q16-14 28-10" fill="none" stroke="#f39200" stroke-width="3" stroke-linecap="round"/><path d="M70 30l-1 9-7-5z" fill="#f39200"/>'),
+    n: ["Portamachos de cambio rápido", "Aldaketa azkarreko harizulatzaile-euskarria"],
+    u: ["Cada macho va en su adaptador. Para cambiar de medida se saca uno y se mete otro en segundos, sin llaves.",
+        "Harizulatzaile bakoitza bere egokigailuan doa. Neurriz aldatzeko bat atera eta beste bat sartzen da segundo gutxitan, giltzarik gabe."] }
+];
+
+fichaHerramienta({
+  que: ["Hace <b>roscas interiores</b> con un <b>macho</b> de roscar, mucho más rápido que a mano. Cambia el sentido de giro para sacar el macho sin romperlo.",
+        "<b>Barne-hariak</b> egiten ditu <b>harizulatzaile</b> batekin, eskuz baino askoz azkarrago. Biraketa-noranzkoa aldatzen du harizulatzailea hautsi gabe ateratzeko."],
+  tipos: TIPOS,
+  gif: "roscadora-neumatica.gif",
+  alt: ["Animación: taladrar con la broca correcta, echar aceite de corte, bajar el macho recto con el brazo articulado y sacarlo invirtiendo el giro.",
+        "Animazioa: burgina egokiarekin zulatu, ebaketa-olioa bota, harizulatzailea beso artikulatuarekin zuzen jaitsi eta biraketa alderantzikatuta atera."],
+  pasos: [
+    ["Haz el agujero con la <b>broca correcta</b>: mide lo mismo que el fondo de la rosca del macho (M8 → broca de 6,8 mm; M10 → 8,5 mm).",
+     "Egin zuloa <b>burgina egokiarekin</b>: harizulatzailearen hariaren hondoak adina neurtzen du (M8 → 6,8 mm-ko burgina; M10 → 8,5 mm)."],
+    ["Echa <b>aceite de corte</b> en el agujero.", "Bota <b>ebaketa-olioa</b> zuloan."],
+    ["Baja el macho <b>recto</b> y sin forzar: el brazo lo mantiene perpendicular y el macho avanza solo.",
+     "Jaitsi harizulatzailea <b>zuzen</b> eta behartu gabe: besoak perpendikular mantentzen du eta harizulatzaileak bakarrik egiten du aurrera."],
+    ["Al llegar a la profundidad, <b>invierte el giro</b> y saca el macho sin pararte.",
+     "Sakonerara iristean, <b>alderantzikatu biraketa</b> eta atera harizulatzailea gelditu gabe."]
+  ],
+  truco: ["En agujeros ciegos (sin salida) marca la profundidad o usa el tope: si el macho toca el fondo, se rompe.",
+          "Zulo itsuetan (irteerarik gabe) markatu sakonera edo erabili topea: harizulatzaileak hondoa jotzen badu, hautsi egiten da."],
+  epis: ["gafas", "singuantes", "ropa"],
+  normas: [
+    ["<b>Desconecta el aire</b> antes de cambiar el macho.", "<b>Deskonektatu airea</b> harizulatzailea aldatu aurretik."],
+    ["Si el macho se bloquea, para enseguida: un macho roto dentro del agujero es muy difícil de sacar.", "Harizulatzailea blokeatzen bada, gelditu berehala: zuloaren barruan hautsitako harizulatzailea oso zaila da ateratzen."],
+    ["Pieza bien sujeta: el macho tira de ella y la puede hacer girar.", "Pieza ondo lotuta: harizulatzaileak tira egiten dio eta biraraz dezake."],
+    ["Pelo recogido y nada suelto cerca del macho que gira.", "Ilea bilduta eta ezer aske gabe biratzen ari den harizulatzailetik gertu."],
+    ["Quita la viruta con un cepillo, nunca con la mano.", "Kendu txirbila eskuila batekin, inoiz ez eskuz."]
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Extractores</title>
+<meta name="description" content="Extractores de 2 y 3 garras, de garras interiores, separador de rodamientos y extractor hidráulico: para qué sirve cada uno, cómo se usa y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Extractores" data-eu="Erauzgailuak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100), de lado: garras a la izquierda, husillo hacia la derecha */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Husillo con rosca y cabeza hexagonal, de x0 a x1 en y = 50 */
+function husillo(x0, x1){
+  var s = '<rect class="hsl" x="' + x0 + '" y="46" width="' + (x1 - x0) + '" height="8"/><path class="hf" d="';
+  for (var x = x0 + 6; x < x1 - 2; x += 5) s += "M" + x + " 46l2 8";
+  return s + '"/><path class="hsl" d="M' + x0 + ' 46l-5 4 5 4Z"/><rect class="hsd" x="' + x1 + '" y="40" width="12" height="20" rx="2"/>';
+}
+/* Garra exterior (gancho hacia dentro) desde el travesaño en (xt, yt); sg = 1 arriba, -1 abajo */
+function garraExt(xt, yt, sg){
+  return '<path class="hs" d="M' + xt + ' ' + (yt - 4 * sg) + 'H24Q20 ' + (yt - 4 * sg) + ' 20 ' + yt + 'V' + (yt + 22 * sg) + 'H28V' + (yt + 4 * sg) + 'H' + xt + 'Z"/>';
+}
+var TIPOS = [
+  { dib: dib(garraExt(84, 18, 1) + garraExt(84, 82, -1) + '<rect class="hs" x="80" y="10" width="14" height="80" rx="4"/>' + husillo(44, 136) +
+      '<circle class="hsd" cx="84" cy="18" r="3"/><circle class="hsd" cx="84" cy="82" r="3"/>'),
+    n: ["De 2 garras", "2 atzaparrekoa"],
+    u: ["Las garras agarran la pieza por detrás y el husillo empuja el eje. Para poleas, engranajes y rodamientos con sitio a los lados.",
+        "Atzaparrek pieza atzetik heltzen dute eta torloju nagusiak ardatza bultzatzen du. Polea, engranaje eta errodamenduetarako, alboetan lekua dagoenean."] },
+  { dib: dib(garraExt(84, 18, 1) + garraExt(84, 82, -1) +
+      '<rect class="hs" x="80" y="10" width="14" height="80" rx="4"/>' + husillo(44, 136) +
+      '<path class="hs" d="M90 43H26Q20 43 20 49V64H30V57H90Z"/><circle class="hsd" cx="86" cy="50" r="3"/>' +
+      '<circle class="hsd" cx="84" cy="18" r="3"/><circle class="hsd" cx="84" cy="82" r="3"/>'),
+    n: ["De 3 garras", "3 atzaparrekoa"],
+    u: ["Tira repartido en tres puntos: se tuerce menos y no deforma la pieza. Para piezas redondas.",
+        "Hiru puntutan banatuta tiratzen du: gutxiago okertzen da eta ez du pieza deformatzen. Pieza biribiletarako."] },
+  { dib: dib('<rect class="hs" x="8" y="18" width="40" height="64" rx="3"/><rect class="hsd" x="8" y="32" width="40" height="36"/>' +
+      '<path class="hs" d="M80 40H40V36L30 34V44H38V46H80Z"/><path class="hs" d="M80 60H40V64L30 66V56H38V54H80Z"/>' +
+      '<rect class="hs" x="78" y="30" width="12" height="40" rx="3"/><rect class="hsl" x="90" y="46" width="50" height="8"/>' +
+      '<rect class="hs" x="112" y="38" width="10" height="24" rx="2"/><rect class="hn" x="140" y="40" width="14" height="20" rx="3"/>'),
+    n: ["De garras interiores", "Barruko atzaparrekoa"],
+    u: ["Las garras entran en el agujero y se abren para agarrar por dentro. Para rodamientos metidos en un alojamiento.",
+        "Atzaparrak zuloan sartzen dira eta irekitzen dira barrutik heltzeko. Ostatu batean sartutako errodamenduetarako."] },
+  { dib: dib('<rect class="hs" x="10" y="44" width="70" height="12"/><rect class="hs" x="34" y="30" width="16" height="40" rx="2"/>' +
+      '<path class="hs" d="M28 22H58V28H52L46 44H38L34 28H28Z"/><path class="hs" d="M28 78H58V72H52L46 56H38L34 72H28Z"/>' +
+      '<rect class="hsd" x="58" y="18" width="8" height="64" rx="2"/><rect class="hs" x="60" y="14" width="4" height="10"/><rect class="hs" x="60" y="76" width="4" height="10"/>' +
+      husillo(84, 138) + '<rect class="hs" x="66" y="20" width="16" height="6"/><rect class="hs" x="66" y="74" width="16" height="6"/><rect class="hs" x="80" y="16" width="8" height="68" rx="3"/>'),
+    n: ["Separador de rodamientos", "Errodamendu-bereizlea"],
+    u: ["Dos cuchillas que se meten detrás del rodamiento cuando no hay hueco para las garras. Se usa junto con el extractor.",
+        "Errodamenduaren atzean sartzen diren bi aho, atzaparrentzako tarterik ez dagoenean. Erauzgailuarekin batera erabiltzen da."] },
+  { dib: dib(garraExt(76, 18, 1) + garraExt(76, 82, -1) + '<rect class="hs" x="72" y="10" width="14" height="80" rx="4"/>' +
+      '<rect class="ha" x="86" y="36" width="36" height="28" rx="4"/><rect class="hsl" x="40" y="46" width="32" height="8"/><path class="hsl" d="M40 46l-5 4 5 4Z"/>' +
+      '<rect class="hsd" x="122" y="44" width="10" height="12"/><rect class="hn" x="130" y="46" width="26" height="8" rx="4"/><circle class="hsd" cx="76" cy="18" r="3"/><circle class="hsd" cx="76" cy="82" r="3"/>'),
+    n: ["Extractor hidráulico", "Erauzgailu hidraulikoa"],
+    u: ["Un pistón hidráulico empuja en lugar del husillo: mucha fuerza con poco esfuerzo. Para piezas grandes o muy apretadas.",
+        "Pistoi hidrauliko batek bultzatzen du torlojuaren ordez: indar handia esfortzu txikiarekin. Pieza handietarako edo oso estututakoetarako."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para <b>sacar piezas encajadas a presión</b> en un eje o en un agujero (rodamientos, poleas, engranajes) sin golpearlas ni romperlas.",
+        "<b>Presioan sartutako piezak ateratzeko</b> balio dute, ardatz batetik edo zulo batetik (errodamenduak, poleak, engranajeak), kolpatu edo hautsi gabe."],
+  tipos: TIPOS,
+  gif: "extractores.gif",
+  alt: ["Animación de lado: las garras de un extractor se colocan detrás del rodamiento del eje de un motor; el husillo avanza hasta la punta del eje; con una llave se aprieta poco a poco y el rodamiento sale; con el husillo descentrado el extractor se tuerce y una garra se suelta.",
+        "Animazioa alboz: erauzgailu baten atzaparrak motor baten ardatzeko errodamenduaren atzean jartzen dira; torloju nagusia ardatzaren puntaraino aurreratzen da; giltza batekin pixkanaka estutzen da eta errodamendua ateratzen da; torlojua zentratu gabe, erauzgailua okertu egiten da eta atzapar bat askatzen da."],
+  pasos: [
+    ["Coloca las <b>garras detrás del rodamiento</b>, bien enganchadas y a la misma altura.", "Jarri <b>atzaparrak errodamenduaren atzean</b>, ondo kakoztatuta eta altuera berean."],
+    ["Lleva el <b>husillo a la punta del eje</b>, bien centrado y en línea con él.", "Eraman <b>torloju nagusia ardatzaren puntara</b>, ondo zentratuta eta harekin lerroan."],
+    ["<b>Aprieta poco a poco</b> con la llave: el rodamiento sale. No te pongas delante.", "<b>Estutu pixkanaka</b> giltzarekin: errodamendua ateratzen da. Ez jarri aurrean."],
+    ["Con el husillo descentrado, el extractor se tuerce y la garra se suelta de golpe.", "Torlojua zentratu gabe, erauzgailua okertu egiten da eta atzaparra bat-batean askatzen da.", "mal"]
+  ],
+  truco: ["Si la pieza no sale, pon unas gotas de aflojatodo y espera unos minutos antes de apretar más.",
+          "Pieza ateratzen ez bada, bota askagarri tanta batzuk eta itxaron minutu batzuk gehiago estutu aurretik."],
+  epis: ["gafas", "guantes", "calzado"],
+  normas: [
+    ["Elige un extractor de tamaño suficiente: uno pequeño se deforma y suelta las garras.", "Aukeratu tamaina nahikoko erauzgailua: txiki batek deformatu egiten da eta atzaparrak askatzen ditu."],
+    ["No alargues la llave con un tubo ni golpees el husillo con el martillo.", "Ez luzatu giltza hodi batekin eta ez jo torloju nagusia mailuarekin."],
+    ["Sujeta la pieza o ponte de lado: al soltarse, la pieza y el extractor pueden salir disparados.", "Eutsi piezari edo jarri alboan: askatzean, pieza eta erauzgailua jaurtita atera daitezke."],
+    ["Desconecta y bloquea la máquina antes de desmontar.", "Deskonektatu eta blokeatu makina desmuntatu aurretik."]
+  ]
+});
+</script>
+</body>
+</html>

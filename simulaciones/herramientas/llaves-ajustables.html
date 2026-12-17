@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Llave inglesa, grifa y pico de loro</title>
+<meta name="description" content="Llave inglesa, llave grifa (Stillson), grifa de cadena y alicate pico de loro: para qué sirve cada una, cómo se ajusta la boca y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Llave inglesa, grifa y pico de loro" data-eu="Giltza ingelesa, grifa eta loro-mokoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): boca a la izquierda y mango a la derecha */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+function dientes(x0, x1, y, abajo){ var s = ""; for (var x = x0; x < x1; x += 6) s += "M" + x + " " + y + "l3 " + (abajo ? 4 : -4) + " 3 " + (abajo ? -4 : 4); return '<path class="hf" d="' + s + '"/>'; }
+var TIPOS = [
+  { dib: dib('<path class="hs" d="M56 43L146 42Q155 42 155 50Q155 58 146 58L56 57Z"/><circle class="hsl" cx="146" cy="50" r="3.5"/>' +
+      '<g transform="translate(36 50) scale(1.25)"><path class="hs" d="M-27.5 12A30 30 0 0 0 30 0H10.8Q10.8 12 1.2 12Z"/><rect class="hn" x="-1" y="-3" width="20" height="3"/>' +
+      '<path class="hsl" d="M-27.5 -12A30 30 0 0 1 21 -21.3L18.6 0H10.8Q10.8 -12 1.2 -12Z" transform="translate(0 -3)"/>' +
+      '<rect class="hn" x="8" y="3" width="16" height="11" rx="2"/><rect class="hsd" x="9.5" y="4.5" width="13" height="8" rx="3"/><path class="hf" d="M13 4.5l1 8M17 4.5l1 8"/></g>'),
+    n: ["Llave inglesa", "Giltza ingelesa"],
+    u: ["Boca que se abre y se cierra con un tornillo sin fin: vale para muchas medidas. Es un recurso: si tienes la llave fija de la medida, mejor esa.",
+        "Torloju amaigabe batekin ireki eta ixten den ahoa: neurri askotarako balio du. Baliabide bat da: neurriko giltza finkoa baduzu, hobe hori."] },
+  { dib: dib('<circle class="hs" cx="26" cy="50" r="18"/><circle class="hsd" cx="26" cy="50" r="12"/>' +
+      '<path class="hr" d="M58 44L148 43Q156 43 156 50Q156 57 148 57L58 56Z"/>' +
+      '<path class="hs" d="M6 28H58V36H12Z"/>' + dientes(12, 46, 36, false) +
+      '<rect class="hs" x="48" y="20" width="12" height="52"/><rect class="hsd" x="42" y="46" width="24" height="16" rx="3"/><path class="hf" d="M46 46v16M50 46v16M54 46v16M58 46v16M62 46v16"/>' +
+      '<path class="hs" d="M14 68H64V76H18Z"/>' + dientes(18, 46, 68, true)),
+    n: ["Llave grifa (Stillson)", "Grifa-giltza (Stillson)"],
+    u: ["Para tubos y piezas redondas. Sus mandíbulas dentadas muerden más cuanto más fuerza haces en su sentido. Marca la pieza.",
+        "Hodietarako eta pieza biribiletarako. Masail horzdunek hozka handiagoa egiten dute zenbat eta indar gehiago egin bere norabidean. Pieza markatzen du."] },
+  { dib: dib('<circle class="hs" cx="34" cy="50" r="24"/><circle class="hsd" cx="34" cy="50" r="17"/>' +
+      '<path d="M58 44A24 24 0 1 0 58 56" fill="none" stroke="#242d5f" stroke-width="7" stroke-dasharray="5 2"/>' +
+      '<path class="hr" d="M70 44L148 43Q156 43 156 50Q156 57 148 57L70 56Z"/>' +
+      '<path class="hs" d="M56 36H76V64H56Q60 50 56 36Z"/>' + dientes(57, 62, 40, false)),
+    n: ["Grifa de cadena", "Kateko grifa"],
+    u: ["La cadena abraza el tubo y la cabeza dentada lo hace girar. Para tubos grandes, donde no llega la grifa normal.",
+        "Kateak hodia besarkatzen du eta buru horzdunak biratzen du. Hodi handietarako, grifa arrunta iristen ez denean."] },
+  { dib: dib('<path class="hs" d="M62 56L150 66L148 75L58 64Z"/><rect class="ha" x="100" y="62" width="52" height="11" rx="5" transform="rotate(6.5 126 67)"/>' +
+      '<path class="hs" d="M66 50L150 38L152 47L70 59Z"/><rect class="ha" x="100" y="36" width="54" height="11" rx="5" transform="rotate(-8 127 41)"/>' +
+      '<path class="hs" d="M70 54L40 14Q36 9 30 12L26 16L60 60Z"/>' + '<path class="hs" d="M58 64L12 52Q8 50 10 45L14 41L66 54Z"/>' +
+      '<path class="hf" d="M32 18l5-2M37 24l5-2M42 30l5-2M18 46l1 5M25 48l1 5M32 50l1 5"/>' +
+      '<rect class="hsd" x="58" y="48" width="24" height="10" rx="3" transform="rotate(-40 70 53)"/><path class="hf" d="M64 49v8M69 49v8M74 49v8" transform="rotate(-40 70 53)"/>' +
+      '<circle class="hs" cx="66" cy="56" r="5.5"/><circle class="hsd" cx="66" cy="56" r="2"/>'),
+    n: ["Alicate pico de loro", "Loro-moko alikatea"],
+    u: ["Alicate con la boca regulable en varias posiciones. Para tubos, racores y tuercas grandes. Protege la pieza con un trapo si importa el acabado.",
+        "Ahoa hainbat posiziotan erregula daitekeen alikatea. Hodietarako, rakorretarako eta azkoin handietarako. Babestu pieza trapu batekin akabera garrantzitsua bada."] }
+];
+
+fichaHerramienta({
+  que: ["Son llaves de <b>boca regulable</b>: una sola llave vale para muchas medidas. La inglesa, para tuercas; la grifa y el pico de loro, para tubos y piezas redondas.",
+        "<b>Aho erregulagarriko</b> giltzak dira: giltza bakar batek neurri askotarako balio du. Ingelesa, azkoinetarako; grifa eta loro-mokoa, hodietarako eta pieza biribiletarako."],
+  tipos: TIPOS,
+  gif: "llaves-ajustables.gif",
+  alt: ["Animación vista desde arriba: se cierra la boca de la llave inglesa con el tornillo sin fin hasta que deja de bailar; se tira hacia uno con la fuerza hacia la mandíbula fija; con la boca floja resbala y redondea la tuerca; al final, la grifa muerde el tubo y lo hace girar.",
+        "Animazioa goitik ikusita: giltza ingelesaren ahoa torloju amaigabearekin ixten da dantzan egiteari utzi arte; norberarengana tira egiten da, indarra masail finkorantz dela; aho lasaiarekin irristatu egiten da eta azkoina biribiltzen du; azkenik, grifak hodiari hozka egiten dio eta biratu egiten du."],
+  pasos: [
+    ["Ajusta la boca con el <b>tornillo sin fin</b> hasta que la llave <b>no baile</b> en la tuerca.", "Doitu ahoa <b>torloju amaigabearekin</b>, giltza azkoinean <b>dantzan ibili ez arte</b>."],
+    ["Gira de forma que la <b>fuerza vaya hacia la mandíbula fija</b>, y tira hacia ti. La móvil es la débil.", "Biratu <b>indarra masail finkorantz joan dadin</b>, eta tira zuregana. Mugikorra da ahula."],
+    ["Con la boca floja, la llave resbala y redondea las esquinas de la tuerca.", "Aho lasaiarekin, giltza irristatu egiten da eta azkoinaren ertzak biribiltzen ditu.", "mal"],
+    ["La <b>grifa muerde el tubo</b> al girar en su sentido: cuanta más fuerza, más agarra.", "<b>Grifak hodiari hozka egiten dio</b> bere norabidean biratzean: zenbat eta indar gehiago, orduan eta gehiago heltzen du."]
+  ],
+  truco: ["Vuelve a ajustar la boca cada pocas vueltas: con el uso el tornillo sin fin se afloja un poco.",
+          "Doitu berriro ahoa bira gutxi batzuetan behin: erabiltzean torloju amaigabea pixka bat lasaitzen da."],
+  epis: ["guantes", "gafas"],
+  normas: [
+    ["No uses la grifa ni el pico de loro en tuercas o piezas cromadas: las muerden y las marcan.", "Ez erabili grifa edo loro-mokoa azkoinetan edo pieza kromatuetan: hozka egin eta markatu egiten dituzte."],
+    ["No alargues la llave con un tubo ni la golpees.", "Ez luzatu giltza hodi batekin eta ez kolpatu."],
+    ["Llave con la boca que baila o con los dientes gastados: retírala.", "Ahoa dantzan duen edo hortzak higatuta dituen giltza: kendu erabileratik."],
+    ["Tira hacia ti y bien apoyado: si resbala, que la mano no golpee nada.", "Tira zuregana eta ondo bermatuta: irristatzen bada, eskuak ez dezala ezer jo."]
+  ]
+});
+</script>
+</body>
+</html>

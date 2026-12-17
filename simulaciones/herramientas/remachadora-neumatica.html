@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remachadora neumática</title>
+<meta name="description" content="Remachadora neumática de remaches pop: tipos, cómo agarran y tiran del clavo las mordazas por dentro, y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas neumáticas" data-eu="Erreminta neumatikoak"></p>
+      <h1 data-es="Remachadora neumática" data-eu="Errematxagailu neumatikoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var NARIZ = '<path class="hs" d="M114 22l26 6v10l-26 6z"/>';
+var DEPOSITO = '<rect class="hb" x="8" y="19" width="26" height="28" rx="7"/><rect class="hs" x="32" y="26" width="6" height="14"/><path class="hf" d="M13 40l16-6M13 34l16-4"/>';
+var TUERCA = '<rect class="hsd" x="138" y="30" width="16" height="6"/><rect class="hy" x="140" y="23" width="14" height="20" rx="2"/><path class="hf" d="M144 23v20M149 23v20"/>';
+var BOQ_MORD = '<path class="hy" d="M20 40l40-10v14H20zM20 60l40 10V56H20z"/><path class="hy" d="M70 44l40-6v10l-40 2z"/>' +
+  '<path class="hs" d="M118 78h26v-14l-6-22h-14l-6 22z"/><rect fill="#242d5f" x="129" y="42" width="4" height="22"/><path class="hf" d="M24 44h30M24 56h30"/>';var CUERPO = '<path class="ha" d="M46 16h68v34H46q-8 0-8-8V24q0-8 8-8z"/>' + NARIZ +
+  '<path class="ha" d="M52 50h40v38q0 6-6 6H58q-6 0-6-6z"/><rect class="hn" x="52" y="68" width="40" height="8"/>' +
+  '<path class="hn" d="M94 53q9 3 8 17l-5 1q-1-10-5-12z"/><rect class="hs" x="64" y="94" width="16" height="6"/>';
+var TIPOS = [
+  { dib: dib(DEPOSITO + CUERPO),
+    n: ["Remachadora neumática (óleo-neumática)", "Errematxagailu neumatikoa (olio-neumatikoa)"],
+    u: ["El aire mueve un pistón que empuja aceite: mucha fuerza con solo apretar el gatillo. Para series largas.", "Aireak pistoi bat mugitzen du eta pistoiak olioa bultzatzen du: indar handia katua sakatzearekin bakarrik. Serie luzeetarako."] },
+  { dib: dib('<rect class="hb" x="36" y="16" width="70" height="64" rx="16"/><rect class="hs" x="106" y="34" width="16" height="28"/>' +
+      [0, 1, 2, 3].map(function(k){ return '<rect class="hsd" x="44" y="' + (64 - k * 9) + '" width="54" height="6" rx="3" transform="rotate(' + (k % 2 ? 6 : -5) + ' 71 ' + (67 - k * 9) + ')"/>'; }).join("") +
+      '<path d="M150 48h-24" stroke="#7fb3e6" stroke-width="4" stroke-linecap="round"/><path d="M134 40l-10 8 10 8" fill="none" stroke="#7fb3e6" stroke-width="4" stroke-linecap="round"/>'),
+    n: ["Aspiración y depósito", "Xurgapena eta depositua"],
+    u: ["Aspira el clavo roto hacia un depósito de atrás. Además sujeta el remache en la boquilla aunque apuntes hacia abajo.", "Iltze hautsia atzeko depositu batera xurgatzen du. Gainera, errematxeari ahokoan eusten dio behera begira egon arren."] },
+  { dib: dib(CUERPO + TUERCA),
+    n: ["De tuercas remachables", "Azkoin errematxagarrietakoa"],
+    u: ["Enrosca la tuerca en su varilla, la aprieta contra la chapa y la desenrosca sola.", "Azkoina bere hagaxkan torlojutzen du, txaparen kontra estutzen du eta bera bakarrik askatzen du."] },
+  { dib: dib(BOQ_MORD),
+    n: ["Boquillas y mordazas de recambio", "Ordezko ahokoak eta masailak"],
+    u: ["Boquilla según el diámetro (2,4 a 6,4 mm). Las mordazas se gastan: cuando resbalan, se cambian.", "Ahokoa diametroaren arabera (2,4tik 6,4 mm-ra). Masailak higatu egiten dira: irristatzen direnean, aldatu egiten dira."] }
+];
+fichaHerramienta({
+  que: ["Pone <b>remaches pop</b> sin esfuerzo y muy rápido: ideal para series largas. Funciona con <b>aire comprimido</b>.",
+        "<b>Pop errematxeak</b> esfortzurik gabe eta oso azkar jartzen ditu: serie luzeetarako aproposa. <b>Aire konprimituarekin</b> dabil."],
+  tipos: TIPOS,
+  gif: "remachadora-neumatica.gif",
+  alt: ["Animación con la cabeza de la remachadora cortada: las mordazas muerden el clavo y tiran de él, el remache se ensancha, el clavo se rompe y va al depósito.",
+        "Animazioa, errematxagailuaren burua ebakita: masailek iltzea hozkatu eta tiratzen dute, errematxea zabaltzen da, iltzea hausten da eta depositura doa."],
+  pasos: [
+    ["Pon la <b>boquilla</b> del diámetro del remache. Mete el clavo en la boquilla y el remache en el agujero.",
+     "Jarri errematxearen diametroko <b>ahokoa</b>. Sartu iltzea ahokoan eta errematxea zuloan."],
+    ["Apoya la remachadora recta contra la chapa y aprieta el <b>gatillo</b>: las <b>mordazas</b> muerden el clavo y tiran de él de un solo golpe.",
+     "Bermatu errematxagailua zuzen txaparen kontra eta sakatu <b>katua</b>: <b>masailek</b> iltzea hozkatzen dute eta kolpe bakarrean tiratzen dute."],
+    ["La cabeza del clavo ensancha el remache por detrás y el clavo <b>se rompe</b>.",
+     "Iltzearen buruak errematxea atzetik zabaltzen du eta iltzea <b>hautsi</b> egiten da."],
+    ["Suelta el gatillo: las mordazas se abren y el clavo roto sale <b>aspirado</b> hacia el depósito.",
+     "Askatu katua: masailak ireki egiten dira eta iltze hautsia <b>xurgatuta</b> doa depositura."]
+  ],
+  tarjetas: [
+    { tab: "erabilera", h: ["Por dentro", "Barrutik"],
+      p: ["En la animación la cabeza está <b>cortada por la mitad</b>. Las mordazas (amarillas) van dentro de un <b>cono</b> que mueve el pistón: al retroceder, el cono las aprieta contra el clavo y tiran de él. Al volver, se abren y lo sueltan.",
+          "Animazioan burua <b>erditik ebakita</b> dago. Masailak (horiak) pistoiak mugitzen duen <b>kono</b> baten barruan doaz: atzera egitean, konoak iltzearen kontra estutzen ditu eta iltzetik tiratzen dute. Itzultzean, ireki eta askatu egiten dute."] }
+  ],
+  truco: ["Vacía el depósito antes de que se llene: si no, los clavos se atascan y la remachadora deja de tirar.",
+          "Hustu depositua bete aurretik: bestela, iltzeak trabatu egiten dira eta errematxagailuak ez du tiratzen."],
+  epis: ["gafas", "oidos", "guantes"],
+  normas: [
+    ["Desconecta el aire para cambiar la boquilla o las mordazas.", "Deskonektatu airea ahokoa edo masailak aldatzeko."],
+    ["Nunca la dispares sin el depósito puesto ni apuntando a nadie: el clavo sale disparado hacia atrás.", "Inoiz ez eragin depositurik gabe ezta inori begira ere: iltzea atzerantz jaurtita ateratzen da."],
+    ["Aire a la presión que indica la remachadora (normalmente 5 a 7 bar), limpio y seco.", "Airea errematxagailuak adierazten duen presioan (normalean 5-7 bar), garbia eta lehorra."],
+    ["Remachadora recta, perpendicular a la chapa.", "Errematxagailua zuzen, txaparekiko perpendikular."]
+  ]
+});</script>
+</body>
+</html>

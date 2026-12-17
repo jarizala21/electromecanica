@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limas</title>
+<meta name="description" content="Limas plana, de media caña, redonda, cuadrada y triangular, picado basto y fino y limas de aguja: para qué sirve cada una, cómo se lima y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Limas" data-eu="Limak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): lima de lado (mango a la izquierda) y, arriba a la derecha, su sección */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var MANGO = '<path class="hw" d="M8 66c0-9 6-12 14-12l24 3v14l-24 3c-8 0-14-3-14-8z"/><rect class="hs" x="44" y="56" width="8" height="16" rx="2"/>';
+/* cuerpo de la lima: de x = 52 a 154, medio grueso h junto al mango y hp en la punta; picado cada «paso» px */
+function cuerpo(y, h, hp, paso){
+  var s = '<path class="hs" d="M52 ' + (y - h) + 'H118L154 ' + (y - hp) + 'V' + (y + hp) + 'L118 ' + (y + h) + 'H52z"/>';
+  for (var x = 56; x < 150; x += paso){
+    var hh = x < 118 ? h : h - (h - hp) * (x - 118) / 36;
+    s += '<path class="hf" d="M' + x + ' ' + (y - hh + 1.5) + 'l' + (paso * 0.7) + ' ' + (2 * hh - 3) + '"/>';
+  }
+  return s;
+}
+/* círculo con la sección de la lima */
+function seccion(forma){ return '<circle cx="128" cy="26" r="20" fill="#fff" stroke="#242d5f" stroke-width="1.6" stroke-dasharray="4 3"/>' + forma; }
+var TIPOS = [
+  { dib: dib(MANGO + cuerpo(64, 7, 4, 4) + seccion('<rect class="hs" x="114" y="21" width="28" height="10" rx="1"/>')),
+    n: ["Plana", "Laua"],
+    u: ["La más usada: superficies planas, bordes rectos y chaflanes.", "Gehien erabiltzen dena: gainazal lauak, ertz zuzenak eta txaflanak."] },
+  { dib: dib(MANGO + cuerpo(64, 7, 4, 4) + seccion('<path class="hs" d="M112 31h32a16 13 0 0 0-32 0z"/>')),
+    n: ["Media caña", "Erdi-biribila"],
+    u: ["Una cara plana y otra curva: para planos y para curvas por dentro (cóncavas).", "Alde bat laua eta bestea kurbatua: lauetarako eta barruko kurbetarako (ahurrak)."] },
+  { dib: dib(MANGO + cuerpo(64, 6, 2, 4) + seccion('<circle class="hs" cx="128" cy="26" r="10"/>')),
+    n: ["Redonda", "Biribila"],
+    u: ["Para agrandar agujeros redondos y limar curvas pequeñas por dentro.", "Zulo biribilak handitzeko eta barruko kurba txikiak limatzeko."] },
+  { dib: dib(MANGO + cuerpo(64, 6, 2.5, 4) + seccion('<rect class="hs" x="118" y="16" width="20" height="20" rx="1"/>')),
+    n: ["Cuadrada", "Karratua"],
+    u: ["Para ranuras, chaveteros y agujeros cuadrados o rectangulares.", "Arteka, txabeta-zulo eta zulo karratu edo laukizuzenetarako."] },
+  { dib: dib(MANGO + cuerpo(64, 7, 3, 4) + seccion('<path class="hs" d="M128 13l13 22h-26z"/>')),
+    n: ["Triangular", "Triangeluarra"],
+    u: ["Para ángulos de menos de 90°, esquinas interiores y para repasar dientes y roscas.", "90° baino gutxiagoko angeluetarako, barruko izkinetarako eta hortzak eta hariak berrikusteko."] },
+  { dib: dib('<g transform="translate(0 -28)">' + MANGO + cuerpo(64, 7, 4, 7) + '</g><g transform="translate(0 16)">' + MANGO + cuerpo(64, 7, 4, 2.5) + '</g>'),
+    n: ["Picado basto y fino", "Pikadura lodia eta fina"],
+    u: ["Basto (arriba): quita mucho material deprisa, para desbastar. Fino (abajo): deja la superficie lisa, para acabar.", "Lodia (goian): material asko kentzen du azkar, larrantzeko. Fina (behean): gainazala leun uzten du, akabatzeko."] },
+  { dib: dib([0, 1, 2, 3].map(function(i){
+        var y = 22 + i * 19;
+        return '<rect class="hsd" x="8" y="' + (y - 4) + '" width="52" height="8" rx="4"/><path class="hs" d="M60 ' + (y - 2.5) + 'H120L152 ' + y + 'L120 ' + (y + 2.5) + 'H60z"/>';
+      }).join("")),
+    n: ["Limas de aguja", "Orratz-limak"],
+    u: ["Pequeñas y finas, de muchas formas. Para piezas pequeñas, moldes y retoques de precisión.", "Txiki eta meheak, forma askotakoak. Pieza txikietarako, moldeetarako eta doitasun-ukituetarako."] }
+];
+
+fichaHerramienta({
+  que: ["Quitan material <b>poco a poco</b> rascando con su picado: para ajustar medidas, quitar rebabas y redondear aristas. Se eligen por su <b>forma</b> y por su <b>picado</b>.",
+        "Materiala <b>pixkanaka</b> kentzen dute, beren pikadurarekin karrakatuz: neurriak doitzeko, bizarrak kentzeko eta ertzak biribiltzeko. <b>Formaren</b> eta <b>pikaduraren</b> arabera aukeratzen dira."],
+  tipos: TIPOS,
+  gif: "limas.gif",
+  alt: ["Animación: a la lima se le pone el mango; se coge con las dos manos, se aprieta al empujar y se vuelve sin apretar.",
+        "Animazioa: limari kirtena jartzen zaio; bi eskuekin heltzen da, bultzatzean estutzen da eta estutu gabe itzultzen da."],
+  pasos: [
+    ["Usa la lima <b>siempre con mango</b>: la espiga sin mango se clava en la mano.", "Erabili lima <b>beti kirtenarekin</b>: kirtenik gabeko ziria eskuan sartzen da."],
+    ["Coge la lima con las <b>dos manos</b>: una en el mango y la otra en la punta.", "Heldu lima <b>bi eskuekin</b>: bata kirtenean eta bestea puntan."],
+    ["La lima <b>corta al empujar</b>: aprieta hacia abajo mientras la llevas hacia delante, con toda su longitud.", "Limak <b>bultzatzean mozten du</b>: estutu beherantz aurrera eramaten duzun bitartean, luzera osoa erabiliz."],
+    ["<b>Al volver, no aprietes</b>: si arrastras hacia atrás, el picado se gasta.", "<b>Itzultzean, ez estutu</b>: atzera arrastatzen baduzu, pikadura higatu egiten da."]
+  ],
+  truco: ["Limpia la lima con un cepillo de púas (carda) cuando se llene de limaduras, y no la toques con los dedos grasientos: resbala.",
+          "Garbitu lima puazko eskuila batekin (karda) limaduraz betetzen denean, eta ez ukitu hatz koipetsuekin: irristatu egiten da."],
+  epis: ["gafas", "guantes", "calzado"],
+  normas: [
+    ["Nunca uses una lima sin mango o con el mango rajado o suelto.", "Inoiz ez erabili lima kirtenik gabe edo kirtena arrakalatuta edo askatuta duela."],
+    ["La lima es dura y frágil: no la uses como palanca ni la golpees, se rompe y salta.", "Lima gogorra eta hauskorra da: ez erabili palanka gisa eta ez kolpatu, hautsi eta jauzi egiten da."],
+    ["No soples las limaduras: se meten en los ojos. Quítalas con un cepillo.", "Ez putz egin limadurei: begietan sartzen dira. Kendu eskuila batekin."],
+    ["Guarda las limas separadas: si se rozan entre ellas, el picado se estropea.", "Gorde limak bananduta: elkarren artean igurzten badira, pikadura hondatu egiten da."]
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tronzadora</title>
+<meta name="description" content="Tronzadora de disco abrasivo, de disco de metal, ingletadora y sierra de cinta de banco: cómo se corta un tubo y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas eléctricas" data-eu="Erreminta elektrikoak"></p>
+      <h1 data-es="Tronzadora" data-eu="Tronzagailua"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): de lado, con el eje del brazo a la izquierda y el mango a la derecha */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var CX = 96, CY = 46, RD = 30;   // centro y radio del disco
+/* Disco con dientes (n dientes) */
+function dentado(n, clase){
+  var p = [];
+  for (var i = 0; i < n * 2; i++){ var a = i * Math.PI / n, r = i % 2 ? RD : RD - 3.5; p.push((CX + Math.cos(a) * r).toFixed(1) + "," + (CY + Math.sin(a) * r).toFixed(1)); }
+  return '<polygon class="' + clase + '" points="' + p.join(" ") + '"/>';
+}
+var ABRASIVO = '<circle class="hn" cx="' + CX + '" cy="' + CY + '" r="' + RD + '"/><path d="M96 34v-8M106 52l7 4M86 52l-7 4" stroke="#8d99a6" stroke-width="2.4" stroke-linecap="round"/>';
+var BUJE = '<circle class="hs" cx="' + CX + '" cy="' + CY + '" r="7"/><circle class="hsd" cx="' + CX + '" cy="' + CY + '" r="2.5"/>';
+var PROTECTOR = '<path class="hsl" d="M62.5 36.5A35 35 0 0 1 129.5 36.5L113 41A17 17 0 0 0 79 41Z"/>';
+var MANGO = '<path class="hn" d="M124 30l6-6h20q6 0 6 6v2q0 6-6 6h-18l-4 4z"/>';
+/* Base, eje, brazo y motor comunes; «disco» y «extra» cambian según el tipo */
+function tronzadora(disco, motor, extra){
+  return '<rect class="hsd" x="12" y="86" width="140" height="8" rx="2"/><rect class="hsd" x="14" y="58" width="20" height="28" rx="3"/>' +
+    '<path class="hs" d="M74 70h6v16h-6zM100 70h6v16h-6z"/><path class="hs" d="M80 66h20v20H80z"/><path class="hsl" d="M84 70h12v12H84z"/>' +
+    '<path class="hs" d="M106 76h40v4h-40z"/><circle class="hm" cx="149" cy="78" r="4"/>' + (extra || "") +
+    '<path class="ha" d="M20 58L88 40l3 10-66 16z"/>' + (motor || '<rect class="ha" x="46" y="22" width="40" height="22" rx="5"/><path class="hf" d="M54 27v12M59 27v12M64 27v12"/>') +
+    disco + PROTECTOR + BUJE + MANGO + '<circle class="hs" cx="24" cy="62" r="4.5"/>';
+}
+var TIPOS = [
+  { dib: dib(tronzadora(ABRASIVO)),
+    n: ["Tronzadora de disco abrasivo", "Disko urratzaileko tronzagailua"],
+    u: ["Disco abrasivo como el de la amoladora, pero grande (350 mm). Corta tubos y perfiles deprisa, con muchas chispas, y deja rebabas.",
+        "Arteskarena bezalako disko urratzailea, baina handia (350 mm). Hodiak eta profilak azkar mozten ditu, txinparta askorekin, eta bizarrak uzten ditu."] },
+  { dib: dib(tronzadora(dentado(30, "hs") + '<circle cx="96" cy="46" r="20" fill="none" stroke="#242d5f" stroke-width="1.2"/>',
+      '<rect class="hsd" x="42" y="18" width="46" height="26" rx="4"/><rect class="ha" x="46" y="22" width="22" height="18" rx="3"/>',
+      '<path d="M72 30q4 18 16 26" fill="none" stroke="#3a9a5b" stroke-width="3" stroke-linecap="round"/>')),
+    n: ["Tronzadora de disco de metal (corte en frío)", "Metalezko diskoko tronzagailua (hotzean moztekoa)"],
+    u: ["Disco de acero con dientes que gira <b>despacio</b> y se enfría con taladrina. Corte limpio, sin chispas y casi sin rebabas.",
+        "Hortzdun altzairuzko diskoa, <b>poliki</b> biratzen duena eta taladrinarekin hozten dena. Ebaketa garbia, txinpartarik gabe eta ia bizarrik gabe."] },
+  { dib: dib('<rect class="hsd" x="8" y="86" width="146" height="8" rx="2"/><rect class="hs" x="44" y="80" width="94" height="6" rx="2"/>' +
+      '<path class="hsl" d="M70 58h6v22h-6z"/><path class="hw" d="M76 70h40v10H76z"/><path class="hm" d="M138 86l8-6 6 6z"/>' +
+      '<rect class="hsd" x="14" y="56" width="20" height="30" rx="3"/><path class="ha" d="M20 58L88 40l3 10-66 16z"/>' +
+      '<rect class="ha" x="46" y="22" width="40" height="22" rx="5"/><path class="hf" d="M54 27v12M59 27v12M64 27v12"/>' +
+      dentado(40, "hs") + '<circle cx="96" cy="46" r="22" fill="none" stroke="#242d5f" stroke-width="1.2"/>' + PROTECTOR + BUJE +
+      '<path class="hn" fill-rule="evenodd" d="M120 40V18q0-8 8-8h12q8 0 8 8v22zM128 34V20q0-2 2-2h8q2 0 2 2v14z"/><circle class="hs" cx="24" cy="62" r="4.5"/>'),
+    n: ["Ingletadora", "Ingletagailua"],
+    u: ["La mesa <b>gira</b> para cortar en ángulo (ingletes de 45° para marcos). Disco de dientes para madera, aluminio o plástico; nunca para acero.",
+        "Mahaiak <b>biratzen</b> du angeluan mozteko (45°-ko ingleteak markoetarako). Hortzdun diskoa egurrerako, aluminiorako edo plastikorako; inoiz ez altzairurako."] },
+  { dib: dib('<path class="hsd" d="M18 66h126v10H18z"/><path class="hsd" d="M24 76h8v20h-8zM130 76h8v20h-8z"/>' +
+      '<path class="hs" d="M62 54h7v12h-7zM95 54h7v12h-7z"/><circle class="hs" cx="82" cy="58" r="9"/><circle cx="82" cy="58" r="4" fill="#fff" stroke="#242d5f" stroke-width="1.5"/>' +
+      '<path class="ha" d="M22 14h116q14 0 14 14v6q0 14-14 14H22Q8 48 8 34v-6q0-14 14-14z"/>' +
+      '<circle cx="28" cy="31" r="13" fill="none" stroke="#242d5f" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="132" cy="31" r="13" fill="none" stroke="#242d5f" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<path class="hsd" d="M48 46h8v8h-8zM108 46h8v8h-8z"/><path class="hs" d="M52 52h60v3H52z"/><path class="hs" d="M54 55l3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3z"/>' +
+      '<circle class="hs" cx="146" cy="58" r="5"/><path class="hs" d="M144 46h5v10h-5z"/>'),
+    n: ["Sierra de cinta de banco", "Banku-zinta-zerra"],
+    u: ["Una <b>cinta dentada</b> corta mientras el brazo baja solo, despacio. Se puede dejar cortando: se para sola al terminar.",
+        "<b>Hortzdun zinta</b> batek mozten du besoa bakarrik eta poliki jaisten den bitartean. Mozten utz daiteke: amaitzean bakarrik gelditzen da."] }
+];
+
+fichaHerramienta({
+  que: ["Cortan <b>tubos, perfiles y barras</b> a medida, rectos o en ángulo. La pieza va sujeta en su mordaza y el disco baja con el brazo.",
+        "<b>Hodiak, profilak eta barrak</b> neurrira mozten dituzte, zuzen edo angeluan. Pieza bere mordazan helduta doa eta diskoa besoarekin jaisten da."],
+  tipos: TIPOS,
+  gif: "tronzadora.gif",
+  alt: ["Animación: apretar la mordaza contra el tubo, arrancar con el brazo arriba, bajar el disco suave mientras las chispas salen hacia atrás y esperar a que pare antes de subirlo.",
+        "Animazioa: mordaza hodiaren kontra estutu, besoa goian dagoela abiarazi, diskoa leun jaitsi txinpartak atzerantz ateratzen diren bitartean eta itxaron gelditu arte igo aurretik."],
+  pasos: [
+    ["Sujeta bien la pieza en su <b>mordaza</b>, apretada contra la guía.", "Heldu ondo pieza bere <b>mordazan</b>, gidaren kontra estututa."],
+    ["Con el brazo arriba, aprieta el gatillo y deja que el disco <b>coja toda la velocidad</b>.", "Besoa goian dagoela, sakatu katua eta utzi diskoari <b>abiadura osoa hartzen</b>."],
+    ["Baja el brazo <b>suave, sin forzar</b>. Las chispas salen hacia atrás: que no haya nadie.", "Jaitsi besoa <b>leun, behartu gabe</b>. Txinpartak atzerantz ateratzen dira: inor ez egotea."],
+    ["Suelta el gatillo y <b>espera a que el disco pare</b>. Después sube el brazo y saca la pieza (quema).", "Askatu katua eta <b>itxaron diskoa gelditu arte</b>. Gero igo besoa eta atera pieza (erre egiten du)."]
+  ],
+  truco: ["Antes de cortar, baja el disco parado hasta la marca para comprobar que corta justo en su sitio. Las piezas largas, apoyadas en un soporte a la misma altura.",
+          "Moztu aurretik, jaitsi diskoa geldirik markaraino ebakia bere lekuan egingo duela egiaztatzeko. Pieza luzeak, altuera bereko euskarri batean bermatuta."],
+  epis: ["pantalla", "gafas", "oidos", { id: "guantes", n: ["Guantes (para coger la pieza)", "Eskularruak (pieza hartzeko)"] }, "calzado", "ropa"],
+  normas: [
+    ["Nunca sujetes la pieza con la mano mientras cortas: siempre en la mordaza.", "Inoiz ez heldu pieza eskuarekin mozten duzun bitartean: beti mordazan."],
+    ["No levantes ni quites el protector del disco.", "Ez altxatu ezta kendu ere diskoaren babesa."],
+    ["Mira el disco antes de empezar: sin grietas, y del diámetro y la velocidad de la máquina.", "Begiratu diskoa hasi aurretik: arrakalarik gabe, eta makinaren diametro eta abiadurakoa."],
+    ["La pieza recién cortada y las rebabas queman y cortan.", "Moztu berri den piezak eta bizarrek erre eta moztu egiten dute."],
+    ["Desenchufa la máquina para cambiar el disco.", "Deskonektatu makina diskoa aldatzeko."]
+  ]
+});
+</script>
+</body>
+</html>

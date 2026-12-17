@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remachadora manual</title>
+<meta name="description" content="Remachadoras manuales de remaches pop: tipos, cómo agarran y tiran del clavo por dentro, y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Remachadora manual" data-eu="Eskuko errematxagailua"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Mango: desde (x, y), con un ángulo y un largo; color de la empuñadura */
+function mango(x, y, a, l, c){ return '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><rect class="hs" x="0" y="-5" width="' + l + '" height="10" rx="4"/><rect class="' + c + '" x="' + (l - 36) + '" y="-7" width="38" height="14" rx="6"/></g>'; }
+var CABEZA = '<rect class="hs" x="54" y="18" width="76" height="24" rx="6"/><path class="hs" d="M130 22l20 5v6l-20 5z"/><path class="hf" d="M150 30h6"/>';
+var TIPOS = [
+  { dib: dib(mango(64, 40, 132, 72, "hn") + mango(82, 42, 116, 62, "hm") + CABEZA + '<circle class="hsd" cx="82" cy="42" r="4"/>'),
+    n: ["Remachadora de mano", "Eskuko errematxagailua"],
+    u: ["La más común. Para remaches pop de 2,4 a 4,8 mm. Se aprieta con una sola mano.", "Ohikoena. 2,4tik 4,8 mm-rako pop errematxeetarako. Esku bakarrarekin estutzen da."] },
+  { dib: dib(mango(104, 40, 166, 100, "hn") + mango(112, 44, 154, 96, "hm") + '<rect class="hs" x="96" y="22" width="40" height="22" rx="6"/><path class="hs" d="M136 26l18 4v6l-18 4z"/><circle class="hsd" cx="112" cy="44" r="4"/>'),
+    n: ["Remachadora de palanca", "Palanka-errematxagailua"],
+    u: ["Mangos largos: más fuerza con menos esfuerzo. Para remaches de 6,4 mm o de acero.", "Eskuleku luzeak: indar gehiago esfortzu gutxiagorekin. 6,4 mm-ko edo altzairuzko errematxeetarako."] },
+  { dib: dib('<path d="M34 34L52 62L70 34L88 62L106 34M34 62L52 34L70 62L88 34L106 62" fill="none" stroke="#242d5f" stroke-width="7" stroke-linejoin="round"/><path d="M34 34L52 62L70 34L88 62L106 34M34 62L52 34L70 62L88 34L106 62" fill="none" stroke="#c9cfd8" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<rect class="hn" x="6" y="30" width="30" height="36" rx="8"/><rect class="hs" x="104" y="30" width="30" height="36" rx="6"/><path class="hs" d="M134 40l18 5v6l-18 5z"/>'),
+    n: ["Remachadora de acordeón", "Akordeoi-errematxagailua"],
+    u: ["Se abre y se cierra como un acordeón, con las dos manos. Mucha fuerza para remaches grandes.", "Akordeoi bat bezala irekitzen eta ixten da, bi eskuekin. Indar handia errematxe handietarako."] },
+  { dib: dib(mango(64, 40, 132, 72, "hn") + mango(82, 42, 116, 62, "hm") + '<rect class="hs" x="54" y="18" width="56" height="24" rx="6"/><circle class="hs" cx="116" cy="30" r="14"/><circle class="hf" cx="116" cy="30" r="6"/><path class="hs" d="M124 18l18-12 5 5-15 15z"/><circle class="hsd" cx="82" cy="42" r="4"/>'),
+    n: ["De cabeza giratoria", "Buru birakaria duena"],
+    u: ["La boca gira: se puede poner de lado o de frente para llegar a sitios estrechos.", "Ahoak biratu egiten du: albotik edo aurretik jar daiteke, leku estuetara iristeko."] },
+  { dib: dib(mango(64, 40, 132, 72, "hn") + mango(82, 42, 116, 62, "hm") + CABEZA.replace('<path class="hf" d="M150 30h6"/>', '') + '<rect class="hsd" x="150" y="27" width="8" height="6"/><rect class="hy" x="140" y="20" width="16" height="20" rx="2"/><path class="hf" d="M143 20v20M148 20v20M153 20v20"/><circle class="hsd" cx="82" cy="42" r="4"/>'),
+    n: ["De tuercas remachables", "Azkoin errematxagarrietakoa"],
+    u: ["Pone tuercas remachables: dejan una rosca firme en chapa fina, donde no se puede roscar.", "Azkoin errematxagarriak jartzen ditu: hari sendo bat uzten dute txapa mehean, harizkatu ezin den lekuan."] },
+  { dib: dib([0, 1, 2, 3].map(function(k){ var x = 20 + k * 36, r = 2 + k; return '<path class="hs" d="M' + x + ' 70h24v-14l-6-24h-12l-6 24z"/><path class="hsd" d="M' + (x + 4) + ' 70h16v8h-16z"/><rect fill="#242d5f" x="' + (x + 12 - r / 2) + '" y="30" width="' + r + '" height="26"/>'; }).join("")),
+    n: ["Boquillas", "Ahokoak"],
+    u: ["Cada diámetro de remache tiene su boquilla (2,4 · 3,2 · 4 · 4,8 mm). Se enroscan en la boca.", "Errematxe-diametro bakoitzak bere ahokoa du (2,4 · 3,2 · 4 · 4,8 mm). Ahoan torlojutzen dira."] }
+];
+fichaHerramienta({
+  que: ["Sirve para poner <b>remaches pop</b> (ciegos): la unión se hace desde un solo lado de la chapa.",
+        "<b>Pop errematxeak</b> (itsuak) jartzeko balio du: lotura txaparen alde bakarretik egiten da."],
+  tipos: TIPOS,
+  gif: "remachadora-manual.gif",
+  alt: ["Animación con la cabeza de la remachadora cortada: las mordazas muerden el clavo, tiran de él, el remache se ensancha y el clavo se rompe.",
+        "Animazioa, errematxagailuaren burua ebakita: masailek iltzea hozkatzen dute, tiratzen dute, errematxea zabaltzen da eta iltzea hausten da."],
+  pasos: [
+    ["Pon la <b>boquilla</b> del diámetro del remache. Mete el clavo en la boquilla y el remache en el agujero, hasta que su cabeza toque la chapa.",
+     "Jarri errematxearen diametroko <b>ahokoa</b>. Sartu iltzea ahokoan eta errematxea zuloan, bere buruak txapa ukitu arte."],
+    ["Cierra los mangos: las <b>mordazas</b> muerden el clavo y tiran de él. Abre y vuelve a cerrar: en cada apretón tiran un poco más.",
+     "Itxi eskulekuak: <b>masailek</b> iltzea hozkatzen dute eta tiratzen dute. Ireki eta itxi berriro: estutze bakoitzean pixka bat gehiago tiratzen dute."],
+    ["La cabeza del clavo ensancha el remache por detrás y, cuando la unión está apretada, el clavo <b>se rompe</b>.",
+     "Iltzearen buruak errematxea atzetik zabaltzen du eta, lotura estu dagoenean, iltzea <b>hautsi</b> egiten da."],
+    ["Abre los mangos e inclina la remachadora: el trozo de clavo roto cae por la boquilla. Tíralo al contenedor.",
+     "Ireki eskulekuak eta inklinatu errematxagailua: iltze-zati hautsia ahokotik erortzen da. Bota edukiontzira."]
+  ],
+  tarjetas: [
+    { tab: "erabilera", h: ["Por dentro", "Barrutik"],
+      p: ["En la animación la cabeza está <b>cortada por la mitad</b>. Las mordazas (amarillas) van dentro de un <b>cono</b>: cuando el cono retrocede, las aprieta contra el clavo y lo agarran con sus dientes. Al volver hacia delante, se abren y lo sueltan.",
+          "Animazioan burua <b>erditik ebakita</b> dago. Masailak (horiak) <b>kono</b> baten barruan doaz: konoa atzera doanean, iltzearen kontra estutzen ditu eta hortzekin heltzen diote. Aurrera itzultzean, ireki eta askatu egiten dute."] }
+  ],
+  truco: ["Si el remache queda flojo, el largo del remache no es el correcto para ese espesor: mira la tabla de la ficha Remaches.",
+          "Errematxea lasai geratzen bada, errematxearen luzera ez da egokia lodiera horretarako: begiratu Errematxeak fitxako taula."],
+  epis: ["gafas", "guantes"],
+  normas: [
+    ["Boquilla del mismo diámetro que el remache y bien enroscada.", "Errematxearen diametro bereko ahokoa, ondo torlojututa."],
+    ["Remachadora recta, perpendicular a la chapa: si se inclina, el remache queda torcido.", "Errematxagailua zuzen, txaparekiko perpendikular: inklinatzen bada, errematxea okertuta geratzen da."],
+    ["Gafas: al romperse, el clavo puede salir disparado.", "Betaurrekoak: hausten denean, iltzea jaurtita atera daiteke."],
+    ["No dejes los clavos rotos por el suelo: pinchan y resbalan.", "Ez utzi iltze hautsiak lurrean: ziztatu eta irristatu egiten dira."]
+  ]
+});
+</script>
+</body>
+</html>

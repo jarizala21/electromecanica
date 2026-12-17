@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cizalla y punzonadora (nibbler)</title>
+<meta name="description" content="Cizalla de chapa, punzonadora (nibbler) y cizalla de batería: cómo se corta chapa en recto y en curva, y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas eléctricas" data-eu="Erreminta elektrikoak"></p>
+      <h1 data-es="Cizalla y punzonadora (nibbler)" data-eu="Zizaila eta puntzonatzailea (nibbler)"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): de lado, con el cabezal a la derecha cortando una chapa */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+function cable(d){ return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="6" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#2d3340" stroke-width="3.4" stroke-linecap="round"/>'; }
+var CUERPO = '<path class="hn" d="M34 33H16q-8 0-8 14t8 14h18z"/><path class="ha" d="M32 30h58l8 4v26l-8 4H32z"/><path class="hf" d="M46 37v20M53 37v20M60 37v20"/>' +
+  '<rect class="hsd" x="66" y="25" width="18" height="6" rx="2"/><path class="hsd" d="M96 27h20v40H96z"/>';
+var CABLE = cable("M10 47H6q-4 0-4 6v40");
+var CHAPA = '<path class="hsl" d="M126 55h34v4h-34z"/>';
+var CIZALLA = '<path class="hs" d="M116 28h14l28 22v4h-32v6h32v8h-42z"/>' + CHAPA + '<path class="hf" d="M128 41h20"/>' +
+  '<path d="M140 51q-4-14 6-18a8 8 0 1 1-3 11" fill="none" stroke="#242d5f" stroke-width="6" stroke-linecap="round"/><path d="M140 51q-4-14 6-18a8 8 0 1 1-3 11" fill="none" stroke="#e6e9ee" stroke-width="3" stroke-linecap="round"/>';var TIPOS = [
+  { dib: dib(CABLE + CUERPO + CIZALLA),
+    n: ["Cizalla de chapa", "Txapa-zizaila"],
+    u: ["Corta en recto o en curvas suaves quitando una <b>tira fina</b> que sale enrollada. La chapa no se deforma.",
+        "Zuzen edo kurba leunetan mozten du, kiribilduta ateratzen den <b>zerrenda mehe</b> bat kenduz. Txapa ez da deformatzen."] },
+  { dib: dib(CABLE + CUERPO +
+      '<path class="hs" d="M116 28h40v14h-28v16h28v10h-40z"/><rect class="hsd" x="140" y="42" width="7" height="13"/>' + CHAPA +
+      '<path d="M136 78a4 4 0 0 1 7 0M126 88a4 4 0 0 1 7 0M146 92a4 4 0 0 1 7 0" fill="none" stroke="#8d99a6" stroke-width="2.4" stroke-linecap="round"/>'),
+    n: ["Punzonadora (nibbler)", "Puntzonatzailea (nibbler)"],
+    u: ["Un punzón sube y baja muy deprisa y va <b>mordiendo</b> la chapa: saltan trocitos en forma de media luna. Para curvas cerradas, chapa ondulada y recortes.",
+        "Puntzoi batek oso azkar gora eta behera egiten du eta txapari <b>hozka</b> egiten dio: ilargierdi formako zatitxoak jauzi egiten dute. Kurba itxietarako, txapa uhindurako eta ebakietarako."] },
+  { dib: dib('<rect class="ha" x="8" y="60" width="30" height="6" rx="2"/><rect class="hn" x="4" y="66" width="38" height="15" rx="3"/>' +
+      '<rect x="10" y="72" width="3" height="3" fill="#8be0a4"/><rect x="16" y="72" width="3" height="3" fill="#8be0a4"/><rect x="22" y="72" width="3" height="3" fill="#8be0a4"/>' + CUERPO + CIZALLA),
+    n: ["Cizalla de batería", "Bateriako zizaila"],
+    u: ["Igual que la de cable, pero sin cable: para tejados, fachadas y obra. Suele cortar menos espesor.",
+        "Kabledunaren berdina, baina kablerik gabe: teilatuetarako, fatxadetarako eta obrarako. Normalean lodiera txikiagoa mozten du."] }
+];
+
+fichaHerramienta({
+  que: ["Cortan <b>chapa</b> más deprisa y más limpio que la tijera de mano, sin deformarla. Cada máquina tiene un <b>espesor máximo</b> (por ejemplo, 1,6 mm en acero): no lo pases.",
+        "Eskuzko guraizeek baino azkarrago eta garbiago mozten dute <b>txapa</b>, deformatu gabe. Makina bakoitzak <b>lodiera maximo</b> bat du (adibidez, 1,6 mm altzairuan): ez gainditu."],
+  tipos: TIPOS,
+  gif: "cizalla-electrica.gif",
+  alt: ["Animación vista desde arriba: marcar la línea, comprobar el espesor en la ranura, cortar en recto con la cizalla y seguir una curva con el nibbler.",
+        "Goitik ikusitako animazioa: lerroa markatu, lodiera artekan egiaztatu, zizailarekin zuzen moztu eta nibbler-arekin kurba bati jarraitu."],
+  pasos: [
+    ["Marca la línea de corte con una regla y un rotulador o una punta de trazar.", "Markatu ebaketa-lerroa erregela eta errotuladore edo marrazteko punta batekin."],
+    ["Comprueba que la chapa no pasa del <b>espesor máximo</b>. Muchas máquinas tienen una ranura para medirlo: si no entra, no se corta.",
+     "Egiaztatu txapak ez duela <b>lodiera maximoa</b> gainditzen. Makina askok neurtzeko arteka bat dute: sartzen ez bada, ez da mozten."],
+    ["Arranca antes de tocar la chapa y <b>avanza sin forzar</b>, siguiendo la línea. Corta en la parte de la chapa que sale fuera del banco.",
+     "Abiarazi txapa ukitu aurretik eta <b>aurreratu behartu gabe</b>, lerroari jarraituz. Moztu bankutik kanpora ateratzen den txapa-zatian."],
+    ["El <b>nibbler</b> va mordiendo la chapa: con él puedes seguir <b>curvas</b> y hacer recortes.", "<b>Nibbler</b>-ak txapari hozka egiten dio: harekin <b>kurbak</b> jarraitu eta ebakiak egin ditzakezu."]
+  ],
+  truco: ["Sujeta la chapa con sargentos y deja que salga unos centímetros fuera del banco: así la cuchilla de abajo pasa libre.",
+          "Heldu txapa sargentoekin eta utzi bankutik zentimetro batzuk kanpora ateratzen: horrela beheko xaflak libre pasatzen du."],
+  epis: ["gafas", "guantes", "oidos", "calzado"],
+  normas: [
+    ["Los bordes cortados, la tira y los trocitos cortan como cuchillas: guantes, y recógelos con cepillo, no con la mano.", "Ebakitako ertzek, zerrendak eta zatitxoek labanek bezala mozten dute: eskularruak, eta jaso eskuilarekin, ez eskuarekin."],
+    ["Manos lejos del cabezal y del punzón.", "Eskuak buruatik eta puntzoitik urrun."],
+    ["Desenchufa o quita la batería para cambiar las cuchillas o el punzón.", "Deskonektatu edo kendu bateria xaflak edo puntzoia aldatzeko."],
+    ["El cable, siempre por detrás de la máquina, lejos del corte.", "Kablea, beti makinaren atzetik, ebakitik urrun."],
+    ["No cortes más espesor del que indica la máquina: se rompe la cuchilla.", "Ez moztu makinak adierazten duena baino lodiera handiagoa: xafla hautsi egiten da."]
+  ]
+});
+</script>
+</body>
+</html>

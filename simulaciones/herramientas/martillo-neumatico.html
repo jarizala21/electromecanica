@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Martillo neumático</title>
+<meta name="description" content="Martillo neumático de cincelar, piqueta de agujas y útiles (cincel, punta, botador, cortarremaches): cómo se corta un remache paso a paso y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas neumáticas" data-eu="Erreminta neumatikoak"></p>
+      <h1 data-es="Martillo neumático" data-eu="Mailu neumatikoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): máquinas azules con empuñadura negra y su manguera; útiles de lado */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Enchufe rápido en (x, y) hacia «a» grados + manguera amarilla que acaba en «fin» (fuera del dibujo) */
+function aire(x, y, a, fin){
+  var r = a * Math.PI / 180, ex = x + Math.cos(r) * 19, ey = y + Math.sin(r) * 19, cx = ex + Math.cos(r) * 16, cy = ey + Math.sin(r) * 16;
+  var d = 'M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + fin[0] + ' ' + fin[1];
+  return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="8" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#e0b13a" stroke-width="5" stroke-linecap="round"/>' +
+    '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><rect class="hsd" x="0" y="-3" width="5" height="6" style="stroke-width:1.5"/>' +
+    '<rect class="hsl" x="4" y="-4.5" width="11" height="9" rx="2" style="stroke-width:1.5"/><path class="hf" d="M7.5 -3v6M11 -3v6"/><rect class="hs" x="14.5" y="-3" width="5" height="6" style="stroke-width:1.5"/></g>';
+}
+/* Útil de lado: mango hexagonal con su collar (x 10 a 40) + la parte que trabaja (s) */
+/* (se dibuja estirado en alto ×1,7 para que se vea mejor; el contorno no se estira) */
+function util(s){ return dib('<style>.util *{vector-effect:non-scaling-stroke}</style><g class="util" transform="translate(0 50) scale(1 1.7) translate(0 -50)">' +
+  '<rect class="hs" x="10" y="42" width="24" height="16" rx="3"/><rect class="hsd" x="32" y="38" width="9" height="24" rx="2"/>' + s + '</g>'); }
+function muelle(x0, x1, y, h){
+  var s = '';
+  for (var x = x0; x < x1; x += 3) s += 'M' + x + ' ' + (y - h) + 'l3 ' + (2 * h);
+  return '<path d="' + s + '" stroke="#242d5f" stroke-width="3.6" stroke-linecap="round"/><path d="' + s + '" stroke="#c9cfd8" stroke-width="1.6" stroke-linecap="round"/>';
+}
+var TIPOS = [
+  { dib: dib('<rect class="hsd" x="54" y="42" width="6" height="12" rx="2"/><path class="hn" d="M36 38H55L48 68Q47 72 43 72H35Q30 72 31 68Z"/>' +
+      '<path class="ha" d="M20 18Q20 14 24 14H76Q84 14 84 22V32Q84 40 76 40H24Q20 40 20 36Z"/><rect class="hn" x="15" y="16" width="6" height="22" rx="2"/>' +
+      '<path class="hf" d="M50 21h14M50 27h14M50 33h14"/><rect class="hsd" x="84" y="19" width="26" height="16" rx="1"/><path class="hf" d="M92 19v16M98 19v16"/>' +
+      '<rect class="hsl" x="104" y="24" width="38" height="6"/><path class="hsl" d="M142 24L154 26.5V27.5L142 30Z"/>' + muelle(104, 118, 27, 9) + aire(39, 72, 100, [14, 104])),
+    n: ["Martillo de cincelar", "Zizelkatzeko mailua"],
+    u: ["El más común. El útil se cambia y se sujeta con un muelle de retención. Para cortar, picar y separar piezas.",
+        "Ohikoena. Tresna aldatu egiten da eta atxikitze-malguki batekin lotzen da. Mozteko, pikatzeko eta piezak bereizteko."] },
+  { dib: dib('<path class="hsd" d="M36 37L64 34L66 38L38 40Z"/><path class="hn" d="M32 40Q28 40 28 45V55Q28 60 32 60H66V40Z"/>' +
+      '<path class="ha" d="M64 38H100Q106 38 106 44V56Q106 62 100 62H64Z"/><path class="hf" d="M74 45h18M74 50h18M74 55h18"/>' +
+      '<rect class="hs" x="106" y="41" width="16" height="18" rx="2"/>' +
+      '<path d="M122 43H154M122 46H156M122 49H155M122 52H156M122 55H154M122 58H153" stroke="#8d99a6" stroke-width="2" stroke-linecap="round"/>' +
+      aire(28, 50, 180, [14, 104])),
+    n: ["Piqueta de agujas", "Orratz-pikatzailea"],
+    u: ["Un haz de agujas de acero que golpean a la vez. Quita óxido, pintura y escoria de soldadura, también en rincones.",
+        "Altzairuzko orratz sorta bat, aldi berean kolpatzen dutenak. Herdoila, pintura eta soldadura-zepa kentzen ditu, baita bazterretan ere."] },
+  { dib: util('<path class="hsl" d="M41 43H118L150 48V52L118 57H41Z"/>'),
+    n: ["Cincel", "Zizela"],
+    u: ["Punta plana y afilada. Para cortar chapa y cabezas de tornillo, y para separar piezas soldadas.",
+        "Punta laua eta zorrotza. Txapa eta torloju-buruak mozteko, eta soldatutako piezak bereizteko."] },
+  { dib: util('<path class="hsl" d="M41 43H110L152 50L110 57H41Z"/>'),
+    n: ["Punta", "Punta"],
+    u: ["Acaba en punta. Para picar hormigón o restos muy duros y para empezar agujeros.",
+        "Puntan amaitzen da. Hormigoia edo hondakin oso gogorrak pikatzeko eta zuloak hasteko."] },
+  { dib: util('<path class="hsl" d="M41 43H96L108 47H150V53H108L96 57H41Z"/>'),
+    n: ["Botador", "Bultzatzailea"],
+    u: ["Punta cilíndrica con el extremo plano. Para sacar pasadores, bulones y los restos de remaches cortados.",
+        "Punta zilindrikoa, muturra laua. Pasadoreak, buloiak eta moztutako errematxeen hondarrak ateratzeko."] },
+  { dib: util('<path class="hsl" d="M41 43H112L150 38V62L112 57H41Z"/><path d="M135 50H152" stroke="#f0f2f4" stroke-width="5"/><path class="hf" d="M134 47.5H150M134 52.5H150M134 47.5v5"/>'),
+    n: ["Cortarremaches", "Errematxe-ebakigailua"],
+    u: ["Cincel ancho con una ranura en la punta: entra bajo la cabeza del remache y la corta sin dañar la chapa.",
+        "Zizel zabala, puntan arteka bat duena: errematxearen buruaren azpian sartu eta moztu egiten du txapa hondatu gabe."] }
+];
+
+fichaHerramienta({
+  que: ["Da <b>golpes muy rápidos</b> (miles por minuto) sobre un útil: cincel, punta o botador. Corta remaches y tornillos, pica, quita óxido y separa piezas.",
+        "<b>Kolpe oso azkarrak</b> ematen ditu (milaka minutuko) tresna baten gainean: zizela, punta edo bultzatzailea. Errematxeak eta torlojuak mozten ditu, pikatzen du, herdoila kentzen du eta piezak bereizten ditu."],
+  tipos: TIPOS,
+  gif: "martillo-neumatico.gif",
+  alt: ["Animación: meter el cincel y sujetarlo con el muelle, apoyarlo antes de accionar, cortar la cabeza de un remache con el cincel inclinado y dejar la máquina para descansar.",
+        "Animazioa: zizela sartu eta malgukiarekin lotu, eragin aurretik bermatu, errematxe baten burua zizela inklinatuta moztu eta makina utzi atseden hartzeko."],
+  pasos: [
+    ["Mete el útil y sujétalo con su <b>muelle de retención</b>, enroscado hasta el fondo. Sin muelle, el útil sale disparado.",
+     "Sartu tresna eta lotu bere <b>atxikitze-malgukiarekin</b>, guztiz torlojatuta. Malgukirik gabe, tresna jaurtita ateratzen da."],
+    ["<b>Apoya</b> el útil en la pieza y después aprieta el gatillo. Nunca lo acciones al aire.",
+     "<b>Bermatu</b> tresna piezan eta gero sakatu katua. Inoiz ez eragin airean."],
+    ["Para cortar un remache, pon el cincel <b>inclinado</b> contra un lado de la cabeza y deja que la máquina trabaje.",
+     "Errematxe bat mozteko, jarri zizela <b>inklinatuta</b> buruaren alde baten kontra eta utzi makinari lan egiten."],
+    ["Haz <b>pausas</b>: las vibraciones dañan los nervios y la circulación de las manos. Usa guantes antivibración.",
+     "Egin <b>atsedenak</b>: bibrazioek eskuetako nerbioak eta odol-zirkulazioa kaltetzen dituzte. Erabili bibrazioen aurkako eskularruak."]
+  ],
+  truco: ["Cuando hayas cortado la cabeza del remache, saca el resto con un botador: sale sin estropear el agujero.",
+          "Errematxearen burua moztu duzunean, atera gainerakoa bultzatzaile batekin: zuloa hondatu gabe ateratzen da."],
+  epis: ["gafas", "oidos", { id: "guantes", n: ["Guantes antivibración", "Bibrazioen aurkako eskularruak"] }, "calzado"],
+  normas: [
+    ["<b>Desconecta el aire</b> para cambiar el útil.", "<b>Deskonektatu airea</b> tresna aldatzeko."],
+    ["Nunca lo acciones sin el útil apoyado ni apuntando a alguien: el útil puede salir disparado.", "Inoiz ez eragin tresna bermatu gabe ezta inori zuzenduta ere: tresna jaurtita atera daiteke."],
+    ["Útiles con la cabeza sin rebabas ni grietas.", "Tresnak, burua bizarrik eta arrakalarik gabe."],
+    ["Saltan trozos: gafas puestas y que no haya nadie delante.", "Zatiak jauzi egiten dira: betaurrekoak jarrita eta inor ez aurrean."],
+    ["Hace mucho ruido: protección auditiva siempre.", "Zarata handia egiten du: entzumen-babesa beti."]
+  ]
+});
+</script>
+</body>
+</html>

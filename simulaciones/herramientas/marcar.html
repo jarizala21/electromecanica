@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Herramientas para marcar</title>
+<meta name="description" content="Punta de trazar, granete, gramil, escuadra de tacón, compás de puntas y tinta de trazar: para qué sirve cada una, cómo se marca y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Herramientas para marcar" data-eu="Markatzeko erremintak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100) */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* rayas del moleteado (zona rugosa para agarrar) entre x0 y x1, de y0 a y1 */
+function moleteado(x0, x1, y0, y1, paso){
+  var s = "";
+  for (var x = x0 + 3; x < x1 - 2; x += paso) s += '<path class="hf" d="M' + x + ' ' + y0 + 'l4 ' + (y1 - y0) + '"/>';
+  return s;
+}
+var TIPOS = [
+  { dib: dib('<path class="hs" d="M40 46H24a8 8 0 0 0-8 8v24l4 12 4-12V54h16z"/><path class="hs" d="M38 46h86l28 4-28 4H38z"/>' +
+      '<rect class="hsd" x="54" y="42" width="56" height="16" rx="4"/>' + moleteado(54, 110, 42, 58, 7)),
+    n: ["Punta de trazar", "Trazatzeko punta"],
+    u: ["Varilla de acero templado con la punta muy fina. Raya el metal: se apoya siempre en una regla o una escuadra.", "Altzairu tenplatuzko hagatxoa, punta oso finarekin. Metala marratzen du: beti erregela edo eskuaira batean bermatuta."] },
+  { dib: dib('<path class="hs" d="M8 40l7-7h11v34H15l-7-7z"/><rect class="hs" x="26" y="31" width="88" height="38" rx="4"/>' +
+      '<rect class="hsd" x="40" y="31" width="58" height="38" rx="4"/>' + moleteado(40, 98, 31, 69, 7) +
+      '<path class="hs" d="M114 31l26 14 13 5-13 5-26 14z"/>'),
+    n: ["Granete", "Puntzoia"],
+    u: ["Punta cónica: con un golpe de martillo deja un hoyito. Marca los centros para que la broca no se escape.", "Punta konikoa: mailu-kolpe batekin zulotxo bat uzten du. Erdiguneak markatzen ditu, burgina ihes egin ez dadin."] },
+  { dib: dib('<rect class="hs" x="6" y="88" width="148" height="8" rx="1"/>' +
+      '<rect class="hsl" x="112" y="38" width="38" height="50"/><path d="M112 58h38" stroke="#2f7fd0" stroke-width="2.5"/>' +
+      '<path class="hsd" d="M14 88l6-12h52l6 12z"/><rect class="hsd" x="34" y="66" width="24" height="10" rx="2"/>' +
+      '<rect class="hs" x="42" y="8" width="8" height="60"/>' +
+      '<path class="hs" d="M18 55h88l8 3-8 3H18z"/><rect class="hsd" x="36" y="49" width="20" height="18" rx="3"/><circle class="hn" cx="46" cy="58" r="5"/>'),
+    n: ["Gramil", "Gramila"],
+    u: ["Punta de trazar sujeta a una columna con base. Sobre el mármol, traza rayas paralelas a la base, a la altura que quieras.", "Oinarria duen zutabe bati lotutako trazatzeko punta. Marmolaren gainean, oinarriarekiko marra paraleloak trazatzen ditu, nahi duzun altueran."] },
+  { dib: dib('<rect class="hs" x="44" y="14" width="106" height="16"/>' +
+      [56, 66, 76, 86, 96, 106, 116, 126, 136].map(function(x, i){ return '<path class="hf" d="M' + x + ' 30v' + (i % 5 === 4 ? -8 : -5) + '"/>'; }).join("") +
+      '<rect class="hsd" x="18" y="10" width="26" height="80" rx="2"/><circle class="hs" cx="31" cy="20" r="3"/><circle class="hs" cx="31" cy="80" r="3"/>'),
+    n: ["Escuadra de tacón", "Takoidun eskuaira"],
+    u: ["El tacón se apoya en el borde de la pieza y el brazo largo da la raya a 90°. También sirve para comprobar ángulos rectos.", "Takoia piezaren ertzean bermatzen da eta beso luzeak 90°-ko marra ematen du. Angelu zuzenak egiaztatzeko ere balio du."] },
+  { dib: dib('<path class="hs" d="M73 22l-34 72 3 1 39-71z"/><path class="hs" d="M87 22l34 72-3 1-39-71z"/>' +
+      '<path d="M56 60h48" stroke="#242d5f" stroke-width="5" stroke-linecap="round"/><path d="M56 60h48" stroke="#c9cfd8" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle class="hsd" cx="96" cy="60" r="6"/>' +
+      '<circle cx="80" cy="20" r="10" fill="none" stroke="#242d5f" stroke-width="7"/><circle cx="80" cy="20" r="10" fill="none" stroke="#c9cfd8" stroke-width="3.5"/>' +
+      '<rect class="hn" x="75" y="2" width="10" height="12" rx="3"/>'),
+    n: ["Compás de puntas", "Punta-konpasa"],
+    u: ["Traza círculos y arcos, y pasa medidas de un sitio a otro. Una punta se clava en el granetazo.", "Zirkuluak eta arkuak trazatzen ditu, eta neurriak leku batetik bestera eramaten ditu. Punta bat puntzoi-markan sartzen da."] },
+  { dib: dib('<rect class="hn" x="30" y="16" width="24" height="16" rx="3"/><rect class="hb" x="20" y="30" width="44" height="62" rx="6"/>' +
+      '<rect class="ha" x="20" y="48" width="44" height="26"/><path d="M28 61h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M150 70l-12-6v12z" fill="#3a6fc2" stroke="#242d5f" stroke-width="2" stroke-linejoin="round"/>' +
+      '<rect class="hb" x="80" y="61" width="58" height="18" rx="4"/><rect class="ha" x="74" y="60" width="30" height="20" rx="5"/>'),
+    n: ["Tinta de trazar o rotulador", "Trazatzeko tinta edo errotulagailua"],
+    u: ["Colorea el metal (casi siempre de azul) para que las rayas se vean bien. Se quita con disolvente.", "Metala koloreztatzen du (gehienetan urdinez), marrak ondo ikus daitezen. Disolbatzailearekin kentzen da."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para <b>dibujar en la pieza</b> las líneas, los centros y los círculos de lo que luego vas a cortar, taladrar o limar. Una buena marca evita errores.",
+        "Gero ebaki, zulatu edo limatuko duzunaren marrak, erdiguneak eta zirkuluak <b>piezan marrazteko</b> balio dute. Marka on batek akatsak saihesten ditu."],
+  tipos: TIPOS,
+  gif: "marcar.gif",
+  alt: ["Animación: pintar la chapa con tinta, trazar dos rayas con la punta y la escuadra, granetear el cruce y trazar el círculo con el compás.",
+        "Animazioa: txapa tintaz margotu, bi marra trazatu puntarekin eta eskuairarekin, gurutzea puntzonatu eta zirkulua konpasarekin trazatu."],
+  pasos: [
+    ["Limpia la pieza y pinta la zona con <b>tinta de trazar</b> o rotulador. Deja que se seque.", "Garbitu pieza eta margotu eremua <b>trazatzeko tintaz</b> edo errotulagailuz. Utzi lehortzen."],
+    ["Traza las rayas con la <b>punta de trazar</b> apoyada en la <b>escuadra</b>: una sola pasada, con la punta pegada a la escuadra.",
+     "Trazatu marrak <b>trazatzeko puntarekin</b>, <b>eskuairan</b> bermatuta: pasada bakarra, punta eskuairari itsatsita."],
+    ["Pon el <b>granete</b> recto en el cruce de las rayas y dale un <b>golpe seco</b> con el martillo.", "Jarri <b>puntzoia</b> zuzen marren gurutzean eta eman <b>kolpe lehor</b> bat mailuarekin."],
+    ["Clava una punta del <b>compás</b> en el granetazo y gíralo para trazar el círculo.", "Sartu <b>konpasaren</b> punta bat puntzoi-markan eta biratu zirkulua trazatzeko."]
+  ],
+  truco: ["El granetazo guía a la broca: sin él, la broca resbala y el agujero sale fuera de sitio.",
+          "Puntzoi-markak burgina gidatzen du: hura gabe, burgina irristatu egiten da eta zuloa lekuz kanpo ateratzen da."],
+  epis: ["gafas", "guantes", "calzado"],
+  normas: [
+    ["Las puntas están muy afiladas: guárdalas con su capuchón, nunca sueltas en el bolsillo.", "Puntak oso zorrotzak dira: gorde beren txanoarekin, inoiz ez poltsikoan solte."],
+    ["Al granetear, gafas puestas y granete con la cabeza sin rebabas.", "Puntzonatzean, betaurrekoak jantzita eta puntzoiaren burua bizarrik gabe."],
+    ["La tinta de trazar lleva disolvente: úsala con ventilación y lejos de llamas.", "Trazatzeko tintak disolbatzailea du: erabili aireztapenarekin eta sugarretatik urrun."],
+    ["No uses la punta de trazar como destornillador ni como palanca: la punta templada se rompe y salta.", "Ez erabili trazatzeko punta bihurkin edo palanka gisa: punta tenplatua hautsi eta jauzi egiten da."]
+  ]
+});
+</script>
+</body>
+</html>

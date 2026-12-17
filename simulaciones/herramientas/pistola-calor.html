@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pistola de calor</title>
+<meta name="description" content="Pistola de calor, boquilla plana, boquilla reflectora y tubo termorretráctil: cómo se aísla un empalme y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas eléctricas" data-eu="Erreminta elektrikoak"></p>
+      <h1 data-es="Pistola de calor" data-eu="Bero-pistola"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): la pistola apunta a la derecha; las boquillas, de lado y vistas de frente */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+function cable(d){ return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="6" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#2d3340" stroke-width="3.4" stroke-linecap="round"/>'; }
+var TIPOS = [
+  { dib: dib(cable("M48 86q-4 8-20 10H2") + '<rect class="hn" x="64" y="40" width="7" height="12" rx="2"/><path class="hn" d="M40 34h24l-6 46q-1 6-7 6h-6q-7 0-7-6z"/>' +
+      '<path class="ha" d="M98 16H24q-8 0-8 8v12q0 8 8 8h74l8-6V22z"/><rect class="hn" x="8" y="17" width="10" height="26" rx="3"/><path class="hf" d="M11 22v16M14 22v16M28 24h30M28 30h30M28 36h30"/>' +
+      '<rect class="hs" x="104" y="21" width="34" height="18"/><path class="hf" d="M110 21v18"/><path d="M142 26q6-4 12 0M142 34q6 4 12 0M144 30h12" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle class="hsd" cx="70" cy="28" r="5"/>'),
+    n: ["Pistola de calor", "Bero-pistola"],
+    u: ["Echa <b>aire muy caliente</b> (de 100 a 600 °C) por la boquilla. Sirve para encoger fundas, quitar pintura, despegar adhesivos o doblar plástico.",
+        "<b>Aire oso beroa</b> (100-600 °C) botatzen du ahotik. Fundak txikitzeko, pintura kentzeko, itsasgarriak askatzeko edo plastikoa tolesteko balio du."] },
+  { dib: dib('<rect class="hs" x="14" y="38" width="44" height="24" rx="2"/><path class="hs" d="M58 40l46-8v36l-46-8z"/><path class="hf" d="M24 38v24"/>' +
+      '<rect class="hs" x="118" y="44" width="34" height="12" rx="3"/><rect x="122" y="48" width="26" height="4" fill="#242d5f"/>'),
+    n: ["Boquilla plana", "Aho laua"],
+    u: ["Abre el chorro de aire en una franja ancha. Para quitar pintura o calentar una superficie grande por igual.",
+        "Aire-zurrusta zerrenda zabal batean irekitzen du. Pintura kentzeko edo gainazal handi bat berdin berotzeko."] },
+  { dib: dib('<rect class="hs" x="14" y="38" width="44" height="24" rx="2"/><path class="hf" d="M24 38v24"/>' +
+      '<path class="hs" d="M58 40h14q14-14 28-14v48q-14 0-28-14H58z"/><path class="hf" d="M86 32q-8 18 0 36"/>' +
+      '<path class="hs" d="M118 34h34v32h-34z"/><path d="M122 62a13 13 0 0 1 26 0" fill="#fff" stroke="#242d5f" stroke-width="2"/>'),
+    n: ["Boquilla reflectora", "Aho islatzailea"],
+    u: ["Tiene forma de cuchara: el aire caliente <b>rodea el tubo</b> por todos los lados. La mejor para fundas termorretráctiles.",
+        "Koilara forma du: aire beroak <b>hodia inguratzen du</b> alde guztietatik. Onena funda termouzkurkorretarako."] },
+  { dib: dib('<rect class="hr" x="4" y="44" width="60" height="12" rx="5"/><rect class="hr" x="96" y="44" width="60" height="12" rx="5"/>' +
+      '<rect class="hc" x="56" y="46" width="48" height="8" rx="3"/><path class="hf" d="M62 46l4 8M70 46l4 8M78 46l4 8M86 46l4 8M94 46l4 8"/>' +
+      '<rect class="hn" x="20" y="38" width="30" height="24" rx="6"/><rect class="hn" x="108" y="44" width="34" height="12" rx="5"/>' +
+      '<path d="M54 30h46" stroke="#f39200" stroke-width="3" stroke-linecap="round"/><path d="M100 30l-8-5v10z" fill="#f39200"/>'),
+    n: ["Tubo termorretráctil", "Hodi termouzkurkorra"],
+    u: ["Funda de plástico que <b>encoge con el calor</b> y aprieta el empalme: lo aísla y lo protege. Elígela un poco más ancha que el empalme.",
+        "<b>Beroarekin uzkurtzen den</b> plastikozko funda, lotura estutzen duena: isolatu eta babestu egiten du. Aukeratu lotura baino zertxobait zabalagoa."] }
+];
+
+fichaHerramienta({
+  que: ["Echa <b>aire muy caliente</b>, como un secador de pelo pero mucho más potente. En electricidad se usa sobre todo para encoger <b>fundas termorretráctiles</b>.",
+        "<b>Aire oso beroa</b> botatzen du, ile-lehorgailu bat bezala baina askoz indartsuagoa. Elektrizitatean batez ere <b>funda termouzkurkorrak</b> txikitzeko erabiltzen da."],
+  tipos: TIPOS,
+  gif: "pistola-calor.gif",
+  alt: ["Animación: meter la funda sobre el empalme, calentarla moviendo la pistola, la funda encoge y qué pasa si tocas la boquilla caliente.",
+        "Animazioa: funda loturaren gainean sartu, pistola mugituz berotu, funda uzkurtzen da eta zer gertatzen den aho beroa ukitzen baduzu."],
+  pasos: [
+    ["Mete la <b>funda termorretráctil</b> en el cable antes de empalmar y, después, ponla sobre el empalme.", "Sartu <b>funda termouzkurkorra</b> kablean lotu aurretik eta, gero, jarri loturaren gainean."],
+    ["Calienta la funda <b>moviendo la pistola</b> de un lado a otro, sin pararte en un punto.", "Berotu funda <b>pistola mugituz</b> alde batetik bestera, puntu batean gelditu gabe."],
+    ["La funda <b>encoge y aprieta</b> el empalme. Cuando está bien pegada, para.", "Funda <b>uzkurtu eta lotura estutzen du</b>. Ondo itsatsita dagoenean, gelditu."],
+    ["No toques la boquilla: quema mucho rato. Déjala enfriar de pie, en su soporte.", "Ez ukitu ahoa: denbora luzez erretzen du. Utzi hozten zutik, bere euskarrian.", "mal"]
+  ],
+  truco: ["Empieza a calentar por el centro de la funda y sigue hacia los extremos: así no queda aire dentro.",
+          "Hasi fundaren erdigunetik berotzen eta jarraitu muturretarantz: horrela ez da airerik geratzen barruan."],
+  epis: ["gafas", { id: "guantes", n: ["Guantes que aguanten el calor", "Beroari eusten dioten eskularruak"] }],
+  normas: [
+    ["Nunca apuntes a personas ni a ti mismo, ni la uses como secador.", "Inoiz ez apuntatu pertsonei ezta zeure buruari ere, eta ez erabili lehorgailu gisa."],
+    ["Lejos de cosas que arden (papel, trapos, disolventes) y nunca tapes la boquilla ni la rejilla de atrás.", "Su hartzen duten gauzetatik urrun (papera, trapuak, disolbatzaileak), eta inoiz ez estali ahoa ezta atzeko sareta ere."],
+    ["No la dejes tumbada encendida ni recién apagada: ponla de pie o en su soporte.", "Ez utzi etzanda piztuta edo itzali berritan: jarri zutik edo bere euskarrian."],
+    ["Al quitar pintura vieja salen humos: trabaja con ventilación.", "Pintura zaharra kentzean keak ateratzen dira: lan egin aireztapenarekin."],
+    ["Cambia la boquilla solo cuando esté fría.", "Aldatu ahoa hotz dagoenean bakarrik."]
+  ]
+});
+</script>
+</body>
+</html>

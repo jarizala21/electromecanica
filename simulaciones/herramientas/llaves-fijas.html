@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Llaves fijas, de estrella y mixtas</title>
+<meta name="description" content="Llave fija, de estrella, acodada, mixta, de tubo y combinada con carraca: para qué sirve cada una, cómo se aprieta y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Llaves fijas, de estrella y mixtas" data-eu="Giltza finkoak, izardunak eta mistoak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100), vistos desde arriba (la acodada, de lado) */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+function r1(x){ return Math.round(x * 10) / 10; }
+/* Boca abierta con centro (cx, cy), radio R y entrecaras 2h, abierta hacia la izquierda (dir = -1) o la derecha (dir = 1) */
+function abierta(cx, cy, R, h, dir){
+  var a = Math.asin(h / R), x0 = -Math.cos(a) * R;
+  var d = "M" + r1(x0) + " " + (-h) + "A" + R + " " + R + " 0 1 1 " + r1(x0) + " " + h + "L" + r1(h * 0.1) + " " + h +
+          "Q" + r1(h * 0.8) + " " + h + " " + r1(h * 0.8) + " 0Q" + r1(h * 0.8) + " " + (-h) + " " + r1(h * 0.1) + " " + (-h) + "Z";
+  return '<path class="hs" d="' + d + '" transform="translate(' + cx + ' ' + cy + ') scale(' + (-dir) + ' 1)"/>';
+}
+/* Estrella (anillo con 12 puntas) */
+function estrella(cx, cy, R, h){
+  var p = [];
+  for (var i = 0; i < 24; i++){ var b = i * Math.PI / 12, r = i % 2 ? h * 0.88 : h * 1.08; p.push(r1(cx + Math.cos(b) * r) + "," + r1(cy + Math.sin(b) * r)); }
+  return '<circle class="hs" cx="' + cx + '" cy="' + cy + '" r="' + R + '"/><polygon class="hsd" points="' + p.join(" ") + '"/>';
+}
+function mango(x1, x2){ return '<path class="hs" d="M' + x1 + ' 44L' + x2 + ' 45V55L' + x1 + ' 56Z"/><path d="M' + (x1 + 8) + ' 50H' + (x2 - 8) + '" stroke="#e6e9ee" stroke-width="2.4" stroke-linecap="round"/>'; }
+var TIPOS = [
+  { dib: dib(mango(34, 124) + abierta(26, 50, 20, 11, -1) + abierta(136, 50, 17, 9, 1)),
+    n: ["Fija (de boca abierta)", "Finkoa (aho irekia)"],
+    u: ["Dos bocas abiertas de medidas seguidas (13-14, 16-17…). Entra de lado, donde no se puede meter por arriba. Agarra solo por dos caras.",
+        "Bi aho ireki, neurri jarraituetakoak (13-14, 16-17…). Alboz sartzen da, goitik sartu ezin den lekuetan. Bi aldetatik bakarrik heltzen du."] },
+  { dib: dib(mango(38, 122) + estrella(24, 50, 18, 10) + estrella(137, 50, 16, 8.5)),
+    n: ["De estrella", "Izarduna"],
+    u: ["Anillo cerrado de 12 puntas que abraza toda la tuerca. Agarra mejor y no redondea: para apretar fuerte o aflojar lo agarrotado.",
+        "Azkoin osoa besarkatzen duen 12 puntako eraztun itxia. Hobeto heltzen du eta ez du biribiltzen: indarrez estutzeko edo trabatuta dagoena askatzeko."] },
+  { dib: dib('<path class="hs" d="M14 34L30 34L44 58H116L130 34H146L146 42H134L120 66H40L26 42H14Z"/>' +
+      '<rect class="hsd" x="12" y="30" width="22" height="8" rx="2"/><rect class="hsd" x="126" y="30" width="22" height="8" rx="2"/>' +
+      '<rect class="hs" x="16" y="38" width="14" height="10"/><rect class="hs" x="14" y="48" width="18" height="34" rx="1"/><path class="hf" d="M14 56h18M14 62h18M14 68h18M14 74h18"/>' +
+      '<rect class="hw" x="2" y="82" width="156" height="14"/>'),
+    n: ["Acodada", "Okertua"],
+    u: ["Estrella con las cabezas levantadas (vista de lado). Deja sitio para la mano y salva lo que hay alrededor del tornillo.",
+        "Buruak altxatuta dituen giltza izarduna (alboz ikusita). Eskuarentzat lekua uzten du eta torlojuaren inguruan dagoena saihesten du."] },
+  { dib: dib(mango(36, 122) + abierta(26, 50, 19, 10, -1) + estrella(136, 50, 17, 10)),
+    n: ["Mixta", "Mistoa"],
+    u: ["Una boca abierta y una estrella de la misma medida. Con la estrella aflojas o das el apriete final; con la fija giras rápido.",
+        "Aho ireki bat eta neurri bereko izar bat. Izarrarekin askatu edo azken estutzea ematen duzu; finkoarekin azkar biratzen duzu."] },
+  { dib: dib('<rect class="hs" x="16" y="40" width="128" height="20" rx="3"/><path class="hf" d="M16 44h128M16 56h128"/>' +
+      '<path class="hn" d="M16 43h6v14h-6zM138 43h6v14h-6z"/><circle class="hn" cx="118" cy="50" r="3.5"/>' +
+      '<rect class="hs" x="114" y="6" width="8" height="88" rx="3"/>'),
+    n: ["De tubo", "Hodi-giltza"],
+    u: ["Tubo con un hexágono en cada punta y una barra que se mete en el agujero para girar. Llega a tuercas hundidas.",
+        "Mutur bakoitzean hexagono bat duen hodia eta biratzeko zulotik sartzen den barra bat. Sakon dauden azkoinetara iristen da."] },
+  { dib: dib(mango(36, 120) + abierta(26, 50, 19, 10, -1) + '<circle class="hs" cx="136" cy="50" r="19"/><circle class="hsd" cx="136" cy="50" r="13"/>' +
+      '<path class="hf" d="M136 37v4M145 41l-3 3M149 50h-4M145 59l-3-3M136 63v-4M127 59l3-3M123 50h4M127 41l3 3"/><polygon class="hs" points="136,41 144,45.5 144,54.5 136,59 128,54.5 128,45.5"/>' +
+      '<rect class="hm" x="112" y="46" width="8" height="8" rx="2"/>'),
+    n: ["Combinada con carraca", "Karraka duen giltza mistoa"],
+    u: ["La estrella lleva una carraca dentro: giras de ida y vuelta sin sacar la llave de la tuerca. Muy rápida en sitios estrechos.",
+        "Izarrak karraka bat du barruan: joan-etorrian biratzen duzu giltza azkointik atera gabe. Oso azkarra leku estuetan."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para <b>apretar y aflojar tornillos y tuercas de cabeza hexagonal</b>. Cada llave tiene su medida en milímetros: la de la cabeza, no la del tornillo (un M8 lleva llave de 13).",
+        "<b>Buru hexagonaleko torlojuak eta azkoinak estutu eta askatzeko</b> balio dute. Giltza bakoitzak bere neurria du milimetrotan: buruarena, ez torlojuarena (M8 batek 13ko giltza darama)."],
+  tipos: TIPOS,
+  gif: "llaves-fijas.gif",
+  alt: ["Animación vista desde arriba: una llave grande baila en la tuerca y la de su medida encaja; en la lupa, la fija agarra por dos puntos y la estrella por seis; se tira de la llave hacia uno y la tuerca gira; al final, lo que no hay que hacer: alargar con un tubo o golpear la llave.",
+        "Animazioa goitik ikusita: giltza handi bat dantzan dabil azkoinean eta bere neurrikoa ondo sartzen da; lupan, finkoak bi puntutan heltzen du eta izardunak seitan; giltzatik norberarengana tira egiten da eta azkoinak biratu egiten du; azkenik, egin behar ez dena: hodi batekin luzatu edo giltza kolpatu."],
+  pasos: [
+    ["Usa la llave de la <b>medida justa</b> (13 para M8, 17 para M10…). Si baila, redondea la tuerca.", "Erabili <b>neurri zehatzeko</b> giltza (13 M8rako, 17 M10erako…). Dantzan badabil, azkoina biribiltzen du."],
+    ["La <b>estrella agarra mejor</b> que la fija: toca las seis caras. Úsala para aflojar y para el apriete final.", "<b>Izardunak finkoak baino hobeto</b> heltzen du: sei aldeak ukitzen ditu. Erabili askatzeko eta azken estutzerako."],
+    ["<b>Tira de la llave hacia ti</b>, no empujes: si se escapa, no te golpeas la mano.", "<b>Tira giltzatik zuregana</b>, ez bultzatu: ihes egiten badu, ez duzu eskua kolpatzen."],
+    ["No alargues la llave con un tubo ni la golpees con el martillo: se rompe la llave o el tornillo.", "Ez luzatu giltza hodi batekin eta ez kolpatu mailuarekin: giltza edo torlojua hausten da.", "mal"]
+  ],
+  truco: ["Mete la llave hasta el fondo de la tuerca y apóyala bien plana: si va inclinada, agarra solo por el borde y resbala.",
+          "Sartu giltza azkoinaren hondoraino eta jarri ondo lau: okertuta badago, ertzetik bakarrik heltzen du eta irristatu egiten da."],
+  epis: ["guantes", "gafas"],
+  normas: [
+    ["Llave con la boca abierta o la estrella gastada: retírala.", "Ahoa irekita edo izarra higatuta duen giltza: kendu erabileratik."],
+    ["Colócate firme y con espacio: si la tuerca cede de golpe, que la mano no choque contra nada.", "Jarri tinko eta lekuarekin: azkoinak bat-batean amore ematen badu, eskuak ez dezala ezer jo."],
+    ["Si la tuerca está agarrotada, echa aflojatodo y espera un poco antes de hacer fuerza.", "Azkoina trabatuta badago, bota askagarria eta itxaron pixka bat indarra egin aurretik."],
+    ["Para un apriete exacto, usa la llave dinamométrica.", "Estutze zehatzerako, erabili giltza dinamometrikoa."]
+  ]
+});
+</script>
+</body>
+</html>

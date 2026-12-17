@@ -7,6 +7,17 @@
    (por ejemplo «Temporizador: arreglado el símbolo de la bobina»), no «corrección de fallos».
    Cambia solo lo que hay entre comillas "…". Si necesitas comillas dentro de un texto, usa «». */
 versiones([
+  { version: "0.7",
+    fecha: "17/12/2026",
+    es: [
+      "Se ha rehecho todo el apartado de herramientas.",
+      "Neumática: nuevo apartado «Actuadores» con la ficha «Motores neumáticos» (de paletas y de pistones, con simulador)."
+    ],
+    eu: [
+      "Erreminten atal osoa berregin da.",
+      "Neumatika: «Eragingailuak» atal berria, «Motor neumatikoak» fitxarekin (paletadunak eta pistoidunak, simulagailuarekin)."
+    ] },
+
   { version: "0.6",
     fecha: "15/12/2026",
     es: [

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tornillo de banco y sargentos</title>
+<meta name="description" content="Tornillo de banco, mordazas blandas, mordaza de máquina, sargento, sargento rápido y mordaza de presión: para qué sirve cada uno, cómo se sujeta una pieza y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Tornillo de banco y sargentos" data-eu="Banku-torlojua eta sargentoak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100), vistos de lado */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Tornillo de banco con las mordazas separadas «a» (medidas del dibujo grande, luego reducido) */
+function tornillo(a, dentro){
+  return '<g transform="translate(79 93) scale(.8)">' +
+    '<rect class="hsd" x="-92" y="-12" width="150" height="12" rx="2"/>' +
+    '<rect class="hsd" x="' + (-a - 40) + '" y="-50" width="' + (2 * a + 80) + '" height="14"/>' +
+    '<path class="ha" d="M' + (-a - 34) + ' -12V-96H' + (-a) + 'V-44H' + (-a - 8) + 'V-12Z"/>' +
+    '<rect class="ha" x="' + (-a - 76) + '" y="-62" width="42" height="20" rx="3"/>' +
+    '<path class="ha" d="M' + a + ' -96H' + (a + 34) + 'V-36H' + a + 'Z"/>' +
+    '<rect class="hs" x="' + (a + 34) + '" y="-64" width="40" height="10"/>' +
+    '<path d="M' + (a + 78) + ' -93V-25" stroke="#242d5f" stroke-width="9" stroke-linecap="round"/><path d="M' + (a + 78) + ' -93V-25" stroke="#c9cfd8" stroke-width="5" stroke-linecap="round"/>' +
+    '<circle class="hsd" cx="' + (a + 78) + '" cy="-93" r="6"/><circle class="hsd" cx="' + (a + 78) + '" cy="-25" r="6"/><circle class="hs" cx="' + (a + 78) + '" cy="-59" r="8"/>' +
+    (dentro || '') + '</g>';
+}
+var TIPOS = [
+  { dib: dib(tornillo(10, '<rect class="hs" x="-16" y="-96" width="6" height="22"/><rect class="hs" x="10" y="-96" width="6" height="22"/>' +
+      '<path class="hf" d="M-16 -90h6M-16 -84h6M-16 -78h6M10 -90h6M10 -84h6M10 -78h6"/>')),
+    n: ["Tornillo de banco", "Banku-torlojua"],
+    u: ["Va atornillado al banco. Una mordaza es fija y la otra se mueve al girar la palanca. Para limar, serrar o roscar.",
+        "Bankuari torlojuz lotuta dago. Mordaza bat finkoa da eta bestea mugitu egiten da palanka biratzean. Limatzeko, zerratzeko edo hariztatzeko."] },
+  { dib: dib('<rect class="ha" x="8" y="34" width="46" height="66"/><rect class="ha" x="106" y="34" width="46" height="66"/>' +
+      '<path class="hsl" d="M4 26H62V84H55V33H4Z"/><path class="hsl" d="M156 26H98V84H105V33H156Z"/>' +
+      '<rect class="hs" x="63" y="10" width="34" height="80"/>' +
+      '<path class="hf" d="M63 18l34 6M63 28l34 6M63 38l34 6M63 48l34 6M63 58l34 6M63 68l34 6M63 78l34 6"/>' +
+      '<path d="M62 40v34M98 40v34" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'),
+    n: ["Mordazas blandas", "Mordaza bigunak"],
+    u: ["Fundas de aluminio, cobre o goma que se ponen sobre las mordazas. Sujetan sin marcar piezas acabadas, ejes o roscas.",
+        "Mordazen gainean jartzen diren aluminiozko, kobrezko edo gomazko estalkiak. Akabatutako piezak, ardatzak edo hariak markatu gabe eusten dituzte."] },
+  { dib: dib('<rect class="ha" x="6" y="70" width="132" height="16" rx="2"/>' +
+      '<rect class="hn" x="12" y="76" width="16" height="5" rx="2"/><rect class="hn" x="116" y="76" width="16" height="5" rx="2"/>' +
+      '<rect class="ha" x="16" y="36" width="26" height="34"/><rect class="hs" x="42" y="38" width="5" height="22"/>' +
+      '<rect class="hsl" x="47" y="46" width="30" height="24"/>' +
+      '<rect class="hs" x="77" y="38" width="5" height="22"/><rect class="ha" x="82" y="40" width="22" height="30"/>' +
+      '<rect class="hs" x="104" y="50" width="34" height="8"/>' +
+      '<path d="M142 34v40" stroke="#242d5f" stroke-width="8" stroke-linecap="round"/><path d="M142 34v40" stroke="#c9cfd8" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle class="hs" cx="142" cy="54" r="7"/><circle class="hsd" cx="142" cy="34" r="5"/><circle class="hsd" cx="142" cy="74" r="5"/>'),
+    n: ["Mordaza de máquina", "Makina-mordaza"],
+    u: ["Mordaza plana que se fija a la mesa del taladro o de la fresadora. Nunca taladres sujetando la pieza con la mano.",
+        "Zulagailuaren edo fresagailuaren mahaian finkatzen den mordaza laua. Inoiz ez zulatu pieza eskuz helduta."] },
+  { dib: dib('<rect class="hs" x="8" y="12" width="144" height="9" rx="2"/>' +
+      '<path class="hm" d="M10 8H30V62H40V78H24Q14 78 12 68Z"/>' +
+      '<path class="hm" d="M94 8H114V22H110V60H118V80H102V22H94Z"/>' +
+      '<rect class="hs" x="44" y="62" width="62" height="6"/><path class="hf" d="M50 62v6M56 62v6M62 62v6M68 62v6M74 62v6M80 62v6M86 62v6M92 62v6"/>' +
+      '<rect class="hs" x="40" y="56" width="6" height="18" rx="1"/>' +
+      '<rect class="hw" x="118" y="56" width="36" height="18" rx="8"/><path class="hf" d="M126 65h20"/>'),
+    n: ["Sargento", "Sargentoa"],
+    u: ["Un brazo fijo y otro que corre por la barra. Se aprieta girando el mango. Sujeta una pieza a la mesa o dos piezas juntas.",
+        "Beso finko bat eta barran zehar korritzen duen beste bat. Kirtena biratuz estutzen da. Pieza bat mahaiari edo bi pieza elkarri lotuta eusten ditu."] },
+  { dib: dib('<rect class="hs" x="6" y="22" width="148" height="8" rx="2"/>' +
+      '<path class="hm" d="M8 14H26V66Q26 72 20 72H14Q8 72 8 66Z"/><rect class="hn" x="26" y="44" width="8" height="26" rx="2"/>' +
+      '<path class="hm" d="M96 14H112V66Q112 72 106 72H102Q96 72 96 66Z"/><rect class="hn" x="88" y="44" width="8" height="26" rx="2"/>' +
+      '<rect class="hm" x="110" y="12" width="32" height="30" rx="5"/>' +
+      '<path class="hm" d="M126 40H142L152 88Q153 95 146 95H140Q136 95 135 90Z"/>' +
+      '<path class="hn" d="M113 44H121L131 84Q132 89 127 89H125Z"/>'),
+    n: ["Sargento rápido (gato)", "Sargento azkarra (katua)"],
+    u: ["Se cierra apretando el gatillo, con una sola mano. Aprieta menos que el sargento: para sujetar rápido mientras montas.",
+        "Eskulekua sakatuz ixten da, esku bakarrarekin. Sargentoak baino gutxiago estutzen du: muntatzen duzun bitartean azkar eusteko."] },
+  { dib: dib('<path class="hs" d="M50 40Q30 30 10 34L8 42Q26 42 40 48Z"/><path class="hs" d="M50 56Q30 66 10 62L8 54Q26 54 40 50Z"/>' +
+      '<path class="hf" d="M14 40l2-4M20 40l2-4M26 41l2-4M14 56l2 4M20 56l2 4M26 55l2 4"/>' +
+      '<path class="hs" d="M44 36L58 30H132V42H62L50 50Z"/>' +
+      '<path class="hsd" d="M48 52L62 62Q100 74 132 70L130 80Q96 84 58 72L44 60Z"/>' +
+      '<path class="hr" d="M70 58L118 64L116 70L74 66Z"/>' +
+      '<rect class="hs" x="132" y="32" width="10" height="8"/><rect class="hsd" x="142" y="28" width="12" height="16" rx="3"/>' +
+      '<path class="hf" d="M146 28v16M150 28v16"/>' +
+      '<circle class="hsd" cx="50" cy="48" r="4"/>'),
+    n: ["Mordaza de presión (grip)", "Presio-mordaza (grip)"],
+    u: ["Alicate que se queda cerrado solo. El tornillo del mango ajusta la medida y la palanca roja lo abre. Para piezas pequeñas o para soldar.",
+        "Bere kabuz itxita geratzen den alikatea. Kirteneko torlojuak neurria doitzen du eta palanka gorriak irekitzen du. Pieza txikietarako edo soldatzeko."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para <b>sujetar</b> la pieza firme mientras la limas, la cortas o la taladras. Con la pieza bien sujeta trabajas con las dos manos, con más precisión y sin peligro.",
+        "Pieza <b>eusteko</b> balio dute, limatzen, mozten edo zulatzen duzun bitartean. Pieza ondo lotuta, bi eskuekin lan egiten duzu, zehaztasun handiagoz eta arriskurik gabe."],
+  tipos: TIPOS,
+  gif: "sujecion.gif",
+  alt: ["Animación: se ponen las mordazas blandas, la pieza se baja hasta quedar centrada y baja, se aprieta girando la palanca con la mano y se ve lo que no hay que hacer: golpear la palanca o alargarla con un tubo.",
+        "Animazioa: mordaza bigunak jartzen dira, pieza erdian eta behean geratu arte jaisten da, palanka eskuz biratuz estutzen da eta egin behar ez dena ikusten da: palanka kolpatu edo hodi batekin luzatu."],
+  pasos: [
+    ["Pon <b>mordazas blandas</b> si la pieza está acabada o no se puede marcar.", "Jarri <b>mordaza bigunak</b> pieza akabatuta badago edo markatu ezin bada."],
+    ["Coloca la pieza <b>centrada y baja</b>: que sobresalga solo lo necesario. Si sobresale mucho, vibra y se dobla.",
+     "Jarri pieza <b>erdian eta behean</b>: behar dena bakarrik atera dadila. Asko ateratzen bada, dardara egiten du eta tolestu egiten da."],
+    ["Aprieta <b>girando la palanca con la mano</b> hasta que la pieza no se mueva.", "Estutu <b>palanka eskuz biratuz</b>, pieza mugitzen ez den arte."],
+    ["No golpees la palanca con el martillo ni la alargues con un tubo: el tornillo de banco se rompe.",
+     "Ez kolpatu palanka mailuarekin eta ez luzatu hodi batekin: banku-torlojua hautsi egiten da.", "mal"]
+  ],
+  truco: ["Para limar o serrar, trabaja cerca de las mordazas (a 5 o 10 mm): así la pieza no vibra y el corte sale limpio.",
+          "Limatzeko edo zerratzeko, egin lan mordazetatik gertu (5 edo 10 mm-ra): horrela piezak ez du dardararik egiten eta ebakia garbi ateratzen da."],
+  epis: ["gafas", "guantes", "calzado"],
+  normas: [
+    ["Tornillo de banco bien atornillado al banco y a la altura del codo.", "Banku-torlojua bankuari ondo torlojututa eta ukondoaren altueran."],
+    ["Pieza larga: apóyala también por el otro extremo para que no haga palanca ni se caiga.", "Pieza luzea: bermatu beste muturretik ere, palanka egin edo erori ez dadin."],
+    ["Nunca sujetes con la mano una pieza para taladrar: si la broca se engancha, la pieza gira y corta. Usa la mordaza de máquina.",
+     "Inoiz ez eutsi eskuz zulatu behar den pieza bati: burgina trabatzen bada, pieza biratu eta moztu egiten du. Erabili makina-mordaza."],
+    ["Cuidado con los dedos al cerrar las mordazas o el sargento.", "Kontuz hatzekin mordazak edo sargentoa ixtean."],
+    ["Al terminar, deja el tornillo de banco casi cerrado y la palanca hacia abajo, sin que salga al pasillo.", "Amaitzean, utzi banku-torlojua ia itxita eta palanka behera begira, pasabidera atera gabe."]
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remachadora a batería</title>
+<meta name="description" content="Remachadora a batería de remaches pop: tipos, cómo agarran y tiran del clavo las mordazas por dentro, y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas eléctricas" data-eu="Erreminta elektrikoak"></p>
+      <h1 data-es="Remachadora a batería" data-eu="Bateriako errematxagailua"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var NARIZ = '<path class="hs" d="M114 22l26 6v10l-26 6z"/>';
+var DEPOSITO = '<rect class="hb" x="8" y="19" width="26" height="28" rx="7"/><rect class="hs" x="32" y="26" width="6" height="14"/><path class="hf" d="M13 40l16-6M13 34l16-4"/>';
+var TUERCA = '<rect class="hsd" x="138" y="30" width="16" height="6"/><rect class="hy" x="140" y="23" width="14" height="20" rx="2"/><path class="hf" d="M144 23v20M149 23v20"/>';
+var BOQ_MORD = '<path class="hy" d="M20 40l40-10v14H20zM20 60l40 10V56H20z"/><path class="hy" d="M70 44l40-6v10l-40 2z"/>' +
+  '<path class="hs" d="M118 78h26v-14l-6-22h-14l-6 22z"/><rect fill="#242d5f" x="129" y="42" width="4" height="22"/><path class="hf" d="M24 44h30M24 56h30"/>';var CUERPO = '<path class="ha" d="M46 16h68v34H46q-8 0-8-8V24q0-8 8-8z"/>' + NARIZ + '<path d="M56 22v22M64 22v22M72 22v22" stroke="#1d5ea8" stroke-width="2.5"/>' +
+  '<path class="hn" d="M58 50h34l-6 32H64z"/><rect class="hn" x="44" y="80" width="60" height="18" rx="4"/><rect class="ha" x="48" y="83" width="52" height="5" rx="2"/>' +
+  '<path class="hn" d="M94 53q9 3 8 17l-5 1q-1-10-5-12z"/>';
+var TIPOS = [
+  { dib: dib(DEPOSITO + CUERPO),
+    n: ["Remachadora a batería", "Bateriako errematxagailua"],
+    u: ["Un motor eléctrico tira del clavo. Va donde no hay aire comprimido; casi todas llevan depósito para los clavos.", "Motor elektriko batek tiratzen du iltzetik. Aire konprimiturik ez dagoen lekuetara doa; ia guztiek depositua dute iltzeentzat."] },
+  { dib: dib(CUERPO + TUERCA),
+    n: ["De tuercas remachables", "Azkoin errematxagarrietakoa"],
+    u: ["Enrosca la tuerca, la aprieta contra la chapa y la desenrosca sola. Deja una rosca en chapa fina.", "Azkoina torlojutzen du, txaparen kontra estutzen du eta bera bakarrik askatzen du. Hari bat uzten du txapa mehean."] },
+  { dib: dib('<path class="hs" d="M8 44h28v12H8z"/><path class="hsd" d="M8 46l4-2h20l4 2v8l-4 2H12l-4-2z"/><rect class="hs" x="36" y="34" width="70" height="32" rx="8"/>' +
+      '<path class="hs" d="M106 40l26 6v8l-26 6z"/><rect class="hn" x="60" y="66" width="14" height="30" rx="6"/>'),
+    n: ["Adaptador para taladro", "Zulagailurako egokigailua"],
+    u: ["Cabezal que se pone en el taladro o en el atornillador. Barato, para pocos remaches.", "Zulagailuan edo torlojugailuan jartzen den buru bat. Merkea, errematxe gutxitarako."] },
+  { dib: dib('<rect class="hn" x="20" y="34" width="72" height="44" rx="8"/><rect class="ha" x="26" y="40" width="60" height="12" rx="3"/>' +
+      '<rect class="hv" x="30" y="60" width="10" height="8"/><rect class="hv" x="44" y="60" width="10" height="8"/><rect class="hv" x="58" y="60" width="10" height="8"/><rect class="hsl" x="72" y="60" width="10" height="8"/>' +
+      '<rect class="hs" x="104" y="48" width="44" height="34" rx="6"/><circle class="hv" cx="138" cy="58" r="3"/><path class="hl" d="M126 82v10"/>'),
+    n: ["Batería y cargador", "Bateria eta kargagailua"],
+    u: ["Normalmente de 18 V. La capacidad (Ah) dice cuántos remaches pone con una carga. Cárgala solo con su cargador.", "Normalean 18 V-koa. Edukierak (Ah) karga batekin zenbat errematxe jartzen dituen esaten du. Kargatu bere kargagailuarekin bakarrik."] }
+];
+fichaHerramienta({
+  que: ["Pone <b>remaches pop</b> sin cansarse, con un <b>motor eléctrico</b> y batería: sirve donde no hay aire comprimido.",
+        "<b>Pop errematxeak</b> nekatu gabe jartzen ditu, <b>motor elektriko</b> eta bateriarekin: aire konprimiturik ez dagoen lekuan balio du."],
+  tipos: TIPOS,
+  gif: "remachadora-bateria.gif",
+  alt: ["Animación con la cabeza de la remachadora cortada: las mordazas muerden el clavo y tiran de él, el remache se ensancha, el clavo se rompe y va al depósito.",
+        "Animazioa, errematxagailuaren burua ebakita: masailek iltzea hozkatu eta tiratzen dute, errematxea zabaltzen da, iltzea hausten da eta depositura doa."],
+  pasos: [
+    ["Pon la <b>boquilla</b> del diámetro del remache. Mete el clavo en la boquilla y el remache en el agujero.",
+     "Jarri errematxearen diametroko <b>ahokoa</b>. Sartu iltzea ahokoan eta errematxea zuloan."],
+    ["Apoya la remachadora recta contra la chapa y aprieta el <b>gatillo</b>: el motor mueve las <b>mordazas</b>, que muerden el clavo y tiran de él.",
+     "Bermatu errematxagailua zuzen txaparen kontra eta sakatu <b>katua</b>: motorrak <b>masailak</b> mugitzen ditu, eta hauek iltzea hozkatu eta tiratzen dute."],
+    ["La cabeza del clavo ensancha el remache por detrás y el clavo <b>se rompe</b>.",
+     "Iltzearen buruak errematxea atzetik zabaltzen du eta iltzea <b>hautsi</b> egiten da."],
+    ["Suelta el gatillo: las mordazas vuelven, se abren y el clavo roto va al <b>depósito</b>.",
+     "Askatu katua: masailak itzuli eta ireki egiten dira, eta iltze hautsia <b>depositura</b> doa."]
+  ],
+  tarjetas: [
+    { tab: "erabilera", h: ["Por dentro", "Barrutik"],
+      p: ["En la animación la cabeza está <b>cortada por la mitad</b>. Las mordazas (amarillas) van dentro de un <b>cono</b> que mueve el motor: al retroceder, el cono las aprieta contra el clavo y tiran de él. Al volver, se abren y lo sueltan.",
+          "Animazioan burua <b>erditik ebakita</b> dago. Masailak (horiak) motorrak mugitzen duen <b>kono</b> baten barruan doaz: atzera egitean, konoak iltzearen kontra estutzen ditu eta iltzetik tiratzen dute. Itzultzean, ireki eta askatu egiten dute."] }
+  ],
+  truco: ["Si la remachadora tira pero no rompe el clavo, la batería está baja o las mordazas están gastadas.",
+          "Errematxagailuak tiratzen badu baina iltzea hausten ez badu, bateria ahul dago edo masailak higatuta daude."],
+  epis: ["gafas", "guantes"],
+  normas: [
+    ["Quita la batería para cambiar la boquilla o vaciar el depósito.", "Kendu bateria ahokoa aldatzeko edo depositua husteko."],
+    ["Depósito siempre puesto y vaciado a menudo: sin él, el clavo sale disparado hacia atrás.", "Depositua beti jarrita eta maiz hustuta: gabe, iltzea atzerantz jaurtita ateratzen da."],
+    ["No la uses mojada ni dejes la batería al sol o en un sitio muy caliente.", "Ez erabili bustita, eta ez utzi bateria eguzkitan edo leku oso beroan."],
+    ["Remachadora recta, perpendicular a la chapa.", "Errematxagailua zuzen, txaparekiko perpendikular."]
+  ]
+});</script>
+</body>
+</html>

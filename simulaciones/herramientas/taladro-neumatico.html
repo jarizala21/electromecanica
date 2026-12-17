@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taladro neumático</title>
+<meta name="description" content="Taladro neumático de pistola, recto y angular; portabrocas de llave y automático: cómo se taladra paso a paso y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas neumáticas" data-eu="Erreminta neumatikoak"></p>
+      <h1 data-es="Taladro neumático" data-eu="Zulagailu neumatikoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): máquinas azules con empuñadura negra, de lado, con su manguera de aire */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Enchufe rápido en (x, y) hacia «a» grados + manguera amarilla que acaba en «fin» (fuera del dibujo) */
+function aire(x, y, a, fin){
+  var r = a * Math.PI / 180, ex = x + Math.cos(r) * 19, ey = y + Math.sin(r) * 19, cx = ex + Math.cos(r) * 16, cy = ey + Math.sin(r) * 16;
+  var d = 'M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + fin[0] + ' ' + fin[1];
+  return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="8" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#e0b13a" stroke-width="5" stroke-linecap="round"/>' +
+    '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')" style="stroke-width:1.5"><rect class="hsd" x="0" y="-3" width="5" height="6" style="stroke-width:1.5"/>' +
+    '<rect class="hsl" x="4" y="-4.5" width="11" height="9" rx="2" style="stroke-width:1.5"/><path class="hf" d="M7.5 -3v6M11 -3v6"/><rect class="hs" x="14.5" y="-3" width="5" height="6" style="stroke-width:1.5"/></g>';
+}
+var BROCA = function(x, y, l){   // broca horizontal de (x, y) con largo l
+  var s = '<rect class="hsl" x="' + x + '" y="' + (y - 2) + '" width="' + l + '" height="4"/><path class="hsl" d="M' + (x + l) + ' ' + (y - 2) + 'l5 2l-5 2z"/><path class="hf" d="';
+  for (var k = x + 4; k < x + l - 2; k += 5) s += 'M' + k + ' ' + (y - 2) + 'l2 4';
+  return s + '"/>';
+};
+var FLECHA_GIRO = '<path d="M60 86q20 12 40 0" fill="none" stroke="#f39200" stroke-width="3" stroke-linecap="round"/><path d="M104 82l-2 9-8-3z" fill="#f39200"/>';
+var TIPOS = [
+  { dib: dib('<rect class="hsd" x="63" y="42" width="6" height="12" rx="2"/><path class="hn" d="M46 38H65L58 68Q57 72 53 72H45Q40 72 41 68Z"/>' +
+      '<path class="ha" d="M30 18Q30 14 34 14H92Q100 14 100 22V32Q100 40 92 40H34Q30 40 30 36Z"/><rect class="hn" x="25" y="16" width="6" height="22" rx="2"/>' +
+      '<path class="hf" d="M68 21h14M68 27h14M68 33h14"/><rect class="hsd" x="100" y="20" width="7" height="14" rx="1"/>' +
+      '<path class="hs" d="M107 18H114L126 21V33L114 36H107Z"/><path class="hf" d="M110 19v16M113 19v16"/>' + BROCA(126, 27, 26) + aire(49, 72, 100, [-6, 98])),
+    n: ["De pistola", "Pistola-formakoa"],
+    u: ["El más común. Se coge por la empuñadura y el gatillo regula la velocidad: cuanto más aprietas, más rápido gira.",
+        "Ohikoena. Heldulekutik heltzen da eta katuak abiadura erregulatzen du: zenbat eta gehiago sakatu, orduan eta azkarrago biratzen du."] },
+  { dib: dib('<path class="hn" d="M38 36Q38 30 44 30H76V54H44Q38 54 38 48Z"/><path class="hsd" d="M45 27L74 23L76 27L47 30Z"/>' +
+      '<path class="ha" d="M74 30H106Q112 30 112 36V48Q112 54 106 54H74Z"/><path class="hf" d="M82 37h18M82 42h18M82 47h18"/>' +
+      '<rect class="hsd" x="112" y="35" width="6" height="14" rx="1"/><path class="hs" d="M118 33H123L133 36V48L123 51H118Z"/><path class="hf" d="M121 34v16"/>' +
+      BROCA(133, 42, 19) + aire(38, 42, 180, [26, 104])),
+    n: ["Recto", "Zuzena"],
+    u: ["Alargado, con una palanca encima en lugar de gatillo. Se coge como una linterna y entra en sitios estrechos.",
+        "Luzanga, katuaren ordez palanka bat du gainean. Linterna bat bezala heltzen da eta leku estuetan sartzen da."] },
+  { dib: dib('<path class="hn" d="M40 36Q40 30 46 30H82V52H46Q40 52 40 46Z"/><path class="hsd" d="M48 27L80 23L82 27L50 30Z"/>' +
+      '<path class="ha" d="M80 30H118V52H80Z"/><path class="hf" d="M90 36h16M90 41h16M90 46h16"/>' +
+      '<path class="hs" d="M116 28H134Q140 28 140 34V62H116Z"/><path class="hs" d="M120 62H136V67L133 76H123L120 67Z"/><path class="hf" d="M120 66h16"/>' +
+      '<rect class="hsl" x="126" y="76" width="4" height="16"/><path class="hsl" d="M126 92l2 5l2-5z"/><path class="hf" d="M126 80l4 2M126 85l4 2"/>' +
+      aire(40, 41, 180, [28, 104])),
+    n: ["Angular (90°)", "Angeluarra (90°)"],
+    u: ["La broca sale en ángulo recto. Para taladrar donde no cabe un taladro normal: entre perfiles o dentro de cajas.",
+        "Burgina angelu zuzenean ateratzen da. Zulagailu arrunta sartzen ez den lekuetan zulatzeko: profilen artean edo kaxen barruan."] },
+  { dib: dib('<rect class="hsd" x="6" y="40" width="26" height="20"/><rect class="hs" x="30" y="30" width="30" height="42" rx="3"/>' +
+      '<rect class="hsl" x="60" y="26" width="12" height="50" rx="2"/><path class="hf" d="M60 32h12M60 38h12M60 44h12M60 50h12M60 56h12M60 62h12M60 68h12"/>' +
+      '<path class="hs" d="M72 30L104 35V67L72 72Z"/><path class="hsd" d="M104 42L116 47V55L104 60Z"/>' +
+      '<rect class="hsl" x="114" y="48" width="34" height="6"/><path class="hsl" d="M148 48l6 3-6 3z"/><path class="hf" d="M120 48l3 6M127 48l3 6M134 48l3 6M141 48l3 6"/>' +
+      '<rect class="hs" x="50" y="10" width="6" height="18"/><rect class="hsd" x="47" y="22" width="13" height="8" rx="1"/><rect class="hs" x="34" y="4" width="38" height="7" rx="3"/>' +
+      '<path d="M80 6q10 6 0 14" fill="none" stroke="#f39200" stroke-width="3" stroke-linecap="round"/><path d="M74 22l4-8 5 6z" fill="#f39200"/>'),
+    n: ["Portabrocas de llave", "Giltzadun burgina-euskarria"],
+    u: ["Se aprieta con una llave dentada que engrana en la corona. Sujeta la broca muy fuerte. Quita siempre la llave antes de taladrar.",
+        "Koroan engranatzen den hortzdun giltza batekin estutzen da. Burgina oso gogor heltzen du. Kendu beti giltza zulatu aurretik."] },
+  { dib: dib('<rect class="hsd" x="6" y="40" width="26" height="20"/><rect class="hs" x="30" y="30" width="24" height="40" rx="3"/>' +
+      '<path class="hn" d="M54 26H96L102 32V68L96 74H54Z"/><path d="M61 30v40M68 30v40M75 30v40M82 30v40M89 30v40" stroke="#59606e" stroke-width="2"/>' +
+      '<path class="hs" d="M102 36L112 40V60L102 64Z"/><path class="hsd" d="M112 43L120 48V54L112 58Z"/>' +
+      '<rect class="hsl" x="118" y="48" width="30" height="6"/><path class="hsl" d="M148 48l6 3-6 3z"/><path class="hf" d="M124 48l3 6M131 48l3 6M138 48l3 6"/>' + FLECHA_GIRO),
+    n: ["Portabrocas automático", "Burgina-euskarri automatikoa"],
+    u: ["Se aprieta y se afloja girándolo con la mano, sin llave. Cambiar de broca es más rápido.",
+        "Eskuz biratuta estutu eta askatzen da, giltzarik gabe. Burgina aldatzea azkarragoa da."] }
+];
+
+fichaHerramienta({
+  que: ["Hace <b>agujeros</b> en metal, madera o plástico. Un pequeño motor de aire hace girar la broca. Es ligero y no se quema aunque se frene.",
+        "<b>Zuloak</b> egiten ditu metalean, egurrean edo plastikoan. Aire-motor txiki batek burgina birarazten du. Arina da eta ez da erretzen balaztatu arren."],
+  tipos: TIPOS,
+  gif: "taladro-neumatico.gif",
+  alt: ["Animación: granetear el centro, sujetar la pieza en la mordaza, taladrar con la broca recta empezando despacio y qué pasa si sujetas la pieza con la mano.",
+        "Animazioa: erdigunea puntzonatu, pieza mordazan lotu, burgina zuzen jarrita poliki hasita zulatu eta zer gertatzen den pieza eskuz eusten baduzu."],
+  pasos: [
+    ["Marca el centro del agujero con el <b>granete</b> y un golpe de martillo: así la broca no resbala.",
+     "Markatu zuloaren erdigunea <b>puntzoiarekin</b> eta mailukada batekin: horrela burgina ez da irristatzen."],
+    ["Sujeta la pieza en la <b>mordaza</b> (o con sargentos) y apriétala bien.",
+     "Lotu pieza <b>mordazan</b> (edo sargentoekin) eta estutu ondo."],
+    ["Pon la broca <b>recta</b> sobre la marca y empieza <b>despacio</b>, apretando poco el gatillo. Cuando ha entrado, dale más velocidad.",
+     "Jarri burgina <b>zuzen</b> markaren gainean eta hasi <b>poliki</b>, katua gutxi sakatuta. Sartu denean, eman abiadura gehiago."],
+    ["Nunca sujetes la pieza con la mano: la broca la engancha, la hace girar y te golpea o te corta.",
+     "Inoiz ez eutsi piezari eskuarekin: burginak harrapatu eta biraraziko du, eta kolpatu edo moztu egingo zaitu.", "mal"]
+  ],
+  truco: ["Para agujeros grandes, haz antes uno pequeño (agujero guía). Y saca la broca de vez en cuando para que salga la viruta.",
+          "Zulo handietarako, egin lehenago txiki bat (gida-zuloa). Eta atera burgina noizean behin txirbila irten dadin."],
+  epis: ["gafas", "oidos", "singuantes", "ropa"],
+  normas: [
+    ["<b>Desconecta el aire</b> antes de cambiar la broca.", "<b>Deskonektatu airea</b> burgina aldatu aurretik."],
+    ["Quita la llave del portabrocas antes de accionar: si se queda puesta, sale disparada.", "Kendu burgina-euskarriaren giltza eragin aurretik: jarrita geratzen bada, jaurtita ateratzen da."],
+    ["Pelo recogido y nada suelto (pulseras, cordones, ropa ancha): la broca lo enrolla.", "Ilea bilduta eta ezer aske gabe (eskumuturrekoak, lokarriak, arropa zabala): burginak bildu egiten du."],
+    ["Revisa la manguera y el enchufe rápido: una manguera que se suelta da latigazos.", "Begiratu mahuka eta lotune azkarra: askatzen den mahuka batek zartailukoak ematen ditu."],
+    ["La viruta corta y quema: no la quites con la mano, usa un cepillo o un gancho.", "Txirbilak moztu eta erre egiten du: ez kendu eskuz, erabili eskuila edo kakoa."]
+  ]
+});
+</script>
+</body>
+</html>

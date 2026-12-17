@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinceles y botadores</title>
+<meta name="description" content="Cincel plano, buril, cortafríos, botador y punzón cónico: para qué sirve cada uno, cómo se saca un pasador y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Cinceles y botadores" data-eu="Zizelak eta bultzatzaileak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): cabeza a la izquierda y punta o filo a la derecha */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* cabeza (achaflanada) y cuerpo de x0 a x1, alto 2h, centrado en y = 50 */
+function cuerpo(x0, x1, h){
+  return '<path class="hs" d="M8 ' + (50 - h + 4) + 'l5-4h' + (x0 - 13) + 'v' + (2 * h) + 'H13l-5-4z"/>' +
+    '<rect class="hs" x="' + x0 + '" y="' + (50 - h) + '" width="' + (x1 - x0) + '" height="' + (2 * h) + '"/>' +
+    '<path class="hf" d="M' + x0 + ' ' + (50 - h * 0.45) + 'H' + x1 + 'M' + x0 + ' ' + (50 + h * 0.45) + 'H' + x1 + '"/>';
+}
+function moleteado(x0, x1, h){
+  var s = '<rect class="hsd" x="' + x0 + '" y="' + (50 - h) + '" width="' + (x1 - x0) + '" height="' + (2 * h) + '" rx="2"/>';
+  for (var x = x0 + 3; x < x1 - 2; x += 6) s += '<path class="hf" d="M' + x + ' ' + (50 - h) + 'l4 ' + (2 * h) + '"/>';
+  return s;
+}
+var TIPOS = [
+  { dib: dib(cuerpo(18, 100, 11) + '<path class="hs" d="M100 39l46-6h6v34h-6l-46-6z"/><path class="hf" d="M140 34v32"/>'),
+    n: ["Cincel plano", "Zizel laua"],
+    u: ["Filo ancho: corta cabezas de remaches y de tornillos oxidados, rebabas y chapa, y rebaja superficies.", "Aho zabala: errematxe-buruak eta torloju herdoilduen buruak, bizarrak eta txapa mozten ditu, eta gainazalak arintzen ditu."] },
+  { dib: dib(cuerpo(18, 96, 11) + '<path class="hs" d="M96 39l40 6h16v10h-16l-40 6z"/><path class="hf" d="M144 45v10"/>'),
+    n: ["Buril (ranurador)", "Burila (ildaskatzailea)"],
+    u: ["Filo estrecho: abre ranuras y chaveteros, y empieza los cortes que luego sigue el cincel plano.", "Aho estua: artekak eta txabeta-zuloak irekitzen ditu, eta gero zizel lauak jarraituko dituen ebakiak hasten ditu."] },
+  { dib: dib(cuerpo(18, 116, 8) + '<path class="hs" d="M116 42l30-4h6v24h-6l-30-4z"/>' +
+      '<rect class="hr" x="40" y="26" width="34" height="48" rx="12"/><path class="hf" d="M48 30v40M66 30v40"/>'),
+    n: ["Cortafríos", "Hotz-zizela"],
+    u: ["Cincel largo y fuerte, muchas veces con protector para la mano. Corta en frío barras, pletinas y remaches.", "Zizel luze eta sendoa, askotan eskurako babesarekin. Hotzean mozten ditu barrak, pletinak eta errematxeak."] },
+  { dib: dib(cuerpo(18, 30, 11) + moleteado(30, 82, 11) + '<path class="hs" d="M82 39l14 6h56v10H96l-14 6z"/>'),
+    n: ["Botador (sacapasadores)", "Bultzatzailea (pasadore-ateratzailea)"],
+    u: ["Punta cilíndrica y plana, del diámetro del pasador. Saca y mete pasadores sin estropear el agujero.", "Punta zilindriko eta laua, pasadorearen diametrokoa. Pasadoreak atera eta sartzen ditu zuloa hondatu gabe."] },
+  { dib: dib(cuerpo(18, 30, 11) + moleteado(30, 82, 11) + '<path class="hs" d="M82 39l66 9v4l-66 9z"/>'),
+    n: ["Punzón cónico", "Bultzatzaile konikoa"],
+    u: ["Punta cónica: arranca el pasador agarrotado (luego sigue el botador) y alinea agujeros al montar.", "Punta konikoa: trabatutako pasadorea hasten du (gero bultzatzaileak jarraitzen du) eta zuloak lerrokatzen ditu muntatzean."] }
+];
+
+fichaHerramienta({
+  que: ["Se golpean con el martillo. Los <b>cinceles</b> cortan o rebajan metal con su filo; los <b>botadores</b> empujan pasadores y remaches para sacarlos o meterlos.",
+        "Mailuarekin kolpatzen dira. <b>Zizelek</b> beren ahoarekin metala moztu edo arintzen dute; <b>bultzatzaileek</b> pasadoreak eta errematxeak bultzatzen dituzte, ateratzeko edo sartzeko."],
+  tipos: TIPOS,
+  gif: "cinceles.gif",
+  alt: ["Animación: un botador del mismo diámetro que el pasador, recto; con golpes secos de martillo el pasador sale. Si la cabeza del botador tiene forma de seta, salta metralla.",
+        "Animazioa: pasadorearen diametro bereko bultzatzailea, zuzen; mailu-kolpe lehorrekin pasadorea ateratzen da. Bultzatzailearen buruak perretxiko-forma badu, metraila jauzi egiten da."],
+  pasos: [
+    ["Elige un <b>botador del mismo diámetro</b> que el pasador y ponlo <b>recto</b>, en línea con él. Si el pasador está muy duro, arráncalo antes con el punzón cónico.",
+     "Aukeratu pasadorearen <b>diametro bereko bultzatzailea</b> eta jarri <b>zuzen</b>, harekin lerroan. Pasadorea oso gogor badago, hasi lehenago bultzatzaile konikoarekin."],
+    ["Dale <b>golpes secos</b> con el martillo hasta que el pasador salga. Debajo de la pieza deja hueco para que caiga.",
+     "Eman <b>kolpe lehorrak</b> mailuarekin pasadorea atera arte. Piezaren azpian utzi hutsunea, eror dadin."],
+    ["No uses un botador ni un cincel con la <b>cabeza en forma de seta</b> (con rebabas): al golpear salta metralla. Amóla antes.",
+     "Ez erabili <b>perretxiko-formako burua</b> (bizarrekin) duen bultzatzailerik ezta zizelik ere: kolpatzean metraila jauzi egiten da. Arteztu lehenago.", "mal"]
+  ],
+  truco: ["Con el cincel, mira el filo y no la cabeza: si lo sujetas firme, el martillo acierta solo.",
+          "Zizelarekin, begiratu ahoari eta ez buruari: tinko eusten badiozu, mailuak berez asmatzen du."],
+  epis: ["gafas", "guantes", "oidos", "calzado"],
+  normas: [
+    ["Gafas siempre: al cincelar y al golpear saltan virutas y trozos.", "Betaurrekoak beti: zizelkatzean eta kolpatzean txirbilak eta zatiak jauzi egiten dira."],
+    ["Corta hacia fuera, hacia una pared o una pantalla, nunca hacia un compañero.", "Moztu kanporantz, horma edo pantaila baterantz, inoiz ez lankide baterantz."],
+    ["Filo afilado y cabeza sin rebabas: si la cabeza tiene forma de seta, amólala antes de usarlo.", "Aho zorrotza eta burua bizarrik gabe: buruak perretxiko-forma badu, arteztu erabili aurretik."],
+    ["Usa un cincel con protector de mano o guantes: si el martillo se desvía, protege los dedos.", "Erabili eskurako babesa duen zizela edo eskularruak: mailua desbideratzen bada, hatzak babesten ditu."]
+  ]
+});
+</script>
+</body>
+</html>

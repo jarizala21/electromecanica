@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sierra de calar</title>
+<meta name="description" content="Sierra de calar, hojas para metal y para madera, sierra sable y sierra de cinta portátil: cómo se corta chapa y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas eléctricas" data-eu="Erreminta elektrikoak"></p>
+      <h1 data-es="Sierra de calar" data-eu="Kalatzeko zerra"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): de lado, cortando hacia la derecha */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+function cable(d){ return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="6" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#2d3340" stroke-width="3.4" stroke-linecap="round"/>'; }
+/* Dientes en zigzag a lo largo de una línea horizontal (de x0 a x1 en y, hacia abajo «alto» px) */
+function dientes(x0, x1, y, paso, alto){ var d = "M" + x0 + " " + y; for (var x = x0; x < x1; x += paso) d += "L" + (x + paso * 0.7) + " " + (y + alto) + "L" + (x + paso) + " " + y; return d; }
+function hoja(paso, alto){
+  return '<path class="hs" d="M30 38h122v20H30z"/><path class="hs" d="' + dientes(30, 150, 58, paso, alto) + 'V58z"/>' +
+    '<path class="hsd" d="M8 38h14v-5h8v30h-8v-5H8z"/><path class="hf" d="M40 46h80"/>';
+}
+var TIPOS = [
+  { dib: dib(cable("M34 48q-16 0-22 14t-10 30") + '<path class="hs" d="M99 40h7v52h-7z"/><path class="hs" d="M106 66l4 2-4 2 4 2-4 2 4 2-4 2 4 2-4 2 4 2-4 2 4 2-4 2z"/>' +
+      '<path class="ha" d="M34 64V36q0-6 6-6h46q10 0 14 8l10 18v8z"/><path class="hf" d="M44 40h20M44 46h20M44 52h20"/>' +
+      '<path class="hn" fill-rule="evenodd" d="M40 32V14q0-8 8-8h32q8 0 8 8v18zM50 28V18q0-3 3-3h22q3 0 3 3v10z"/><rect class="hsd" x="60" y="15" width="8" height="5" rx="1.5"/>' +
+      '<circle class="hsd" cx="96" cy="57" r="3.5"/><path class="hs" d="M28 64h82q6 0 6 3v3H28z"/>'),
+    n: ["Sierra de calar", "Kalatzeko zerra"],
+    u: ["La hoja sube y baja muy deprisa. Corta chapa fina, madera y plástico, en recto o en curva. La <b>base</b> va siempre apoyada en la pieza.",
+        "Xafla oso azkar gora eta behera mugitzen da. Txapa mehea, egurra eta plastikoa mozten ditu, zuzen edo kurban. <b>Oinarria</b> beti piezan bermatuta doa."] },
+  { dib: dib(hoja(4, 5)),
+    n: ["Hoja para metal", "Metalerako xafla"],
+    u: ["<b>Dientes finos</b> y muy juntos. Para chapa y perfiles finos de metal: siempre tiene que haber varios dientes tocando el metal.",
+        "<b>Hortz finak</b> eta oso elkarren ondoan. Txapa eta metalezko profil meheetarako: beti hainbat hortzek ukitu behar dute metala."] },
+  { dib: dib(hoja(11, 11)),
+    n: ["Hoja para madera", "Egurrerako xafla"],
+    u: ["<b>Dientes grandes</b> y separados: cortan rápido en madera, pero en metal se enganchan y se rompen.",
+        "<b>Hortz handiak</b> eta bananduak: egurrean azkar mozten dute, baina metalean trabatu eta hautsi egiten dira."] },
+  { dib: dib(cable("M14 66q-6 12-12 26") + '<path class="hs" d="M126 50h30v8h-30z"/><path class="hs" d="M128 58l3 4 3-4 3 4 3-4 3 4 3-4 3 4 3-4 3 4 3-4z"/>' +
+      '<path class="ha" d="M36 30h68l6 4v20l-6 4H36z"/><path class="hf" d="M50 36v16M56 36v16M62 36v16"/><path class="hn" d="M98 31h24v26H98z"/><path class="hf" d="M104 31v26M110 31v26M116 31v26"/>' +
+      '<path class="hs" d="M122 34h6v32h-6z"/>' +
+      '<path class="hn" fill-rule="evenodd" d="M38 30H18q-12 0-12 12v12q0 12 12 12h20V54H20V42h18z"/><rect class="hsd" x="26" y="44" width="5" height="8" rx="1.5"/>'),
+    n: ["Sierra sable", "Sable-zerra"],
+    u: ["La hoja sale por delante, como un serrucho. Para cortar tubos y perfiles y para desmontar en sitios difíciles.",
+        "Xafla aurretik ateratzen da, zerrote bat bezala. Hodiak eta profilak mozteko eta leku zailetan desmuntatzeko."] },
+  { dib: dib(cable("M16 42q-10 12-14 46") + '<path class="hs" d="M60 64h56v5H60z"/><path class="hs" d="M62 64l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3z"/>' +
+      '<path class="ha" d="M22 22h116q12 0 12 12v30q0 10-10 10h-26V50H64v24H22q-10 0-10-10V34q0-12 10-12z"/>' +
+      '<circle cx="36" cy="46" r="18" fill="none" stroke="#242d5f" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="128" cy="46" r="18" fill="none" stroke="#242d5f" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<path class="hsd" d="M56 50h10v24H56zM110 50h10v24h-10z"/>' +
+      '<path class="hn" fill-rule="evenodd" d="M20 24V10q0-6 6-6h34q6 0 6 6v14H56V14H30v10z"/><rect class="hn" x="112" y="8" width="22" height="16" rx="6"/>'),
+    n: ["Sierra de cinta portátil", "Zinta-zerra eramangarria"],
+    u: ["Una <b>cinta dentada</b> gira sin parar entre dos ruedas. Corta tubos y perfiles recto, sin chispas y con poco ruido.",
+        "<b>Hortzdun zinta</b> batek etenik gabe biratzen du bi gurpilen artean. Hodiak eta profilak zuzen mozten ditu, txinpartarik gabe eta zarata gutxirekin."] }
+];
+
+fichaHerramienta({
+  que: ["La <b>sierra de calar</b> corta con una hoja que sube y baja. Cambiando la hoja, corta metal, madera o plástico, y también sirve para curvas.",
+        "<b>Kalatzeko zerrak</b> gora eta behera mugitzen den xafla batekin mozten du. Xafla aldatuz, metala, egurra edo plastikoa mozten ditu, eta kurbetarako ere balio du."],
+  tipos: TIPOS,
+  gif: "sierra-calar.gif",
+  alt: ["Animación: poner la hoja de dientes finos, sujetar la chapa con un sargento, apoyar la base antes de arrancar y cortar siguiendo la línea.",
+        "Animazioa: hortz fineko xafla jarri, txapa sargentoarekin heldu, abiarazi aurretik oinarria bermatu eta lerroari jarraituz moztu."],
+  pasos: [
+    ["Pon una <b>hoja para metal</b> (dientes finos). Desenchufa antes de cambiarla.", "Jarri <b>metalerako xafla</b> (hortz finak). Deskonektatu aldatu aurretik."],
+    ["Sujeta la chapa al banco con un <b>sargento</b>, con la parte que vas a cortar fuera del banco.", "Heldu txapa bankura <b>sargentoarekin</b>, moztuko duzun zatia bankutik kanpo dagoela."],
+    ["Apoya la <b>base</b> plana en la chapa, con la hoja sin tocar el borde, y después arranca.", "Bermatu <b>oinarria</b> lau txapan, xaflak ertza ukitu gabe, eta gero abiarazi."],
+    ["Sigue la línea <b>sin forzar</b>: deja que la hoja corte a su ritmo.", "Jarraitu lerroari <b>behartu gabe</b>: utzi xaflari bere erritmoan mozten."]
+  ],
+  truco: ["En metal, velocidad baja y sin movimiento pendular (selector en 0). Una gota de aceite en la línea hace que la hoja dure más.",
+          "Metalean, abiadura txikia eta mugimendu pendularrik gabe (hautagailua 0an). Lerroan olio-tanta batek xaflak gehiago irautea egiten du."],
+  epis: ["gafas", "oidos", { id: "guantes", n: ["Guantes (para manejar la chapa)", "Eskularruak (txapa erabiltzeko)"] }, "calzado"],
+  normas: [
+    ["No toques la hoja hasta que pare: además, queda muy caliente.", "Ez ukitu xafla gelditu arte: gainera, oso bero geratzen da."],
+    ["Mira que debajo de la línea de corte no haya cables, ni el banco, ni tu mano.", "Begiratu ebaketa-lerroaren azpian kablerik, bankurik edo zure eskurik ez dagoela."],
+    ["Desenchufa o quita la batería para cambiar la hoja.", "Deskonektatu edo kendu bateria xafla aldatzeko."],
+    ["Si la hoja se dobla o pierde dientes, cámbiala.", "Xafla tolesten bada edo hortzak galtzen baditu, aldatu."],
+    ["Saca la sierra del corte solo cuando la hoja esté parada.", "Atera zerra ebakitik xafla geldi dagoenean bakarrik."]
+  ]
+});
+</script>
+</body>
+</html>

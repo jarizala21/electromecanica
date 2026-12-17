@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atornillador eléctrico</title>
+<meta name="description" content="Atornillador con embrague, de impacto, llave de impacto, atornillador de cargador y puntas: cómo se atornilla sin pasarse y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas eléctricas" data-eu="Erreminta elektrikoak"></p>
+      <h1 data-es="Atornillador eléctrico" data-eu="Torlojugailu elektrikoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): las máquinas apuntan a la derecha */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var LED = '<rect x="45" y="88" width="3" height="3" fill="#8be0a4"/><rect x="51" y="88" width="3" height="3" fill="#8be0a4"/><rect x="57" y="88" width="3" height="3" fill="#8be0a4"/>';
+/* Empuñadura, gatillo y batería (comunes a las máquinas de batería) */
+var MANGO = '<rect class="hn" x="75" y="47" width="6" height="12" rx="2"/><path class="hn" d="M52 42h24l-5 36H48z"/>' +
+  '<rect class="ha" x="38" y="76" width="46" height="7" rx="2"/><rect class="hn" x="36" y="83" width="50" height="13" rx="3"/>' + LED;
+var VENT = '<path class="hf" d="M38 22l3 12M43 22l3 12M48 22l3 12"/>';
+var PUNTA = function(x){ return '<path class="hs" d="M' + x + ' 27h20l6 1.5v3l-6 1.5h-20z"/><path class="hf" d="M' + (x + 4) + ' 30h12"/>'; };
+/* Puntas sueltas: caña hexagonal abajo, punta arriba y, encima, cómo es la huella vista de frente */
+function punta(x, tipo){
+  var s = '<rect class="hs" x="' + (x - 6) + '" y="56" width="12" height="38" rx="1"/><path class="hf" d="M' + (x - 2) + ' 58v34M' + (x + 2) + ' 58v34"/>' +
+    '<rect class="hsd" x="' + (x - 6) + '" y="66" width="12" height="4"/>';
+  var icono = '<circle class="hb" cx="' + x + '" cy="14" r="10"/>';
+  if (tipo === "plana"){ s += '<path class="hs" d="M' + (x - 4) + ' 56l-2-20h12l-2 20z"/>'; icono += '<rect x="' + (x - 7) + '" y="12.5" width="14" height="3" fill="#242d5f"/>'; }
+  if (tipo === "ph"){ s += '<path class="hs" d="M' + (x - 4) + ' 56l-1-12 4-10 4 10-1 12z"/><path class="hf" d="M' + x + ' 36v18"/>'; icono += '<path d="M' + (x - 6) + ' 14h12M' + x + ' 8v12" stroke="#242d5f" stroke-width="3"/>'; }
+  if (tipo === "torx"){ s += '<path class="hs" d="M' + (x - 4) + ' 56v-20h8v20z"/><path class="hf" d="M' + (x - 1.5) + ' 38v16M' + (x + 1.5) + ' 38v16"/>';
+    icono += '<path d="M' + x + ' 7l2.2 3.6 4.2.1-2 3.7 2 3.6-4.2.2L' + x + ' 21.8l-2.2-3.6-4.2-.2 2-3.6-2-3.7 4.2-.1z" fill="#242d5f"/>'; }
+  if (tipo === "hex"){ s += '<path class="hs" d="M' + (x - 4) + ' 56v-20h8v20z"/><path class="hf" d="M' + x + ' 38v16"/>';
+    icono += '<path d="M' + (x - 6) + ' 14l3-5h6l3 5-3 5h-6z" fill="#242d5f"/>'; }
+  return s + icono;
+}
+var TIPOS = [
+  { dib: dib(MANGO + '<path class="ha" d="M104 16v28l-10 3H44q-12 0-12-11V25q0-12 13-12h49z"/>' + VENT + '<rect class="hsd" x="60" y="9" width="12" height="4" rx="1.5"/>' +
+      '<rect class="hsd" x="104" y="17" width="11" height="26" rx="2"/><path d="M106 22h7M106 28h7M106 34h7M106 39h7" stroke="#fff" stroke-width="1.4"/>' +
+      '<rect class="hn" x="115" y="21" width="12" height="18" rx="2"/><path class="hs" d="M127 23l5 3v8l-5 3z"/>' + PUNTA(132)),
+    n: ["Atornillador con embrague", "Enbragedun torlojugailua"],
+    u: ["Atornilla y desatornilla. El <b>anillo de embrague</b> (con números) hace que salte al llegar al apriete elegido: no rompe el tornillo ni la pieza.",
+        "Torlojutu eta askatu egiten du. <b>Enbrage-eraztunak</b> (zenbakiekin) aukeratutako estutzera iristean jauzi egiten du: ez du torlojua ezta pieza ere hausten."] },
+  { dib: dib(MANGO + '<path class="ha" d="M100 14l4 6v20l-4 6-6 1H44q-12 0-12-11V25q0-12 13-12h49z"/>' + VENT + '<rect class="hsd" x="60" y="9" width="12" height="4" rx="1.5"/>' +
+      '<rect class="hn" x="104" y="21" width="16" height="18" rx="3"/><path class="hf" d="M108 21v18M112 21v18"/><rect class="hs" x="120" y="25" width="8" height="10" rx="1"/>' + PUNTA(128)),
+    n: ["Atornillador de impacto", "Inpaktu-torlojugailua"],
+    u: ["Además de girar, da <b>golpes</b> en el sentido del giro. Mucha fuerza para tornillos largos o atascados. No tiene embrague: cuidado con pasarte.",
+        "Biratzeaz gain, biraren noranzkoan <b>kolpeak</b> ematen ditu. Indar handia torloju luze edo trabatuetarako. Ez du enbragerik: kontuz gehiegi ez estutzeko."] },
+  { dib: dib(MANGO + '<path class="ha" d="M100 12l6 6v24l-6 6-6 1H42q-12 0-12-12V25q0-13 13-13h51z"/><path class="hf" d="M36 22l3 14M41 22l3 14M46 22l3 14"/><rect class="hsd" x="60" y="7" width="12" height="4" rx="1.5"/>' +
+      '<path class="hsd" d="M106 18h10v24h-10z"/><rect class="hs" x="116" y="25" width="8" height="10"/>' +
+      '<path class="hs" d="M122 18h22l2 3v18l-2 3h-22z"/><path class="hf" d="M128 18v24M146 24h4M146 36h4"/><path class="hsd" d="M146 22h8l3 8-3 8h-8z"/>'),
+    n: ["Llave de impacto de batería", "Bateriako inpaktu-giltza"],
+    u: ["Con cuadradillo para <b>vasos</b>. Para aflojar y apretar tuercas grandes (ruedas, estructuras). El apriete final se da con llave dinamométrica.",
+        "<b>Kopa-giltzetarako</b> karratutxoa du. Azkoin handiak askatu eta estutzeko (gurpilak, egiturak). Azken estutzea giltza dinamometrikoarekin ematen da."] },
+  { dib: dib('<path d="M138 42l-12 54" stroke="#242d5f" stroke-width="9" stroke-linecap="round"/><path d="M138 42l-12 54" stroke="#3d4f7a" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M140 50h8M138 59h8M136 68h8M134 77h8M132 86h8" stroke="#8d99a6" stroke-width="3" stroke-linecap="round"/>' +
+      MANGO + '<path class="ha" d="M96 16v28l-8 3H44q-12 0-12-11V25q0-12 13-12h43z"/>' + VENT + '<rect class="hsd" x="60" y="9" width="12" height="4" rx="1.5"/>' +
+      '<rect class="hsd" x="96" y="20" width="36" height="20" rx="2"/><path class="hf" d="M104 20v20M110 20v20"/><path class="hn" d="M132 18h12v26h-12z"/><rect class="hs" x="144" y="27" width="10" height="6"/>'),
+    n: ["Atornillador de cargador (pladur)", "Kargagailudun torlojugailua (pladurra)"],
+    u: ["Una <b>tira de tornillos</b> entra sola y un tope deja todos los tornillos a la misma profundidad. Para pladur y tableros.",
+        "<b>Torloju-zerrenda</b> bat bakarrik sartzen da eta geldiune batek torloju guztiak sakonera berean uzten ditu. Pladurrerako eta oholetarako."] },
+  { dib: dib(punta(22, "plana") + punta(60, "ph") + punta(98, "torx") + punta(136, "hex")),
+    n: ["Puntas", "Puntak"],
+    u: ["La punta tiene que ser igual que la <b>huella</b> del tornillo: plana, de estrella (PH o PZ), Torx o hexagonal. Si no encaja, resbala y estropea la cabeza.",
+        "Puntak torlojuaren <b>aztarnaren</b> berdina izan behar du: laua, izarra (PH edo PZ), Torx edo hexagonala. Ez bada ondo sartzen, irristatu eta burua hondatzen du."] }
+];
+
+fichaHerramienta({
+  que: ["Ponen y quitan <b>tornillos</b> sin cansarse. Casi todos son de batería y tienen un botón para girar a derechas (apretar) o a izquierdas (aflojar).",
+        "<b>Torlojuak</b> jarri eta kentzen dituzte nekatu gabe. Ia guztiak bateriakoak dira eta eskuinera (estutu) edo ezkerrera (askatu) biratzeko botoi bat dute."],
+  tipos: TIPOS,
+  gif: "atornillador-electrico.gif",
+  alt: ["Animación: elegir la punta que encaja en la huella, poner el embrague bajo, atornillar empujando en línea con el tornillo y el clic del embrague al llegar al apriete.",
+        "Animazioa: aztarnan sartzen den punta aukeratu, enbragea baxuan jarri, torlojuaren lerroan bultzatuz torlojutu eta enbragearen klika estutzera iristean."],
+  pasos: [
+    ["Elige la <b>punta</b> que encaja justo en la huella del tornillo.", "Aukeratu torlojuaren aztarnan justu sartzen den <b>punta</b>."],
+    ["Pon el <b>anillo de embrague</b> en un número bajo. Si luego no aprieta bastante, súbelo poco a poco.",
+     "Jarri <b>enbrage-eraztuna</b> zenbaki baxu batean. Gero behar adina estutzen ez badu, igo pixkanaka."],
+    ["Empuja el atornillador <b>en línea con el tornillo</b>, recto, y aprieta el gatillo.", "Bultzatu torlojugailua <b>torlojuaren lerroan</b>, zuzen, eta sakatu katua."],
+    ["Al llegar al apriete, el embrague <b>salta (clic)</b> y la punta deja de girar: el tornillo queda justo, sin pasarse.",
+     "Estutzera iristean, enbrageak <b>jauzi egiten du (klik)</b> eta puntak biratzeari uzten dio: torlojua justu geratzen da, gehiegi estutu gabe."]
+  ],
+  truco: ["En chapa y metal, usa la velocidad baja (posición 1). Con tornillos largos en madera, haz antes un agujero guía con el taladro.",
+          "Txapan eta metalean, erabili abiadura txikia (1. posizioa). Egurrean torloju luzeekin, egin lehenago gida-zulo bat zulagailuarekin."],
+  epis: ["gafas", { id: "guantes", n: ["Guantes (si manejas chapa)", "Eskularruak (txapa erabiltzen baduzu)"] }, "calzado"],
+  normas: [
+    ["Sujeta bien la máquina: si el tornillo se bloquea, la máquina gira de golpe (sobre todo la de impacto).", "Ondo eutsi makinari: torlojua blokeatzen bada, makinak bat-batean biratzen du (batez ere inpaktukoak)."],
+    ["Nunca pongas la otra mano detrás de la pieza, en línea con el tornillo.", "Inoiz ez jarri beste eskua piezaren atzean, torlojuaren lerroan."],
+    ["Para cambiar la punta, pon el seguro del gatillo o quita la batería.", "Punta aldatzeko, jarri katuaren segurua edo kendu bateria."],
+    ["Mira que no haya cables ni tubos detrás de donde atornillas.", "Begiratu torlojutzen duzun lekuaren atzean kablerik edo hodirik ez dagoela."],
+    ["Carga las baterías en su cargador, lejos de cosas que puedan arder.", "Kargatu bateriak beren kargagailuan, su har dezaketen gauzetatik urrun."]
+  ]
+});
+</script>
+</body>
+</html>

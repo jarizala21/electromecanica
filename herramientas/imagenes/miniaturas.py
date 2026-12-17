@@ -44,6 +44,7 @@ CAP = {  # simulaciones HTML: centro x, centro y, lado (fracciones del ancho de 
     'soldadura/preparacion': (0.5, 0.5, 0.5, 'ertzak'),
     'soldadura/parametros': (0.5, 0.3, 0.7, 'kalkulagailua'),
     'soldadura/defectos': (0.5, 0.42, 0.55, 'akatsak'),
+    'neumatica/motores-neumaticos': (0.44, 0.5, 0.74, 'paletak'),
     'herramientas/manuales': (0.5, 0.5, 0.62, 'motak'),
     'herramientas/neumaticas': (0.5, 0.5, 0.62, 'motak'),
     'herramientas/electricas': (0.5, 0.5, 0.62, 'motak'),
@@ -65,6 +66,9 @@ GIF = {  # fotograma (fracción del total), centro x, centro y, lado (fracción 
     'levas': (0.3, 0.14, 0.42, 0.2), 'pinon-cremallera': (0.3, 0.5, 0.42, 0.42),
     'tipos-cadenas': (0.3, 0.24, 0.42, 0.32), 'tipos-correas': (0.3, 0.86, 0.42, 0.3),
     'tornillo-sin-fin': (0.3, 0.18, 0.55, 0.42),
+    'roscadora-neumatica': (0.65, 0.62, 0.5, 0.6), 'taladro-electrico': (0.5, 0.6, 0.55, 0.6),
+    'taladro-neumatico': (0.5, 0.6, 0.5, 0.6), 'sierra-calar': (0.5, 0.66, 0.5, 0.56),
+    'extractores': (0.5, 0.56, 0.52, 0.6), 'roscar': (0.6, 0.5, 0.55, 0.52),
 }
 
 def recorte(im, cx, cy, s):
@@ -76,6 +80,8 @@ def recorte(im, cx, cy, s):
 def captura(pagina, ruta, pestana=None):
     pagina.goto("file://" + ruta + ("#" + pestana if pestana else ""))
     pagina.wait_for_timeout(1800)
+    # La barra de mandos va fija en pantalla: se suelta para que no tape el dibujo
+    pagina.add_style_tag(content=".mandos{position:static!important}")
     el = pagina.evaluate_handle("""() => {
       let best = null, area = 0;
       for (const el of document.querySelectorAll('svg, canvas, img')) {

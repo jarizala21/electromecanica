@@ -648,7 +648,8 @@ self.CATALOGO = {
         "Distribución": "Banaketa",
         "Válvulas": "Balbulak",
         "Vacío": "Hutsa",
-        "Mando por presión": "Presio bidezko agintea"
+        "Mando por presión": "Presio bidezko agintea",
+        "Actuadores": "Eragingailuak"
       },
       "submenu": [
         {
@@ -726,6 +727,16 @@ self.CATALOGO = {
           "eu": {
             "nombre": "Presio bidezko agintea",
             "descripcion": "Presostatoa."
+          }
+        },
+        {
+          "id": "actuadores",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "descripcion": "Motores neumáticos de paletas y de pistones.",
+          "eu": {
+            "nombre": "Eragingailuak",
+            "descripcion": "Paleta- eta pistoi-motor neumatikoak."
           }
         }
       ],
@@ -956,6 +967,18 @@ self.CATALOGO = {
           "eu": {
             "titulo": "Presostatoa",
             "descripcion": "Ebaketa-presiora iristean, mintzak NA/NC kontaktua kommutatzen du eta bonbilla pizten da."
+          }
+        },
+        {
+          "archivo": "motores-neumaticos.html",
+          "id": "motores-neumaticos",
+          "tema": "Actuadores",
+          "icono": "simulacion",
+          "titulo": "Motores neumáticos",
+          "descripcion": "De paletas y de pistones: simulador con caudal, freno y sentido de giro.",
+          "eu": {
+            "titulo": "Motor neumatikoak",
+            "descripcion": "Paletadunak eta pistoidunak: simulagailua emariarekin, balaztarekin eta biraketa-noranzkoarekin."
           }
         },
         {
@@ -1614,38 +1637,474 @@ self.CATALOGO = {
         "nombre": "Erremintak",
         "descripcion": "Eskuzko erreminta, neumatiko eta elektrikoak."
       },
+      "temas_eu": {
+        "Manuales": "Eskuzkoak",
+        "Neumáticas": "Neumatikoak",
+        "Eléctricas": "Elektrikoak"
+      },
+      "submenu": [
+        {
+          "id": "manuales",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "descripcion": "Martillos, llaves, alicates, medir, marcar, cortar, limar, roscar y remachar.",
+          "eu": {
+            "nombre": "Eskuzkoak",
+            "descripcion": "Mailuak, giltzak, alikateak, neurtu, markatu, moztu, limatu, harizkatu eta errematxatu."
+          }
+        },
+        {
+          "id": "neumaticas",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "descripcion": "Funcionan con aire comprimido: taladro, amoladora, llave de impacto, remachadora…",
+          "eu": {
+            "nombre": "Neumatikoak",
+            "descripcion": "Aire konprimituarekin dabiltza: zulagailua, arteska, inpaktu-giltza, errematxagailua…"
+          }
+        },
+        {
+          "id": "electricas",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "descripcion": "Con cable o con batería: taladro, amoladora, atornillador, sierras, pistola de calor…",
+          "eu": {
+            "nombre": "Elektrikoak",
+            "descripcion": "Kablearekin edo bateriarekin: zulagailua, arteska, torlojugailua, zerrak, bero-pistola…"
+          }
+        }
+      ],
       "simulaciones": [
         {
           "archivo": "manuales.html",
           "id": "herramientas-manuales",
+          "tema": "Manuales",
           "icono": "simulacion",
-          "titulo": "Herramientas manuales",
-          "descripcion": "Golpe, sujeción, destornilladores, alicates, llaves, medir, marcar…",
+          "titulo": "Herramientas manuales: lo básico",
+          "descripcion": "Normas de uso, EPIs y ejercicio: ¿qué herramienta uso en cada caso?",
           "eu": {
-            "titulo": "Eskuzko erremintak",
-            "descripcion": "Kolpekoak, eusteko tresnak, torlojugailuak, alikateak, giltzak, neurtu, markatu…"
+            "titulo": "Eskuzko erremintak: oinarrizkoa",
+            "descripcion": "Erabilera-arauak, NBEak eta ariketa: zein erreminta erabili kasu bakoitzean?"
+          }
+        },
+        {
+          "archivo": "martillos.html",
+          "id": "martillos",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Martillos y mazas",
+          "descripcion": "Bola, peña, maza, goma, nailon y cobre: para qué es cada uno, cómo se golpea y EPIs.",
+          "eu": {
+            "titulo": "Mailuak eta mazak",
+            "descripcion": "Bola, pena, maza, goma, nylona eta kobrea: bakoitza zertarako den, nola kolpatzen den eta NBEak."
+          }
+        },
+        {
+          "archivo": "sujecion.html",
+          "id": "sujecion",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Tornillo de banco y sargentos",
+          "descripcion": "Tornillo de banco, mordazas, sargentos y grip: cómo se sujeta bien una pieza y EPIs.",
+          "eu": {
+            "titulo": "Banku-torlojua eta sargentoak",
+            "descripcion": "Banku-torlojua, mordazak, sargentoak eta grip-a: pieza bati nola eutsi ondo eta NBEak."
+          }
+        },
+        {
+          "archivo": "destornilladores.html",
+          "id": "destornilladores",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Destornilladores",
+          "descripcion": "Plano, Phillips, Pozidriv, Torx, aislado y de precisión: qué punta usar, cómo se gira y EPIs.",
+          "eu": {
+            "titulo": "Bihurkinak",
+            "descripcion": "Laua, Phillips, Pozidriv, Torx, isolatua eta doitasunekoa: zein punta erabili, nola biratu eta NBEak."
+          }
+        },
+        {
+          "archivo": "alicates.html",
+          "id": "alicates",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Alicates",
+          "descripcion": "Universal, de puntas, de corte, pelacables y crimpadora: para qué es cada uno, cómo cortar y EPIs.",
+          "eu": {
+            "titulo": "Alikateak",
+            "descripcion": "Unibertsala, puntadunak, ebakikoa, kable-zuritzailea eta krinpagailua: zertarako, nola moztu eta NBEak."
+          }
+        },
+        {
+          "archivo": "llaves-fijas.html",
+          "id": "llaves-fijas",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Llaves fijas, de estrella y mixtas",
+          "descripcion": "Fija, estrella, acodada, mixta, de tubo y con carraca: qué medida usar, cómo tirar y EPIs.",
+          "eu": {
+            "titulo": "Giltza finkoak, izardunak eta mistoak",
+            "descripcion": "Finkoa, izarduna, okertua, mistoa, hodi-giltza eta karraka duena: zein neurri, nola tira eta NBEak."
+          }
+        },
+        {
+          "archivo": "llaves-allen.html",
+          "id": "llaves-allen",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Llaves Allen y Torx",
+          "descripcion": "Allen en L, de bola, en T, Torx y puntas: meter hasta el fondo, brazo corto o largo y EPIs.",
+          "eu": {
+            "titulo": "Allen eta Torx giltzak",
+            "descripcion": "L formakoa, bola-puntakoa, T formakoa, Torx eta puntak: hondoraino sartu, beso laburra edo luzea eta NBEak."
+          }
+        },
+        {
+          "archivo": "carraca.html",
+          "id": "carraca",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Carraca, vasos y llave dinamométrica",
+          "descripcion": "Carraca, vasos, alargador, cardán y dinamométrica: cómo funciona el clic, el par justo y EPIs.",
+          "eu": {
+            "titulo": "Karraka, hodiak eta giltza dinamometrikoa",
+            "descripcion": "Karraka, hodiak, luzagarria, kardana eta dinamometrikoa: klika nola dabilen, bihurdura zuzena eta NBEak."
+          }
+        },
+        {
+          "archivo": "llaves-ajustables.html",
+          "id": "llaves-ajustables",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Llave inglesa, grifa y pico de loro",
+          "descripcion": "Llaves de boca regulable: cómo ajustar la boca, hacia dónde hacer fuerza y EPIs.",
+          "eu": {
+            "titulo": "Giltza ingelesa, grifa eta loro-mokoa",
+            "descripcion": "Aho erregulagarriko giltzak: ahoa nola doitu, nora egin indarra eta NBEak."
+          }
+        },
+        {
+          "archivo": "marcar.html",
+          "id": "marcar",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Herramientas para marcar",
+          "descripcion": "Punta de trazar, granete, gramil, escuadra y compás: cómo se traza y se granetea, y EPIs.",
+          "eu": {
+            "titulo": "Markatzeko erremintak",
+            "descripcion": "Trazatzeko punta, puntzoia, gramila, eskuaira eta konpasa: nola trazatu eta puntzonatu, eta NBEak."
+          }
+        },
+        {
+          "archivo": "medir.html",
+          "id": "medir",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Instrumentos de medida",
+          "descripcion": "Flexómetro, regla, calibre, micrómetro, goniómetro y galgas: cómo se lee el calibre y cuidados.",
+          "eu": {
+            "titulo": "Neurtzeko tresnak",
+            "descripcion": "Flexometroa, erregela, kalibrea, mikrometroa, goniometroa eta galgak: kalibrea nola irakurri eta zainketak."
+          }
+        },
+        {
+          "archivo": "extractores.html",
+          "id": "extractores",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Extractores",
+          "descripcion": "Extractores de garras, separador e hidráulico: cómo sacar un rodamiento sin dañarlo y EPIs.",
+          "eu": {
+            "titulo": "Erauzgailuak",
+            "descripcion": "Atzapar-erauzgailuak, bereizlea eta hidraulikoa: errodamendu bat kaltetu gabe nola atera eta NBEak."
+          }
+        },
+        {
+          "archivo": "tijeras-chapa.html",
+          "id": "tijeras-chapa",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Tijeras de chapa",
+          "descripcion": "Corte recto, a izquierdas, a derechas y cizalla: cuál usar en cada corte, cómo se corta y EPIs.",
+          "eu": {
+            "titulo": "Txapa-guraizeak",
+            "descripcion": "Ebaki zuzenekoak, ezkerrerakoak, eskuinerakoak eta zizaila: zein erabili, nola moztu eta NBEak."
+          }
+        },
+        {
+          "archivo": "sierra-arco.html",
+          "id": "sierra-arco",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Sierra de arco",
+          "descripcion": "Arco, hojas de dientes gruesos y finos y minisierra: qué hoja elegir, cómo se corta y EPIs.",
+          "eu": {
+            "titulo": "Arku-zerra",
+            "descripcion": "Arkua, hortz lodiko eta fineko orriak eta mini-zerra: zein orri aukeratu, nola moztu eta NBEak."
+          }
+        },
+        {
+          "archivo": "limas.html",
+          "id": "limas",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Limas",
+          "descripcion": "Plana, media caña, redonda, cuadrada, triangular y de aguja: cuál usar, cómo se lima y EPIs.",
+          "eu": {
+            "titulo": "Limak",
+            "descripcion": "Laua, erdi-biribila, biribila, karratua, triangeluarra eta orratz-limak: zein erabili, nola limatu eta NBEak."
+          }
+        },
+        {
+          "archivo": "cinceles.html",
+          "id": "cinceles",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Cinceles y botadores",
+          "descripcion": "Cincel plano, buril, cortafríos, botador y punzón: para qué es cada uno, cómo sacar un pasador y EPIs.",
+          "eu": {
+            "titulo": "Zizelak eta bultzatzaileak",
+            "descripcion": "Zizel laua, burila, hotz-zizela eta bultzatzaileak: zertarako den, pasadorea nola atera eta NBEak."
+          }
+        },
+        {
+          "archivo": "roscar.html",
+          "id": "roscar",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Machos y terrajas",
+          "descripcion": "Juego de machos, giramachos y terraja: qué broca usar, cómo se rosca a mano y EPIs.",
+          "eu": {
+            "titulo": "Harizulatzaileak eta terrajak",
+            "descripcion": "Harizulatzaile-jokoa, giltza eta terraja: zein burgina erabili, eskuz nola hariztatu eta NBEak."
+          }
+        },
+        {
+          "archivo": "remachadora-manual.html",
+          "id": "remachadora-manual",
+          "tema": "Manuales",
+          "icono": "simulacion",
+          "titulo": "Remachadora manual",
+          "descripcion": "De mano, de palanca y de acordeón: cómo las mordazas agarran el clavo y tiran de él.",
+          "eu": {
+            "titulo": "Eskuko errematxagailua",
+            "descripcion": "Eskukoa, palankakoa eta akordeoikoa: masailek iltzea nola heltzen duten eta nola tiratzen duten."
           }
         },
         {
           "archivo": "neumaticas.html",
           "id": "herramientas-neumaticas",
+          "tema": "Neumáticas",
           "icono": "simulacion",
-          "titulo": "Herramientas neumáticas",
-          "descripcion": "Taladro, roscadora, amoladora, remachadora, atornillador, martillo.",
+          "titulo": "Herramientas neumáticas: lo básico",
+          "descripcion": "Cómo funcionan, qué aire necesitan, normas, EPIs y ejercicio: ¿cuál uso?",
           "eu": {
-            "titulo": "Erreminta neumatikoak",
-            "descripcion": "Zulagailua, harizkatzeko makina, arteska, errematxagailua, torlojugailua, mailua."
+            "titulo": "Erreminta neumatikoak: oinarrizkoa",
+            "descripcion": "Nola dabiltzan, zer aire behar duten, arauak, NBEak eta ariketa: zein erabili?"
+          }
+        },
+        {
+          "archivo": "taladro-neumatico.html",
+          "id": "taladro-neumatico",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Taladro neumático",
+          "descripcion": "De pistola, recto y angular; portabrocas de llave o automático. Cómo se taladra y EPIs.",
+          "eu": {
+            "titulo": "Zulagailu neumatikoa",
+            "descripcion": "Pistola-formakoa, zuzena eta angeluarra; burgina-euskarri motak. Nola zulatu eta NBEak."
+          }
+        },
+        {
+          "archivo": "roscadora-neumatica.html",
+          "id": "roscadora-neumatica",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Roscadora neumática",
+          "descripcion": "De mano y de brazo articulado, embrague y portamachos. Cómo se rosca con macho y EPIs.",
+          "eu": {
+            "titulo": "Harizkatzeko makina neumatikoa",
+            "descripcion": "Eskukoa eta beso artikulatukoa, enbragea eta euskarriak. Nola harizkatu eta NBEak."
+          }
+        },
+        {
+          "archivo": "amoladora-neumatica.html",
+          "id": "amoladora-neumatica",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Amoladora neumática",
+          "descripcion": "Angular y recta; discos de corte, desbaste y láminas, cepillo y fresa. Cómo se usa y EPIs.",
+          "eu": {
+            "titulo": "Arteska neumatikoa",
+            "descripcion": "Angeluarra eta zuzena; ebaketa-, arbastatze- eta xafla-diskoak, eskuila eta fresa. NBEak."
+          }
+        },
+        {
+          "archivo": "remachadora-neumatica.html",
+          "id": "remachadora-neumatica",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Remachadora neumática",
+          "descripcion": "Por dentro: las mordazas agarran el clavo, tiran de él y lo mandan al depósito.",
+          "eu": {
+            "titulo": "Errematxagailu neumatikoa",
+            "descripcion": "Barrutik: masailek iltzea heldu, tiratu eta depositura bidaltzen dute."
+          }
+        },
+        {
+          "archivo": "llave-impacto.html",
+          "id": "llave-impacto",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Atornillador y llave de impacto",
+          "descripcion": "Llave de impacto, atornillador, carraca y vasos de impacto. Cómo se aprieta y EPIs.",
+          "eu": {
+            "titulo": "Torlojugailua eta inpaktu-giltza",
+            "descripcion": "Inpaktu-giltza, torlojugailua, karraka eta inpaktu-hodiak. Nola estutu eta NBEak."
+          }
+        },
+        {
+          "archivo": "martillo-neumatico.html",
+          "id": "martillo-neumatico",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Martillo neumático",
+          "descripcion": "De cincelar, piqueta de agujas y sus útiles. Cómo se corta un remache y EPIs.",
+          "eu": {
+            "titulo": "Mailu neumatikoa",
+            "descripcion": "Zizelkatzekoa, orratz-pikatzailea eta tresnak. Nola moztu errematxe bat eta NBEak."
+          }
+        },
+        {
+          "archivo": "pistola-soplado.html",
+          "id": "pistola-soplado",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Pistola de soplado",
+          "descripcion": "Boquillas de seguridad y largas, inflador. Cómo soplar sin peligro y qué no hacer nunca.",
+          "eu": {
+            "titulo": "Putz egiteko pistola",
+            "descripcion": "Segurtasun-ahokoak, ahoko luzeak, puzgailua. Nola egin putz arriskurik gabe eta zer ez egin inoiz."
+          }
+        },
+        {
+          "archivo": "lijadora-neumatica.html",
+          "id": "lijadora-neumatica",
+          "tema": "Neumáticas",
+          "icono": "simulacion",
+          "titulo": "Lijadora neumática",
+          "descripcion": "Orbital, roto-orbital, de banda y el grano de las lijas. Cómo se lija paso a paso y EPIs.",
+          "eu": {
+            "titulo": "Lixatzaile neumatikoa",
+            "descripcion": "Orbitala, erroto-orbitala, bandakoa eta lixen alea. Nola lixatu urratsez urrats eta NBEak."
           }
         },
         {
           "archivo": "electricas.html",
           "id": "herramientas-electricas",
+          "tema": "Eléctricas",
           "icono": "simulacion",
-          "titulo": "Herramientas eléctricas",
-          "descripcion": "Taladro, amoladora, cizalla, remachadora y atornillador.",
+          "titulo": "Herramientas eléctricas: lo básico",
+          "descripcion": "Con cable o con batería, normas, EPIs y ejercicio: ¿cuál uso?",
           "eu": {
-            "titulo": "Erreminta elektrikoak",
-            "descripcion": "Zulagailua, arteska, zizaila, errematxagailua eta torlojugailua."
+            "titulo": "Erreminta elektrikoak: oinarrizkoa",
+            "descripcion": "Kablearekin edo bateriarekin, arauak, NBEak eta ariketa: zein erabili?"
+          }
+        },
+        {
+          "archivo": "taladro-electrico.html",
+          "id": "taladro-electrico",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Taladro eléctrico",
+          "descripcion": "De batería, percutor, de columna y martillo perforador; brocas HSS y widia: cómo taladrar y EPIs.",
+          "eu": {
+            "titulo": "Zulagailu elektrikoa",
+            "descripcion": "Bateriakoa, perkusiokoa, zutabekoa eta mailu zulatzailea; HSS eta widia burginak: nola zulatu, NBEak."
+          }
+        },
+        {
+          "archivo": "amoladora-electrica.html",
+          "id": "amoladora-electrica",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Amoladora eléctrica",
+          "descripcion": "Pequeña, grande y de batería; discos de corte, desbaste, láminas y cepillo: cómo cortar y EPIs.",
+          "eu": {
+            "titulo": "Arteska elektrikoa",
+            "descripcion": "Txikia, handia eta bateriakoa; ebaketa-, arbastatze- eta xafla-diskoak, eskuila: nola moztu, NBEak."
+          }
+        },
+        {
+          "archivo": "atornillador-electrico.html",
+          "id": "atornillador-electrico",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Atornillador eléctrico",
+          "descripcion": "Con embrague, de impacto, llave de impacto, de cargador y puntas: atornillar sin pasarse y EPIs.",
+          "eu": {
+            "titulo": "Torlojugailu elektrikoa",
+            "descripcion": "Enbragedunak, inpaktukoak, inpaktu-giltza, kargagailudunak eta puntak: gehiegi estutu gabe, NBEak."
+          }
+        },
+        {
+          "archivo": "remachadora-bateria.html",
+          "id": "remachadora-bateria",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Remachadora a batería",
+          "descripcion": "Por dentro: el motor mueve las mordazas, que agarran el clavo y tiran de él.",
+          "eu": {
+            "titulo": "Bateriako errematxagailua",
+            "descripcion": "Barrutik: motorrak masailak mugitzen ditu, eta hauek iltzea heldu eta tiratzen dute."
+          }
+        },
+        {
+          "archivo": "cizalla-electrica.html",
+          "id": "cizalla-electrica",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Cizalla y punzonadora (nibbler)",
+          "descripcion": "Cizalla de chapa, nibbler y cizalla de batería: cortar chapa en recto y en curva, espesor máximo y EPIs.",
+          "eu": {
+            "titulo": "Zizaila eta puntzonatzailea (nibbler)",
+            "descripcion": "Txapa-zizaila, nibbler-a eta bateriakoa: txapa zuzen eta kurban moztu, lodiera maximoa eta NBEak."
+          }
+        },
+        {
+          "archivo": "sierra-calar.html",
+          "id": "sierra-calar",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Sierra de calar",
+          "descripcion": "Sierra de calar, hojas para metal y madera, sierra sable y de cinta portátil: cómo cortar chapa y EPIs.",
+          "eu": {
+            "titulo": "Kalatzeko zerra",
+            "descripcion": "Kalatzeko zerra, metal eta egurrerako xaflak, sable-zerra eta zinta-zerra: txapa nola moztu, NBEak."
+          }
+        },
+        {
+          "archivo": "tronzadora.html",
+          "id": "tronzadora",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Tronzadora",
+          "descripcion": "De disco abrasivo, de disco de metal, ingletadora y sierra de cinta: cómo cortar un tubo y EPIs.",
+          "eu": {
+            "titulo": "Tronzagailua",
+            "descripcion": "Disko urratzailekoa, metalezko diskokoa, ingletagailua eta zinta-zerra: hodi bat nola moztu, NBEak."
+          }
+        },
+        {
+          "archivo": "pistola-calor.html",
+          "id": "pistola-calor",
+          "tema": "Eléctricas",
+          "icono": "simulacion",
+          "titulo": "Pistola de calor",
+          "descripcion": "Pistola de calor, boquillas y tubo termorretráctil: cómo aislar un empalme sin quemarte.",
+          "eu": {
+            "titulo": "Bero-pistola",
+            "descripcion": "Bero-pistola, ahoak eta hodi termouzkurkorra: lotura bat nola isolatu erre gabe."
           }
         }
       ]
@@ -1654,6 +2113,18 @@ self.CATALOGO = {
 };
 
 self.VERSIONES = [
+  {
+    "version": "0.7",
+    "fecha": "17/12/2026",
+    "es": [
+      "Se ha rehecho todo el apartado de herramientas.",
+      "Neumática: nuevo apartado «Actuadores» con la ficha «Motores neumáticos» (de paletas y de pistones, con simulador)."
+    ],
+    "eu": [
+      "Erreminten atal osoa berregin da.",
+      "Neumatika: «Eragingailuak» atal berria, «Motor neumatikoak» fitxarekin (paletadunak eta pistoidunak, simulagailuarekin)."
+    ]
+  },
   {
     "version": "0.6",
     "fecha": "15/12/2026",

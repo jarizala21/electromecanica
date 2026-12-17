@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lijadora neumática</title>
+<meta name="description" content="Lijadora neumática orbital, roto-orbital y de banda, y lijas de distinto grano: cómo se lija paso a paso y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas neumáticas" data-eu="Erreminta neumatikoak"></p>
+      <h1 data-es="Lijadora neumática" data-eu="Lixatzaile neumatikoa"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): máquinas azules con pomo o empuñadura negra y su manguera de aire */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Enchufe rápido en (x, y) hacia «a» grados + manguera amarilla que acaba en «fin» (fuera del dibujo) */
+function aire(x, y, a, fin){
+  var r = a * Math.PI / 180, ex = x + Math.cos(r) * 19, ey = y + Math.sin(r) * 19, cx = ex + Math.cos(r) * 16, cy = ey + Math.sin(r) * 16;
+  var d = 'M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + fin[0] + ' ' + fin[1];
+  return '<path d="' + d + '" fill="none" stroke="#242d5f" stroke-width="8" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#e0b13a" stroke-width="5" stroke-linecap="round"/>' +
+    '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><rect class="hsd" x="0" y="-3" width="5" height="6" style="stroke-width:1.5"/>' +
+    '<rect class="hsl" x="4" y="-4.5" width="11" height="9" rx="2" style="stroke-width:1.5"/><path class="hf" d="M7.5 -3v6M11 -3v6"/><rect class="hs" x="14.5" y="-3" width="5" height="6" style="stroke-width:1.5"/></g>';
+}
+/* Flechas pequeñas naranjas (el movimiento del plato) */
+function mov(d){ return '<path d="' + d + '" fill="none" stroke="#e8890c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; }
+/* Lija redonda vista de frente: g = tamaño del grano */
+function lija(x, y, g){
+  var s = '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#e0b13a" stroke="#242d5f" stroke-width="2.5"/>', k = 0;
+  for (var yy = -13; yy <= 13; yy += g * 1.5) for (var xx = -13; xx <= 13; xx += g * 1.5){
+    k++; var dx = xx + ((k * 37) % 7 - 3) * g * 0.08, dy = yy + ((k * 53) % 5 - 2) * g * 0.08;
+    if (dx * dx + dy * dy < 12.5 * 12.5) s += '<circle cx="' + (x + dx).toFixed(1) + '" cy="' + (y + dy).toFixed(1) + '" r="' + (g * 0.55).toFixed(2) + '" fill="#8a6a2a"/>';
+  }
+  return s + '<text x="' + x + '" y="' + (y + 34) + '" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600" font-size="11" fill="#242d5f">P' + ({3.6:40, 2.4:80, 1.6:120, 1:240})[g] + '</text>';
+}
+var TIPOS = [
+  { dib: dib('<path class="ha" d="M40 66L44 40Q48 32 60 32H100Q112 32 116 40L120 66Z"/><path class="hf" d="M60 44h40M58 54h44"/>' +
+      '<rect class="hn" x="56" y="20" width="48" height="16" rx="8"/><rect class="hn" x="34" y="64" width="92" height="10" rx="2"/><rect class="hy" x="34" y="73" width="92" height="5"/>' +
+      mov('M60 88h40M64 84l-4 4l4 4M96 84l4 4l-4 4') + aire(120, 52, 0, [164, 30])),
+    n: ["Orbital", "Orbitala"],
+    u: ["Plato cuadrado o rectangular que vibra en pequeños círculos. Para el acabado fino de superficies planas.",
+        "Plato karratua edo laukizuzena, zirkulu txikietan bibratzen duena. Gainazal lauen akabera finerako."] },
+  { dib: dib('<path class="ha" d="M44 64L50 36Q80 24 110 36L116 64Z"/><path class="hf" d="M62 44h36M58 54h44"/><rect class="hn" x="56" y="16" width="48" height="20" rx="10"/>' +
+      '<rect class="hn" x="34" y="62" width="92" height="10" rx="2"/><rect class="hy" x="34" y="71" width="92" height="5"/>' +
+      mov('M50 88A30 6 0 0 0 110 88M106 84l4 4l-5 2') + aire(116, 50, 0, [164, 30])),
+    n: ["Roto-orbital", "Erroto-orbitala"],
+    u: ["Plato redondo que gira y a la vez da pequeños círculos: quita más material y no deja rayas. La más usada.",
+        "Plato biribila, biratu eta aldi berean zirkulu txikiak egiten dituena: material gehiago kentzen du eta ez du marrarik uzten. Erabiliena."] },
+  { dib: dib('<path class="hn" d="M18 44H48L44 76Q43 80 39 80H26Q22 80 22 76Z"/><rect class="ha" x="14" y="28" width="58" height="20" rx="7"/><path class="hf" d="M26 35h24M26 41h24"/>' +
+      '<rect class="hsd" x="72" y="32" width="70" height="12" rx="2"/><circle class="hsd" cx="144" cy="38" r="8"/>' +
+      '<path d="M78 46H144" stroke="#242d5f" stroke-width="7" stroke-linecap="round"/><path d="M78 46H144" stroke="#e0b13a" stroke-width="3.6" stroke-linecap="round"/>' +
+      mov('M92 58h36M124 54l4 4l-4 4') + aire(30, 80, 100, [22, 104])),
+    n: ["De banda (de lima)", "Bandakoa (limakoa)"],
+    u: ["Una banda estrecha de lija da vueltas por un brazo largo. Para rincones, ranuras y quitar rebabas de soldadura.",
+        "Lixa-banda estu bat buelta ematen ari da beso luze batean. Bazterretarako, arteketarako eta soldadura-bizarrak kentzeko."] },
+  { dib: dib(lija(26, 44, 3.6) + lija(62, 44, 2.4) + lija(98, 44, 1.6) + lija(134, 44, 1)),
+    n: ["Lijas de distinto grano", "Ale desberdineko lixak"],
+    u: ["El número es el grano: cuanto más bajo, más gruesa. P40 y P80 desbastan; P120 y P240 dejan la superficie fina.",
+        "Zenbakia alea da: zenbat eta txikiagoa, orduan eta lodiagoa. P40 eta P80 arbastatzeko; P120 eta P240 gainazala fin uzteko."] }
+];
+
+fichaHerramienta({
+  que: ["Lija superficies con un plato que gira o vibra muy deprisa. Quita pintura, óxido, rebabas y deja la pieza lisa.",
+        "Gainazalak lixatzen ditu oso azkar biratzen edo bibratzen duen plater batekin. Pintura, herdoila eta bizarrak kentzen ditu eta pieza leun uzten du."],
+  tipos: TIPOS,
+  gif: "lijadora-neumatica.gif",
+  alt: ["Animación: elegir las lijas de gruesa a fina, apoyar la lijadora plana antes de accionarla, moverla en pasadas cruzadas vista desde arriba y trabajar con aspiración y mascarilla.",
+        "Animazioa: lixak lodienetik finenera aukeratu, lixatzailea lau bermatu eragin aurretik, goitik ikusita pasada gurutzatuetan mugitu eta xurgapenarekin eta maskararekin lan egin."],
+  pasos: [
+    ["Elige el <b>grano</b>: empieza con una lija gruesa (P40-P80) y termina con una fina (P120-P240).",
+     "Aukeratu <b>alea</b>: hasi lixa lodi batekin (P40-P80) eta amaitu fin batekin (P120-P240)."],
+    ["<b>Apoya la lija plana</b> en la pieza y después acciona la palanca. Si la pones en marcha al aire, salta y raya.",
+     "<b>Bermatu lixa lau</b> piezan eta gero eragin palanka. Airean martxan jartzen baduzu, jauzi egiten du eta marratu egiten du."],
+    ["Muévela <b>sin apretar</b>, en pasadas cruzadas: primero a lo largo y luego a lo ancho. El peso de la máquina basta.",
+     "Mugitu <b>sakatu gabe</b>, pasada gurutzatuetan: lehenengo luzetara eta gero zeharka. Makinaren pisua nahikoa da."],
+    ["Trabaja con <b>aspiración</b> y mascarilla: el polvo de lijar es muy fino y se queda en los pulmones.",
+     "Egin lan <b>xurgapenarekin</b> eta maskararekin: lixatzeko hautsa oso fina da eta biriketan geratzen da."]
+  ],
+  truco: ["Entre grano y grano no te saltes más de un número (P80 → P120 → P180): si saltas mucho, quedan las rayas de la lija gruesa.",
+          "Ale batetik bestera ez saltatu zenbaki bat baino gehiago (P80 → P120 → P180): asko saltatzen baduzu, lixa lodiaren marrak geratzen dira."],
+  epis: ["gafas", "mascarilla", "oidos", "guantes"],
+  normas: [
+    ["<b>Desconecta el aire</b> para cambiar la lija.", "<b>Deskonektatu airea</b> lixa aldatzeko."],
+    ["Lija bien centrada y sin roturas; cámbiala cuando ya no corte.", "Lixa ondo erdiratuta eta hautsi gabe; aldatu gehiago mozten ez duenean."],
+    ["Sujeta bien la pieza: con el tornillo de banco o sargentos.", "Lotu ondo pieza: banku-torlojuarekin edo sargentoekin."],
+    ["Pelo recogido y nada colgando cerca del plato.", "Ilea bilduta eta ezer ez zintzilik platerretik gertu."],
+    ["Al soltarla, espera a que el plato pare antes de dejarla.", "Askatzean, itxaron platera gelditu arte utzi aurretik."]
+  ]
+});
+</script>
+</body>
+</html>

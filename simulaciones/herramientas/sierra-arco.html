@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sierra de arco</title>
+<meta name="description" content="Sierra de arco, hojas de dientes gruesos y finos y minisierra: qué hoja elegir, cómo se corta con la sierra de arco y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Sierra de arco" data-eu="Arku-zerra"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100) */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Dientes hacia delante (a la izquierda) en el borde de abajo de una hoja: de x0 a x1, en y, con paso p y alto h */
+function dientes(x0, x1, y, p, h){
+  var d = "M" + x0 + " " + y;
+  for (var x = x0; x < x1 - 0.1; x += p) d += "L" + x.toFixed(1) + " " + (y + h) + "L" + Math.min(x1, x + p).toFixed(1) + " " + y;
+  return d;
+}
+/* Hoja suelta con agujeros en las puntas, y un círculo de detalle con los dientes en grande */
+function hoja(p, P){
+  return '<path class="hsl" d="' + dientes(8, 152, 40, p, 3) + 'V28H8z"/><circle class="hs" cx="14" cy="34" r="3"/><circle class="hs" cx="146" cy="34" r="3"/>' +
+    '<circle cx="80" cy="72" r="24" fill="#fff" stroke="#242d5f" stroke-width="2"/>' +
+    '<clipPath id="c' + P + '"><circle cx="80" cy="72" r="23"/></clipPath>' +
+    '<path class="hsl" clip-path="url(#c' + P + ')" d="' + dientes(40, 120, 72, P, P * 0.75) + 'V52H40z"/>' +
+    '<path d="M80 40l0 8" stroke="#242d5f" stroke-width="1.6" stroke-dasharray="3 2"/>';
+}
+var TIPOS = [
+  { dib: dib('<path class="hn" d="M128 30h14l16 56-14 6-16-38z"/>' +
+      '<rect class="hm" x="10" y="16" width="10" height="62" rx="3"/><rect class="hm" x="10" y="16" width="124" height="10" rx="3"/><rect class="hm" x="124" y="16" width="10" height="62" rx="3"/>' +
+      '<path class="hsl" d="' + dientes(16, 130, 74, 4.5, 3) + 'V66H16z"/><circle class="hsd" cx="17" cy="70" r="2.5"/><circle class="hsd" cx="128" cy="70" r="2.5"/>' +
+      '<path class="hs" d="M9 70l-6-6 3-3 6 6zM9 70l-6 6 3 3 6-6z"/><circle class="hs" cx="9" cy="70" r="3"/>'),
+    n: ["Sierra de arco", "Arku-zerra"],
+    u: ["El arco, con su mango, sujeta la hoja y la tensa con la palomilla. La hoja se cambia según el material.", "Arkuak, bere kirtenarekin, orriari eusten dio eta hegal-azkoinarekin tenkatzen du. Orria materialaren arabera aldatzen da."] },
+  { dib: dib(hoja(8, 14)),
+    n: ["Hoja de dientes gruesos (18 por pulgada)", "Hortz lodiko orria (18 hazbeteko)"],
+    u: ["Para piezas macizas y gruesas, y para metales blandos (aluminio, latón): corta más rápido.", "Pieza trinko eta lodietarako, eta metal bigunetarako (aluminioa, letoia): azkarrago mozten du."] },
+  { dib: dib(hoja(4.5, 8)),
+    n: ["Hoja de dientes finos (32 por pulgada)", "Hortz fineko orria (32 hazbeteko)"],
+    u: ["Para tubo, chapa y perfiles delgados: siempre tiene que haber 3 dientes o más tocando la pieza.", "Hodi, txapa eta profil meheetarako: beti 3 hortz edo gehiago egon behar dira pieza ukitzen."] },
+  { dib: dib('<path class="hsl" d="' + dientes(66, 152, 56, 4.5, 3) + 'V44H66z"/>' +
+      '<path class="hn" d="M8 46c0-8 6-12 14-12h40v32H22c-8 0-14-4-14-12z"/><path class="hs" d="M58 38h18v24H58z"/><circle class="hsd" cx="67" cy="50" r="4"/>'),
+    n: ["Minisierra", "Mini-zerra"],
+    u: ["Un mango que sujeta un trozo de hoja. Para cortes pequeños en sitios estrechos, donde no entra el arco.", "Orri-zati bati eusten dion kirtena. Ebaki txikietarako leku estuetan, arkua sartzen ez den lekuetan."] }
+];
+
+fichaHerramienta({
+  que: ["Sirve para <b>cortar metal a mano</b>: barras, tubos, perfiles y tornillos. El arco tensa la hoja y la hoja, con sus dientes, corta.",
+        "<b>Metala eskuz mozteko</b> balio du: barrak, hodiak, profilak eta torlojuak. Arkuak orria tenkatzen du eta orriak, bere hortzekin, mozten du."],
+  tipos: TIPOS,
+  gif: "sierra-arco.gif",
+  alt: ["Animación: los dientes de la hoja miran hacia delante y la palomilla la tensa; se corta cerca de la mordaza, apretando al empujar y sin apretar al volver.",
+        "Animazioa: orriaren hortzak aurrera begira daude eta hegal-azkoinak tenkatzen du; mordazatik gertu mozten da, bultzatzean estutuz eta itzultzean estutu gabe."],
+  pasos: [
+    ["Monta la hoja con los <b>dientes hacia delante</b> (lejos del mango) y ténsala bien con la palomilla.", "Muntatu orria <b>hortzak aurrera begira</b> (kirtenetik urrun) eta tenkatu ondo hegal-azkoinarekin."],
+    ["Sujeta la pieza en el tornillo de banco y <b>corta cerca de la mordaza</b>: si cortas lejos, la pieza vibra.", "Eutsi pieza banku-torlojuan eta <b>moztu mordazatik gertu</b>: urrun mozten baduzu, piezak bibratu egiten du."],
+    ["La sierra <b>corta al empujar</b>: apriétala un poco y usa <b>toda la hoja</b>, con pasadas largas y tranquilas.", "Zerrak <b>bultzatzean mozten du</b>: estutu pixka bat eta erabili <b>orri osoa</b>, pasada luze eta lasaiekin."],
+    ["<b>Al volver, no aprietes</b>: deja que la hoja resbale. Así los dientes no se gastan.", "<b>Itzultzean, ez estutu</b>: utzi orriari irristatzen. Horrela hortzak ez dira higatzen."]
+  ],
+  truco: ["Unas 40-60 pasadas por minuto. Al final del corte ve más despacio y sujeta el trozo que se va a caer.",
+          "Minutuko 40-60 pasada inguru. Ebakiaren amaieran joan polikiago eta eutsi eroriko den zatiari."],
+  epis: ["gafas", "guantes", "calzado"],
+  normas: [
+    ["Hoja bien tensa y sin dientes rotos: una hoja floja se tuerce y se parte.", "Orria ondo tenkatuta eta hortz hautsirik gabe: orri laxoa okertu eta hautsi egiten da."],
+    ["Si la hoja se rompe, salta: gafas puestas y la otra mano en el arco, nunca delante de la hoja.", "Orria hausten bada, jauzi egiten du: betaurrekoak jantzita eta beste eskua arkuan, inoiz ez orriaren aurrean."],
+    ["La pieza, bien sujeta en el tornillo de banco: nunca la sujetes con la mano ni con el pie.", "Pieza, banku-torlojuan ondo lotuta: inoiz ez eutsi eskuarekin ezta oinarekin ere."],
+    ["El trozo cortado queda caliente y con rebabas: cógelo con guantes y lima las rebabas.", "Moztutako zatia bero eta bizarrekin geratzen da: hartu eskularruekin eta limatu bizarrak."]
+  ]
+});
+</script>
+</body>
+</html>

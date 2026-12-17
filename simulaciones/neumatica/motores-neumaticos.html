@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motores neumáticos</title>
+<meta name="description" content="Motores neumáticos de paletas y de pistones: qué son, cómo giran por dentro (simulación con caudal, freno y sentido de giro), características y símbolos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+<style>
+.txt{font-size:11px;fill:#242d5f;font-weight:600}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:12.5px;color:#5d6382;margin:0}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
+</style>
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Elementos neumáticos" data-eu="Elementu neumatikoak"></p>
+      <h1 data-es="Motores neumáticos" data-eu="Motor neumatikoak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+
+  <!-- 1. Qué es -->
+  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+    <div class="card">
+      <p class="es">Un <span class="clave">motor neumático</span> convierte la energía del <b>aire comprimido</b> en <b>giro</b>. Es lo contrario de un compresor: el compresor gasta giro para comprimir aire, y el motor gasta aire comprimido para dar giro.</p>
+      <p class="eu"><span class="clave">Motor neumatikoak</span> <b>aire konprimituaren</b> energia <b>biraketa</b> bihurtzen du. Konpresorearen alderantzizkoa da: konpresoreak biraketa gastatzen du airea konprimitzeko, eta motorrak aire konprimitua gastatzen du biraketa emateko.</p>
+      <p class="es">Lo llevan dentro las <b>herramientas neumáticas</b> (taladros, amoladoras, llaves de impacto) y también máquinas como cabrestantes, agitadores o mezcladoras.</p>
+      <p class="eu"><b>Erreminta neumatikoek</b> barruan daramate (zulagailuak, arteskak, inpaktu-giltzak), baita kabrestanteak, nahasgailuak edo irabiagailuak bezalako makinek ere.</p>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">De paletas</h3><h3 class="eu">Paletaduna</h3><p class="es">Un rotor descentrado con paletas que se deslizan. Muy rápido (hasta 20 000 rpm) y ligero. El más común.</p><p class="eu">Paleta irristakorrak dituen errotore deszentratua. Oso azkarra (20 000 bira/min arte) eta arina. Ohikoena.</p></div>
+      <div class="card"><h3 class="es">De pistones radiales</h3><h3 class="eu">Pistoi erradialduna</h3><p class="es">Pistones en estrella que empujan un cigüeñal. Lento y con mucho par, arranca con carga.</p><p class="eu">Izar-forman jarritako pistoiak, birabarki-ardatz bat bultzatzen dutenak. Motela eta momentu handikoa, kargarekin abiatzen da.</p></div>
+      <div class="card"><h3 class="es">De pistones axiales</h3><h3 class="eu">Pistoi axialduna</h3><p class="es">Pistones paralelos al eje que empujan un plato inclinado. Compacto y con mucho par.</p><p class="eu">Ardatzarekiko paraleloak diren pistoiak, plater inklinatu bat bultzatzen dutenak. Trinkoa eta momentu handikoa.</p></div>
+      <div class="card"><h3 class="es">De engranajes y turbinas</h3><h3 class="eu">Engranajedunak eta turbinak</h3><p class="es">Engranajes: para mucha potencia. Turbinas: altísima velocidad (fresas de dentista, amoladoras rectas).</p><p class="eu">Engranajeak: potentzia handirako. Turbinak: abiadura oso handia (dentisten fresak, arteska zuzenak).</p></div>
+    </div>
+  </section>
+
+  <!-- 2. Paletas -->
+  <section class="panel" data-tab="paletak" data-es="De paletas" data-eu="Paletaduna" hidden>
+    <figure class="foto-real"><img src="fotos/motor-paletas.webp" alt="Motor de paletas abierto en el taller" loading="lazy"><figcaption data-es="Motor de paletas del taller: se ven las ranuras del rotor" data-eu="Tailerreko paleta-motorra: errotorearen arteketak ikusten dira"></figcaption></figure>
+    <div class="card">
+      <p class="es">El <b>rotor</b> está <b>descentrado</b> dentro del estátor y tiene ranuras con <b>paletas</b> que salen al girar y rozan la pared. Entre paleta y paleta quedan <b>cámaras</b>: el aire entra en la cámara que está creciendo y empuja la paleta. Por abajo, donde la cámara es más grande, el aire sale al escape.</p>
+      <p class="eu"><b>Errotorea</b> estatorearen barruan <b>deszentratuta</b> dago eta arteketan <b>paletak</b> ditu, biratzean atera eta horma igurzten dutenak. Paleta batetik bestera <b>ganberak</b> geratzen dira: airea hazten ari den ganberan sartzen da eta paleta bultzatzen du. Behean, ganbera handiena den lekuan, airea iheserantz ateratzen da.</p>
+    </div>
+    <figure class="fig"><svg id="svg-p" viewBox="0 0 340 250" role="img" aria-label="Simulación del motor de paletas"></svg></figure>
+    <p class="ley"><span><i style="background:#ffc98a"></i><span data-es="aire a presión" data-eu="presiodun airea"></span></span><span><i style="background:#dbe9f8"></i><span data-es="aire al escape" data-eu="ihesera doan airea"></span></span></p>
+    <div class="lectura-g"><div><small data-es="Velocidad" data-eu="Abiadura"></small><b id="p-v"></b></div><div><small data-es="Sentido" data-eu="Noranzkoa"></small><b id="p-s"></b></div><div><small data-es="Estado" data-eu="Egoera"></small><b id="p-e"></b></div></div>
+    <div class="mandos">
+      <button class="boton" id="p-giro" data-es="Cambiar el sentido de giro" data-eu="Aldatu biraketa-noranzkoa"></button>
+      <div class="deslizador"><label><span data-es="Caudal de aire" data-eu="Aire-emaria"></span><output id="p-ct"></output></label><input id="p-c" type="range" min="0" max="100" value="60"></div>
+      <div class="deslizador"><label><span data-es="Freno (carga en el eje)" data-eu="Balazta (ardatzeko karga)"></span><output id="p-ft"></output></label><input id="p-f" type="range" min="0" max="100" value="0"></div>
+    </div>
+  </section>
+
+  <!-- 3. Pistones -->
+  <section class="panel" data-tab="pistoiak" data-es="De pistones" data-eu="Pistoiduna" hidden>
+    <figure class="foto-real"><img src="fotos/motor-pistones.webp" alt="Motor de pistones axiales cortado en el taller" loading="lazy"><figcaption data-es="Motor de pistones axiales del taller, cortado" data-eu="Tailerreko pistoi axialeko motorra, ebakita"></figcaption></figure>
+    <div class="card">
+      <p class="es">Cada <b>pistón</b> recibe aire por turnos: un <b>distribuidor giratorio</b> (en el centro) da aire al pistón que tiene que bajar y abre el escape del que sube. Los pistones empujan las bielas y hacen girar el <b>cigüeñal</b>. En la simulación están en estrella (radiales); en el de la foto son paralelos al eje (axiales) y empujan un plato inclinado, pero la idea es la misma.</p>
+      <p class="eu"><b>Pistoi</b> bakoitzak txandaka hartzen du airea: <b>banatzaile birakari</b> batek (erdian) jaitsi behar duen pistoiari ematen dio airea eta igotzen ari denaren ihesa irekitzen du. Pistoiek bielak bultzatzen dituzte eta <b>birabarki-ardatza</b> biraraziten dute. Simulazioan izar-forman daude (erradialak); argazkikoan ardatzarekiko paraleloak dira (axialak) eta plater inklinatu bat bultzatzen dute, baina ideia bera da.</p>
+    </div>
+    <figure class="fig"><svg id="svg-k" viewBox="0 0 340 250" role="img" aria-label="Simulación del motor de pistones radiales"></svg></figure>
+    <p class="ley"><span><i style="background:#ffc98a"></i><span data-es="aire a presión: el pistón empuja" data-eu="presiodun airea: pistoiak bultzatzen du"></span></span><span><i style="background:#dbe9f8"></i><span data-es="escape: el pistón vuelve" data-eu="ihesa: pistoia itzultzen da"></span></span></p>
+    <div class="lectura-g"><div><small data-es="Velocidad" data-eu="Abiadura"></small><b id="k-v"></b></div><div><small data-es="Sentido" data-eu="Noranzkoa"></small><b id="k-s"></b></div><div><small data-es="Estado" data-eu="Egoera"></small><b id="k-e"></b></div></div>
+    <div class="mandos">
+      <button class="boton" id="k-giro" data-es="Cambiar el sentido de giro" data-eu="Aldatu biraketa-noranzkoa"></button>
+      <div class="deslizador"><label><span data-es="Caudal de aire" data-eu="Aire-emaria"></span><output id="k-ct"></output></label><input id="k-c" type="range" min="0" max="100" value="60"></div>
+      <div class="deslizador"><label><span data-es="Freno (carga en el eje)" data-eu="Balazta (ardatzeko karga)"></span><output id="k-ft"></output></label><input id="k-f" type="range" min="0" max="100" value="0"></div>
+    </div>
+  </section>
+
+  <!-- 4. Características -->
+  <section class="panel" data-tab="ezaugarriak" data-es="Características" data-eu="Ezaugarriak" hidden>
+    <div class="tabla">
+      <table>
+        <thead><tr><th></th><th data-es="Paletas" data-eu="Paletak"></th><th data-es="Pistones" data-eu="Pistoiak"></th></tr></thead>
+        <tbody>
+          <tr><th data-es="Velocidad" data-eu="Abiadura"></th><td data-es="Alta (hasta 20 000 rpm)" data-eu="Handia (20 000 bira/min arte)"></td><td data-es="Baja (hasta unas 3000 rpm)" data-eu="Txikia (3000 bira/min inguru arte)"></td></tr>
+          <tr><th data-es="Par" data-eu="Momentua"></th><td data-es="Pequeño" data-eu="Txikia"></td><td data-es="Grande, también al arrancar" data-eu="Handia, abiatzean ere bai"></td></tr>
+          <tr><th data-es="Peso y tamaño" data-eu="Pisua eta tamaina"></th><td data-es="Ligero y pequeño" data-eu="Arina eta txikia"></td><td data-es="Más pesado" data-eu="Astunagoa"></td></tr>
+          <tr><th data-es="Se usa en" data-eu="Non erabiltzen den"></th><td data-es="Herramientas: taladros, amoladoras, atornilladores" data-eu="Erremintak: zulagailuak, arteskak, torlojugailuak"></td><td data-es="Cabrestantes, mezcladoras, arranque de motores" data-eu="Kabrestanteak, nahasgailuak, motorren abiarazlea"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rejilla">
+      <div class="card"><h3 class="es">Se regulan con el aire</h3><h3 class="eu">Airearekin erregulatzen dira</h3><p class="es">Con un <b>regulador de caudal</b> cambias la velocidad; con un <b>regulador de presión</b>, el par (la fuerza de giro).</p><p class="eu"><b>Emari-erregulagailu</b> batekin abiadura aldatzen duzu; <b>presio-erregulagailu</b> batekin, momentua (biraketa-indarra).</p></div>
+      <div class="card"><h3 class="es">Se pueden frenar hasta pararlos</h3><h3 class="eu">Gelditu arte balaztatu daitezke</h3><p class="es">Si la carga es muy grande, el motor se para y <b>no se quema</b>: cuando baja la carga, sigue girando.</p><p class="eu">Karga oso handia bada, motorra gelditu egiten da eta <b>ez da erretzen</b>: karga jaistean, biratzen jarraitzen du.</p></div>
+      <div class="card"><h3 class="es">Reversibles y seguros</h3><h3 class="eu">Itzulgarriak eta seguruak</h3><p class="es">Cambian de sentido al cambiar la entrada de aire. No hacen chispas: sirven en sitios con riesgo de explosión o mojados.</p><p class="eu">Noranzkoa aldatzen dute aire-sarrera aldatzean. Ez dute txinpartarik egiten: leherketa-arriskua duten edo bustita dauden lekuetan balio dute.</p></div>
+      <div class="card"><h3 class="es">Mantenimiento</h3><h3 class="eu">Mantentzea</h3><p class="es">Aire <b>filtrado, seco y lubricado</b> (unidad de mantenimiento). Las paletas se gastan y se cambian. Silenciador en el escape.</p><p class="eu">Aire <b>iragazia, lehorra eta lubrifikatua</b> (mantentze-unitatea). Paletak higatu egiten dira eta aldatu egiten dira. Isilgailua ihesean.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Símbolos -->
+  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+    <div class="simbolos">
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="55" cy="47" r="24"/><path class="s-l" d="M48 26h14l-7 11z"/><path class="s-l" d="M55 23V6M79 44h24M79 50h24"/></svg><b data-es="Motor neumático, un sentido" data-eu="Motor neumatikoa, noranzko bakarra"></b><small data-es="triángulo hacia dentro: recibe aire" data-eu="triangelua barrura: airea hartzen du"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="55" cy="45" r="24"/><path class="s-l" d="M48 24h14l-7 11zM48 66h14l-7-11z"/><path class="s-l" d="M55 21V4M55 69v17M79 42h24M79 48h24"/></svg><b data-es="Motor neumático, dos sentidos" data-eu="Motor neumatikoa, bi noranzko"></b><small data-es="el aire puede entrar por los dos lados" data-eu="airea bi aldeetatik sar daiteke"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="55" cy="47" r="24"/><path class="s-l" d="M48 26h14l-7 11z"/><path class="s-l" d="M55 23V6M79 44h24M79 50h24M30 72l50-50M80 22l-9 2M80 22l-2 9"/></svg><b data-es="De cilindrada variable" data-eu="Zilindrada aldakorrekoa"></b><small data-es="flecha cruzada: se puede regular" data-eu="gurutzatutako gezia: erregula daiteke"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="60" cy="48" r="24"/><path class="s-l" d="M60 24l10 16H50z"/><path class="s-l" d="M60 24V6M84 48h14M84 44v8"/></svg><b data-es="Compara: compresor" data-eu="Alderatu: konpresorea"></b><small data-es="triángulo hacia fuera: da aire" data-eu="triangelua kanpora: airea ematen du"></small></div>
+    </div>
+    <p class="nota es">Fíjate en el triángulo: en el motor apunta <b>hacia dentro</b> (el aire entra y lo mueve) y en el compresor <b>hacia fuera</b> (el aire sale).</p>
+    <p class="nota eu">Begiratu triangeluari: motorrean <b>barrura</b> begira dago (airea sartu eta mugitzen du) eta konpresorean <b>kanpora</b> (airea ateratzen da).</p>
+  </section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PI = Math.PI, NAR = "#ffc98a", AZU = "#dbe9f8", MAR = "#242d5f";
+  function f(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+  function miles(v){ return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  /* Cada motor guarda su ángulo, su sentido de giro (+1 horario, -1 antihorario) y sus mandos */
+  function motor(pre, vmax, vista, pintar){
+    var M = { ang: 0, dir: 1, vmax: vmax, vista: vista };
+    function textos(){
+      $(pre + "-ct").textContent = $(pre + "-c").value + " %";
+      $(pre + "-ft").textContent = $(pre + "-f").value + " %";
+    }
+    $(pre + "-c").addEventListener("input", textos);
+    $(pre + "-f").addEventListener("input", textos);
+    $(pre + "-giro").addEventListener("click", function(){ M.dir = -M.dir; });
+    alCambiarIdioma(textos);
+    M.paso = function(dt, t){
+      var c = +$(pre + "-c").value / 100, fr = +$(pre + "-f").value / 100;
+      // La velocidad sube con el caudal y baja con el freno; con freno al 100 % se para
+      var v = c * Math.max(0, 1 - fr);
+      M.ang += M.dir * v * M.vista * 2 * PI * dt;
+      $(pre + "-v").textContent = miles(v * M.vmax) + " rpm";
+      $(pre + "-s").textContent = M.dir > 0 ? T("Horario ↻", "Erlojuaren norantzan ↻") : T("Antihorario ↺", "Erlojuaren aurka ↺");
+      $(pre + "-e").textContent = c === 0 ? T("Sin aire", "Airerik gabe") : v === 0 ? T("Frenado: no se quema", "Balaztatuta: ez da erretzen") : T("Girando", "Biratzen");
+      pintar(M, c, v, t);
+    };
+    textos();
+    return M;
+  }
+
+  /* Puntitos de aire que corren por un tubo, de (x1,y1) a (x2,y2) */
+  function aire(x1, y1, x2, y2, t, vel, col){
+    var s = "";
+    for (var i = 0; i < 4; i++) {
+      var u = ((t * vel + i / 4) % 1 + 1) % 1;
+      s += '<circle cx="' + (x1 + (x2 - x1) * u) + '" cy="' + (y1 + (y2 - y1) * u) + '" r="2.6" fill="' + col + '"/>';
+    }
+    return s;
+  }
+  function flechaGiro(cx, cy, r, dir){
+    var a1 = -150 * PI / 180, a2 = -30 * PI / 180;
+    var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+    var px = dir > 0 ? x2 : x1, py = dir > 0 ? y2 : y1, ang = dir > 0 ? a2 + PI / 2 : a1 - PI / 2;
+    var s = '<path d="M' + x1 + ' ' + y1 + 'A' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + y2 + '" fill="none" stroke="#f39200" stroke-width="3.5"/>';
+    var bx = Math.cos(ang), by = Math.sin(ang);
+    s += '<path d="M' + (px + bx * 9) + ' ' + (py + by * 9) + 'L' + (px - by * 6) + ' ' + (py + bx * 6) + 'L' + (px + by * 6) + ' ' + (py - bx * 6) + 'Z" fill="#f39200"/>';
+    return s;
+  }
+
+  /* ---------- MOTOR DE PALETAS ----------
+     Estátor: círculo de radio R con centro (cx,cy). Rotor: radio r, descentrado hacia arriba
+     (toca el estátor arriba). Cada paleta sale del rotor hasta tocar la pared del estátor. */
+  var CX = 150, CY = 128, R = 78, E = 16, RR = R - E, N = 6;
+  function hastaPared(th){
+    // distancia desde el centro del rotor (CX, CY-E) hasta el estátor en la dirección th
+    var ux = Math.cos(th), uy = Math.sin(th), cxr = 0, cyr = -E;
+    var b = cxr * ux + cyr * uy;
+    return -b + Math.sqrt(b * b - (cxr * cxr + cyr * cyr) + R * R);
+  }
+  function pt(th, d){ return (CX + d * Math.cos(th)) + " " + (CY - E + d * Math.sin(th)); }
+  function paletas(M, c, v, t){
+    var dir = M.dir, s = "";
+    // carcasa y conexiones: A (arriba derecha), B (arriba izquierda), escape (abajo)
+    var A = -55 * PI / 180, B = -125 * PI / 180;
+    var entra = dir > 0 ? A : B, sale = dir > 0 ? B : A;
+    s += '<circle cx="' + CX + '" cy="' + CY + '" r="' + (R + 14) + '" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+    [[A, "A"], [B, "B"]].forEach(function(p){
+      var x = CX + (R + 6) * Math.cos(p[0]), y = CY + (R + 6) * Math.sin(p[0]);
+      var x2 = CX + (R + 44) * Math.cos(p[0]), y2 = CY + (R + 44) * Math.sin(p[0]);
+      var col = p[0] === entra && c > 0 ? NAR : AZU;
+      s += '<path d="M' + x + ' ' + y + 'L' + x2 + ' ' + y2 + '" stroke="' + MAR + '" stroke-width="16" stroke-linecap="round"/><path d="M' + x + ' ' + y + 'L' + x2 + ' ' + y2 + '" stroke="' + col + '" stroke-width="11" stroke-linecap="round"/>';
+      s += '<text class="txt" x="' + (x2 + (p[0] === A ? 8 : -18)) + '" y="' + (y2 - 4) + '">' + p[1] + '</text>';
+    });
+    s += '<path d="M' + CX + ' ' + (CY + R + 4) + 'V' + (CY + R + 34) + '" stroke="' + MAR + '" stroke-width="18"/><path d="M' + CX + ' ' + (CY + R + 4) + 'V' + (CY + R + 34) + '" stroke="' + AZU + '" stroke-width="13"/>';
+    s += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="' + AZU + '" stroke="' + MAR + '" stroke-width="2"/>';
+    // cámaras entre paletas: naranja las que van de la entrada hacia abajo (llenándose de aire)
+    var paso = 2 * PI / N;
+    for (var k = 0; k < N; k++) {
+      var a1 = M.ang + k * paso, a2 = a1 + paso, pts = [];
+      for (var j = 0; j <= 10; j++) pts.push(pt(a1 + paso * j / 10, RR));
+      for (j = 10; j >= 0; j--) { var th = a1 + paso * j / 10; pts.push(pt(th, hastaPared(th))); }
+      // ángulo medio de la cámara visto desde arriba: 0 = punto de contacto (arriba)
+      var mid = ((a1 + paso / 2 + PI / 2) % (2 * PI) + 2 * PI) % (2 * PI);
+      if (dir < 0) mid = 2 * PI - mid;
+      var presion = c > 0 && mid > 0.35 && mid < PI * 0.92;
+      s += '<path d="M' + pts.join("L") + 'Z" fill="' + (presion ? NAR : AZU) + '" stroke="none"/>';
+    }
+    // rotor y paletas
+    s += '<circle cx="' + CX + '" cy="' + (CY - E) + '" r="' + RR + '" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="2"/>';
+    for (k = 0; k < N; k++) {
+      var th2 = M.ang + k * paso, d = hastaPared(th2);
+      s += '<path d="M' + pt(th2, RR - 26) + 'L' + pt(th2, RR) + '" stroke="#5c6575" stroke-width="9"/>';
+      s += '<path d="M' + pt(th2, RR - 24) + 'L' + pt(th2, d - 1) + '" stroke="#ebb400" stroke-width="6" stroke-linecap="butt"/>';
+    }
+    s += '<circle cx="' + CX + '" cy="' + (CY - E) + '" r="13" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/><circle cx="' + CX + '" cy="' + (CY - E) + '" r="4" fill="' + MAR + '"/>';
+    // aire: entra por A o B, sale por abajo y por la otra conexión
+    if (c > 0) {
+      var xe = CX + (R + 44) * Math.cos(entra), ye = CY + (R + 44) * Math.sin(entra), xi = CX + (R + 8) * Math.cos(entra), yi = CY + (R + 8) * Math.sin(entra);
+      s += aire(xe, ye, xi, yi, t, 0.9 * c + 0.2, "#c25e00");
+      s += aire(CX, CY + R + 6, CX, CY + R + 34, t, 0.9 * c + 0.2, "#3a7bd5");
+    }
+    s += '<text class="txt" x="' + (CX + 14) + '" y="' + (CY + R + 30) + '">' + T("escape", "ihesa") + '</text>';
+    s += '<text class="txt" x="' + (CX + R + 26) + '" y="' + (CY + 6) + '">' + T("estátor", "estatorea") + '</text>';
+    s += '<text class="txt" x="' + (CX + R + 26) + '" y="' + (CY + 22) + '" style="fill:#b45f00">' + T("paletas", "paletak") + '</text>';
+    s += '<text class="txt" x="' + (CX + R + 26) + '" y="' + (CY + 38) + '" style="fill:#5c6575">' + T("rotor descentrado", "errotore deszentratua") + '</text>';
+    if (v > 0) s += flechaGiro(CX, CY - E, 32, dir);
+    $("svg-p").innerHTML = s;
+  }
+
+  /* ---------- MOTOR DE PISTONES RADIALES ----------
+     5 cilindros en estrella. Posición del pistón: s = rc·cos(θ-α) + √(L² - rc²·sin²(θ-α)).
+     Empuja (aire a presión) el pistón que va hacia el centro. */
+  var KX = 150, KY = 128, RC = 16, L = 56, NK = 5;
+  function pistones(M, c, v, t){
+    var dir = M.dir, s = "", th = M.ang;
+    var cp = [KX + RC * Math.cos(th), KY + RC * Math.sin(th)];
+    for (var k = 0; k < NK; k++) {
+      var al = -PI / 2 + k * 2 * PI / NK, ux = Math.cos(al), uy = Math.sin(al), px = -uy, py = ux;
+      var co = Math.cos(th - al), si = Math.sin(th - al);
+      var sp = RC * co + Math.sqrt(L * L - RC * RC * si * si);
+      var empuja = c > 0 && dir * si > 0.05;       // el pistón va hacia dentro
+      function P(d, w){ return (KX + ux * d + px * w) + " " + (KY + uy * d + py * w); }
+      // cilindro (pared), cámara de aire y culata
+      s += '<path d="M' + P(36, -17) + 'L' + P(104, -17) + 'L' + P(104, 17) + 'L' + P(36, 17) + 'Z" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
+      s += '<path d="M' + P(sp + 12, -12) + 'L' + P(100, -12) + 'L' + P(100, 12) + 'L' + P(sp + 12, 12) + 'Z" fill="' + (empuja ? NAR : AZU) + '"/>';
+      s += '<path d="M' + P(100, -17) + 'L' + P(108, -17) + 'L' + P(108, 17) + 'L' + P(100, 17) + 'Z" fill="#5c6575" stroke="' + MAR + '" stroke-width="1.5"/>';
+      // biela y pistón
+      s += '<path d="M' + cp[0] + ' ' + cp[1] + 'L' + P(sp, 0) + '" stroke="#5c6575" stroke-width="5" stroke-linecap="round"/>';
+      s += '<path d="M' + P(sp - 6, -12) + 'L' + P(sp + 12, -12) + 'L' + P(sp + 12, 12) + 'L' + P(sp - 6, 12) + 'Z" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.5"/>';
+      s += '<circle cx="' + (KX + ux * sp) + '" cy="' + (KY + uy * sp) + '" r="2.5" fill="' + MAR + '"/>';
+      if (empuja && v > 0) {
+        var m = (sp + 12 + 100) / 2;
+        s += '<path d="M' + P(m + 8, 0) + 'L' + P(m - 6, 0) + '" stroke="#c25e00" stroke-width="2.5"/><path d="M' + P(m - 10, 0) + 'L' + P(m - 3, -4) + 'L' + P(m - 3, 4) + 'Z" fill="#c25e00"/>';
+      }
+    }
+    // cárter, distribuidor giratorio y muñequilla del cigüeñal
+    s += '<circle cx="' + KX + '" cy="' + KY + '" r="38" fill="#e3e8ef" stroke="' + MAR + '" stroke-width="2"/>';
+    // el distribuidor da aire a los cilindros que quedan por detrás de la muñequilla (los que empujan)
+    var lado = dir > 0 ? 1 : -1, ini = th - 0.1 * lado, fin = th - (PI - 0.1) * lado;
+    var x1 = KX + 26 * Math.cos(ini), y1 = KY + 26 * Math.sin(ini), x2 = KX + 26 * Math.cos(fin), y2 = KY + 26 * Math.sin(fin);
+    if (c > 0) s += '<path d="M' + KX + ' ' + KY + 'L' + x1 + ' ' + y1 + 'A26 26 0 0 ' + (lado > 0 ? 0 : 1) + ' ' + x2 + ' ' + y2 + 'Z" fill="' + NAR + '" opacity=".85"/>';
+    s += '<circle cx="' + KX + '" cy="' + KY + '" r="26" fill="none" stroke="' + MAR + '" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    s += '<path d="M' + KX + ' ' + KY + 'L' + cp[0] + ' ' + cp[1] + '" stroke="' + MAR + '" stroke-width="8" stroke-linecap="round"/>';
+    s += '<circle cx="' + KX + '" cy="' + KY + '" r="7" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/><circle cx="' + cp[0] + '" cy="' + cp[1] + '" r="5" fill="#ebb400" stroke="' + MAR + '" stroke-width="1.5"/>';
+    if (v > 0) s += flechaGiro(KX, KY, 48, dir);
+    s += '<text class="txt" x="262" y="40">' + T("cilindro", "zilindroa") + '</text>';
+    s += '<text class="txt" x="262" y="56" style="fill:#5c6575">' + T("pistón y biela", "pistoia eta biela") + '</text>';
+    s += '<text class="txt" x="262" y="72" style="fill:#b45f00">' + T("distribuidor", "banatzailea") + '</text>';
+    s += '<text class="txt" x="262" y="88">' + T("cigüeñal", "birabarkia") + '</text>';
+    $("svg-k").innerHTML = s;
+  }
+
+  var MP = motor("p", 20000, 1.6, paletas), MK = motor("k", 3000, 0.7, pistones);
+  var ult = performance.now();
+  function bucle(t){
+    var dt = Math.min((t - ult) / 1000, 0.1); ult = t;
+    // Solo se anima la pestaña que se ve
+    if (!$("svg-p").closest(".panel").hidden) MP.paso(dt, t / 1000);
+    if (!$("svg-k").closest(".panel").hidden) MK.paso(dt, t / 1000);
+    requestAnimationFrame(bucle);
+  }
+  MP.paso(0, 0); MK.paso(0, 0);
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

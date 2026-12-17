@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Destornilladores</title>
+<meta name="description" content="Destornillador plano, Phillips, Pozidriv, Torx, aislado de 1000 V, de precisión y portapuntas: para qué sirve cada uno, cómo se usa y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Destornilladores" data-eu="Bihurkinak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100): mango a la izquierda y punta a la derecha.
+   En el círculo de arriba, la cabeza del tornillo vista desde arriba (la huella que le corresponde). */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+var MANGO = '<rect class="hm" x="6" y="52" width="58" height="26" rx="11"/><rect class="hn" x="18" y="52" width="34" height="26" rx="5"/>' +
+  '<path class="hf" d="M24 58v14M32 58v14M40 58v14M48 58v14"/><rect class="hsd" x="64" y="58" width="8" height="14" rx="2"/>';
+function vast(x2){ return '<rect class="hs" x="72" y="61.5" width="' + (x2 - 72) + '" height="7"/>'; }
+var PUNTA_PH = '<path class="hs" d="M138 61.5L148 62.5L154 65L148 67.5L138 68.5Z"/><path class="hf" d="M141 65h10"/>';
+function cabeza(dentro, r){ r = r || 19; return '<circle class="hs" cx="128" cy="25" r="' + r + '"/>' + dentro; }
+var CRUZ = '<path class="hn" d="M117 22.5h22v5h-22zM125.5 14h5v22h-5z"/>';
+var TIPOS = [
+  { dib: dib(MANGO + vast(136) + '<path class="hs" d="M136 61.5L150 58V72L136 68.5Z"/>' + cabeza('<rect class="hn" x="113" y="22" width="30" height="6"/>')),
+    n: ["Plano", "Laua"],
+    u: ["Para tornillos con ranura. La punta tiene que ser tan ancha como la ranura y entrar justa en ella.",
+        "Arteka duten torlojuetarako. Puntak artekak bezain zabala izan behar du eta justu sartu behar du."] },
+  { dib: dib(MANGO + vast(138) + PUNTA_PH + cabeza(CRUZ)),
+    n: ["Phillips (PH)", "Phillips (PH)"],
+    u: ["Punta de estrella para la cruz Phillips. Medidas PH0, PH1, PH2 y PH3: la PH2 es la más usada.",
+        "Phillips gurutzerako izar-punta. Neurriak: PH0, PH1, PH2 eta PH3; PH2 da gehien erabiltzen dena."] },
+  { dib: dib(MANGO + vast(138) + PUNTA_PH + '<path class="hf" d="M142 63l6 1M142 67l6-1"/>' + cabeza(CRUZ + '<path d="M121 18.5l3.5 3.5M135 18.5l-3.5 3.5M121 31.5l3.5-3.5M135 31.5l-3.5-3.5" stroke="#2d3340" stroke-width="1.8" stroke-linecap="round"/>')),
+    n: ["Pozidriv (PZ)", "Pozidriv (PZ)"],
+    u: ["Parece una Phillips, pero la cruz lleva unas rayitas entre los brazos y agarra mejor. No mezcles PH y PZ: la punta se sale.",
+        "Phillips baten antza du, baina gurutzeak marratxo batzuk ditu besoen artean eta hobeto heltzen du. Ez nahastu PH eta PZ: punta atera egiten da."] },
+  { dib: dib(MANGO + vast(138) + '<path class="hs" d="M138 60.5H151L154 63V67L151 69.5H138Z"/><path class="hf" d="M140 63.5h11M140 66.5h11"/>' +
+      cabeza('<polygon class="hn" points="128,13 131.5,19 138.4,19 135,25 138.4,31 131.5,31 128,37 124.5,31 117.6,31 121,25 117.6,19 124.5,19"/>')),
+    n: ["Torx", "Torx"],
+    u: ["Estrella de 6 puntas (T10, T20, T25…). Transmite mucha fuerza sin salirse: coches, máquinas y electrodomésticos.",
+        "6 puntako izarra (T10, T20, T25…). Indar handia transmititzen du atera gabe: autoak, makinak eta etxetresna elektrikoak."] },
+  { dib: dib('<rect class="hr" x="6" y="52" width="60" height="26" rx="11"/><rect class="hy" x="18" y="52" width="30" height="26" rx="4"/>' +
+      '<path class="hf" d="M26 58v14M33 58v14M40 58v14"/><rect class="hr" x="64" y="59.5" width="72" height="11" rx="3"/>' +
+      '<path class="hs" d="M136 61.5L150 59V71L136 68.5Z"/>' +
+      '<rect class="hy" x="110" y="8" width="36" height="34" rx="4"/><path class="hn" d="M128 13l8 12h-16zM128 25l8 12h-16z"/>'),
+    n: ["Aislado 1000 V", "Isolatua 1000 V"],
+    u: ["Mango y barra forrados de aislante, con el símbolo del doble triángulo. Para cuadros eléctricos, y siempre sin tensión.",
+        "Kirtena eta barra isolatzailez estalita, triangelu bikoitzaren ikurrarekin. Koadro elektrikoetarako, eta beti tentsiorik gabe."] },
+  { dib: dib('<rect class="hsd" x="20" y="57" width="10" height="16" rx="3"/><rect class="ha" x="30" y="58" width="56" height="14" rx="4"/>' +
+      '<path class="hf" d="M38 58v14M44 58v14M50 58v14M56 58v14M62 58v14M68 58v14M74 58v14"/>' +
+      '<rect class="hs" x="86" y="63.5" width="52" height="3"/><path class="hs" d="M138 63.5L145 64.5L148 65L145 65.5L138 66.5Z"/>' +
+      '<circle class="hs" cx="128" cy="27" r="11"/><path class="hn" d="M122 26h12v2.4h-12zM126.8 21h2.4v12h-2.4z"/>'),
+    n: ["De precisión", "Doitasunekoa"],
+    u: ["Pequeños, con la tapa de atrás que gira: la apoyas en la palma y giras con los dedos. Para gafas, móviles y electrónica.",
+        "Txikiak, atzeko tapa biraka dutela: esku-ahurrean bermatu eta hatzekin biratzen duzu. Betaurrekoetarako, mugikorretarako eta elektronikarako."] },
+  { dib: dib(MANGO + vast(118) + '<rect class="hsd" x="118" y="59" width="14" height="12" rx="2"/>' +
+      '<path class="hs" d="M132 61.5H142L150 63.5L154 65L150 66.5L142 68.5H132Z"/>' +
+      '<rect class="hs" x="108" y="12" width="20" height="7"/><path class="hs" d="M128 12.5L137 14V17L128 18.5Z"/><path class="hf" d="M113 12v7M118 12v7"/>' +
+      '<rect class="hs" x="108" y="25" width="20" height="7"/><path class="hs" d="M128 25.5L134 26.5L138 28.5L134 30.5L128 31.5Z"/><path class="hf" d="M113 25v7M118 25v7"/>' +
+      '<rect class="hs" x="108" y="38" width="20" height="7"/><path class="hs" d="M128 38.5H137V44.5H128Z"/><path class="hf" d="M129 41.5h7M113 38v7M118 38v7"/>'),
+    n: ["Portapuntas", "Punta-euskarria"],
+    u: ["Un mango con imán en la punta y puntas que se cambian (planas, PH, PZ, Torx, Allen). Muchas medidas en poco sitio.",
+        "Muturrean imana duen kirtena eta aldatzen diren puntak (lauak, PH, PZ, Torx, Allen). Neurri asko leku gutxian."] }
+];
+
+fichaHerramienta({
+  que: ["Sirven para <b>apretar y aflojar tornillos</b> que tienen una ranura o una huella en la cabeza. Cada huella necesita su punta y su medida.",
+        "Buruan arteka edo aztarna duten <b>torlojuak estutu eta askatzeko</b> balio dute. Aztarna bakoitzak bere punta eta bere neurria behar ditu."],
+  tipos: TIPOS,
+  gif: "destornilladores.gif",
+  alt: ["Animación: en la lupa se ve que la punta pequeña no llena la huella y la buena sí; después se empuja y se gira a derechas y el tornillo entra; al final, con la punta pequeña e inclinada, se sale y redondea la huella.",
+        "Animazioa: lupan ikusten da punta txikiak ez duela aztarna betetzen eta egokiak bai; gero bultzatu eta eskuinera biratzen da eta torlojua sartu egiten da; azkenik, punta txiki eta okertuarekin, atera egiten da eta aztarna biribiltzen du."],
+  pasos: [
+    ["Elige la punta que <b>llena la huella</b> del tornillo: ni más pequeña ni de otro tipo.", "Aukeratu torlojuaren <b>aztarna betetzen duen</b> punta: ez txikiagoa, ez beste mota batekoa."],
+    ["<b>Empuja y gira</b> a la vez, con el destornillador recto. A derechas (como el reloj) aprieta; a izquierdas afloja.",
+     "<b>Bultzatu eta biratu</b> aldi berean, bihurkina zuzen dagoela. Eskuinera (erlojuak bezala) estutzen da; ezkerrera askatzen da."],
+    ["Con la punta pequeña, gastada o torcida, se sale y redondea la huella: luego el tornillo no hay quien lo saque.",
+     "Punta txikiarekin, higatuarekin edo okertuarekin, atera egiten da eta aztarna biribiltzen du: gero torlojua ezin da atera.", "mal"]
+  ],
+  truco: ["Empuja más de lo que giras: así la punta no se sale. Si el tornillo está muy duro, usa un destornillador de mango más grueso.",
+          "Biratu baino gehiago bultzatu: horrela punta ez da ateratzen. Torlojua oso gogor badago, erabili kirten lodiagoko bihurkina."],
+  epis: ["gafas", { id: "guantes", n: ["Guantes si hay aristas", "Eskularruak ertzak badaude"] }],
+  normas: [
+    ["No lo uses como palanca, cincel ni punzón: la punta se dobla o se rompe.", "Ez erabili palanka, zizel edo puntzoi gisa: punta okertu edo hautsi egiten da."],
+    ["No sujetes la pieza con la mano delante de la punta: si se escapa, te la clavas. Sujeta la pieza en el tornillo de banco.",
+     "Ez eutsi piezari eskuz puntaren aurrean: ihes egiten badu, sartu egingo zaizu. Lotu pieza banku-torlojuan."],
+    ["En instalaciones eléctricas, solo destornilladores aislados de 1000 V y siempre sin tensión.", "Instalazio elektrikoetan, 1000 V-eko bihurkin isolatuak bakarrik eta beti tentsiorik gabe."],
+    ["Mango roto o punta gastada: retíralo y avisa al profesor.", "Kirtena hautsita edo punta higatuta: kendu erabileratik eta abisatu irakasleari."]
+  ]
+});
+</script>
+</body>
+</html>

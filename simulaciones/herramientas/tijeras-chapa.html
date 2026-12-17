@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tijeras de chapa</title>
+<meta name="description" content="Tijeras de corte recto, a izquierdas, a derechas, de hojalatero y cizalla de palanca: para qué sirve cada una, cómo se corta la chapa y EPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../comun/ficha.css">
+</head>
+<body>
+<main class="ficha">
+  <header class="cab">
+    <div class="cab-t">
+      <p class="tema" data-es="Herramientas manuales" data-eu="Eskuzko erremintak"></p>
+      <h1 data-es="Tijeras de chapa" data-eu="Txapa-guraizeak"></h1>
+    </div>
+    <button type="button" class="idioma"></button>
+  </header>
+  <nav class="pestanas"></nav>
+  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak"></section>
+  <section class="panel" data-tab="erabilera" data-es="Cómo se usa" data-eu="Nola erabili" hidden></section>
+  <section class="panel" data-tab="segurtasuna" data-es="Seguridad y EPIs" data-eu="Segurtasuna eta NBEak" hidden></section>
+</main>
+<script src="../comun/ficha.js"></script>
+<script src="herramientas.js"></script>
+<script>
+/* Dibujos de los tipos (160 × 100) */
+function dib(s){ return '<svg viewBox="0 0 160 100" aria-hidden="true">' + s + '</svg>'; }
+/* Tijera de aviación (palancas dobles), cerrada, bocas a la derecha. col: color del mango */
+function aviacion(col){
+  var s = '<g transform="translate(110 58) scale(0.76)">' +
+    '<path class="hs" d="M-6 2v7l-44 9V8z"/><path class="hs" d="M-6-2v-7l-44-9V-8z"/>' +
+    '<rect class="' + col + '" x="-134" y="7" width="88" height="15" rx="7.5" transform="rotate(3 -48 14)"/>' +
+    '<rect class="' + col + '" x="-134" y="-22" width="88" height="15" rx="7.5" transform="rotate(-3 -48 -14)"/>' +
+    '<path class="hsd" d="M-12 10l26 1 36-7 8-4H-12z"/><path class="hs" d="M-12-10l26-1 36 7 8 4H-12z"/>' +
+    '<rect class="hsd" x="-36" y="-9" width="20" height="18" rx="3"/><circle class="hs" cx="-31" cy="0" r="2.6"/><circle class="hs" cx="-21" cy="0" r="2.6"/>' +
+    '<circle class="hsd" cx="0" cy="0" r="5"/></g>';
+  return s;
+}
+/* Flecha discontinua que dice hacia dónde corta: recta, curva hacia arriba (izquierda) o hacia abajo (derecha) */
+function camino(d){
+  return '<path d="' + d + '" fill="none" stroke="#b45f00" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>';
+}
+var TIPOS = [
+  { dib: dib(aviacion("hy") + camino("M96 22h44") + '<path d="M150 22l-9-5v10z" fill="#b45f00"/>'),
+    n: ["De corte recto (mango amarillo)", "Ebaki zuzenekoa (kirten horia)"],
+    u: ["Para cortes rectos y curvas muy abiertas. Sus palancas dobles multiplican la fuerza de la mano.", "Ebaki zuzenetarako eta kurba oso irekietarako. Palanka bikoitzek eskuaren indarra biderkatzen dute."] },
+  { dib: dib(aviacion("hr") + camino("M96 30h14q22 0 28-20") + '<path d="M140 4l-7 7 9 3z" fill="#b45f00"/>'),
+    n: ["A izquierdas (mango rojo)", "Ezkerrerakoa (kirten gorria)"],
+    u: ["Corta curvas hacia la izquierda (y rectas). El trozo que sobra se va hacia la derecha.", "Ezkerrerako kurbak mozten ditu (eta zuzenak). Soberako zatia eskuinera doa."] },
+  { dib: dib(aviacion("hv") + camino("M96 86h14q22 0 28 -6") + '<path d="M146 76l-10 0 5 9z" fill="#b45f00"/>'),
+    n: ["A derechas (mango verde)", "Eskuinerakoa (kirten berdea)"],
+    u: ["Corta curvas hacia la derecha (y rectas). El trozo que sobra se va hacia la izquierda.", "Eskuinerako kurbak mozten ditu (eta zuzenak). Soberako zatia ezkerrera doa."] },
+  { dib: dib('<path class="hs" d="M96 47L18 38a5 5 0 0 0-2 10l78 6z"/><path class="hs" d="M96 53L18 64a5 5 0 0 1-2-10l78-4z"/>' +
+      '<path class="hsd" d="M8 34q-6 4 0 8l10 1-2-8z"/><path class="hsd" d="M8 68q-6-4 0-8l10-2-2 8z"/>' +
+      '<path class="hsd" d="M92 56l20 2 40-6 4-2H92z"/><path class="hs" d="M92 44l20-4 40 6 4 4H92z"/><circle class="hsd" cx="98" cy="50" r="5"/>'),
+    n: ["Tijera de hojalatero", "Latorrigile-guraizeak"],
+    u: ["La tijera clásica, con hojas largas y sin palancas dobles. Para cortes largos y rectos en chapa muy fina.", "Guraize klasikoak, aho luzeekin eta palanka bikoitzik gabe. Ebaki luze eta zuzenetarako txapa oso mehean."] },
+  { dib: dib('<rect class="hw" x="0" y="86" width="160" height="14"/><rect class="hsd" x="22" y="74" width="122" height="12" rx="2"/>' +
+      '<path class="hsd" d="M112 74V44l18-10h12v40z"/><rect class="hsl" x="30" y="66" width="92" height="8"/>' +
+      '<path class="hsl" d="M8 64h40v2H8z"/>' +
+      '<path class="hs" d="M136 44L38 14l-4 10 88 36 16-8z"/><rect class="hn" x="6" y="8" width="32" height="13" rx="6" transform="rotate(17 22 14)"/>' +
+      '<circle class="hs" cx="132" cy="48" r="6"/><circle class="hsd" cx="132" cy="48" r="2.5"/>'),
+    n: ["Cizalla de palanca (de banco)", "Palanka-zizaila (bankukoa)"],
+    u: ["Va atornillada al banco. Con su brazo largo corta chapa más gruesa (2-3 mm), pletinas y varillas.", "Bankuan torlojuz lotuta doa. Beso luzearekin txapa lodiagoa (2-3 mm), pletinak eta hagatxoak mozten ditu."] }
+];
+
+fichaHerramienta({
+  que: ["Cortan <b>chapa fina</b> a mano: hasta 1 mm de acero (algo más en aluminio). Funcionan como unas tijeras, pero con bocas cortas y muy fuertes.",
+        "<b>Txapa mehea</b> eskuz mozten dute: altzairuzkoa 1 mm-raino (aluminiozkoa zertxobait gehiago). Guraizeak bezala dabiltza, baina aho labur eta oso sendoekin."],
+  tipos: TIPOS,
+  gif: "tijeras-chapa.gif",
+  alt: ["Animación vista desde arriba: la tijera amarilla corta siguiendo la raya sin cerrar del todo, la roja corta una curva a la izquierda y al final se liman las rebabas del borde.",
+        "Goitik ikusitako animazioa: guraize horiek marrari jarraituz mozten dute guztiz itxi gabe, gorriek ezkerrerako kurba bat mozten dute eta amaieran ertzeko bizarrak limatzen dira."],
+  pasos: [
+    ["Corta <b>siguiendo la raya</b> marcada, con la tijera recta (mango amarillo). Sujeta la chapa con la otra mano, con guante.",
+     "Moztu markatutako <b>marrari jarraituz</b>, guraize zuzenekin (kirten horia). Eutsi txapari beste eskuarekin, eskularruarekin."],
+    ["<b>No cierres del todo</b> la tijera en cada corte: abre, avanza y vuelve a cortar. Si cierras las puntas, el borde queda con dientes.",
+     "<b>Ez itxi guztiz</b> guraizeak ebaki bakoitzean: ireki, aurreratu eta moztu berriro. Puntak ixten badituzu, ertza hortzekin geratzen da."],
+    ["En curva, usa la tijera de ese lado: curva a la izquierda, <b>mango rojo</b>; curva a la derecha, <b>mango verde</b>.",
+     "Kurban, erabili alde horretako guraizeak: ezkerrerako kurba, <b>kirten gorria</b>; eskuinerako kurba, <b>kirten berdea</b>."],
+    ["Al terminar, <b>lima las rebabas</b> del borde: cortan como un cuchillo.", "Amaitzean, <b>limatu ertzeko bizarrak</b>: labana batek bezala mozten dute."]
+  ],
+  truco: ["Deja que la tira que sobra se doble y se aparte de la tijera: así la tijera avanza sin atascarse.",
+          "Utzi soberako zerrenda tolesten eta guraizeetatik aldentzen: horrela guraizeak trabatu gabe aurreratzen dute."],
+  epis: [{ id: "guantes", n: ["Guantes anticorte", "Ebakien aurkako eskularruak"] }, "gafas", "calzado"],
+  normas: [
+    ["Los bordes y las tiras de chapa cortan mucho: guantes siempre, y no pases la mano por el borde.", "Txapa-ertzek eta zerrendek asko mozten dute: eskularruak beti, eta ez pasatu eskua ertzetik."],
+    ["Al cortar pueden saltar trocitos de chapa: gafas puestas.", "Moztean txapa-zatitxoak jauzi daitezke: betaurrekoak jantzita."],
+    ["No cortes alambre, tornillos ni chapa más gruesa de lo que admite la tijera: las bocas se mellan.", "Ez moztu alanbrerik, torlojurik ezta guraizeek onartzen duten baino txapa lodiagorik ere: ahoak koskatu egiten dira."],
+    ["En la cizalla de banco, los dedos lejos de las cuchillas; al terminar, el brazo bajado y bloqueado.", "Bankuko zizailan, hatzak aiztoetatik urrun; amaitzean, besoa jaitsita eta blokeatuta."],
+    ["Los recortes de chapa, al contenedor de chatarra: nunca por el suelo.", "Txapa-hondakinak txatar-edukiontzira: inoiz ez lurrean utzi."]
+  ]
+});
+</script>
+</body>
+</html>
