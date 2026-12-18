@@ -19,21 +19,19 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Elementos de protección" data-eu="Babes-elementuak"></p>
-      <h1 data-es="Guardamotor (disyuntor motor)" data-eu="Disyuntorea (guardamotorra)"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
   <!-- ============ 1. ZER DA? ============ -->
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
-    <figure class="foto-real"><img src="fotos/guardamotor.webp" alt="Guardamotor (disyuntor motor)" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
+    <figure class="foto-real"><img src="fotos/guardamotor.webp" alt="Guardamotor (disyuntor motor)" loading="lazy"><figcaption data-texto="zer-da.pie1"></figcaption></figure>
     <div class="card">
-      <p class="es">El <span class="clave">guardamotor</span> es un interruptor automático pensado para <b>proteger un motor</b>. En un solo aparato hace tres cosas: <b>conecta y desconecta</b> el motor a mano, lo protege contra <b>sobrecargas</b> (relé térmico) y contra <b>cortocircuitos</b> (relé magnético).</p>
-      <p class="eu"><span class="clave">Disyuntorea</span> (guardamotorra) <b>motor bat babesteko</b> etengailu automatikoa da. Gailu bakar batek hiru gauza egiten ditu: motorra eskuz <b>konektatu eta deskonektatu</b>, <b>gainkargen</b> aurka babestu (erreleko termikoa) eta <b>zirkuitulaburren</b> aurka babestu (erreleko magnetikoa).</p>
-      <p class="es">Se monta en el cuadro, en carril DIN, normalmente <b>antes del contactor</b> que pone en marcha el motor.</p>
-      <p class="eu">Koadroan muntatzen da, DIN errailean, normalean motorra martxan jartzen duen <b>kontaktorearen aurretik</b>.</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
     </div>
     <div class="dos">
       <figure class="fig">
@@ -89,77 +87,58 @@
             <text class="gm-et" x="104" y="306" text-anchor="middle">2/T1</text><text class="gm-et" x="150" y="306" text-anchor="middle">4/T2</text><text class="gm-et" x="196" y="306" text-anchor="middle">6/T3</text>
           </g>
         </svg>
-        <figcaption data-es="Toca una parte para verla" data-eu="Ukitu atal bat ikusteko"></figcaption>
+        <figcaption data-texto="zer-da.pie2"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-aparato">
-        <li><button data-parte="bornes-arriba"><span class="n">1</span><span><b class="es">Bornes de entrada 1/L1 · 3/L2 · 5/L3</b><b class="eu">Sarrerako borneak 1/L1 · 3/L2 · 5/L3</b><small class="es">Llegan las tres fases de la red (L1, L2, L3).</small><small class="eu">Sareko hiru faseak iristen dira (L1, L2, L3).</small></span></button></li>
-        <li><button data-parte="regulacion"><span class="n">2</span><span><b class="es">Rueda de regulación (Ir)</b><b class="eu">Erregulazio-gurpila (Ir)</b><small class="es">Se gira con un destornillador hasta la intensidad nominal (In) de la placa del motor.</small><small class="eu">Torloju-hartzaile batekin biratzen da motorraren plakako korronte nominalera (In) iritsi arte.</small></span></button></li>
-        <li><button data-parte="test"><span class="n">3</span><span><b class="es">Botón TEST</b><b class="eu">TEST botoia</b><small class="es">Provoca un disparo para comprobar que el mecanismo funciona.</small><small class="eu">Jauzi bat eragiten du mekanismoak ondo dabilela egiaztatzeko.</small></span></button></li>
-        <li><button data-parte="paro"><span class="n">4</span><span><b class="es">Pulsador de paro (rojo, O)</b><b class="eu">Gelditzeko pultsadorea (gorria, O)</b><small class="es">STOP / OFF: desconecta el motor a mano.</small><small class="eu">STOP / OFF: motorra eskuz deskonektatzen du.</small></span></button></li>
-        <li><button data-parte="marcha"><span class="n">5</span><span><b class="es">Pulsador de marcha (negro, I)</b><b class="eu">Martxako pultsadorea (beltza, I)</b><small class="es">START: conecta. Si el guardamotor ha saltado, se rearma pulsándolo.</small><small class="eu">START: konektatzen du. Disyuntorea jauzi bada, sakatuta berrarmatzen da.</small></span></button></li>
-        <li><button data-parte="bornes-abajo"><span class="n">6</span><span><b class="es">Bornes de salida 2/T1 · 4/T2 · 6/T3</b><b class="eu">Irteerako borneak 2/T1 · 4/T2 · 6/T3</b><small class="es">Salen hacia el contactor y el motor (T1, T2, T3).</small><small class="eu">Kontaktorera eta motorrera doaz (T1, T2, T3).</small></span></button></li>
+        <li><button data-parte="bornes-arriba"><span class="n">1</span><span><b data-texto="zer-da.etiqueta1"></b><small data-texto="zer-da.etiqueta2"></small></span></button></li>
+        <li><button data-parte="regulacion"><span class="n">2</span><span><b data-texto="zer-da.etiqueta3"></b><small data-texto="zer-da.etiqueta4"></small></span></button></li>
+        <li><button data-parte="test"><span class="n">3</span><span><b data-texto="zer-da.etiqueta5"></b><small data-texto="zer-da.etiqueta6"></small></span></button></li>
+        <li><button data-parte="paro"><span class="n">4</span><span><b data-texto="zer-da.etiqueta7"></b><small data-texto="zer-da.etiqueta8"></small></span></button></li>
+        <li><button data-parte="marcha"><span class="n">5</span><span><b data-texto="zer-da.etiqueta9"></b><small data-texto="zer-da.etiqueta10"></small></span></button></li>
+        <li><button data-parte="bornes-abajo"><span class="n">6</span><span><b data-texto="zer-da.etiqueta11"></b><small data-texto="zer-da.etiqueta12"></small></span></button></li>
       </ul>
     </div>
   </section>
 
   <!-- ============ 2. EZAUGARRIAK ============ -->
-  <section class="panel" data-tab="ezaugarriak" data-es="Características" data-eu="Ezaugarriak" hidden>
+  <section class="panel" data-tab="ezaugarriak" data-texto="ezaugarriak.pestana" hidden>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Intensidad regulable (Ir)</h3><h3 class="eu">Korronte erregulagarria (Ir)</h3>
-        <p class="es">Cada modelo tiene un margen, por ejemplo <b>6 – 10 A</b>. Se pone igual a la intensidad nominal (In) del motor.</p>
-        <p class="eu">Modelo bakoitzak tarte bat du, adibidez <b>6 – 10 A</b>. Motorraren korronte nominalaren (In) berdina jartzen da.</p></div>
-      <div class="card"><h3 class="es">Protección térmica</h3><h3 class="eu">Babes termikoa</h3>
-        <p class="es">Contra <b>sobrecargas</b>: corrientes algo mayores de Ir durante un tiempo. Actúa con retardo (segundos o minutos).</p>
-        <p class="eu"><b>Gainkargen</b> aurka: Ir baino zertxobait handiagoak diren korronteak denbora batez. Atzerapenarekin jarduten du (segundoak edo minutuak).</p></div>
-      <div class="card"><h3 class="es">Protección magnética</h3><h3 class="eu">Babes magnetikoa</h3>
-        <p class="es">Contra <b>cortocircuitos</b>: corrientes muy grandes (unas <b>13 × Ir</b>). Actúa al instante (milisegundos).</p>
-        <p class="eu"><b>Zirkuitulaburren</b> aurka: korronte oso handiak (<b>13 × Ir</b> inguru). Berehala jarduten du (milisegundoak).</p></div>
-      <div class="card"><h3 class="es">Fallo de fase</h3><h3 class="eu">Fase-hutsegitea</h3>
-        <p class="es">Si se pierde una fase, el motor se calienta mucho. El guardamotor lo detecta y dispara antes.</p>
-        <p class="eu">Fase bat galtzen bada, motorra asko berotzen da. Disyuntoreak hauteman eta lehenago jauzten da.</p></div>
-      <div class="card"><h3 class="es">Poder de corte</h3><h3 class="eu">Etete-ahalmena</h3>
-        <p class="es">La corriente de cortocircuito máxima que puede cortar sin romperse, en kA (por ejemplo 50 kA a 400 V).</p>
-        <p class="eu">Hautsi gabe eten dezakeen zirkuitulabur-korronte handiena, kA-tan (adibidez 50 kA 400 V-an).</p></div>
-      <div class="card"><h3 class="es">Tensión y polos</h3><h3 class="eu">Tentsioa eta poloak</h3>
-        <p class="es">Tripolar, para motores trifásicos de 230/400 V. Bornes 1-3-5 de entrada y 2-4-6 de salida.</p>
-        <p class="eu">Tripolarra, 230/400 V-ko motor trifasikoetarako. Sarrerako borneak 1-3-5 eta irteerakoak 2-4-6.</p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo1"></h3>
+        <p data-texto="ezaugarriak.texto1"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo2"></h3>
+        <p data-texto="ezaugarriak.texto2"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo3"></h3>
+        <p data-texto="ezaugarriak.texto3"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo4"></h3>
+        <p data-texto="ezaugarriak.texto4"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo5"></h3>
+        <p data-texto="ezaugarriak.texto5"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo6"></h3>
+        <p data-texto="ezaugarriak.texto6"></p></div>
     </div>
     <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">Térmico → <b>sobrecarga</b> (lento). Magnético → <b>cortocircuito</b> (instantáneo). Ir = In del motor.</p>
-      <p class="eu">Termikoa → <b>gainkarga</b> (motela). Magnetikoa → <b>zirkuitulaburra</b> (berehalakoa). Ir = motorraren In.</p>
+      <h2 data-texto="ezaugarriak.titulo7"></h2>
+      <p data-texto="ezaugarriak.texto7"></p>
     </div>
   </section>
 
   <!-- ============ 3. FUNTZIONAMENDUA ============ -->
-  <section class="panel" data-tab="funtzionamendua" data-es="Funcionamiento" data-eu="Funtzionamendua" hidden>
+  <section class="panel" data-tab="funtzionamendua" data-texto="funtzionamendua.pestana" hidden>
     <div class="dos">
       <div class="card">
-        <p class="es">El guardamotor funciona <b>igual que un magnetotérmico</b>: la parte <b>térmica</b> (bimetal) salta con las <b>sobrecargas</b> y la parte <b>magnética</b> (bobina) con los <b>cortocircuitos</b>. Por eso lo puedes entender con el mismo simulador.</p>
-        <p class="eu">Disyuntoreak <b>magnetotermiko baten berdin</b> funtzionatzen du: zati <b>termikoa</b> (bimetala) <b>gainkargekin</b> jauzten da eta zati <b>magnetikoa</b> (bobina) <b>zirkuitulaburrekin</b>. Horregatik, simulagailu berarekin uler dezakezu.</p>
+        <p data-texto="funtzionamendua.texto1"></p>
       </div>
       <div class="card">
-        <h3 class="es">¿En qué se diferencia?</h3><h3 class="eu">Zertan da desberdina?</h3>
-        <ul class="es">
-          <li>Está pensado para <b>motores</b>: aguanta <b>más intensidad y potencia</b>.</li>
-          <li>Corta las <b>tres fases</b> a la vez (es tripolar).</li>
-          <li>El térmico es <b>regulable</b>: la rueda Ir se pone en la In del motor.</li>
-          <li>El magnético salta hacia <b>13 × Ir</b>: así deja pasar el pico de arranque del motor.</li>
-        </ul>
-        <ul class="eu">
-          <li><b>Motorretarako</b> pentsatuta dago: <b>korronte eta potentzia handiagoak</b> jasaten ditu.</li>
-          <li><b>Hiru faseak</b> batera eteten ditu (tripolarra da).</li>
-          <li>Termikoa <b>erregulagarria</b> da: Ir gurpila motorraren In-ean jartzen da.</li>
-          <li>Magnetikoa <b>13 × Ir</b> inguruan jauzten da: horrela motorraren abiatze-puntta pasatzen uzten du.</li>
-        </ul>
+        <h3 data-texto="funtzionamendua.titulo1"></h3>
+        <ul data-texto="funtzionamendua.etiqueta1"></ul>
       </div>
     </div>
-    <p class="nota es">Pruébalo en el simulador del magnetotérmico (en castellano):</p><p class="nota eu">Probatu magnetotermikoaren simulagailuan (gaztelaniaz):</p>
+    <p class="nota" data-texto="funtzionamendua.texto2"></p>
     <iframe class="sim-embebida" src="magnetotermico.html?modo=funcionamiento" title="Simulador del magnetotérmico" loading="lazy"></iframe>
   </section>
 
   <!-- ============ 4. SINBOLOA ============ -->
-  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+  <section class="panel" data-tab="sinboloa" data-texto="sinboloa.pestana" hidden>
     <div class="dos">
       <figure class="fig">
         <svg id="svg-simbolo" viewBox="0 0 300 300" role="img" aria-label="Símbolo">
@@ -170,19 +149,21 @@
 <g class="resaltable" data-parte="mando"><path class="s-l" d="M69.5 96 L69.5 131"/><path class="s-l" d="M69.5 113.5 L85.2 113.5"/><rect class="s-l" x="85.2" y="96" width="36.8" height="35"/><path class="s-l" d="M103.6 96 L103.6 131 M85.2 113.5 L122 113.5" style="stroke-width:1.6"/></g>
 <g class="resaltable" data-parte="bornes"><text class="s-t" x="164" y="73.2" style="font-size:15.8px;font-weight:600">1</text><text class="s-t" x="164" y="241.2" style="font-size:15.8px;font-weight:600">2</text><text class="s-t" x="216.5" y="73.2" style="font-size:15.8px;font-weight:600">3</text><text class="s-t" x="216.5" y="241.2" style="font-size:15.8px;font-weight:600">4</text><text class="s-t" x="269" y="73.2" style="font-size:15.8px;font-weight:600">5</text><text class="s-t" x="269" y="241.2" style="font-size:15.8px;font-weight:600">6</text><text class="s-t" x="13.5" y="120.5" style="font-size:17.5px;font-weight:600">-Q1</text></g>
         </svg>
-        <figcaption data-es="Símbolo del guardamotor (IEC 60617)" data-eu="Disyuntorearen sinboloa (IEC 60617)"></figcaption>
+        <figcaption data-texto="sinboloa.pie1"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-simbolo">
-        <li><button data-parte="contactos"><span class="n">1</span><span><b class="es">Contactos principales</b><b class="eu">Kontaktu nagusiak</b><small class="es">Tres contactos, dibujados abiertos, que cortan las tres fases.</small><small class="eu">Hiru kontaktu, irekita marraztuta, hiru faseak eteten dituztenak.</small></span></button></li>
-        <li><button data-parte="termico"><span class="n">2</span><span><b class="es">Relé térmico</b><b class="eu">Errele termikoa</b><small class="es">La casilla de arriba, con el escalón (bimetal): protege contra sobrecargas.</small><small class="eu">Goiko laukia, mailarekin (bimetala): gainkargen aurka babesten du.</small></span></button></li>
-        <li><button data-parte="magnetico"><span class="n">3</span><span><b class="es">Relé magnético (I&gt;)</b><b class="eu">Errele magnetikoa (I&gt;)</b><small class="es">La casilla de abajo, con I&gt;: protege contra cortocircuitos.</small><small class="eu">Beheko laukia, I&gt;-rekin: zirkuitulaburren aurka babesten du.</small></span></button></li>
-        <li><button data-parte="union"><span class="n">4</span><span><b class="es">Unión mecánica (trazos)</b><b class="eu">Lotura mekanikoa (marra etenak)</b><small class="es">Une el mando, los contactos y los relés: si cualquier relé actúa, abre los tres contactos a la vez.</small><small class="eu">Eragingailua, kontaktuak eta erreleak lotzen ditu: edozein errelek jarduten badu, hiru kontaktuak batera irekitzen ditu.</small></span></button></li>
-        <li><button data-parte="mando"><span class="n">5</span><span><b class="es">Mando manual</b><b class="eu">Eskuzko eragingailua</b><small class="es">El cuadrado con la cruz, a la izquierda: para conectar, desconectar y rearmar.</small><small class="eu">Ezkerreko gurutzedun karratua: konektatzeko, deskonektatzeko eta berrarmatzeko.</small></span></button></li>
-        <li><button data-parte="bornes"><span class="n">6</span><span><b class="es">Numeración 1-2, 3-4, 5-6 y nombre -Q1</b><b class="eu">Zenbakiak 1-2, 3-4, 5-6 eta -Q1 izena</b><small class="es">Impares arriba (entrada), pares abajo (salida). En los esquemas se nombra Q1, Q2…</small><small class="eu">Bakoitiak goian (sarrera), bikoitiak behean (irteera). Eskemetan Q1, Q2… izena ematen zaio.</small></span></button></li>
+        <li><button data-parte="contactos"><span class="n">1</span><span><b data-texto="sinboloa.etiqueta1"></b><small data-texto="sinboloa.etiqueta2"></small></span></button></li>
+        <li><button data-parte="termico"><span class="n">2</span><span><b data-texto="sinboloa.etiqueta3"></b><small data-texto="sinboloa.etiqueta4"></small></span></button></li>
+        <li><button data-parte="magnetico"><span class="n">3</span><span><b data-texto="sinboloa.etiqueta5"></b><small data-texto="sinboloa.etiqueta6"></small></span></button></li>
+        <li><button data-parte="union"><span class="n">4</span><span><b data-texto="sinboloa.etiqueta7"></b><small data-texto="sinboloa.etiqueta8"></small></span></button></li>
+        <li><button data-parte="mando"><span class="n">5</span><span><b data-texto="sinboloa.etiqueta9"></b><small data-texto="sinboloa.etiqueta10"></small></span></button></li>
+        <li><button data-parte="bornes"><span class="n">6</span><span><b data-texto="sinboloa.etiqueta11"></b><small data-texto="sinboloa.etiqueta12"></small></span></button></li>
       </ul>
     </div>
   </section>
 </main>
+<script src="contenido/guardamotor.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 </body>
 </html>

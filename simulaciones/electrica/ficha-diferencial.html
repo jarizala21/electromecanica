@@ -18,79 +18,74 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Elementos de protección" data-eu="Babes-elementuak"></p>
-      <h1 data-es="Diferencial" data-eu="Diferentziala"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
-    <figure class="foto-real"><img src="fotos/diferencial.webp" alt="Diferencial" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
+    <figure class="foto-real"><img src="fotos/diferencial.webp" alt="Diferencial" loading="lazy"><figcaption data-texto="zer-da.pie1"></figcaption></figure>
     <div class="card">
-      <p class="es">El <span class="clave">interruptor diferencial</span> protege <b>a las personas</b>. Detecta si parte de la corriente <b>se escapa a tierra</b> (por ejemplo, a través de una persona que toca un aparato estropeado) y corta en milésimas de segundo.</p>
-      <p class="eu"><span class="clave">Etengailu diferentzialak</span> <b>pertsonak</b> babesten ditu. Korrontearen zati bat <b>lurrera ihes egiten</b> duen hautematen du (adibidez, aparatu hondatu bat ukitzen duen pertsona baten bidez) eta segundo-milaren batzuetan mozten du.</p>
-      <p class="es">No protege contra sobrecargas ni cortocircuitos: para eso está el magnetotérmico. Por eso en el cuadro van los dos.</p>
-      <p class="eu">Ez du gainkargen ezta zirkuitulaburren aurka babesten: horretarako magnetotermikoa dago. Horregatik, koadroan biak doaz.</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
     </div>
     <div class="recuerda">
-      <h2 data-es="Pulsa el botón de prueba (T) una vez al mes" data-eu="Sakatu proba-botoia (T) hilean behin"></h2>
-      <p class="es">Si no salta al pulsarlo, el diferencial no protege y hay que cambiarlo.</p>
-      <p class="eu">Sakatzean jauzten ez bada, diferentzialak ez du babesten eta aldatu egin behar da.</p>
+      <h2 data-texto="zer-da.titulo1"></h2>
+      <p data-texto="zer-da.texto3"></p>
     </div>
   </section>
 
-  <section class="panel" data-tab="zatiak" data-es="Partes" data-eu="Zatiak" hidden>
-    <p class="intro-s es">Toca los números del dibujo o la lista para ver cada pieza.</p>
-    <p class="intro-s eu">Ukitu marrazkiko zenbakiak edo zerrenda pieza bakoitza ikusteko.</p>
+  <section class="panel" data-tab="zatiak" data-texto="zatiak.pestana" hidden>
+    <p class="intro-s" data-texto="zatiak.texto1"></p>
     <iframe class="sim-embebida" src="diferencial.html?modo=partes" title="Partes del diferencial" loading="lazy"></iframe>
   </section>
 
-  <section class="panel" data-tab="funtzionamendua" data-es="Funcionamiento" data-eu="Funtzionamendua" hidden>
+  <section class="panel" data-tab="funtzionamendua" data-texto="funtzionamendua.pestana" hidden>
     <div class="card">
-      <p class="es">En condiciones normales, la corriente que va por la fase <b>es igual</b> a la que vuelve por el neutro: sus campos magnéticos en el toroide se anulan. Si hay una <b>fuga a tierra</b>, vuelve menos por el neutro; la diferencia crea un campo, la bobina detectora da corriente al relé y <b>el diferencial dispara</b>.</p>
-      <p class="eu">Egoera normalean, fasetik doan korrontea neutrotik itzultzen denaren <b>berdina</b> da: toroidean dituzten eremu magnetikoak elkar ezeztatzen dira. <b>Lurrerako ihes</b> bat badago, gutxiago itzultzen da neutrotik; aldeak eremu bat sortzen du, bobina detektatzaileak errelea elikatzen du eta <b>diferentziala jauzi egiten da</b>.</p>
+      <p data-texto="funtzionamendua.texto1"></p>
       <div class="formula">I fase − I neutro = I fuga</div>
     </div>
-    <p class="nota es">Pruébalo en el simulador (en castellano):</p><p class="nota eu">Probatu simulagailuan (gaztelaniaz):</p>
+    <p class="nota" data-texto="funtzionamendua.texto2"></p>
     <iframe class="sim-embebida" src="diferencial.html?modo=funcionamiento" title="Simulador del diferencial" loading="lazy"></iframe>
   </section>
 
-  <section class="panel" data-tab="ezaugarriak" data-es="Características" data-eu="Ezaugarriak" hidden>
+  <section class="panel" data-tab="ezaugarriak" data-texto="ezaugarriak.pestana" hidden>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Sensibilidad (IΔn)</h3><h3 class="eu">Sentikortasuna (IΔn)</h3><p class="es">La fuga a la que salta: <b>30 mA</b> para proteger personas (viviendas), 300 mA para instalaciones.</p><p class="eu">Jauzten den ihesa: <b>30 mA</b> pertsonak babesteko (etxebizitzak), 300 mA instalazioetarako.</p></div>
-      <div class="card"><h3 class="es">Intensidad nominal (In)</h3><h3 class="eu">Korronte nominala (In)</h3><p class="es">La corriente que puede pasar por él: 25, 40, 63 A… Debe ser igual o mayor que la del magnetotérmico de cabecera.</p><p class="eu">Bertatik igaro daitekeen korrontea: 25, 40, 63 A… Buruko magnetotermikoarena bezainbestekoa edo handiagoa izan behar du.</p></div>
-      <div class="card"><h3 class="es">Tipo</h3><h3 class="eu">Mota</h3><p class="es"><b>AC</b>: fugas en alterna (lo normal). <b>A</b>: también fugas con continua pulsante (electrónica, lavadoras). <b>Superinmunizado</b>: no salta en falso con muchos ordenadores.</p><p class="eu"><b>AC</b>: korronte alternoko ihesak (arrunta). <b>A</b>: korronte zuzen pultsatzaileko ihesak ere (elektronika, garbigailuak). <b>Superimmunizatua</b>: ez da faltsuki jauzten ordenagailu askorekin.</p></div>
-      <div class="card"><h3 class="es">Polos</h3><h3 class="eu">Poloak</h3><p class="es">2P (monofásico) o 4P (trifásico).</p><p class="eu">2P (monofasikoa) edo 4P (trifasikoa).</p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo1"></h3><p data-texto="ezaugarriak.texto1"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo2"></h3><p data-texto="ezaugarriak.texto2"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo3"></h3><p data-texto="ezaugarriak.texto3"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo4"></h3><p data-texto="ezaugarriak.texto4"></p></div>
     </div>
   </section>
 
-  <section class="panel" data-tab="konparazioa" data-es="Diferencial vs magnetotérmico" data-eu="Diferentziala vs magnetotermikoa" hidden>
+  <section class="panel" data-tab="konparazioa" data-texto="konparazioa.pestana" hidden>
     <div class="card">
-      <p class="es">En el cuadro van los dos porque <b>cada uno protege de una cosa distinta</b>.</p>
-      <p class="eu">Koadroan biak doaz, <b>bakoitzak gauza desberdin batetik babesten duelako</b>.</p>
+      <p data-texto="konparazioa.texto1"></p>
       <div class="tabla"><table>
-        <tr><th></th><th><span class="es">Diferencial</span><span class="eu">Diferentziala</span></th><th><span class="es">Magnetotérmico</span><span class="eu">Magnetotermikoa</span></th></tr>
-        <tr><td><b class="es">Protege</b><b class="eu">Babesten du</b></td><td><span class="es">A las personas</span><span class="eu">Pertsonak</span></td><td><span class="es">A la instalación (cables y aparatos)</span><span class="eu">Instalazioa (kableak eta aparatuak)</span></td></tr>
-        <tr><td><b class="es">Vigila</b><b class="eu">Zaintzen du</b></td><td><span class="es">La corriente que se escapa a tierra</span><span class="eu">Lurrera ihes egiten duen korrontea</span></td><td><span class="es">La corriente que pasa por el circuito</span><span class="eu">Zirkuitutik igarotzen den korrontea</span></td></tr>
-        <tr><td><b class="es">Actúa con</b><b class="eu">Noiz jarduten du</b></td><td>30 mA</td><td><span class="es">16 A o más (según el aparato)</span><span class="eu">16 A edo gehiago (aparatuaren arabera)</span></td></tr>
-        <tr><td><b class="es">Tiempo</b><b class="eu">Denbora</b></td><td><span class="es">Menos de 30 ms</span><span class="eu">30 ms baino gutxiago</span></td><td><span class="es">De minutos a milisegundos</span><span class="eu">Minututik milisegundora</span></td></tr>
-        <tr><td><b class="es">No detecta</b><b class="eu">Ez du hautematen</b></td><td><span class="es">Sobrecargas ni cortocircuitos</span><span class="eu">Gainkargarik ez zirkuitulaburrik</span></td><td><span class="es">Fugas a tierra</span><span class="eu">Lurrerako iheserik</span></td></tr>
+        <tr><th></th><th><span data-texto="konparazioa.etiqueta1"></span></th><th><span data-texto="konparazioa.etiqueta2"></span></th></tr>
+        <tr><td><b data-texto="konparazioa.etiqueta3"></b></td><td><span data-texto="konparazioa.etiqueta4"></span></td><td><span data-texto="konparazioa.etiqueta5"></span></td></tr>
+        <tr><td><b data-texto="konparazioa.etiqueta6"></b></td><td><span data-texto="konparazioa.etiqueta7"></span></td><td><span data-texto="konparazioa.etiqueta8"></span></td></tr>
+        <tr><td><b data-texto="konparazioa.etiqueta9"></b></td><td>30 mA</td><td><span data-texto="konparazioa.etiqueta10"></span></td></tr>
+        <tr><td><b data-texto="konparazioa.etiqueta11"></b></td><td><span data-texto="konparazioa.etiqueta12"></span></td><td><span data-texto="konparazioa.etiqueta13"></span></td></tr>
+        <tr><td><b data-texto="konparazioa.etiqueta14"></b></td><td><span data-texto="konparazioa.etiqueta15"></span></td><td><span data-texto="konparazioa.etiqueta16"></span></td></tr>
       </table></div>
     </div>
   </section>
 
-  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+  <section class="panel" data-tab="sinboloak" data-texto="sinboloak.pestana" hidden>
     <div class="simbolos grandes">
-      <div class="simbolo"><svg viewBox="0 0 180 132"><path class="s-l" d="M80 8V30"/><circle class="s-f" cx="80" cy="30" r="2"/><path class="s-l" d="M68 32L80 58"/><path class="s-l" d="M80 58V128"/><text class="s-t" x="84" y="18" style="font-size:9px;font-weight:600">1</text><text class="s-t" x="84" y="126" style="font-size:9px;font-weight:600">2</text><path class="s-l" d="M106 8V30"/><circle class="s-f" cx="106" cy="30" r="2"/><path class="s-l" d="M94 32L106 58"/><path class="s-l" d="M106 58V128"/><text class="s-t" x="110" y="18" style="font-size:9px;font-weight:600">N</text><text class="s-t" x="110" y="126" style="font-size:9px;font-weight:600">N</text><rect class="s-l" x="58" y="78" width="68" height="18" rx="9"/><path class="s-l" d="M58 83H50 M58 91H50"/><rect class="s-l" x="28" y="79" width="22" height="16"/><path class="s-l" d="M10 36V52 M10 44H18"/><rect class="s-l" x="18" y="36" width="18" height="16"/><path class="s-l" d="M27 36V52 M18 44H36"/><path class="s-d" d="M36 44H128"/><path class="s-d" d="M39 44V79"/><path class="s-l" d="M106 66H132 V58"/><circle class="s-f" cx="106" cy="66" r="2"/><path class="s-l" d="M132 58L120 34"/><path class="s-l" d="M132 32V20H166 V30"/><rect class="s-l" x="161" y="30" width="10" height="22"/><text class="s-t" x="174" y="45" style="font-size:8px;font-weight:600">R</text><path class="s-l" d="M166 52V64"/><path class="s-l" d="M166 86L157 64"/><path class="s-d" d="M161 75H153"/><path class="s-l" d="M154 70H150 V80H154"/><text class="s-t" x="139" y="79" style="font-size:9px;font-weight:700">T</text><path class="s-l" d="M166 86V108H80"/><circle class="s-f" cx="80" cy="108" r="2"/></svg><b data-es="Diferencial bipolar (2P)" data-eu="Diferentzial bipolarra (2P)"></b><small data-es="monofásico: fase y neutro" data-eu="monofasikoa: fasea eta neutroa"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 232 132"><path class="s-l" d="M80 8V30"/><circle class="s-f" cx="80" cy="30" r="2"/><path class="s-l" d="M68 32L80 58"/><path class="s-l" d="M80 58V128"/><text class="s-t" x="84" y="18" style="font-size:9px;font-weight:600">1</text><text class="s-t" x="84" y="126" style="font-size:9px;font-weight:600">2</text><path class="s-l" d="M106 8V30"/><circle class="s-f" cx="106" cy="30" r="2"/><path class="s-l" d="M94 32L106 58"/><path class="s-l" d="M106 58V128"/><text class="s-t" x="110" y="18" style="font-size:9px;font-weight:600">3</text><text class="s-t" x="110" y="126" style="font-size:9px;font-weight:600">4</text><path class="s-l" d="M132 8V30"/><circle class="s-f" cx="132" cy="30" r="2"/><path class="s-l" d="M120 32L132 58"/><path class="s-l" d="M132 58V128"/><text class="s-t" x="136" y="18" style="font-size:9px;font-weight:600">5</text><text class="s-t" x="136" y="126" style="font-size:9px;font-weight:600">6</text><path class="s-l" d="M158 8V30"/><circle class="s-f" cx="158" cy="30" r="2"/><path class="s-l" d="M146 32L158 58"/><path class="s-l" d="M158 58V128"/><text class="s-t" x="162" y="18" style="font-size:9px;font-weight:600">N</text><text class="s-t" x="162" y="126" style="font-size:9px;font-weight:600">N</text><rect class="s-l" x="58" y="78" width="120" height="18" rx="9"/><path class="s-l" d="M58 83H50 M58 91H50"/><rect class="s-l" x="28" y="79" width="22" height="16"/><path class="s-l" d="M10 36V52 M10 44H18"/><rect class="s-l" x="18" y="36" width="18" height="16"/><path class="s-l" d="M27 36V52 M18 44H36"/><path class="s-d" d="M36 44H180"/><path class="s-d" d="M39 44V79"/><path class="s-l" d="M158 66H184 V58"/><circle class="s-f" cx="158" cy="66" r="2"/><path class="s-l" d="M184 58L172 34"/><path class="s-l" d="M184 32V20H218 V30"/><rect class="s-l" x="213" y="30" width="10" height="22"/><text class="s-t" x="226" y="45" style="font-size:8px;font-weight:600">R</text><path class="s-l" d="M218 52V64"/><path class="s-l" d="M218 86L209 64"/><path class="s-d" d="M213 75H205"/><path class="s-l" d="M206 70H202 V80H206"/><text class="s-t" x="191" y="79" style="font-size:9px;font-weight:700">T</text><path class="s-l" d="M218 86V108H80"/><circle class="s-f" cx="80" cy="108" r="2"/></svg><b data-es="Diferencial cuadripolar (4P)" data-eu="Diferentzial tetrapolarra (4P)"></b><small data-es="trifásico: 3 fases y neutro" data-eu="trifasikoa: 3 fase eta neutroa"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 180 132"><path class="s-l" d="M80 8V30"/><circle class="s-f" cx="80" cy="30" r="2"/><path class="s-l" d="M68 32L80 58"/><path class="s-l" d="M80 58V128"/><text class="s-t" x="84" y="18" style="font-size:9px;font-weight:600">1</text><text class="s-t" x="84" y="126" style="font-size:9px;font-weight:600">2</text><path class="s-l" d="M106 8V30"/><circle class="s-f" cx="106" cy="30" r="2"/><path class="s-l" d="M94 32L106 58"/><path class="s-l" d="M106 58V128"/><text class="s-t" x="110" y="18" style="font-size:9px;font-weight:600">N</text><text class="s-t" x="110" y="126" style="font-size:9px;font-weight:600">N</text><rect class="s-l" x="58" y="78" width="68" height="18" rx="9"/><path class="s-l" d="M58 83H50 M58 91H50"/><rect class="s-l" x="28" y="79" width="22" height="16"/><path class="s-l" d="M10 36V52 M10 44H18"/><rect class="s-l" x="18" y="36" width="18" height="16"/><path class="s-l" d="M27 36V52 M18 44H36"/><path class="s-d" d="M36 44H128"/><path class="s-d" d="M39 44V79"/><path class="s-l" d="M106 66H132 V58"/><circle class="s-f" cx="106" cy="66" r="2"/><path class="s-l" d="M132 58L120 34"/><path class="s-l" d="M132 32V20H166 V30"/><rect class="s-l" x="161" y="30" width="10" height="22"/><text class="s-t" x="174" y="45" style="font-size:8px;font-weight:600">R</text><path class="s-l" d="M166 52V64"/><path class="s-l" d="M166 86L157 64"/><path class="s-d" d="M161 75H153"/><path class="s-l" d="M154 70H150 V80H154"/><text class="s-t" x="139" y="79" style="font-size:9px;font-weight:700">T</text><path class="s-l" d="M166 86V108H80"/><circle class="s-f" cx="80" cy="108" r="2"/></svg><b data-texto="sinboloak.etiqueta1"></b><small data-texto="sinboloak.etiqueta2"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 232 132"><path class="s-l" d="M80 8V30"/><circle class="s-f" cx="80" cy="30" r="2"/><path class="s-l" d="M68 32L80 58"/><path class="s-l" d="M80 58V128"/><text class="s-t" x="84" y="18" style="font-size:9px;font-weight:600">1</text><text class="s-t" x="84" y="126" style="font-size:9px;font-weight:600">2</text><path class="s-l" d="M106 8V30"/><circle class="s-f" cx="106" cy="30" r="2"/><path class="s-l" d="M94 32L106 58"/><path class="s-l" d="M106 58V128"/><text class="s-t" x="110" y="18" style="font-size:9px;font-weight:600">3</text><text class="s-t" x="110" y="126" style="font-size:9px;font-weight:600">4</text><path class="s-l" d="M132 8V30"/><circle class="s-f" cx="132" cy="30" r="2"/><path class="s-l" d="M120 32L132 58"/><path class="s-l" d="M132 58V128"/><text class="s-t" x="136" y="18" style="font-size:9px;font-weight:600">5</text><text class="s-t" x="136" y="126" style="font-size:9px;font-weight:600">6</text><path class="s-l" d="M158 8V30"/><circle class="s-f" cx="158" cy="30" r="2"/><path class="s-l" d="M146 32L158 58"/><path class="s-l" d="M158 58V128"/><text class="s-t" x="162" y="18" style="font-size:9px;font-weight:600">N</text><text class="s-t" x="162" y="126" style="font-size:9px;font-weight:600">N</text><rect class="s-l" x="58" y="78" width="120" height="18" rx="9"/><path class="s-l" d="M58 83H50 M58 91H50"/><rect class="s-l" x="28" y="79" width="22" height="16"/><path class="s-l" d="M10 36V52 M10 44H18"/><rect class="s-l" x="18" y="36" width="18" height="16"/><path class="s-l" d="M27 36V52 M18 44H36"/><path class="s-d" d="M36 44H180"/><path class="s-d" d="M39 44V79"/><path class="s-l" d="M158 66H184 V58"/><circle class="s-f" cx="158" cy="66" r="2"/><path class="s-l" d="M184 58L172 34"/><path class="s-l" d="M184 32V20H218 V30"/><rect class="s-l" x="213" y="30" width="10" height="22"/><text class="s-t" x="226" y="45" style="font-size:8px;font-weight:600">R</text><path class="s-l" d="M218 52V64"/><path class="s-l" d="M218 86L209 64"/><path class="s-d" d="M213 75H205"/><path class="s-l" d="M206 70H202 V80H206"/><text class="s-t" x="191" y="79" style="font-size:9px;font-weight:700">T</text><path class="s-l" d="M218 86V108H80"/><circle class="s-f" cx="80" cy="108" r="2"/></svg><b data-texto="sinboloak.etiqueta3"></b><small data-texto="sinboloak.etiqueta4"></small></div>
     </div>
     <div class="card">
-      <p class="es">En el símbolo se ve el <b>toroide</b> (la elipse que abraza todos los conductores), el <b>relé</b> que abre los contactos y el <b>botón de prueba T</b> con su resistencia.</p>
-      <p class="eu">Ikurrean <b>toroidea</b> (eroale guztiak besarkatzen dituen elipsea), kontaktuak irekitzen dituen <b>errelea</b> eta <b>T proba-botoia</b> bere erresistentziarekin ikusten dira.</p>
+      <p data-texto="sinboloak.texto1"></p>
     </div>
   </section>
 </main>
+<script src="contenido/ficha-diferencial.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 </body>
 </html>

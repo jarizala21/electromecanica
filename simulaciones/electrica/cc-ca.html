@@ -15,53 +15,52 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Electricidad" data-eu="Elektrizitatea"></p>
-      <h1 data-es="Corriente continua vs corriente alterna" data-eu="Korronte zuzena vs korronte alternoa"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
     <div class="rejilla">
-      <div class="card"><h2 data-es="Corriente continua (CC · DC)" data-eu="Korronte zuzena (KZ · DC)"></h2>
-        <p class="es">Los electrones van <b>siempre en el mismo sentido</b> y la tensión no cambia. Tiene polo <b>+</b> y polo <b>−</b>.</p>
-        <p class="eu">Elektroiak <b>beti noranzko berean</b> doaz eta tentsioa ez da aldatzen. <b>+</b> poloa eta <b>−</b> poloa ditu.</p>
-        <p class="es"><b>De dónde sale:</b> pilas, baterías, placas solares, fuentes de alimentación.</p><p class="eu"><b>Nondik dator:</b> pilak, bateriak, eguzki-plakak, elikadura-iturriak.</p>
-        <p class="es"><b>Dónde se usa:</b> electrónica, móviles, coches, automatismos a 24 V.</p><p class="eu"><b>Non erabiltzen da:</b> elektronika, mugikorrak, autoak, 24 V-ko automatismoak.</p></div>
-      <div class="card"><h2 data-es="Corriente alterna (CA · AC)" data-eu="Korronte alternoa (KA · AC)"></h2>
-        <p class="es">Los electrones <b>van y vienen</b>: la tensión cambia de sentido muchas veces por segundo siguiendo una onda (senoidal). En Europa, <b>50 veces por segundo (50 Hz)</b>.</p>
-        <p class="eu">Elektroiak <b>joan eta etorri</b> dabiltza: tentsioak noranzkoa aldatzen du segundoko askotan, uhin bati jarraituz (sinusoidala). Europan, <b>segundoko 50 aldiz (50 Hz)</b>.</p>
-        <p class="es"><b>De dónde sale:</b> centrales eléctricas (alternadores) y la red.</p><p class="eu"><b>Nondik dator:</b> zentral elektrikoak (alternadoreak) eta sarea.</p>
-        <p class="es"><b>Dónde se usa:</b> enchufes de casa (230 V), motores y máquinas de taller (400 V).</p><p class="eu"><b>Non erabiltzen da:</b> etxeko entxufeak (230 V), tailerreko motorrak eta makinak (400 V).</p></div>
+      <div class="card"><h2 data-texto="zer-da.titulo1"></h2>
+        <p data-texto="zer-da.texto1"></p>
+        <p data-texto="zer-da.texto2"></p>
+        <p data-texto="zer-da.texto3"></p></div>
+      <div class="card"><h2 data-texto="zer-da.titulo2"></h2>
+        <p data-texto="zer-da.texto4"></p>
+        <p data-texto="zer-da.texto5"></p>
+        <p data-texto="zer-da.texto6"></p></div>
     </div>
     <div class="recuerda">
-      <h2 data-es="¿Por qué la red es alterna?" data-eu="Zergatik da sarea alternoa?"></h2>
-      <p class="es">Porque con un <b>transformador</b> se sube y se baja la tensión muy fácilmente, y así se lleva la energía lejos perdiendo poco. Los transformadores solo funcionan con alterna.</p>
-      <p class="eu"><b>Transformadore</b> batekin tentsioa oso erraz igo eta jaisten delako, eta horrela energia urrutira eramaten da gutxi galduz. Transformadoreek korronte alternoarekin bakarrik funtzionatzen dute.</p>
+      <h2 data-texto="zer-da.titulo3"></h2>
+      <p data-texto="zer-da.texto7"></p>
     </div>
   </section>
 
-  <section class="panel" data-tab="grafikoa" data-es="Gráfica" data-eu="Grafikoa" hidden>
-    <div class="chips" id="modo"><button data-m="cc" data-es="Continua" data-eu="Zuzena"></button><button data-m="ca" aria-pressed="true" data-es="Alterna" data-eu="Alternoa"></button></div>
+  <section class="panel" data-tab="grafikoa" data-texto="grafikoa.pestana" hidden>
+    <div class="chips" id="modo"><button data-m="cc" data-texto="grafikoa.boton1"></button><button data-m="ca" aria-pressed="true" data-texto="grafikoa.boton2"></button></div>
     <figure class="fig"><svg id="osc" viewBox="0 0 340 200" role="img" aria-label="Gráfica de la tensión"></svg></figure>
     <div class="mandos">
-      <div class="deslizador"><label><span data-es="Tensión" data-eu="Tentsioa"></span><output id="u-t"></output></label><input id="u" type="range" min="12" max="400" step="1" value="230"></div>
-      <div class="deslizador" id="caja-f"><label><span data-es="Frecuencia" data-eu="Maiztasuna"></span><output id="f-t"></output></label><input id="f" type="range" min="10" max="100" step="5" value="50"></div>
+      <div class="deslizador"><label><span data-texto="grafikoa.etiqueta1"></span><output id="u-t"></output></label><input id="u" type="range" min="12" max="400" step="1" value="230"></div>
+      <div class="deslizador" id="caja-f"><label><span data-texto="grafikoa.etiqueta2"></span><output id="f-t"></output></label><input id="f" type="range" min="10" max="100" step="5" value="50"></div>
     </div>
     <div class="lectura-g" id="lect"></div>
     <div class="card" id="exp"></div>
   </section>
 
-  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
+  <section class="panel" data-tab="sinboloak" data-texto="sinboloak.pestana" hidden>
     <div class="simbolos">
-      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M30 38h60"/><path class="s-l" d="M30 54h14M53 54h14M76 54h14"/></svg><b data-es="Corriente continua" data-eu="Korronte zuzena"></b><small>DC · CC · KZ</small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M24 45c12-24 24-24 36 0s24 24 36 0"/></svg><b data-es="Corriente alterna" data-eu="Korronte alternoa"></b><small>AC · CA · KA</small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M10 45h42M68 45h42M52 22v46"/><path d="M68 32v26" stroke="#242d5f" stroke-width="6"/></svg><b data-es="Pila / batería" data-eu="Pila / bateria"></b></div>
-      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="60" cy="45" r="24"/><path class="s-l" d="M46 45c5-10 9-10 14 0s9 10 14 0M10 45h26M84 45h26"/></svg><b data-es="Generador de alterna" data-eu="Korronte alternoko sorgailua"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M30 38h60"/><path class="s-l" d="M30 54h14M53 54h14M76 54h14"/></svg><b data-texto="sinboloak.etiqueta1"></b><small>DC · CC · KZ</small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M24 45c12-24 24-24 36 0s24 24 36 0"/></svg><b data-texto="sinboloak.etiqueta2"></b><small>AC · CA · KA</small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M10 45h42M68 45h42M52 22v46"/><path d="M68 32v26" stroke="#242d5f" stroke-width="6"/></svg><b data-texto="sinboloak.etiqueta3"></b></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="60" cy="45" r="24"/><path class="s-l" d="M46 45c5-10 9-10 14 0s9 10 14 0M10 45h26M84 45h26"/></svg><b data-texto="sinboloak.etiqueta4"></b></div>
     </div>
   </section>
 </main>
+<script src="contenido/cc-ca.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 <script>
 (function(){
@@ -86,7 +85,7 @@
       var per = 300 / (0.06 * f);
       if (per < 280) s += '<path d="M60 182h' + per + '" stroke="#242d5f" stroke-width="1.5"/><path d="M60 177v10M' + (60 + per) + ' 177v10" stroke="#242d5f"/><text class="txt" x="' + (60 + per / 2) + '" y="178" text-anchor="middle" style="fill:#242d5f">T</text>';
     }
-    s += '<text class="txt" x="326" y="22" text-anchor="end">' + T("6 ms por cuadro", "6 ms lauki bakoitzeko") + '</text>';
+    s += '<text class="txt" x="326" y="22" text-anchor="end">' + C("simulador.t_6_ms_por_cuadro") + '</text>';
     $("osc").innerHTML = s;
     requestAnimationFrame(dibujar);
   }
@@ -96,11 +95,11 @@
     $("caja-f").hidden = !ca;
     [].forEach.call($("modo").children, function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-m") === modo ? "true" : "false"); });
     $("lect").innerHTML = ca
-      ? '<div><small>' + T("Valor eficaz", "Balio eraginkorra") + '</small><b>' + U + ' V</b></div><div><small>' + T("Valor máximo", "Balio maximoa") + '</small><b>' + n(U * Math.SQRT2, 0) + ' V</b></div><div><small>' + T("Periodo", "Periodoa") + '</small><b>' + n(1000 / f, 1) + ' ms</b></div><div><small>' + T("Frecuencia", "Maiztasuna") + '</small><b>' + f + ' Hz</b></div>'
-      : '<div><small>' + T("Tensión", "Tentsioa") + '</small><b>' + U + ' V</b></div><div><small>' + T("Sentido", "Noranzkoa") + '</small><b>' + T("siempre igual", "beti berdina") + '</b></div>';
+      ? '<div><small>' + C("simulador.valor_eficaz") + '</small><b>' + U + ' V</b></div><div><small>' + C("simulador.valor_maximo") + '</small><b>' + n(U * Math.SQRT2, 0) + ' V</b></div><div><small>' + C("simulador.periodo") + '</small><b>' + n(1000 / f, 1) + ' ms</b></div><div><small>' + C("simulador.frecuencia") + '</small><b>' + f + ' Hz</b></div>'
+      : '<div><small>' + C("simulador.tension") + '</small><b>' + U + ' V</b></div><div><small>' + C("simulador.sentido") + '</small><b>' + C("simulador.siempre_igual") + '</b></div>';
     $("exp").innerHTML = ca
-      ? "<p style='margin:0'>" + T("En alterna la tensión sube y baja. El voltímetro marca el <b>valor eficaz</b> (230 V en casa), pero los picos llegan a <b>Vmax = Vef × √2 ≈ 325 V</b>. La <b>frecuencia</b> es cuántas ondas hay por segundo; el <b>periodo</b> lo que dura una.", "Korronte alternoan tentsioa igo eta jaitsi egiten da. Voltmetroak <b>balio eraginkorra</b> markatzen du (230 V etxean), baina gailurrak <b>Vmax = Vef × √2 ≈ 325 V</b>-ra iristen dira. <b>Maiztasuna</b> segundoko zenbat uhin dauden da; <b>periodoa</b> uhin batek irauten duena.") + "</p>"
-      : "<p style='margin:0'>" + T("En continua la gráfica es una <b>línea recta</b>: la tensión no cambia con el tiempo.", "Korronte zuzenean grafikoa <b>lerro zuzena</b> da: tentsioa ez da denborarekin aldatzen.") + "</p>";
+      ? "<p style='margin:0'>" + C("simulador.en_alterna_la_tension") + "</p>"
+      : "<p style='margin:0'>" + C("simulador.en_continua_la_grafica") + "</p>";
   }
   $("modo").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; modo = b.getAttribute("data-m"); if (modo === "cc" && +$("u").value > 48) $("u").value = 24; if (modo === "ca") $("u").value = 230; textos(); });
   $("u").addEventListener("input", textos); $("f").addEventListener("input", textos);

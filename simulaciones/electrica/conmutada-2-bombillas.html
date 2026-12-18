@@ -86,16 +86,15 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Instalaciones eléctricas" data-eu="Instalazio elektrikoak"></p>
-      <h1 data-es="Conmutada con 2 bombillas" data-eu="Konmutatua 2 bonbillarekin"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
-  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu">
-  <p class="intro-s es">Pulsa un conmutador del esquema o los botones: las bombillas se mandan desde dos puntos.</p>
-  <p class="intro-s eu">Sakatu eskemako konmutadore bat edo botoiak: bonbillak bi lekutatik agintzen dira.</p>
+  <section class="panel" data-tab="proba" data-texto="proba.pestana">
+  <p class="intro-s" data-texto="proba.texto1"></p>
   <div class="board sim">
     <div class="topbar">
       <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">Bombillas apagadas</span></div>
@@ -138,7 +137,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <!-- Conmutador 1 -->
         <g class="sw" id="swA" tabindex="0" role="button" aria-label="Accionar conmutador 1">
           <rect class="hit" x="222" y="132" width="116" height="136" rx="12"/>
-          <text class="name" x="280" y="120" text-anchor="middle" data-es="Conmutador 1" data-eu="Konmutadorea 1"></text>
+          <text class="name" x="280" y="120" text-anchor="middle" data-texto="proba.dibujo1"></text>
           <g transform="translate(240,200)"><g id="levA" class="levg" transform="rotate(-26.57)"><line class="lever" x1="0" y1="0" x2="89" y2="0"/></g></g>
           <circle class="term" cx="320" cy="160" r="6"/>
           <circle class="term" cx="320" cy="240" r="6"/>
@@ -148,15 +147,15 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <!-- Conmutador 2 -->
         <g class="sw" id="swB" tabindex="0" role="button" aria-label="Accionar conmutador 2">
           <rect class="hit" x="442" y="132" width="116" height="136" rx="12"/>
-          <text class="name" x="500" y="120" text-anchor="middle" data-es="Conmutador 2" data-eu="Konmutadorea 2"></text>
+          <text class="name" x="500" y="120" text-anchor="middle" data-texto="proba.dibujo2"></text>
           <g transform="translate(520,200)"><g id="levB" class="levg" transform="rotate(153.43)"><line class="lever" x1="0" y1="0" x2="89" y2="0"/></g></g>
           <circle class="term" cx="440" cy="160" r="6"/>
           <circle class="term" cx="440" cy="240" r="6"/>
           <circle class="pivot" cx="520" cy="200" r="6"/>
         </g>
 
-        <text class="lbl" x="380" y="150" text-anchor="middle" data-es="hilo puente 1" data-eu="zubi-haria 1"></text>
-        <text class="lbl" x="380" y="263" text-anchor="middle" data-es="hilo puente 2" data-eu="zubi-haria 2"></text>
+        <text class="lbl" x="380" y="150" text-anchor="middle" data-texto="proba.dibujo3"></text>
+        <text class="lbl" x="380" y="263" text-anchor="middle" data-texto="proba.dibujo4"></text>
         <text class="name" x="564" y="296" text-anchor="end">B1</text>
         <text class="name" x="736" y="296">B2</text>
         <circle class="node" cx="600" cy="200" r="4.5"/>
@@ -165,62 +164,58 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     </div>
 
     <div class="controls">
-      <button id="btnA" type="button"><span class="bname"><span data-es="Conmutador 1" data-eu="Konmutadorea 1"></span><kbd>1</kbd></span><span class="pos" id="posA">Posición 1</span></button>
-      <button id="btnB" type="button"><span class="bname"><span data-es="Conmutador 2" data-eu="Konmutadorea 2"></span><kbd>2</kbd></span><span class="pos" id="posB">Posición 2</span></button>
+      <button id="btnA" type="button"><span class="bname"><span data-texto="proba.etiqueta1"></span><kbd>1</kbd></span><span class="pos" id="posA">Posición 1</span></button>
+      <button id="btnB" type="button"><span class="bname"><span data-texto="proba.etiqueta2"></span><kbd>2</kbd></span><span class="pos" id="posB">Posición 2</span></button>
     </div>
     <p class="path" id="path"></p>
   </div>
   </section>
 
-  <section class="panel" data-tab="taula" data-es="Tabla de funcionamiento" data-eu="Funtzionamendu-taula" hidden>
+  <section class="panel" data-tab="taula" data-texto="taula.pestana" hidden>
     <div class="cuadro sim">
       <div class="tablewrap">
         <table>
-          <thead><tr><th data-es="Conmutador 1" data-eu="Konmutadorea 1"></th><th data-es="Conmutador 2" data-eu="Konmutadorea 2"></th><th data-es="Bombillas" data-eu="Bonbillak"></th></tr></thead>
+          <thead><tr><th data-texto="taula.celda1"></th><th data-texto="taula.celda2"></th><th data-texto="taula.celda3"></th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <p class="nota es">La fila marcada es la posición que tiene ahora el simulador de «Pruébalo».</p>
-      <p class="nota eu">Markatutako lerroa «Probatu» simulagailuak orain duen posizioa da.</p>
+      <p class="nota" data-texto="taula.texto1"></p>
     </div>
   </section>
 
-  <section class="panel" data-tab="nola" data-es="Cómo funciona" data-eu="Nola dabil" hidden>
+  <section class="panel" data-tab="nola" data-texto="nola.pestana" hidden>
     <div class="card">
-      <p class="es">Cada conmutador tiene un borne común y dos salidas. Entre ambos conmutadores van dos hilos puente. La corriente solo pasa cuando los dos conmutadores apuntan al mismo hilo; si apuntan a hilos distintos, el circuito queda abierto.</p>
-      <p class="eu">Konmutadore bakoitzak borne komun bat eta bi irteera ditu. Bi konmutadoreen artean bi zubi-hari doaz. Korrontea bi konmutadoreek hari berari begiratzen diotenean bakarrik igarotzen da; hari desberdinei begiratzen badiete, zirkuitua irekita geratzen da.</p>
-      <p class="es">Por eso, accionar cualquiera de los dos conmutadores siempre cambia el estado de las bombillas, esté como esté el otro.</p>
-      <p class="eu">Horregatik, bi konmutadoreetako edozein eragiteak beti aldatzen du bonbillen egoera, bestea nolanahi dagoela ere.</p>
-      <p class="es">Las dos bombillas están en paralelo: reciben la tensión completa de la pila y se encienden y apagan a la vez.</p>
-      <p class="eu">Bi bonbillak paraleloan daude: pilaren tentsio osoa jasotzen dute eta aldi berean pizten eta itzaltzen dira.</p>
+      <p data-texto="nola.texto1"></p>
+      <p data-texto="nola.texto2"></p>
+      <p data-texto="nola.texto3"></p>
     </div>
   </section>
-  <section class="panel" data-tab="paraleloa" data-es="¿Por qué en paralelo?" data-eu="Zergatik paraleloan?" hidden>
-    <p class="intro-s es">Las dos bombillas están en <b>paralelo</b>. ¿Por qué no en <b>serie</b>? Cambia el montaje y funde una bombilla para ver la diferencia.</p>
-    <p class="intro-s eu">Bi bonbillak <b>paraleloan</b> daude. Zergatik ez <b>seriean</b>? Aldatu muntaketa eta erre bonbilla bat aldea ikusteko.</p>
+  <section class="panel" data-tab="paraleloa" data-texto="paraleloa.pestana" hidden>
+    <p class="intro-s" data-texto="paraleloa.texto1"></p>
     <div class="dos">
       <figure class="fig"><svg id="sp" viewBox="0 0 360 230" role="img" aria-label="Bombillas en serie o en paralelo"></svg></figure>
       <div class="sp-mandos">
         <div class="sp-botones" id="montaje">
-          <button type="button" class="boton claro" data-m="serie" aria-pressed="false" data-es="En serie" data-eu="Seriean"></button>
-          <button type="button" class="boton claro" data-m="paralelo" aria-pressed="true" data-es="En paralelo" data-eu="Paraleloan"></button>
+          <button type="button" class="boton claro" data-m="serie" aria-pressed="false" data-texto="paraleloa.boton1"></button>
+          <button type="button" class="boton claro" data-m="paralelo" aria-pressed="true" data-texto="paraleloa.boton2"></button>
         </div>
         <button type="button" class="boton" id="fundir"></button>
         <div class="lectura-g">
-          <div><small data-es="Bombilla B1" data-eu="B1 bonbilla"></small><b id="v1"></b></div>
-          <div><small data-es="Bombilla B2" data-eu="B2 bonbilla"></small><b id="v2"></b></div>
+          <div><small data-texto="paraleloa.etiqueta1"></small><b id="v1"></b></div>
+          <div><small data-texto="paraleloa.etiqueta2"></small><b id="v2"></b></div>
         </div>
         <div class="estado" id="sp-estado"></div>
       </div>
     </div>
     <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">En <b>serie</b> la tensión se reparte y, si una bombilla se funde, se apagan todas. En <b>paralelo</b> cada bombilla recibe la tensión completa y funciona sola. Por eso en las viviendas todo va en paralelo: cada receptor recibe sus <b>230 V</b>.</p>
-      <p class="eu"><b>Seriean</b> tentsioa banatu egiten da eta, bonbilla bat erretzen bada, guztiak itzaltzen dira. <b>Paraleloan</b> bonbilla bakoitzak tentsio osoa jasotzen du eta bere kabuz dabil. Horregatik etxebizitzetan dena paraleloan doa: hargailu bakoitzak bere <b>230 V</b>-ak jasotzen ditu.</p>
+      <h2 data-texto="paraleloa.titulo1"></h2>
+      <p data-texto="paraleloa.texto2"></p>
     </div>
   </section>
 </main>
 
+<script src="contenido/conmutada-2-bombillas.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 <script>
 (function(){
@@ -272,7 +267,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   }
 
   // Tabla
-  const POS = n => T("Posición " + n, n + ". posizioa");
+  const POS = n => C("simulador.posicion_n", { n: n });
   const tbody = document.getElementById("tbody");
   let rows = [];
   function tabla(){
@@ -280,7 +275,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     for (const ra of [0,1]) for (const rb of [0,1]) {
       const on = ra === rb;
       const tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + POS(ra+1) + "</td><td>" + POS(rb+1) + "</td><td class='" + (on ? "res-on'>" + T("Encendidas", "Piztuta") : "res-off'>" + T("Apagadas", "Itzalita")) + "</td>";
+      tr.innerHTML = "<td>" + POS(ra+1) + "</td><td>" + POS(rb+1) + "</td><td class='" + (on ? "res-on'>" + C("simulador.encendidas") : "res-off'>" + C("simulador.apagadas")) + "</td>";
       tbody.append(tr); rows.push({ tr, ra, rb });
     }
   }
@@ -299,15 +294,13 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     document.getElementById("bulb1").classList.toggle("lit", on);
     document.getElementById("bulb2").classList.toggle("lit", on);
     statusEl.classList.toggle("on", on);
-    statusText.textContent = on ? T("Bombillas encendidas", "Bonbillak piztuta") : T("Bombillas apagadas", "Bonbillak itzalita");
+    statusText.textContent = on ? C("simulador.bombillas_encendidas") : C("simulador.bombillas_apagadas");
     document.getElementById("posA").textContent = POS(a+1);
     document.getElementById("posB").textContent = POS(b+1);
     rows.forEach(r => r.tr.classList.toggle("current", r.ra === a && r.rb === b));
     pathEl.innerHTML = on
-      ? T("<strong>Circuito cerrado.</strong> Recorrido de la corriente: borne + de la pila → conmutador 1 → hilo puente " + (a+1) + " → conmutador 2 → B1 y B2 en paralelo → borne − de la pila.",
-          "<strong>Zirkuitu itxia.</strong> Korrontearen ibilbidea: pilaren + bornea → 1. konmutadorea → " + (a+1) + ". zubi-haria → 2. konmutadorea → B1 eta B2 paraleloan → pilaren − bornea.")
-      : T("<strong>Circuito abierto.</strong> El conmutador 1 envía la corriente por el hilo puente " + (a+1) + ", pero el conmutador 2 está conectado al hilo puente " + (b+1) + ", así que no hay camino de vuelta a la pila.",
-          "<strong>Zirkuitu irekia.</strong> 1. konmutadoreak korrontea " + (a+1) + ". zubi-haritik bidaltzen du, baina 2. konmutadorea " + (b+1) + ". zubi-hariari konektatuta dago; beraz, ez dago pilara itzultzeko biderik.");
+      ? C("simulador.circuito_cerrado_recorrido_de", { n1: (a+1) })
+      : C("simulador.circuito_abierto_el_conmutador", { n1: (a+1), n2: (b+1) });
   }
 
   function toggleA(){ a ^= 1; moveLever(levers.A, a); render(); }
@@ -368,11 +361,11 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       s += bombilla(150, 50, hay ? 0.35 : 0, fundida) + bombilla(250, 50, hay ? 0.35 : 0, false);
       s += texto(150, 20, "B1", "middle") + texto(250, 20, "B2", "middle");
       if (hay) s += texto(150, 94, "2,25 V", "middle", VIVO, 13, true) + texto(250, 94, "2,25 V", "middle", VIVO, 13, true);
-      v1 = fundida ? T("fundida", "erreta") : "2,25 V · " + T("luce poco", "gutxi argi");
-      v2 = hay ? "2,25 V · " + T("luce poco", "gutxi argi") : "0 V · " + T("apagada", "itzalita");
+      v1 = fundida ? C("simulador.fundida") : "2,25 V · " + C("simulador.luce_poco");
+      v2 = hay ? "2,25 V · " + C("simulador.luce_poco") : "0 V · " + C("simulador.apagada");
       ok = hay;
-      est = hay ? T("En serie la tensión de la pila se reparte: cada bombilla recibe solo 2,25 V y luce poco.", "Seriean pilaren tentsioa banatu egiten da: bonbilla bakoitzak 2,25 V baino ez ditu jasotzen eta gutxi argitzen du.")
-                : T("En serie hay un solo camino: B1 se ha fundido, el circuito se abre y se apagan las dos.", "Seriean bide bakarra dago: B1 erre da, zirkuitua ireki egiten da eta biak itzaltzen dira.");
+      est = hay ? C("simulador.en_serie_la_tension")
+                : C("simulador.en_serie_hay_un");
     } else {
       // Dos caminos: cada bombilla va de un cable al otro, con los 4,5 V de la pila
       var c1 = !fundida;
@@ -384,11 +377,11 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       s += texto(110, 133, "B1", "end") + texto(250, 133, "B2", "end");
       if (c1) s += texto(170, 133, "4,5 V", "start", VIVO, 13, true);
       s += texto(310, 133, "4,5 V", "start", VIVO, 13, true);
-      v1 = fundida ? T("fundida", "erreta") : "4,5 V · " + T("a tope", "guztiz");
-      v2 = "4,5 V · " + T("a tope", "guztiz");
+      v1 = fundida ? C("simulador.fundida") : "4,5 V · " + C("simulador.a_tope");
+      v2 = "4,5 V · " + C("simulador.a_tope");
       ok = true;
-      est = fundida ? T("En paralelo, aunque B1 se funda, B2 sigue encendida: su camino no se ha cortado.", "Paraleloan, B1 erre arren, B2 piztuta dago: bere bidea ez da eten.")
-                    : T("En paralelo cada bombilla tiene su propio camino y recibe los 4,5 V de la pila: lucen a tope.", "Paraleloan bonbilla bakoitzak bere bidea du eta pilaren 4,5 V-ak jasotzen ditu: guztiz argitzen dute.");
+      est = fundida ? C("simulador.en_paralelo_aunque_b1")
+                    : C("simulador.en_paralelo_cada_bombilla");
     }
     // Pila: raya larga (+) arriba y corta (−) abajo
     s += '<path d="M30 110H70" stroke="' + TINTA + '" stroke-width="3"/><path d="M40 128H60" stroke="' + TINTA + '" stroke-width="7"/>';
@@ -398,7 +391,7 @@ tr.current td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     $("v1").textContent = v1; $("v2").textContent = v2;
     $("sp-estado").className = "estado " + (ok ? "ok" : "mal");
     $("sp-estado").textContent = est;
-    $("fundir").textContent = fundida ? T("Poner una B1 nueva", "Jarri B1 berria") : T("Fundir B1", "Erre B1");
+    $("fundir").textContent = fundida ? C("simulador.poner_una_b1_nueva") : C("simulador.fundir_b1");
     $("fundir").className = fundida ? "boton verde" : "boton rojo";   // rojo: fundir · verde: poner una nueva
     document.querySelectorAll("#montaje button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-m") === montaje ? "true" : "false"); });
   }

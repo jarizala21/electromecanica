@@ -1,6 +1,7 @@
 /* Fichas didácticas bilingües · idioma, pestañas y partes resaltables.
    Idioma: el mismo que se eligió en la portada de la app (localStorage "electromecanica:idioma").
-   Texto bilingüe:
+   Texto bilingüe (forma nueva): los textos vienen de textos/<área>/<ficha>.js; ver comun/textos.js.
+   Texto bilingüe (forma antigua, la de las fichas que aún no se han pasado):
      · bloques:   <p class="es">…</p><p class="eu">…</p>
      · etiquetas: <text data-es="Bobina" data-eu="Bobina"></text>
      · en JS:     T("castellano", "euskara")
@@ -16,8 +17,14 @@
   window.idioma = function(){ return idioma; };
   window.alCambiarIdioma = function(fn){ avisos.push(fn); };
 
+  // nombre de una pestaña: data-texto (con textos.js) o, en las fichas antiguas, data-es / data-eu
+  function nombrePestana(p){
+    if (p.hasAttribute("data-texto") && window.C) return C.plano(p.getAttribute("data-texto"));
+    return p.getAttribute("data-" + idioma) || p.getAttribute("data-es");
+  }
   function aplicar(){
     document.documentElement.lang = idioma;
+    if (window.ponerTextos) ponerTextos();   // textos de «contenido» (comun/textos.js)
     [].forEach.call(document.querySelectorAll("[data-es]"), function(el){
       if (el.classList.contains("panel")) return;
       el.textContent = el.getAttribute("data-" + idioma) || el.getAttribute("data-es");
@@ -42,7 +49,7 @@
     paneles.forEach(function(p, i){
       var b = document.createElement("button");
       b.type = "button"; b.setAttribute("role", "tab");
-      b.innerHTML = '<span class="n">' + (i + 1) + '</span>' + (p.getAttribute("data-" + idioma) || p.getAttribute("data-es"));
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span>' + nombrePestana(p);
       b.setAttribute("aria-selected", p.getAttribute("data-tab") === actual ? "true" : "false");
       b.addEventListener("click", function(){ abrir(p.getAttribute("data-tab"), true); });
       nav.appendChild(b);

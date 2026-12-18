@@ -23,27 +23,25 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Elementos de protección" data-eu="Babes-elementuak"></p>
-      <h1 data-es="ICP (Interruptor de Control de Potencia)" data-eu="PKE (Potentzia Kontrolatzeko Etengailua)"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
   <!-- ============ 1. ZER DA? ============ -->
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
     <div class="card">
-      <p class="es">El <span class="clave">ICP</span> es un interruptor automático que <b>corta la luz si usas más potencia de la que tienes contratada</b>. Si en casa tienes 4,6 kW contratados y enciendes a la vez el horno, la lavadora y la estufa (6 kW), el ICP salta.</p>
-      <p class="eu"><span class="clave">PKEa</span> (ICP) etengailu automatiko bat da: <b>kontratatuta duzun potentzia baino gehiago erabiltzen baduzu, argia mozten du</b>. Etxean 4,6 kW kontratatuta badituzu eta aldi berean labea, garbigailua eta berogailua (6 kW) pizten badituzu, PKEa jauzi egiten da.</p>
-      <p class="es">No protege la instalación: sirve para que <b>nadie use más potencia de la que paga</b>. Lo pone o lo controla la <b>compañía distribuidora</b> y va <b>precintado</b>.</p>
-      <p class="eu">Ez du instalazioa babesten: <b>inork ordaintzen duena baino potentzia gehiago ez erabiltzeko</b> balio du. <b>Banaketa-enpresak</b> jartzen edo kontrolatzen du, eta <b>zigilatuta</b> egoten da.</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
     </div>
     <div class="dos">
       <figure class="fig">
         <svg id="svg-cuadro" viewBox="0 0 340 214" role="img" aria-label="Contador y cuadro general">
           <!-- cuadro general -->
           <rect x="80" y="34" width="256" height="150" rx="10" fill="#f6f4ef" stroke="#8d95a3" stroke-width="1.5"/>
-          <text class="txt-s" x="208" y="28" text-anchor="middle" data-es="Cuadro general de mando y protección" data-eu="Agintzeko eta babesteko koadro orokorra"></text>
+          <text class="txt-s" x="208" y="28" text-anchor="middle" data-texto="zer-da.dibujo1"></text>
           <!-- cable de entrada -->
           <path d="M38 56V16H107V70" stroke="#f39200" stroke-width="3" fill="none"/>
           <g class="resaltable" data-parte="contador">
@@ -52,7 +50,7 @@
             <text x="38" y="81" font-size="10" font-weight="700" fill="#1b2147" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">4210</text>
             <circle cx="20" cy="100" r="3.5" fill="#c62f2f"/>
             <rect x="26" y="120" width="24" height="12" rx="6" fill="#242d5f"/>
-            <text class="txt" x="38" y="172" text-anchor="middle" data-es="Contador" data-eu="Kontagailua"></text>
+            <text class="txt" x="38" y="172" text-anchor="middle" data-texto="zer-da.dibujo2"></text>
           </g>
           <g class="resaltable" data-parte="icp">
             <rect x="88" y="62" width="38" height="88" rx="6" fill="none" stroke="#c62f2f" stroke-width="1.5" stroke-dasharray="4 3"/>
@@ -81,38 +79,35 @@
           </g>
           <path d="M20 200H320" stroke="#f39200" stroke-width="2" marker-end="url(#fl)"/>
           <defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f39200"/></marker></defs>
-          <text class="txt-s" x="170" y="195" text-anchor="middle" data-es="la energía va de izquierda a derecha" data-eu="energia ezkerretik eskuinera doa"></text>
+          <text class="txt-s" x="170" y="195" text-anchor="middle" data-texto="zer-da.dibujo3"></text>
         </svg>
-        <figcaption data-es="Toca una parte para verla" data-eu="Ukitu atal bat ikusteko"></figcaption>
+        <figcaption data-texto="zer-da.pie1"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-cuadro">
-        <li><button data-parte="contador"><span class="n">1</span><span><b class="es">Contador</b><b class="eu">Kontagailua</b><small class="es">Mide los kWh. Si es inteligente, también vigila la potencia y puede cortar: hace de ICP.</small><small class="eu">kWh-ak neurtzen ditu. Adimenduna bada, potentzia ere zaintzen du eta moztu dezake: PKE gisa jarduten du.</small></span></button></li>
-        <li><button data-parte="icp"><span class="n">2</span><span><b class="es">ICP (precintado)</b><b class="eu">PKE / ICP (zigilatua)</b><small class="es">Primero del cuadro, antes del IGA, en una caja aparte con precinto.</small><small class="eu">Koadroko lehena, EOAren (IGA) aurretik, kaxa berezi batean, zigiluarekin.</small></span></button></li>
-        <li><button data-parte="iga"><span class="n">3</span><span><b class="es">IGA (Interruptor General Automático)</b><b class="eu">EOA / IGA (Etengailu Orokor Automatikoa)</b><small class="es">Magnetotérmico general: protege toda la instalación y permite cortarla a mano.</small><small class="eu">Magnetotermiko orokorra: instalazio osoa babesten du eta eskuz mozteko aukera ematen du.</small></span></button></li>
-        <li><button data-parte="id"><span class="n">4</span><span><b class="es">Interruptor diferencial (ID)</b><b class="eu">Etengailu diferentziala (ID)</b><small class="es">Protege a las personas contra las fugas de corriente.</small><small class="eu">Pertsonak babesten ditu korronte-ihesen aurka.</small></span></button></li>
-        <li><button data-parte="pia"><span class="n">5</span><span><b class="es">PIA (uno por circuito)</b><b class="eu">PIA (zirkuitu bakoitzeko bat)</b><small class="es">Magnetotérmicos de cada circuito: iluminación, enchufes, cocina…</small><small class="eu">Zirkuitu bakoitzeko magnetotermikoak: argiztapena, entxufeak, sukaldea…</small></span></button></li>
+        <li><button data-parte="contador"><span class="n">1</span><span><b data-texto="zer-da.etiqueta1"></b><small data-texto="zer-da.etiqueta2"></small></span></button></li>
+        <li><button data-parte="icp"><span class="n">2</span><span><b data-texto="zer-da.etiqueta3"></b><small data-texto="zer-da.etiqueta4"></small></span></button></li>
+        <li><button data-parte="iga"><span class="n">3</span><span><b data-texto="zer-da.etiqueta5"></b><small data-texto="zer-da.etiqueta6"></small></span></button></li>
+        <li><button data-parte="id"><span class="n">4</span><span><b data-texto="zer-da.etiqueta7"></b><small data-texto="zer-da.etiqueta8"></small></span></button></li>
+        <li><button data-parte="pia"><span class="n">5</span><span><b data-texto="zer-da.etiqueta9"></b><small data-texto="zer-da.etiqueta10"></small></span></button></li>
       </ul>
     </div>
     <div class="card">
-      <h2 data-es="Hoy: el contador inteligente" data-eu="Gaur egun: kontagailu adimenduna"></h2>
-      <p class="es">En muchas casas ya <b>no hay ICP en el cuadro</b>: el <b>contador inteligente</b> lleva dentro un interruptor y hace su trabajo. Si te pasas de potencia, el contador corta la luz. Para recuperarla: <b>apaga algún aparato</b> y pulsa el botón del contador (o espera a que reconecte solo).</p>
-      <p class="eu">Etxe askotan <b>ez dago jada PKErik koadroan</b>: <b>kontagailu adimendunak</b> barruan etengailu bat du eta haren lana egiten du. Potentzia gainditzen baduzu, kontagailuak argia mozten du. Berreskuratzeko: <b>itzali aparaturen bat</b> eta sakatu kontagailuaren botoia (edo itxaron berez konektatu arte).</p>
+      <h2 data-texto="zer-da.titulo1"></h2>
+      <p data-texto="zer-da.texto3"></p>
     </div>
   </section>
 
   <!-- ============ 2. EZAUGARRIAK ============ -->
-  <section class="panel" data-tab="ezaugarriak" data-es="Características" data-eu="Ezaugarriak" hidden>
+  <section class="panel" data-tab="ezaugarriak" data-texto="ezaugarriak.pestana" hidden>
     <div class="card">
-      <h2 data-es="Calibre del ICP y potencia contratada" data-eu="PKEaren kalibrea eta kontratatutako potentzia"></h2>
-      <p class="es">El calibre (en amperios) se elige según la potencia contratada. En monofásica a 230 V:</p>
-      <p class="eu">Kalibrea (anperetan) kontratatutako potentziaren arabera aukeratzen da. Monofasikoan, 230 V-an:</p>
+      <h2 data-texto="ezaugarriak.titulo1"></h2>
+      <p data-texto="ezaugarriak.texto1"></p>
       <p class="formula">I = P / U = P / 230</p>
-      <p class="es">Ejemplo: 4,6 kW = 4600 W → I = 4600 / 230 = <b>20 A</b>. El ICP es de 20 A.</p>
-      <p class="eu">Adibidea: 4,6 kW = 4600 W → I = 4600 / 230 = <b>20 A</b>. PKEa 20 A-koa da.</p>
+      <p data-texto="ezaugarriak.texto2"></p>
     </div>
     <div class="tabla">
       <table>
-        <thead><tr><th data-es="Potencia contratada" data-eu="Kontratatutako potentzia"></th><th data-es="Calibre del ICP" data-eu="PKEaren kalibrea"></th></tr></thead>
+        <thead><tr><th data-texto="ezaugarriak.celda1"></th><th data-texto="ezaugarriak.celda2"></th></tr></thead>
         <tbody>
           <tr><td>3,45 kW</td><td>15 A</td></tr>
           <tr><td>4,6 kW</td><td>20 A</td></tr>
@@ -124,91 +119,81 @@
       </table>
     </div>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Dónde va</h3><h3 class="eu">Non doa</h3>
-        <p class="es">Al principio del cuadro general, <b>antes del IGA</b>, en un compartimento propio que se puede precintar.</p>
-        <p class="eu">Koadro orokorraren hasieran, <b>EOAren (IGA) aurretik</b>, zigila daitekeen konpartimentu berezi batean.</p></div>
-      <div class="card"><h3 class="es">Cómo actúa</h3><h3 class="eu">Nola jarduten du</h3>
-        <p class="es">Como un magnetotérmico, pero ajustado a la potencia contratada. Deja pasar <b>picos cortos</b> (el arranque de un motor) y salta si el exceso <b>dura</b>. Cuanto más te pasas, antes salta.</p>
-        <p class="eu">Magnetotermiko baten antzera, baina kontratatutako potentziara doituta. <b>Gailur laburrak</b> pasatzen uzten ditu (motor baten abiaraztea), eta gehiegizkoak <b>irauten</b> badu jauzi egiten du. Zenbat eta gehiago gainditu, orduan eta lehenago jauzi.</p></div>
-      <div class="card"><h3 class="es">Polos</h3><h3 class="eu">Poloak</h3>
-        <p class="es">En vivienda monofásica es <b>bipolar</b> (fase y neutro). En trifásica, tetrapolar.</p>
-        <p class="eu">Etxebizitza monofasikoan <b>bipolarra</b> da (fasea eta neutroa). Trifasikoan, tetrapolarra.</p></div>
-      <div class="card"><h3 class="es">Quién lo pone</h3><h3 class="eu">Nork jartzen du</h3>
-        <p class="es">Lo controla la compañía distribuidora. El usuario <b>no puede cambiarlo</b>: para tener más potencia hay que pedir un cambio de contrato.</p>
-        <p class="eu">Banaketa-enpresak kontrolatzen du. Erabiltzaileak <b>ezin du aldatu</b>: potentzia gehiago izateko kontratu-aldaketa eskatu behar da.</p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo2"></h3>
+        <p data-texto="ezaugarriak.texto3"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo3"></h3>
+        <p data-texto="ezaugarriak.texto4"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo4"></h3>
+        <p data-texto="ezaugarriak.texto5"></p></div>
+      <div class="card"><h3 data-texto="ezaugarriak.titulo5"></h3>
+        <p data-texto="ezaugarriak.texto6"></p></div>
     </div>
   </section>
 
   <!-- ============ 3. ALDEA ============ -->
-  <section class="panel" data-tab="aldea" data-es="ICP, IGA y PIA" data-eu="PKE, EOA eta PIA" hidden>
+  <section class="panel" data-tab="aldea" data-texto="aldea.pestana" hidden>
     <div class="card">
-      <p class="es">Los tres parecen iguales (son interruptores automáticos con palanca), pero <b>cada uno tiene un trabajo distinto</b>.</p>
-      <p class="eu">Hirurak berdinak dirudite (palankadun etengailu automatikoak dira), baina <b>bakoitzak lan desberdina du</b>.</p>
+      <p data-texto="aldea.texto1"></p>
     </div>
     <div class="tabla">
       <table>
         <thead><tr><th></th><th>ICP / PKE</th><th>IGA / EOA</th><th>PIA</th></tr></thead>
         <tbody>
-          <tr><th data-es="¿Para qué?" data-eu="Zertarako?"></th>
-            <td><span class="es">Limitar la potencia contratada</span><span class="eu">Kontratatutako potentzia mugatzea</span></td>
-            <td><span class="es">Proteger toda la instalación</span><span class="eu">Instalazio osoa babestea</span></td>
-            <td><span class="es">Proteger un circuito</span><span class="eu">Zirkuitu bat babestea</span></td></tr>
-          <tr><th data-es="Calibre según…" data-eu="Kalibrea…"></th>
-            <td><span class="es">el contrato</span><span class="eu">kontratuaren arabera</span></td>
-            <td><span class="es">la instalación (25, 32, 40 A…)</span><span class="eu">instalazioaren arabera (25, 32, 40 A…)</span></td>
-            <td><span class="es">el cable del circuito (10, 16, 20, 25 A)</span><span class="eu">zirkuituko kablearen arabera (10, 16, 20, 25 A)</span></td></tr>
-          <tr><th data-es="¿De quién?" data-eu="Norena?"></th>
-            <td><span class="es">Compañía (precintado)</span><span class="eu">Konpainiarena (zigilatua)</span></td>
-            <td><span class="es">Usuario</span><span class="eu">Erabiltzailearena</span></td>
-            <td><span class="es">Usuario</span><span class="eu">Erabiltzailearena</span></td></tr>
-          <tr><th data-es="Si salta…" data-eu="Jauzten bada…"></th>
-            <td><span class="es">Toda la casa a oscuras: demasiados aparatos a la vez</span><span class="eu">Etxe osoa ilunpetan: aparatu gehiegi aldi berean</span></td>
-            <td><span class="es">Toda la casa: sobrecarga o cortocircuito general</span><span class="eu">Etxe osoa: gainkarga edo zirkuitulabur orokorra</span></td>
-            <td><span class="es">Solo ese circuito</span><span class="eu">Zirkuitu hori bakarrik</span></td></tr>
+          <tr><th data-texto="aldea.celda1"></th>
+            <td><span data-texto="aldea.etiqueta1"></span></td>
+            <td><span data-texto="aldea.etiqueta2"></span></td>
+            <td><span data-texto="aldea.etiqueta3"></span></td></tr>
+          <tr><th data-texto="aldea.celda2"></th>
+            <td><span data-texto="aldea.etiqueta4"></span></td>
+            <td><span data-texto="aldea.etiqueta5"></span></td>
+            <td><span data-texto="aldea.etiqueta6"></span></td></tr>
+          <tr><th data-texto="aldea.celda3"></th>
+            <td><span data-texto="aldea.etiqueta7"></span></td>
+            <td><span data-texto="aldea.etiqueta8"></span></td>
+            <td><span data-texto="aldea.etiqueta9"></span></td></tr>
+          <tr><th data-texto="aldea.celda4"></th>
+            <td><span data-texto="aldea.etiqueta10"></span></td>
+            <td><span data-texto="aldea.etiqueta11"></span></td>
+            <td><span data-texto="aldea.etiqueta12"></span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">El ICP <b>cuida el contrato</b>; el IGA y los PIA <b>cuidan los cables</b>; el diferencial <b>cuida a las personas</b>. El ICP tiene que ser de <b>menor calibre que el IGA</b> para que salte él primero.</p>
-      <p class="eu">PKEak <b>kontratua zaintzen du</b>; EOAk eta PIAek <b>kableak zaintzen dituzte</b>; diferentzialak <b>pertsonak zaintzen ditu</b>. PKEak <b>EOAk baino kalibre txikiagoa</b> izan behar du, bera jauzi dadin lehenengo.</p>
-      <p class="es">Más detalles en las fichas del magnetotérmico y del diferencial.</p>
-      <p class="eu">Xehetasun gehiago magnetotermikoaren eta diferentzialaren fitxetan.</p>
+      <h2 data-texto="aldea.titulo1"></h2>
+      <p data-texto="aldea.texto2"></p>
+      <p data-texto="aldea.texto3"></p>
     </div>
   </section>
 
   <!-- ============ 4. PROBATU ============ -->
-  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+  <section class="panel" data-tab="proba" data-texto="proba.pestana" hidden>
     <div class="card">
-      <p class="es">Elige la <b>potencia contratada</b> y ve encendiendo aparatos. Mira la potencia total: si pasa de la contratada, el ICP empieza a contar y <b>salta</b>. Apaga algo y pulsa <b>Rearmar</b>.</p>
-      <p class="eu">Aukeratu <b>kontratatutako potentzia</b> eta piztu aparatuak banan-banan. Begiratu potentzia osoa: kontratatua gainditzen badu, PKEa kontatzen hasten da eta <b>jauzi</b> egiten du. Itzali zerbait eta sakatu <b>Berrarmatu</b>.</p>
+      <p data-texto="proba.texto1"></p>
     </div>
     <figure class="fig"><svg id="circ" viewBox="0 0 340 262" role="img" aria-label="ICP y casa"></svg></figure>
     <div class="mandos">
-      <div class="deslizador"><label><span data-es="Potencia contratada" data-eu="Kontratatutako potentzia"></span><output id="pc-t"></output></label><input id="pc" type="range" min="0" max="5" step="1" value="1"></div>
-      <button type="button" class="boton naranja" id="rearmar" data-es="Rearmar" data-eu="Berrarmatu"></button>
+      <div class="deslizador"><label><span data-texto="proba.etiqueta1"></span><output id="pc-t"></output></label><input id="pc" type="range" min="0" max="5" step="1" value="1"></div>
+      <button type="button" class="boton naranja" id="rearmar" data-texto="proba.boton1"></button>
     </div>
     <div class="chips" id="aparatos"></div>
     <div class="lectura-g">
-      <div><small data-es="Potencia total" data-eu="Potentzia osoa"></small><b id="l-p"></b></div>
-      <div><small data-es="Contratada" data-eu="Kontratatua"></small><b id="l-pc"></b></div>
+      <div><small data-texto="proba.etiqueta2"></small><b id="l-p"></b></div>
+      <div><small data-texto="proba.etiqueta3"></small><b id="l-pc"></b></div>
       <div><small>I = P / 230</small><b id="l-i"></b></div>
-      <div><small data-es="Calibre ICP" data-eu="PKE kalibrea"></small><b id="l-cal"></b></div>
+      <div><small data-texto="proba.etiqueta4"></small><b id="l-cal"></b></div>
     </div>
     <div class="card" style="display:grid;gap:8px">
-      <div class="deslizador"><label><span data-es="Uso de la potencia contratada" data-eu="Kontratatutako potentziaren erabilera"></span><output id="uso-t"></output></label><div class="barra uso" id="uso-b"><i id="uso"></i></div></div>
-      <div class="deslizador"><label><span data-es="Cuenta atrás hasta el disparo" data-eu="Jauzirako atzerako kontaketa"></span><output id="disp-t"></output></label><div class="barra"><i id="disp"></i></div></div>
+      <div class="deslizador"><label><span data-texto="proba.etiqueta5"></span><output id="uso-t"></output></label><div class="barra uso" id="uso-b"><i id="uso"></i></div></div>
+      <div class="deslizador"><label><span data-texto="proba.etiqueta6"></span><output id="disp-t"></output></label><div class="barra"><i id="disp"></i></div></div>
       <div class="estado" id="estado"></div>
     </div>
-    <p class="nota es">El tiempo de disparo es orientativo. Un exceso pequeño tarda más en hacer saltar el ICP que uno grande.</p>
-    <p class="nota eu">Jauzi-denbora gutxi gorabeherakoa da. Gehiegizko txiki batek handi batek baino denbora gehiago behar du PKEa jauzarazteko.</p>
+    <p class="nota" data-texto="proba.texto2"></p>
   </section>
 
   <!-- ============ 5. SINBOLOA ============ -->
-  <section class="panel" data-tab="sinboloa" data-es="Símbolo" data-eu="Sinboloa" hidden>
+  <section class="panel" data-tab="sinboloa" data-texto="sinboloa.pestana" hidden>
     <div class="card">
-      <p class="es">El ICP se dibuja como un <b>interruptor automático</b> (igual que un magnetotérmico) y se le pone el nombre <b>ICP</b> y su calibre.</p>
-      <p class="eu">PKEa <b>etengailu automatiko</b> gisa marrazten da (magnetotermiko baten berdina), eta <b>PKE / ICP</b> izena eta kalibrea jartzen zaizkio.</p>
+      <p data-texto="sinboloa.texto1"></p>
     </div>
     <div class="dos">
       <figure class="fig">
@@ -221,16 +206,16 @@
 <g class="resaltable" data-parte="bornes"><text class="s-t" x="133" y="63" style="font-size:18px;font-weight:600">L</text><text class="s-t" x="133" y="255" style="font-size:18px;font-weight:600">L</text><text class="s-t" x="193" y="63" style="font-size:18px;font-weight:600">N</text><text class="s-t" x="193" y="255" style="font-size:18px;font-weight:600">N</text></g>
 <g class="resaltable" data-parte="nombre"><text class="s-t" x="226" y="150" style="font-size:18px">ICP</text><text class="s-t" x="226" y="172" style="font-size:14px;font-weight:600">20 A</text></g>
         </svg>
-        <figcaption data-es="Símbolo del ICP bipolar (esquema multifilar)" data-eu="PKE bipolarraren sinboloa (hari anitzeko eskema)"></figcaption>
+        <figcaption data-texto="sinboloa.pie1"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-simbolo">
-        <li><button data-parte="contactos"><span class="n">1</span><span><b class="es">Contactos (fase y neutro)</b><b class="eu">Kontaktuak (fasea eta neutroa)</b><small class="es">Dos contactos, dibujados abiertos, que abren a la vez.</small><small class="eu">Batera irekitzen diren bi kontaktu, irekita marraztuta.</small></span></button></li>
-        <li><button data-parte="termico"><span class="n">2</span><span><b class="es">Parte térmica</b><b class="eu">Zati termikoa</b><small class="es">La casilla de arriba (bimetal): salta si te pasas de potencia durante un rato.</small><small class="eu">Goiko laukia (bimetala): potentzia denbora batez gainditzen baduzu, jauzi egiten du.</small></span></button></li>
-        <li><button data-parte="magnetico"><span class="n">3</span><span><b class="es">Parte magnética (I&gt;)</b><b class="eu">Zati magnetikoa (I&gt;)</b><small class="es">La casilla de abajo: salta al instante con corrientes muy grandes.</small><small class="eu">Beheko laukia: berehala jauzten da korronte oso handiekin.</small></span></button></li>
-        <li><button data-parte="union"><span class="n">4</span><span><b class="es">Unión mecánica (trazos)</b><b class="eu">Lotura mekanikoa (marra etenak)</b><small class="es">Abre los dos polos a la vez.</small><small class="eu">Bi poloak batera irekitzen ditu.</small></span></button></li>
-        <li><button data-parte="mando"><span class="n">5</span><span><b class="es">Mando manual</b><b class="eu">Eskuzko eragingailua</b><small class="es">El cuadrado con la cruz: la palanca para rearmar.</small><small class="eu">Gurutzedun karratua: berrarmatzeko palanka.</small></span></button></li>
-        <li><button data-parte="nombre"><span class="n">6</span><span><b class="es">Nombre y calibre</b><b class="eu">Izena eta kalibrea</b><small class="es">ICP y su intensidad, que depende de la potencia contratada.</small><small class="eu">PKE / ICP eta haren korrontea, kontratatutako potentziaren araberakoa.</small></span></button></li>
-        <li><button data-parte="bornes"><span class="n">7</span><span><b class="es">Fase (L) y neutro (N)</b><b class="eu">Fasea (L) eta neutroa (N)</b><small class="es">Entrada arriba, salida abajo hacia el IGA.</small><small class="eu">Sarrera goian, irteera behean EOArantz (IGA).</small></span></button></li>
+        <li><button data-parte="contactos"><span class="n">1</span><span><b data-texto="sinboloa.etiqueta1"></b><small data-texto="sinboloa.etiqueta2"></small></span></button></li>
+        <li><button data-parte="termico"><span class="n">2</span><span><b data-texto="sinboloa.etiqueta3"></b><small data-texto="sinboloa.etiqueta4"></small></span></button></li>
+        <li><button data-parte="magnetico"><span class="n">3</span><span><b data-texto="sinboloa.etiqueta5"></b><small data-texto="sinboloa.etiqueta6"></small></span></button></li>
+        <li><button data-parte="union"><span class="n">4</span><span><b data-texto="sinboloa.etiqueta7"></b><small data-texto="sinboloa.etiqueta8"></small></span></button></li>
+        <li><button data-parte="mando"><span class="n">5</span><span><b data-texto="sinboloa.etiqueta9"></b><small data-texto="sinboloa.etiqueta10"></small></span></button></li>
+        <li><button data-parte="nombre"><span class="n">6</span><span><b data-texto="sinboloa.etiqueta11"></b><small data-texto="sinboloa.etiqueta12"></small></span></button></li>
+        <li><button data-parte="bornes"><span class="n">7</span><span><b data-texto="sinboloa.etiqueta13"></b><small data-texto="sinboloa.etiqueta14"></small></span></button></li>
       </ul>
     </div>
     <figure class="fig">
@@ -253,7 +238,7 @@
           <path d="M170 236v12M165 243l10 10M175 243l-10 10M170 280L156 250M170 280v14M164 288l12-6"/>
         </g>
         <text class="txt" x="80" y="40" text-anchor="middle">kWh</text>
-        <text class="txt-s" x="90" y="12" data-es="red 230 V" data-eu="sarea 230 V"></text>
+        <text class="txt-s" x="90" y="12" data-texto="sinboloa.dibujo1"></text>
         <text class="txt" x="100" y="84" fill="#c62f2f" style="fill:#c62f2f">ICP 20 A</text>
         <text class="txt" x="100" y="142">IGA 25 A</text>
         <text class="txt" x="100" y="196">ID 40 A</text>
@@ -263,10 +248,12 @@
         <text class="txt-s" x="170" y="310" text-anchor="middle">C3 25 A</text>
         <text class="txt-s" x="110" y="326" text-anchor="middle">PIA</text>
       </svg>
-      <figcaption data-es="Esquema unifilar: contador → ICP → IGA → diferencial → PIA" data-eu="Hari bakarreko eskema: kontagailua → PKE → EOA → diferentziala → PIA"></figcaption>
+      <figcaption data-texto="sinboloa.pie2"></figcaption>
     </figure>
   </section>
 </main>
+<script src="contenido/icp.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 <script>
 (function(){
@@ -278,18 +265,18 @@
   // Aparatos de una casa (potencia en W). "on" = encendido al empezar
   // "c" = nombre corto [es, eu] para la lista que sale dentro de la casa
   var APARATOS = [
-    { id: "luz",   es: "Luces LED", eu: "LED argiak", c: ["Luces LED", "Argiak"], w: 100, on: true },
-    { id: "frigo", es: "Frigorífico", eu: "Hozkailua", c: ["Frigorífico", "Hozkailua"], w: 150, on: true },
-    { id: "tv",    es: "Televisión", eu: "Telebista", c: ["Televisión", "Telebista"], w: 100, on: true },
-    { id: "pc",    es: "Ordenador", eu: "Ordenagailua", c: ["Ordenador", "Ordenagailua"], w: 200 },
-    { id: "micro", es: "Microondas", eu: "Mikrouhin-labea", c: ["Microondas", "Mikrouhina"], w: 900 },
-    { id: "plan",  es: "Plancha", eu: "Plantxa", c: ["Plancha", "Plantxa"], w: 1200 },
-    { id: "seca",  es: "Secador de pelo", eu: "Ile-lehorgailua", c: ["Secador", "Lehorgailua"], w: 1500 },
-    { id: "termo", es: "Termo eléctrico", eu: "Termo elektrikoa", c: ["Termo", "Termoa"], w: 1500 },
-    { id: "vitro", es: "Vitrocerámica", eu: "Beirazko plaka", c: ["Vitro", "Plaka"], w: 1800 },
-    { id: "lava",  es: "Lavadora", eu: "Garbigailua", c: ["Lavadora", "Garbigailua"], w: 2000 },
-    { id: "horno", es: "Horno", eu: "Labea", c: ["Horno", "Labea"], w: 2000 },
-    { id: "estufa",es: "Estufa", eu: "Berogailua", c: ["Estufa", "Berogailua"], w: 2000 }
+    { id: "luz",   es: C.es("datos.luces_led"), eu: C.eu("datos.luces_led"), c: [C.es("datos.luces_led_2"), C.eu("datos.luces_led_2")], w: 100, on: true },
+    { id: "frigo", es: C.es("datos.frigorifico"), eu: C.eu("datos.frigorifico"), c: [C.es("datos.frigorifico"), C.eu("datos.frigorifico")], w: 150, on: true },
+    { id: "tv",    es: C.es("datos.television"), eu: C.eu("datos.television"), c: [C.es("datos.television"), C.eu("datos.television")], w: 100, on: true },
+    { id: "pc",    es: C.es("datos.ordenador"), eu: C.eu("datos.ordenador"), c: [C.es("datos.ordenador"), C.eu("datos.ordenador")], w: 200 },
+    { id: "micro", es: C.es("datos.microondas"), eu: C.eu("datos.microondas"), c: [C.es("datos.microondas_2"), C.eu("datos.microondas_2")], w: 900 },
+    { id: "plan",  es: C.es("datos.plancha"), eu: C.eu("datos.plancha"), c: [C.es("datos.plancha"), C.eu("datos.plancha")], w: 1200 },
+    { id: "seca",  es: C.es("datos.secador_de_pelo"), eu: C.eu("datos.secador_de_pelo"), c: [C.es("datos.secador"), C.eu("datos.secador")], w: 1500 },
+    { id: "termo", es: C.es("datos.termo_electrico"), eu: C.eu("datos.termo_electrico"), c: [C.es("datos.termo"), C.eu("datos.termo")], w: 1500 },
+    { id: "vitro", es: C.es("datos.vitroceramica"), eu: C.eu("datos.vitroceramica"), c: [C.es("datos.vitro"), C.eu("datos.vitro")], w: 1800 },
+    { id: "lava",  es: C.es("datos.lavadora"), eu: C.eu("datos.lavadora"), c: [C.es("datos.lavadora"), C.eu("datos.lavadora")], w: 2000 },
+    { id: "horno", es: C.es("datos.horno"), eu: C.eu("datos.horno"), c: [C.es("datos.horno"), C.eu("datos.horno")], w: 2000 },
+    { id: "estufa",es: C.es("datos.estufa"), eu: C.eu("datos.estufa"), c: [C.es("datos.estufa"), C.eu("datos.estufa")], w: 2000 }
   ];
   var encendido = {};
   var orden = [];        // aparatos encendidos, en el orden en que se han encendido
@@ -321,7 +308,7 @@
     var txt = function(x, y, t, ancla, negrita){
       return '<text x="' + x + '" y="' + y + '" font-size="9.5"' + (negrita ? ' font-weight="700"' : "") + ' fill="' + col + '" text-anchor="' + ancla + '" font-family="Poppins,system-ui,sans-serif">' + t + '</text>';
     };
-    if (!orden.length) return txt(217, 166, T("(nada conectado)", "(ezer ez konektatuta)"), "middle");
+    if (!orden.length) return txt(217, 166, C("simulador.nada_conectado"), "middle");
     var filas = orden.length <= 6 ? orden.length : Math.ceil(orden.length / 2);
     orden.forEach(function(a, i){
       var c = orden.length <= 6 ? 0 : (i < filas ? 0 : 1);   // columna
@@ -361,7 +348,7 @@
     var hay = I > 0.01, col = hay ? "#f39200" : "#9aa3b2", s = "";
     s += '<path d="M82 62H217V106M136 120H82" stroke="' + col + '" stroke-width="4" fill="none" stroke-linejoin="round"/>';
     s += '<path d="M48 4V26" stroke="#9aa3b2" stroke-width="4"/>';
-    s += '<text class="txt-s" x="56" y="14">' + T("de la red", "saretik") + '</text>';
+    s += '<text class="txt-s" x="56" y="14">' + C("simulador.de_la_red") + '</text>';
     // ICP con su palanca: arriba (I) = conectado, abajo (O) = ha saltado
     s += '<rect x="14" y="26" width="68" height="104" rx="10" fill="#e9ecef" stroke="#8d95a3" stroke-width="1.5"/>';
     s += '<rect x="34" y="50" width="28" height="60" rx="6" fill="#d7dce3" stroke="#8d95a3"/>';
@@ -369,7 +356,7 @@
     s += '<text x="48" y="' + (saltado ? 98 : 72) + '" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + (saltado ? "O" : "I") + '</text>';
     s += '<text class="txt" x="48" y="42" text-anchor="middle">ICP ' + cal + ' A</text>';
     s += '<circle cx="72" cy="120" r="4" fill="#c62f2f"/>';
-    s += '<text class="txt-s" x="48" y="146" text-anchor="middle">' + T("precintado", "zigilatua") + '</text>';
+    s += '<text class="txt-s" x="48" y="146" text-anchor="middle">' + C("simulador.precintado") + '</text>';
     // casa (más alta, para que quepa la lista de aparatos)
     s += '<path d="M96 96L217 40L338 96Z" fill="#c9cfd8" stroke="#242d5f" stroke-width="2" stroke-linejoin="round"/>';
     s += '<rect x="104" y="96" width="226" height="158" fill="' + (saltado ? "#3a3f55" : "none") + '" stroke="#242d5f" stroke-width="2"/>';
@@ -382,7 +369,7 @@
     s += '<rect x="136" y="106" width="162" height="36" rx="8" fill="' + (saltado ? "#5d6382" : (pasa ? "#fde6e3" : "#fff6d6")) + '" stroke="' + (pasa ? "#c62f2f" : "#242d5f") + '" stroke-width="2"/>';
     s += '<text x="217" y="124" font-size="14" font-weight="700" fill="' + (saltado ? "#fff" : "#242d5f") + '" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + n(P / 1000, 2) + ' kW</text>';
     s += saltado
-      ? '<text x="217" y="137" font-size="9.5" font-weight="700" fill="#ffd257" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + T("¡Sin luz!", "Argirik gabe!") + '</text>'
+      ? '<text x="217" y="137" font-size="9.5" font-weight="700" fill="#ffd257" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + C("simulador.sin_luz") + '</text>'
       : '<text x="217" y="137" font-size="9.5" fill="#5d6382" text-anchor="middle" font-family="Poppins,system-ui,sans-serif">' + n(I, 1) + ' A</text>';
     // lista de lo que hay conectado
     s += lista(saltado);
@@ -407,13 +394,13 @@
     var e = $("estado");
     if (saltado) {
       e.className = "estado mal";
-      e.textContent = r > 1 ? T("¡Ha saltado el ICP! Te has pasado de la potencia contratada. Apaga algún aparato y pulsa «Rearmar».", "PKEa jauzi da! Kontratatutako potentzia gainditu duzu. Itzali aparaturen bat eta sakatu «Berrarmatu».")
-                            : T("Ya estás por debajo de la potencia contratada: pulsa «Rearmar».", "Orain kontratatutako potentziaren azpitik zaude: sakatu «Berrarmatu».");
+      e.textContent = r > 1 ? C("simulador.ha_saltado_el_icp")
+                            : C("simulador.ya_estas_por_debajo");
       return;
     }
-    if (r > 1) { e.className = "estado mal"; e.textContent = T("Te estás pasando de la potencia contratada: el ICP saltará enseguida.", "Kontratatutako potentzia gainditzen ari zara: PKEa laster jauziko da."); return; }
-    if (r > 0.8) { e.className = "estado"; e.textContent = T("Cerca del límite. Si enciendes algo más, puede saltar.", "Mugatik gertu. Beste zerbait pizten baduzu, jauzi daiteke."); return; }
-    e.className = "estado ok"; e.textContent = T("Todo bien: usas menos potencia de la contratada.", "Dena ondo: kontratatua baino potentzia gutxiago erabiltzen duzu.");
+    if (r > 1) { e.className = "estado mal"; e.textContent = C("simulador.te_estas_pasando_de"); return; }
+    if (r > 0.8) { e.className = "estado"; e.textContent = C("simulador.cerca_del_limite_si"); return; }
+    e.className = "estado ok"; e.textContent = C("simulador.todo_bien_usas_menos");
   }
 
   $("aparatos").addEventListener("click", function(ev){

@@ -26,21 +26,19 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Elementos de potencia" data-eu="Potentzia-elementuak"></p>
-      <h1 data-es="Motor de CC de imanes permanentes" data-eu="Iman iraunkorreko KZ motorra"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
   <!-- ============ 1. ¿QUÉ ES? / ZER DA? ============ -->
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
-    <figure class="foto-real"><img src="fotos/motor-imanes-permanentes.webp" alt="Motor de corriente continua de imanes permanentes" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
+    <figure class="foto-real"><img src="fotos/motor-imanes-permanentes.webp" alt="Motor de corriente continua de imanes permanentes" loading="lazy"><figcaption data-texto="zer-da.pie1"></figcaption></figure>
     <div class="card">
-      <p class="es">El <span class="clave">motor de corriente continua (CC) de imanes permanentes</span> es el motor eléctrico más sencillo. Los <b>imanes</b> van en el <b>estátor</b>, pegados por dentro de la carcasa, y el <b>rotor</b> (se llama <b>inducido</b>) está <b>bobinado</b>.</p>
-      <p class="eu"><span class="clave">Iman iraunkorreko korronte zuzeneko (KZ) motorra</span> motor elektrikorik errazena da. <b>Imanak estatorean</b> daude, karkasaren barruan itsatsita, eta <b>errotorea</b> (<b>induzitua</b> deitzen zaio) <b>harilkatuta</b> dago.</p>
-      <p class="es">La corriente llega a las bobinas del rotor a través de las <b>escobillas</b> y el <b>colector</b>. Se alimenta con corriente continua: una batería o una fuente de 12 V o 24 V, por ejemplo.</p>
-      <p class="eu">Korrontea errotoreko hariletara <b>eskobillen</b> eta <b>kolektorearen</b> bidez iristen da. Korronte zuzenarekin elikatzen da: bateria batekin edo 12 V edo 24 V-ko iturri batekin, adibidez.</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
     </div>
     <div class="dos">
       <figure class="fig">
@@ -227,158 +225,142 @@
             <circle class="num" cx="318" cy="46" r="9"/><text class="num-t" x="318" y="50">8</text>
           </g>
         </svg>
-        <figcaption data-es="Despiece: arriba, las piezas que están quietas; abajo, las que giran. Toca una parte para verla" data-eu="Pieza bereizitako ikuspegia: goian, geldirik daudenak; behean, biratzen dutenak. Ukitu atal bat ikusteko"></figcaption>
+        <figcaption data-texto="zer-da.pie2"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-partes">
-        <li><button data-parte="carcasa"><span class="n">1</span><span><b class="es">Carcasa (yugo)</b><b class="eu">Karkasa (uztarria)</b><small class="es">Tubo de chapa de acero. Protege el motor y cierra el camino del campo magnético de los imanes.</small><small class="eu">Altzairuzko txapazko hodia. Motorra babesten du eta imanen eremu magnetikoaren bidea ixten du.</small></span></button></li>
-        <li><button data-parte="imanes"><span class="n">2</span><span><b class="es">Imanes permanentes</b><b class="eu">Iman iraunkorrak</b><small class="es">Dos «tejas» de ferrita pegadas por dentro de la carcasa: una es el polo N (rojo) y la otra el polo S (azul). Crean el campo magnético sin gastar corriente.</small><small class="eu">Karkasaren barruan itsatsitako ferritazko bi «teila»: bata N poloa da (gorria) eta bestea S poloa (urdina). Eremu magnetikoa sortzen dute korronterik kontsumitu gabe.</small></span></button></li>
-        <li><button data-parte="inducido"><span class="n">3</span><span><b class="es">Inducido (rotor bobinado)</b><b class="eu">Induzitua (errotore harilkatua)</b><small class="es">Chapas de hierro con ranuras y bobinas de cobre. Por sus bobinas pasa la corriente que lo hace girar.</small><small class="eu">Artekak dituzten burdinazko xaflak eta kobrezko harilak. Bere hariletatik igarotzen da hura biratzen duen korrontea.</small></span></button></li>
-        <li><button data-parte="colector"><span class="n">4</span><span><b class="es">Colector</b><b class="eu">Kolektorea</b><small class="es">Cilindro de láminas de cobre (delgas) aisladas entre sí. Cada bobina va soldada a dos delgas. Mientras gira, cambia el sentido de la corriente en las bobinas.</small><small class="eu">Elkarren artean isolatutako kobrezko xaflen (delgen) zilindroa. Haril bakoitza bi delgari soldatuta doa. Biratzen duen bitartean, harilen korrontearen noranzkoa aldatzen du.</small></span></button></li>
-        <li><button data-parte="escobillas"><span class="n">5</span><span><b class="es">Escobillas</b><b class="eu">Eskobillak</b><small class="es">Tacos de carbón que rozan el colector, empujados por un muelle. Llevan la corriente de los bornes al colector. Con el roce se gastan.</small><small class="eu">Kolektorea igurzten duten ikatzezko takoak, malguki batek bultzatuta. Korrontea borneetatik kolektorera eramaten dute. Igurtziarekin higatu egiten dira.</small></span></button></li>
-        <li><button data-parte="tapas"><span class="n">6</span><span><b class="es">Tapas</b><b class="eu">Tapak</b><small class="es">La de delante (brida) sirve para atornillar el motor. La de atrás, de plástico, lleva las escobillas y los bornes.</small><small class="eu">Aurrekoak (bridak) motorra torlojuz lotzeko balio du. Atzekoak, plastikozkoak, eskobillak eta borneak daramatza.</small></span></button></li>
-        <li><button data-parte="eje"><span class="n">7</span><span><b class="es">Eje y cojinetes</b><b class="eu">Ardatza eta kojineteak</b><small class="es">El eje lleva el inducido y el colector. Los cojinetes (casquillos de bronce o rodamientos), uno en cada tapa, lo sujetan y lo dejan girar.</small><small class="eu">Ardatzak induzitua eta kolektorea daramatza. Kojineteek (brontzezko kasketak edo errodamenduak), tapa bakoitzean bat, eusten diote eta biratzen uzten dute.</small></span></button></li>
-        <li><button data-parte="bornes"><span class="n">8</span><span><b class="es">Bornes + y −</b><b class="eu">+ eta − borneak</b><small class="es">Aquí se conecta la batería o la fuente: cable rojo al + y negro al −. Si los cambias, el motor gira al revés.</small><small class="eu">Hemen konektatzen da bateria edo iturria: kable gorria +-ra eta beltza −-ra. Aldatzen badituzu, motorrak alderantziz biratzen du.</small></span></button></li>
+        <li><button data-parte="carcasa"><span class="n">1</span><span><b data-texto="zer-da.etiqueta1"></b><small data-texto="zer-da.etiqueta2"></small></span></button></li>
+        <li><button data-parte="imanes"><span class="n">2</span><span><b data-texto="zer-da.etiqueta3"></b><small data-texto="zer-da.etiqueta4"></small></span></button></li>
+        <li><button data-parte="inducido"><span class="n">3</span><span><b data-texto="zer-da.etiqueta5"></b><small data-texto="zer-da.etiqueta6"></small></span></button></li>
+        <li><button data-parte="colector"><span class="n">4</span><span><b data-texto="zer-da.etiqueta7"></b><small data-texto="zer-da.etiqueta8"></small></span></button></li>
+        <li><button data-parte="escobillas"><span class="n">5</span><span><b data-texto="zer-da.etiqueta9"></b><small data-texto="zer-da.etiqueta10"></small></span></button></li>
+        <li><button data-parte="tapas"><span class="n">6</span><span><b data-texto="zer-da.etiqueta11"></b><small data-texto="zer-da.etiqueta12"></small></span></button></li>
+        <li><button data-parte="eje"><span class="n">7</span><span><b data-texto="zer-da.etiqueta13"></b><small data-texto="zer-da.etiqueta14"></small></span></button></li>
+        <li><button data-parte="bornes"><span class="n">8</span><span><b data-texto="zer-da.etiqueta15"></b><small data-texto="zer-da.etiqueta16"></small></span></button></li>
       </ul>
     </div>
   </section>
 
   <!-- ============ 2. ¿CÓMO GIRA? / NOLA BIRATZEN DU? ============ -->
-  <section class="panel" data-tab="funtzionamendua" data-es="¿Cómo gira?" data-eu="Nola biratzen du?" hidden>
+  <section class="panel" data-tab="funtzionamendua" data-texto="funtzionamendua.pestana" hidden>
     <div class="card">
-      <p class="es">Para verlo fácil, el dibujo tiene <b>una sola bobina</b> y un colector de <b>dos delgas</b>. Pulsa <b>«Siguiente»</b> para verlo paso a paso.</p>
-      <p class="eu">Erraz ikusteko, marrazkiak <b>haril bakarra</b> eta <b>bi delgako</b> kolektorea ditu. Sakatu <b>«Hurrengoa»</b> urratsez urrats ikusteko.</p>
+      <p data-texto="funtzionamendua.texto1"></p>
     </div>
     <!-- la cadena: se puede tocar cualquier paso -->
     <div class="chips cadena" id="cadena">
-      <button type="button" data-paso="1" aria-pressed="true" data-es="1 · Corriente por las escobillas" data-eu="1 · Korrontea eskobilletatik"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="2" aria-pressed="false" data-es="2 · Imanes del estátor" data-eu="2 · Estatoreko imanak"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="3" aria-pressed="false" data-es="3 · Imán + corriente = fuerza" data-eu="3 · Imana + korrontea = indarra"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="4" aria-pressed="false" data-es="4 · El colector cambia la corriente" data-eu="4 · Kolektoreak korrontea aldatzen du"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="5" aria-pressed="false" data-es="5 · Gira sin parar" data-eu="5 · Gelditu gabe biratzen du"></button>
+      <button type="button" data-paso="1" aria-pressed="true" data-texto="funtzionamendua.boton1"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="2" aria-pressed="false" data-texto="funtzionamendua.boton2"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="3" aria-pressed="false" data-texto="funtzionamendua.boton3"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="4" aria-pressed="false" data-texto="funtzionamendua.boton4"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="5" aria-pressed="false" data-texto="funtzionamendua.boton5"></button>
     </div>
     <figure class="fig">
       <svg id="svg-giro" viewBox="0 0 360 250" role="img" aria-label="Cómo gira el motor de corriente continua de imanes permanentes"></svg>
-      <figcaption data-es="Corte del motor visto de frente. Rojo = polo N, azul = polo S. Cada lado de la bobina va unido a la delga de su mismo color. ⊙ = la corriente viene hacia ti · ⊗ = se aleja" data-eu="Motorraren ebakidura, aurretik ikusita. Gorria = N poloa, urdina = S poloa. Harilaren alde bakoitza bere kolore bereko delgari lotuta doa. ⊙ = korrontea zuregana dator · ⊗ = urruntzen da"></figcaption>
+      <figcaption data-texto="funtzionamendua.pie1"></figcaption>
     </figure>
     <div class="pasos-nav">
-      <button class="boton claro" id="b-ant" data-es="← Anterior" data-eu="← Aurrekoa"></button>
-      <button class="boton claro" id="b-pausa" aria-pressed="false" data-es="Pausa" data-eu="Pausa"></button>
-      <button class="boton naranja" id="b-pol" data-es="Cambiar + y −" data-eu="Aldatu + eta −"></button>
-      <button class="boton" id="b-sig" data-es="Siguiente →" data-eu="Hurrengoa →"></button>
+      <button class="boton claro" id="b-ant" data-texto="funtzionamendua.boton6"></button>
+      <button class="boton claro" id="b-pausa" aria-pressed="false" data-texto="funtzionamendua.boton7"></button>
+      <button class="boton naranja" id="b-pol" data-texto="funtzionamendua.boton8"></button>
+      <button class="boton" id="b-sig" data-texto="funtzionamendua.boton9"></button>
     </div>
     <div class="card">
       <h2 id="paso-tit"></h2>
       <p id="paso-txt"></p>
     </div>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Más tensión, más velocidad</h3><h3 class="eu">Tentsio handiagoa, abiadura handiagoa</h3>
-        <p class="es">La velocidad se regula con la <b>tensión</b>: a 6 V gira más o menos a la mitad de velocidad que a 12 V.</p>
-        <p class="eu">Abiadura <b>tentsioarekin</b> erregulatzen da: 6 V-an 12 V-an baino gutxi gorabehera abiadura erdian biratzen du.</p></div>
-      <div class="card"><h3 class="es">Cambiar el sentido de giro</h3><h3 class="eu">Biraketa-noranzkoa aldatu</h3>
-        <p class="es">Basta con <b>cambiar los cables + y −</b> de los bornes. Para hacerlo desde un mando se usa un conmutador o dos relés.</p>
-        <p class="eu">Nahikoa da borneetako <b>+ eta − kableak aldatzea</b>. Aginte batetik egiteko, kommutadore bat edo bi errele erabiltzen dira.</p></div>
-      <div class="card"><h3 class="es">Con carga, más corriente</h3><h3 class="eu">Kargarekin, korronte gehiago</h3>
-        <p class="es">Cuanta más fuerza tiene que hacer, <b>más corriente</b> consume y algo más despacio va. Si se bloquea, consume mucha corriente y se calienta.</p>
-        <p class="eu">Zenbat eta indar gehiago egin behar, orduan eta <b>korronte gehiago</b> kontsumitzen du eta motelago doa. Blokeatzen bada, korronte asko kontsumitzen du eta berotu egiten da.</p></div>
+      <div class="card"><h3 data-texto="funtzionamendua.titulo1"></h3>
+        <p data-texto="funtzionamendua.texto2"></p></div>
+      <div class="card"><h3 data-texto="funtzionamendua.titulo2"></h3>
+        <p data-texto="funtzionamendua.texto3"></p></div>
+      <div class="card"><h3 data-texto="funtzionamendua.titulo3"></h3>
+        <p data-texto="funtzionamendua.texto4"></p></div>
     </div>
     <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">Imanes fijos en el estátor + corriente en el rotor (por escobillas y colector) = giro. Más tensión → más velocidad. Cambias + y − → gira al revés.</p>
-      <p class="eu">Imanak finko estatorean + korrontea errotorean (eskobillen eta kolektorearen bidez) = biraketa. Tentsio handiagoa → abiadura handiagoa. + eta − aldatzen badituzu → alderantziz biratzen du.</p>
+      <h2 data-texto="funtzionamendua.titulo4"></h2>
+      <p data-texto="funtzionamendua.texto5"></p>
     </div>
   </section>
 
   <!-- ============ 3. PRUÉBALO / PROBATU ============ -->
-  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+  <section class="panel" data-tab="proba" data-texto="proba.pestana" hidden>
     <div class="card">
-      <p class="es">Sube la <b>tensión</b> de la fuente y mira la velocidad. <b>Cambia + y −</b> y fíjate en el sentido de giro. Después sube la <b>carga</b>: ¿qué pasa con la corriente?</p>
-      <p class="eu">Igo iturriaren <b>tentsioa</b> eta begiratu abiadura. <b>Aldatu + eta −</b> eta begiratu biraketa-noranzkoa. Gero igo <b>karga</b>: zer gertatzen da korrontearekin?</p>
+      <p data-texto="proba.texto1"></p>
     </div>
     <figure class="fig">
       <svg id="svg-sim" viewBox="0 0 360 250" role="img" aria-label="Simulador del motor de corriente continua de imanes permanentes"></svg>
-      <figcaption data-es="Animación a cámara lenta" data-eu="Kamera geldoko animazioa"></figcaption>
+      <figcaption data-texto="proba.pie1"></figcaption>
     </figure>
     <div class="mandos">
       <div class="chips" id="chips-pol">
-        <button type="button" data-pol="1" aria-pressed="true" data-es="Rojo al +, negro al −" data-eu="Gorria +-ra, beltza −-ra"></button>
-        <button type="button" data-pol="-1" aria-pressed="false" data-es="+ y − cambiados" data-eu="+ eta − aldatuta"></button>
+        <button type="button" data-pol="1" aria-pressed="true" data-texto="proba.boton1"></button>
+        <button type="button" data-pol="-1" aria-pressed="false" data-texto="proba.boton2"></button>
       </div>
     </div>
     <div class="mandos">
-      <div class="deslizador"><label><span data-es="Tensión de la fuente" data-eu="Iturriaren tentsioa"></span><output id="v-t">0 V</output></label><input id="v" type="range" min="0" max="12" step="0.5" value="0"></div>
-      <div class="deslizador"><label><span data-es="Carga" data-eu="Karga"></span><output id="carga-t">30 %</output></label><input id="carga" type="range" min="0" max="100" step="5" value="30"></div>
+      <div class="deslizador"><label><span data-texto="proba.etiqueta1"></span><output id="v-t">0 V</output></label><input id="v" type="range" min="0" max="12" step="0.5" value="0"></div>
+      <div class="deslizador"><label><span data-texto="proba.etiqueta2"></span><output id="carga-t">30 %</output></label><input id="carga" type="range" min="0" max="100" step="5" value="30"></div>
     </div>
     <div class="lectura-g">
-      <div><small data-es="Tensión" data-eu="Tentsioa"></small><b id="r-v">0 V</b></div>
-      <div><small data-es="Velocidad" data-eu="Abiadura"></small><b id="r-n">0 rpm</b></div>
-      <div><small data-es="Corriente" data-eu="Korrontea"></small><b id="r-i">0 A</b></div>
-      <div><small data-es="Sentido" data-eu="Noranzkoa"></small><b id="r-s">–</b></div>
+      <div><small data-texto="proba.etiqueta3"></small><b id="r-v">0 V</b></div>
+      <div><small data-texto="proba.etiqueta4"></small><b id="r-n">0 rpm</b></div>
+      <div><small data-texto="proba.etiqueta5"></small><b id="r-i">0 A</b></div>
+      <div><small data-texto="proba.etiqueta6"></small><b id="r-s">–</b></div>
     </div>
     <div class="estado" id="estado"></div>
-    <p class="nota es">Motor de 12 V. Valores orientativos.</p>
-    <p class="nota eu">12 V-ko motorra. Balio orientagarriak.</p>
+    <p class="nota" data-texto="proba.texto2"></p>
   </section>
 
   <!-- ============ 4. MANTENIMIENTO / MANTENTZEA ============ -->
-  <section class="panel" data-tab="mantentzea" data-es="Mantenimiento" data-eu="Mantentzea" hidden>
+  <section class="panel" data-tab="mantentzea" data-texto="mantentzea.pestana" hidden>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Escobillas</h3><h3 class="eu">Eskobillak</h3>
-        <p class="es">Son de carbón y <b>se gastan</b> con el roce. Revisa que no estén demasiado cortas y que el muelle apriete. Se cambian <b>las dos a la vez</b>. Sueltan polvo negro: límpialo con aire.</p>
-        <p class="eu">Ikatzezkoak dira eta igurtziarekin <b>higatu</b> egiten dira. Begiratu laburregiak ez daudela eta malgukiak estutzen duela. <b>Biak batera</b> aldatzen dira. Hauts beltza askatzen dute: garbitu airearekin.</p></div>
-      <div class="card"><h3 class="es">Colector</h3><h3 class="eu">Kolektorea</h3>
-        <p class="es">Debe estar <b>liso y limpio</b>. Muchas chispas = escobillas gastadas o colector sucio o rayado. Se limpia con una lija muy fina que no sea metálica.</p>
-        <p class="eu"><b>Leuna eta garbia</b> egon behar du. Txinparta asko = eskobilla higatuak edo kolektore zikina edo marratua. Metalikoa ez den lixa oso fin batekin garbitzen da.</p></div>
-      <div class="card"><h3 class="es">Imanes</h3><h3 class="eu">Imanak</h3>
-        <p class="es">No golpees ni calientes el motor: los imanes <b>pierden fuerza</b>. Entonces el motor tiene menos fuerza y se calienta más.</p>
-        <p class="eu">Ez kolpatu ezta berotu motorra: imanek <b>indarra galtzen dute</b>. Orduan motorrak indar gutxiago du eta gehiago berotzen da.</p></div>
-      <div class="card"><h3 class="es">Cojinetes</h3><h3 class="eu">Kojineteak</h3>
-        <p class="es">Si el motor hace <b>ruido</b> o el eje tiene <b>holgura</b>, revisa o cambia los cojinetes.</p>
-        <p class="eu">Motorrak <b>zarata</b> egiten badu edo ardatzak <b>huts-tartea</b> badu, berrikusi edo aldatu kojineteak.</p></div>
-      <div class="card"><h3 class="es">Prueba con el polímetro</h3><h3 class="eu">Polimetroarekin proba</h3>
-        <p class="es">Entre los bornes debe haber <b>poca resistencia</b> (unos pocos ohmios). Gira el eje despacio con la mano: el valor cambia un poco. Si marca <b>OL</b> (infinito), hay una escobilla o una bobina cortada.</p>
-        <p class="eu">Borneen artean <b>erresistentzia txikia</b> egon behar da (ohm gutxi batzuk). Biratu ardatza poliki eskuarekin: balioa pixka bat aldatzen da. <b>OL</b> (infinitua) markatzen badu, eskobilla edo haril bat etenda dago.</p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo1"></h3>
+        <p data-texto="mantentzea.texto1"></p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo2"></h3>
+        <p data-texto="mantentzea.texto2"></p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo3"></h3>
+        <p data-texto="mantentzea.texto3"></p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo4"></h3>
+        <p data-texto="mantentzea.texto4"></p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo5"></h3>
+        <p data-texto="mantentzea.texto5"></p></div>
     </div>
     <div class="card aviso-h">
-      <h3 class="es">¡Seguridad! También es una dinamo</h3><h3 class="eu">Segurtasuna! Dinamo bat ere bada</h3>
-      <p class="es">Si giras el eje, el motor <b>genera tensión</b> en sus bornes, como una dinamo. <b>Desconéctalo siempre</b> antes de trabajar en él y espera a que esté parado.</p>
-      <p class="eu">Ardatza biratzen baduzu, motorrak <b>tentsioa sortzen du</b> bere borneetan, dinamo batek bezala. <b>Deskonektatu beti</b> harekin lan egin aurretik eta itxaron geldirik egon arte.</p>
+      <h3 data-texto="mantentzea.titulo6"></h3>
+      <p data-texto="mantentzea.texto6"></p>
     </div>
   </section>
 
   <!-- ============ 5. USOS / ERABILERAK ============ -->
-  <section class="panel" data-tab="erabilerak" data-es="Usos" data-eu="Erabilerak" hidden>
+  <section class="panel" data-tab="erabilerak" data-texto="erabilerak.pestana" hidden>
     <div class="rejilla">
-      <div class="card"><h3 class="es">En el coche</h3><h3 class="eu">Autoan</h3>
-        <p class="es">Limpiaparabrisas, elevalunas, ventilador del radiador, bomba de combustible, retrovisores eléctricos.</p>
-        <p class="eu">Garbigailuak, leiho-jasogailuak, erradiadorearen haizagailua, erregai-ponpa, ispilu elektrikoak.</p></div>
-      <div class="card"><h3 class="es">Herramientas a batería</h3><h3 class="eu">Bateriako erremintak</h3>
-        <p class="es">Taladros y atornilladores sencillos, sopladores y aspiradoras de mano.</p>
-        <p class="eu">Zulagailu eta torloju-makina errazak, haizagailuak eta esku-xurgagailuak.</p></div>
-      <div class="card"><h3 class="es">Juguetes y modelismo</h3><h3 class="eu">Jostailuak eta modelismoa</h3>
-        <p class="es">Coches teledirigidos, trenes eléctricos, pequeños robots.</p>
-        <p class="eu">Urrutiko kontrolezko autoak, tren elektrikoak, robot txikiak.</p></div>
-      <div class="card"><h3 class="es">Pequeñas máquinas</h3><h3 class="eu">Makina txikiak</h3>
-        <p class="es">Bombas de 12 o 24 V, cintas transportadoras pequeñas, puertas automáticas, sillas de ruedas.</p>
-        <p class="eu">12 edo 24 V-ko ponpak, garraio-zinta txikiak, ate automatikoak, gurpil-aulkiak.</p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo1"></h3>
+        <p data-texto="erabilerak.texto1"></p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo2"></h3>
+        <p data-texto="erabilerak.texto2"></p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo3"></h3>
+        <p data-texto="erabilerak.texto3"></p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo4"></h3>
+        <p data-texto="erabilerak.texto4"></p></div>
     </div>
     <div class="tabla">
       <table>
-        <thead><tr><th data-es="Ventajas" data-eu="Abantailak"></th><th data-es="Inconvenientes" data-eu="Desabantailak"></th></tr></thead>
+        <thead><tr><th data-texto="erabilerak.celda1"></th><th data-texto="erabilerak.celda2"></th></tr></thead>
         <tbody>
-          <tr><td data-es="Sencillo y barato" data-eu="Erraza eta merkea"></td><td data-es="Las escobillas se gastan: necesita mantenimiento" data-eu="Eskobillak higatu egiten dira: mantentze-lana behar du"></td></tr>
-          <tr><td data-es="Funciona con baterías (12 V, 24 V…)" data-eu="Bateriekin dabil (12 V, 24 V…)"></td><td data-es="Hace chispas en el colector: no vale donde hay gases explosivos" data-eu="Txinpartak egiten ditu kolektorean: ez du balio gas lehergarriak dauden lekuetan"></td></tr>
-          <tr><td data-es="La velocidad se regula fácil con la tensión" data-eu="Abiadura erraz erregulatzen da tentsioarekin"></td><td data-es="Ruido eléctrico que puede molestar a otros aparatos" data-eu="Beste aparatu batzuk molesta ditzakeen zarata elektrikoa"></td></tr>
-          <tr><td data-es="El sentido se cambia invirtiendo + y −" data-eu="Noranzkoa + eta − alderantzikatuz aldatzen da"></td><td data-es="Dura menos que un motor sin escobillas" data-eu="Eskobillarik gabeko motor batek baino gutxiago irauten du"></td></tr>
+          <tr><td data-texto="erabilerak.celda3"></td><td data-texto="erabilerak.celda4"></td></tr>
+          <tr><td data-texto="erabilerak.celda5"></td><td data-texto="erabilerak.celda6"></td></tr>
+          <tr><td data-texto="erabilerak.celda7"></td><td data-texto="erabilerak.celda8"></td></tr>
+          <tr><td data-texto="erabilerak.celda9"></td><td data-texto="erabilerak.celda10"></td></tr>
         </tbody>
       </table>
     </div>
     <div class="card">
-      <h3 class="es">¿Y los motores sin escobillas (brushless)?</h3><h3 class="eu">Eta eskobillarik gabeko motorrak (brushless)?</h3>
-      <p class="es">Funcionan al revés: los imanes van en el rotor y las bobinas en el estátor. No tienen escobillas ni colector, pero necesitan un circuito electrónico que los alimente. Se usan en drones, patinetes y coches eléctricos.</p>
-      <p class="eu">Alderantziz dabiltza: imanak errotorean daude eta harilak estatorean. Ez dute eskobillarik ezta kolektorerik, baina zirkuitu elektroniko bat behar dute elikatzeko. Droneetan, patineteetan eta auto elektrikoetan erabiltzen dira.</p>
+      <h3 data-texto="erabilerak.titulo5"></h3>
+      <p data-texto="erabilerak.texto5"></p>
     </div>
   </section>
 </main>
+<script src="contenido/motor-imanes-permanentes.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 <script>
 (function(){
@@ -509,17 +491,17 @@
     // ---- recuadro: colector y escobillas ----
     var CX = 292, CY = 100;
     g += '<rect x="236" y="38" width="120" height="196" rx="12" fill="#f6f7f9" stroke="#d5d9df"/>';
-    g += '<text x="' + CX + '" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="var(--marino)">' + T("Colector", "Kolektorea") + '</text>';
+    g += '<text x="' + CX + '" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="var(--marino)">' + C("simulador.colector") + '</text>';
     // las dos delgas (cada una del color de su lado de la bobina), separadas por aislante
     g += sector(CX, CY, 9, 22, e.phi - 1.47, e.phi + 1.47, COBRE, ' stroke="' + NAR + '" stroke-width="2.5"');
     g += sector(CX, CY, 9, 22, e.phi + Math.PI - 1.47, e.phi + Math.PI + 1.47, COBRE, ' stroke="' + VIO + '" stroke-width="2.5"');
     g += '<circle cx="' + CX + '" cy="' + CY + '" r="7" fill="#5d6576"/>';
     // escobillas de carbón, apretadas contra el colector
     g += '<rect x="248" y="93" width="22" height="14" rx="2" fill="#2d3340"/><rect x="314" y="93" width="22" height="14" rx="2" fill="#2d3340"/>';
-    g += '<text class="txt-s" x="' + CX + '" y="136" text-anchor="middle">' + T("escobillas", "eskobillak") + '</text>';
+    g += '<text class="txt-s" x="' + CX + '" y="136" text-anchor="middle">' + C("simulador.escobillas") + '</text>';
     if (e.cambio && Math.abs(Math.cos(e.phi)) < 0.3) {
       g += '<rect x="' + (CX - 36) + '" y="142" width="72" height="20" rx="10" fill="var(--naranja)"/>';
-      g += '<text x="' + CX + '" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + T("¡Cambio!", "Aldaketa!") + '</text>';
+      g += '<text x="' + CX + '" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + C("simulador.cambio") + '</text>';
     }
     // cables y fuente: a la izquierda el cable de la escobilla izquierda
     var izq = [[284, 200], [244, 200], [244, 100], [248, 100]], der = [[336, 100], [348, 100], [348, 200], [300, 200]];
@@ -542,21 +524,16 @@
   var phiG = Math.PI + 0.35;     // posición inicial: un lado a la izquierda, un poco arriba
   var despG = 0;
   var PASOS = [
-    { es: "Corriente por las escobillas", eu: "Korrontea eskobilletatik",
-      tes: "La fuente empuja la corriente (puntos azules). Entra por una escobilla, pasa a una delga del colector, recorre la bobina del rotor y sale por la otra delga y la otra escobilla. En la bobina, la corriente viene hacia ti por un lado (⊙) y se aleja por el otro (⊗).",
-      teu: "Iturriak korrontea bultzatzen du (puntu urdinak). Eskobilla batetik sartzen da, kolektoreko delga batera pasatzen da, errotoreko harila zeharkatzen du eta beste delgatik eta beste eskobillatik ateratzen da. Harilean, korrontea alde batetik zuregana dator (⊙) eta bestetik urruntzen da (⊗)." },
-    { es: "Imanes fijos en el estátor", eu: "Imanak finko estatorean",
-      tes: "Los dos imanes, pegados a la carcasa, crean un campo magnético que va del polo N (rojo) al polo S (azul) y atraviesa el rotor (líneas naranjas). No gastan corriente: siempre están ahí.",
-      teu: "Bi imanek, karkasari itsatsita, N polotik (gorria) S polora (urdina) doan eta errotorea zeharkatzen duen eremu magnetikoa sortzen dute (lerro laranjak). Ez dute korronterik kontsumitzen: beti hor daude." },
-    { es: "Imán + corriente = fuerza", eu: "Imana + korrontea = indarra",
-      tes: "Un hilo con corriente dentro de un campo magnético recibe una fuerza (flechas naranjas). Un lado de la bobina es empujado hacia arriba y el otro hacia abajo: el rotor empieza a girar.",
-      teu: "Eremu magnetiko baten barruan korrontea duen hari batek indar bat jasotzen du (gezi laranjak). Harilaren alde bat gora bultzatzen da eta bestea behera: errotorea biratzen hasten da." },
-    { es: "El colector cambia la corriente", eu: "Kolektoreak korrontea aldatzen du",
-      tes: "Cuando la bobina llega arriba, sin colector se quedaría parada ahí. Pero justo en ese momento cada escobilla pasa a tocar la otra delga: la corriente cambia de sentido en la bobina y la fuerza sigue empujando hacia el mismo lado. Mira el aviso «¡Cambio!».",
-      teu: "Harila goira iristen denean, kolektorerik gabe hor geldituko litzateke. Baina une horretan bertan eskobilla bakoitzak beste delga ukitzen du: korronteak noranzkoa aldatzen du harilean eta indarrak alde berera bultzatzen jarraitzen du. Begiratu «Aldaketa!» abisua." },
-    { es: "Gira sin parar", eu: "Gelditu gabe biratzen du",
-      tes: "Esto se repite cada media vuelta y el rotor gira sin parar. Los motores reales tienen muchas bobinas y muchas delgas para girar suave y con más fuerza. Pulsa «Cambiar + y −»: el motor gira al revés.",
-      teu: "Hau bira erdi bakoitzean errepikatzen da eta errotoreak gelditu gabe biratzen du. Benetako motorrek haril eta delga asko dituzte leun eta indar handiagoz biratzeko. Sakatu «Aldatu + eta −»: motorrak alderantziz biratzen du." }
+    { es: C.es("datos.corriente_por_las_escobillas"), eu: C.eu("datos.corriente_por_las_escobillas"),
+      tes: C.es("datos.la_fuente_empuja_la"), teu: C.eu("datos.la_fuente_empuja_la") },
+    { es: C.es("datos.imanes_fijos_en_el"), eu: C.eu("datos.imanes_fijos_en_el"),
+      tes: C.es("datos.los_dos_imanes_pegados"), teu: C.eu("datos.los_dos_imanes_pegados") },
+    { es: C.es("datos.iman_corriente_fuerza"), eu: C.eu("datos.iman_corriente_fuerza"),
+      tes: C.es("datos.un_hilo_con_corriente"), teu: C.eu("datos.un_hilo_con_corriente") },
+    { es: C.es("datos.el_colector_cambia_la"), eu: C.eu("datos.el_colector_cambia_la"),
+      tes: C.es("datos.cuando_la_bobina_llega"), teu: C.eu("datos.cuando_la_bobina_llega") },
+    { es: C.es("datos.gira_sin_parar"), eu: C.eu("datos.gira_sin_parar"),
+      tes: C.es("datos.esto_se_repite_cada"), teu: C.eu("datos.esto_se_repite_cada") }
   ];
 
   function dibujarGiro(){
@@ -567,7 +544,7 @@
   }
   function textoPaso(){
     var d = PASOS[paso - 1];
-    $("paso-tit").textContent = T("Paso " + paso + " · " + d.es, paso + ". urratsa · " + d.eu);
+    $("paso-tit").textContent = C("simulador.paso_paso_texto", { paso: paso, texto: T(d.es, d.eu) });
     $("paso-txt").textContent = T(d.tes, d.teu);
   }
   function irA(p){
@@ -627,12 +604,12 @@
     $("r-v").textContent = num(r.V, 1) + " V";
     $("r-n").textContent = Math.round(r.n) + " rpm";
     $("r-i").textContent = num(r.I, 1) + " A";
-    $("r-s").textContent = r.n === 0 ? "–" : (polS > 0 ? T("horario", "erlojuaren alde") : T("antihorario", "erlojuaren aurka"));
+    $("r-s").textContent = r.n === 0 ? "–" : (polS > 0 ? C("simulador.horario") : C("simulador.antihorario"));
     var e = $("estado");
-    if (r.V === 0) { e.className = "estado"; e.textContent = T("Sin tensión: el motor está parado. Sube la tensión.", "Tentsiorik gabe: motorra geldirik dago. Igo tentsioa."); }
-    else if (r.n === 0) { e.className = "estado mal"; e.textContent = T("Poca tensión para esta carga: el motor no gira, pero consume corriente y se calienta.", "Tentsio gutxiegi karga honetarako: motorrak ez du biratzen, baina korrontea kontsumitzen du eta berotu egiten da."); }
-    else if (r.c >= 0.8) { e.className = "estado mal"; e.textContent = T("Mucha carga: va más despacio y consume mucha corriente.", "Karga handia: motelago doa eta korronte asko kontsumitzen du."); }
-    else { e.className = "estado ok"; e.textContent = T("Gira en sentido " + (polS > 0 ? "horario" : "antihorario") + " a " + Math.round(r.n) + " rpm. Más tensión, más velocidad.", (polS > 0 ? "Erlojuaren alde" : "Erlojuaren aurka") + " biratzen du " + Math.round(r.n) + " rpm-tan. Tentsio handiagoa, abiadura handiagoa."); }
+    if (r.V === 0) { e.className = "estado"; e.textContent = C("simulador.sin_tension_el_motor"); }
+    else if (r.n === 0) { e.className = "estado mal"; e.textContent = C("simulador.poca_tension_para_esta"); }
+    else if (r.c >= 0.8) { e.className = "estado mal"; e.textContent = C("simulador.mucha_carga_va_mas"); }
+    else { e.className = "estado ok"; e.textContent = C("simulador.gira_en_sentido", { sentido: polS > 0 ? C("simulador.horario") : C("simulador.antihorario"), rpm: Math.round(r.n) }); }
   });
   $("chips-pol").addEventListener("click", function(ev){
     var b = ev.target.closest("button"); if (!b) return;

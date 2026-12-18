@@ -31,21 +31,19 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Elementos de potencia" data-eu="Potentzia-elementuak"></p>
-      <h1 data-es="Motor asíncrono de jaula de ardilla" data-eu="Katagorri-kaiolako motor asinkronoa"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
   <!-- ============ 1. ¿QUÉ ES? / ZER DA? ============ -->
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
-    <figure class="foto-real"><img src="fotos/motor-jaula-ardilla.webp" alt="Motor asíncrono de jaula de ardilla" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
+    <figure class="foto-real"><img src="fotos/motor-jaula-ardilla.webp" alt="Motor asíncrono de jaula de ardilla" loading="lazy"><figcaption data-texto="zer-da.pie1"></figcaption></figure>
     <div class="card">
-      <p class="es">El <span class="clave">motor asíncrono trifásico de jaula de ardilla</span> es el motor <b>más usado en la industria</b>. Se conecta a la red trifásica (400 V, 50 Hz) y convierte la energía eléctrica en <b>giro del eje</b> (energía mecánica).</p>
-      <p class="eu"><span class="clave">Katagorri-kaiolako motor asinkrono trifasikoa</span> da <b>industrian gehien erabiltzen den motorra</b>. Sare trifasikora konektatzen da (400 V, 50 Hz) eta energia elektrikoa <b>ardatzaren biraketa</b> bihurtzen du (energia mekanikoa).</p>
-      <p class="es">Tiene dos partes principales: el <b>estátor</b> (parte fija, con las bobinas) y el <b>rotor</b> (parte que gira). Su rotor parece una <b>jaula de ardilla</b>: barras unidas por dos anillos, sin cables ni escobillas.</p>
-      <p class="eu">Bi atal nagusi ditu: <b>estatorea</b> (atal finkoa, harilekin) eta <b>errotorea</b> (biratzen duen atala). Errotoreak <b>katagorri-kaiola</b> baten itxura du: bi eraztunek lotutako barrak, kablerik eta eskobillarik gabe.</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
     </div>
     <div class="dos">
       <figure class="fig">
@@ -354,42 +352,40 @@
             <circle class="num" cx="322" cy="228" r="9"/><text class="num-t" x="322" y="232">6</text>
           </g>
         </svg>
-        <figcaption data-es="Despiece. Toca una parte para verla" data-eu="Pieza bereizitako ikuspegia. Ukitu atal bat ikusteko"></figcaption>
+        <figcaption data-texto="zer-da.pie2"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-despiece">
-        <li><button data-parte="carcasa"><span class="n">1</span><span><b class="es">Carcasa con aletas y patas</b><b class="eu">Karkasa, hegatsekin eta hankekin</b><small class="es">Protege el motor. Las aletas ayudan a sacar el calor. Las patas sirven para fijarlo. Las tapas lo cierran por delante y por detrás.</small><small class="eu">Motorra babesten du. Hegatsek beroa ateratzen laguntzen dute. Hankak motorra finkatzeko dira. Tapek aurretik eta atzetik ixten dute.</small></span></button></li>
-        <li><button data-parte="estator"><span class="n">2</span><span><b class="es">Estátor con devanado</b><b class="eu">Estatorea, harilkadurarekin</b><small class="es">Parte fija: chapas de hierro con ranuras donde van las bobinas de cobre de las tres fases.</small><small class="eu">Atal finkoa: burdinazko xaflak, hiru faseetako kobrezko harilak dauzkaten artekekin.</small></span></button></li>
-        <li><button data-parte="rotor"><span class="n">3</span><span><b class="es">Rotor de jaula de ardilla</b><b class="eu">Katagorri-kaiolako errotorea</b><small class="es">Chapas de hierro con barras de aluminio (o cobre) unidas en los extremos por dos anillos de cortocircuito.</small><small class="eu">Burdinazko xaflak, muturretan bi zirkuitulabur-eraztunek lotutako aluminiozko (edo kobrezko) barrekin.</small></span></button></li>
-        <li><button data-parte="eje"><span class="n">4</span><span><b class="es">Eje</b><b class="eu">Ardatza</b><small class="es">Va unido al rotor y saca el giro hacia la máquina. La chaveta sujeta la polea o el acoplamiento.</small><small class="eu">Errotoreari lotuta dago eta biraketa makinara eramaten du. Kuñak poleari edo akoplamenduari eusten dio.</small></span></button></li>
-        <li><button data-parte="rodamientos"><span class="n">5</span><span><b class="es">Rodamientos</b><b class="eu">Errodamenduak</b><small class="es">Dos, uno en cada tapa. Sujetan el eje y le dejan girar con poco rozamiento.</small><small class="eu">Bi, tapa bakoitzean bat. Ardatzari eusten diote eta marruskadura txikiarekin biratzen uzten dute.</small></span></button></li>
-        <li><button data-parte="ventilador"><span class="n">6</span><span><b class="es">Ventilador</b><b class="eu">Haizagailua</b><small class="es">Va en el eje, detrás, tapado por una tapa con rejilla. Sopla aire sobre las aletas para enfriar.</small><small class="eu">Ardatzean dago, atzean, saretadun tapa batek estalita. Hegatsen gainera airea botatzen du hozteko.</small></span></button></li>
-        <li><button data-parte="bornes"><span class="n">7</span><span><b class="es">Caja de bornes</b><b class="eu">Borne-kaxa</b><small class="es">Seis bornes (U1 V1 W1 y W2 U2 V2) para conectar la red en estrella o en triángulo.</small><small class="eu">Sei borne (U1 V1 W1 eta W2 U2 V2) sarea izarrean edo triangeluan konektatzeko.</small></span></button></li>
+        <li><button data-parte="carcasa"><span class="n">1</span><span><b data-texto="zer-da.etiqueta1"></b><small data-texto="zer-da.etiqueta2"></small></span></button></li>
+        <li><button data-parte="estator"><span class="n">2</span><span><b data-texto="zer-da.etiqueta3"></b><small data-texto="zer-da.etiqueta4"></small></span></button></li>
+        <li><button data-parte="rotor"><span class="n">3</span><span><b data-texto="zer-da.etiqueta5"></b><small data-texto="zer-da.etiqueta6"></small></span></button></li>
+        <li><button data-parte="eje"><span class="n">4</span><span><b data-texto="zer-da.etiqueta7"></b><small data-texto="zer-da.etiqueta8"></small></span></button></li>
+        <li><button data-parte="rodamientos"><span class="n">5</span><span><b data-texto="zer-da.etiqueta9"></b><small data-texto="zer-da.etiqueta10"></small></span></button></li>
+        <li><button data-parte="ventilador"><span class="n">6</span><span><b data-texto="zer-da.etiqueta11"></b><small data-texto="zer-da.etiqueta12"></small></span></button></li>
+        <li><button data-parte="bornes"><span class="n">7</span><span><b data-texto="zer-da.etiqueta13"></b><small data-texto="zer-da.etiqueta14"></small></span></button></li>
       </ul>
     </div>
-    <p class="nota es">Los datos del motor (potencia, tensión, intensidad, velocidad…) vienen en la placa de características: mira su ficha.</p>
-    <p class="nota eu">Motorraren datuak (potentzia, tentsioa, korrontea, abiadura…) ezaugarri-plakan daude: begiratu haren fitxa.</p>
+    <p class="nota" data-texto="zer-da.texto3"></p>
   </section>
 
   <!-- ============ 2. ¿CÓMO GIRA? / NOLA BIRATZEN DU? ============ -->
-  <section class="panel" data-tab="nola-biratzen" data-es="¿Cómo gira?" data-eu="Nola biratzen du?" hidden>
+  <section class="panel" data-tab="nola-biratzen" data-texto="nola-biratzen.pestana" hidden>
     <div class="card">
-      <p class="es">¿Cómo puede girar el rotor si no le llega ningún cable? Gracias a una <b>cadena de efectos</b>, uno detrás de otro. Pulsa <b>«Siguiente»</b> para verlos paso a paso.</p>
-      <p class="eu">Nola bira dezake errotoreak, kablerik iristen ez bazaio? <b>Efektu-kate</b> bati esker, bata bestearen atzetik. Sakatu <b>«Hurrengoa»</b> urratsez urrats ikusteko.</p>
+      <p data-texto="nola-biratzen.texto1"></p>
     </div>
     <!-- la cadena: se puede tocar cualquier paso -->
     <div class="chips cadena" id="cadena">
-      <button type="button" data-paso="1" aria-pressed="true" data-es="1 · Tensión en el estátor" data-eu="1 · Tentsioa estatorean"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="2" aria-pressed="false" data-es="2 · Campo giratorio" data-eu="2 · Eremu birakaria"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="3" aria-pressed="false" data-es="3 · Inducción" data-eu="3 · Indukzioa"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="4" aria-pressed="false" data-es="4 · Cortocircuito en el rotor" data-eu="4 · Zirkuitulaburra errotorean"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="5" aria-pressed="false" data-es="5 · Campo del rotor" data-eu="5 · Errotorearen eremua"></button><span aria-hidden="true">→</span>
-      <button type="button" data-paso="6" aria-pressed="false" data-es="6 · Giro" data-eu="6 · Biraketa"></button>
+      <button type="button" data-paso="1" aria-pressed="true" data-texto="nola-biratzen.boton1"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="2" aria-pressed="false" data-texto="nola-biratzen.boton2"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="3" aria-pressed="false" data-texto="nola-biratzen.boton3"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="4" aria-pressed="false" data-texto="nola-biratzen.boton4"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="5" aria-pressed="false" data-texto="nola-biratzen.boton5"></button><span aria-hidden="true">→</span>
+      <button type="button" data-paso="6" aria-pressed="false" data-texto="nola-biratzen.boton6"></button>
     </div>
     <figure class="fig">
       <svg id="svg-giro" viewBox="0 0 360 250" role="img" aria-label="Cómo gira el motor">
         <!-- red trifásica y cables hasta el estátor -->
         <rect x="256" y="6" width="98" height="38" rx="8" fill="#fff" stroke="#c4cad4" stroke-width="1.5"/>
-        <text class="txt" x="305" y="21" text-anchor="middle" data-es="Red 400 V" data-eu="Sarea 400 V"></text>
+        <text class="txt" x="305" y="21" text-anchor="middle" data-texto="nola-biratzen.dibujo1"></text>
         <text class="txt-s" x="278" y="38" text-anchor="middle">L1</text><text class="txt-s" x="305" y="38" text-anchor="middle">L2</text><text class="txt-s" x="332" y="38" text-anchor="middle">L3</text>
         <g fill="none" stroke-width="3" stroke-linecap="round">
           <path id="cable-0" d="M278 44C278 62 220 44 198.4 51.6" stroke="#8b5a2b"/>
@@ -414,12 +410,12 @@
         <!-- la jaula del rotor vista de lado -->
         <g id="g-jaula"></g>
       </svg>
-      <figcaption data-es="Corte del motor visto de frente. ⊙ = la corriente viene hacia ti · ⊗ = la corriente se aleja" data-eu="Motorraren ebakidura, aurretik ikusita. ⊙ = korrontea zuregana dator · ⊗ = korrontea urruntzen da"></figcaption>
+      <figcaption data-texto="nola-biratzen.pie1"></figcaption>
     </figure>
     <div class="pasos-nav">
-      <button class="boton claro" id="b-ant" data-es="← Anterior" data-eu="← Aurrekoa"></button>
-      <button class="boton claro" id="b-pausa" aria-pressed="false" data-es="Pausa" data-eu="Pausa"></button>
-      <button class="boton" id="b-sig" data-es="Siguiente →" data-eu="Hurrengoa →"></button>
+      <button class="boton claro" id="b-ant" data-texto="nola-biratzen.boton7"></button>
+      <button class="boton claro" id="b-pausa" aria-pressed="false" data-texto="nola-biratzen.boton8"></button>
+      <button class="boton" id="b-sig" data-texto="nola-biratzen.boton9"></button>
     </div>
     <div class="card">
       <h2 id="paso-tit"></h2>
@@ -428,59 +424,51 @@
   </section>
 
   <!-- ============ 3. ARRANQUE Y GIRO / ABIARAZTEA ETA BIRAKETA ============ -->
-  <section class="panel" data-tab="abiaraztea" data-es="Arranque y giro" data-eu="Abiaraztea eta biraketa" hidden>
+  <section class="panel" data-tab="abiaraztea" data-texto="abiaraztea.pestana" hidden>
     <div class="card">
-      <p class="es">Al arrancar, el rotor está parado y el campo lo «adelanta» muy rápido: el motor pide una <b>corriente de arranque muy alta, de 5 a 7 veces la nominal (In)</b>, durante unos segundos. Para motores grandes se usa el <b>arranque estrella-triángulo</b>, que la reduce a la tercera parte (o un variador de frecuencia).</p>
-      <p class="eu">Abiaraztean errotorea geldirik dago eta eremuak oso azkar «aurreratzen» du: motorrak <b>abiarazte-korronte oso handia eskatzen du, korronte nominala (In) baino 5-7 aldiz handiagoa</b>, segundo batzuetan. Motor handietan <b>izar-triangelu abiaraztea</b> erabiltzen da, hirugarren zatira murrizten duena (edo maiztasun-aldagailua).</p>
-      <p class="es">Para <b>cambiar el sentido de giro</b> basta con <b>intercambiar dos fases</b>: el campo gira al revés y el motor también.</p>
-      <p class="eu"><b>Biraketa-noranzkoa aldatzeko</b> nahikoa da <b>bi fase trukatzea</b>: eremuak alderantziz biratzen du, eta motorrak ere bai.</p>
+      <p data-texto="abiaraztea.texto1"></p>
+      <p data-texto="abiaraztea.texto2"></p>
     </div>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Arranque directo</h3><h3 class="eu">Zuzeneko abiaraztea</h3>
-        <p class="es">El motor se conecta de golpe a 400 V. Es lo más sencillo, pero la corriente sube a <b>5-7·In</b>. Se usa en motores pequeños (hasta unos 4-5 kW).</p>
-        <p class="eu">Motorra bat-batean konektatzen da 400 V-ra. Errazena da, baina korrontea <b>5-7·In</b>-ra igotzen da. Motor txikietan erabiltzen da (4-5 kW ingurura arte).</p></div>
-      <div class="card"><h3 class="es">Arranque estrella-triángulo</h3><h3 class="eu">Izar-triangelu abiaraztea</h3>
-        <p class="es">Arranca en <b>estrella (Y)</b> y, tras unos segundos, un temporizador lo pasa a <b>triángulo (Δ)</b>. La corriente de arranque baja a la <b>tercera parte</b>, pero el motor también tiene menos fuerza al arrancar.</p>
-        <p class="eu"><b>Izarrean (Y)</b> abiarazten da eta, segundo batzuen ondoren, tenporizadore batek <b>triangelura (Δ)</b> pasatzen du. Abiarazte-korrontea <b>hirugarren zatira</b> jaisten da, baina motorrak indar gutxiago du abiaraztean.</p></div>
-      <div class="card"><h3 class="es">Cambio de sentido de giro</h3><h3 class="eu">Biraketa-noranzkoaren aldaketa</h3>
-        <p class="es">Se intercambian <b>dos fases</b> (por ejemplo L1 y L2). Se hace con dos contactores (inversor) con <b>enclavamiento</b>, y siempre con el motor parado.</p>
-        <p class="eu"><b>Bi fase</b> trukatzen dira (adibidez L1 eta L2). Bi kontaktorerekin egiten da (alderantzikagailua) <b>blokeoarekin</b>, eta beti motorra geldirik dagoela.</p></div>
+      <div class="card"><h3 data-texto="abiaraztea.titulo1"></h3>
+        <p data-texto="abiaraztea.texto3"></p></div>
+      <div class="card"><h3 data-texto="abiaraztea.titulo2"></h3>
+        <p data-texto="abiaraztea.texto4"></p></div>
+      <div class="card"><h3 data-texto="abiaraztea.titulo3"></h3>
+        <p data-texto="abiaraztea.texto5"></p></div>
     </div>
   </section>
 
   <!-- ============ 4. USOS / ERABILERAK ============ -->
-  <section class="panel" data-tab="erabilerak" data-es="Usos y ventajas" data-eu="Erabilerak eta abantailak" hidden>
+  <section class="panel" data-tab="erabilerak" data-texto="erabilerak.pestana" hidden>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Robusto</h3><h3 class="eu">Sendoa</h3>
-        <p class="es">El rotor no tiene cables, ni escobillas, ni contactos que se desgasten. Aguanta golpes, polvo y trabajo continuo.</p>
-        <p class="eu">Errotoreak ez du kablerik, ez eskobillarik, ez higatzen den kontakturik. Kolpeak, hautsa eta etengabeko lana jasaten ditu.</p></div>
-      <div class="card"><h3 class="es">Barato</h3><h3 class="eu">Merkea</h3>
-        <p class="es">Es sencillo de fabricar y se hace en serie. Es el motor más barato para cada potencia.</p>
-        <p class="eu">Fabrikatzeko erraza da eta seriean egiten da. Potentzia bakoitzerako motorrik merkeena da.</p></div>
-      <div class="card"><h3 class="es">Poco mantenimiento</h3><h3 class="eu">Mantentze-lan gutxi</h3>
-        <p class="es">Casi solo hay que revisar los rodamientos, limpiar las aletas y vigilar el aislamiento y la temperatura.</p>
-        <p class="eu">Ia errodamenduak berrikustea, hegatsak garbitzea eta isolamendua eta tenperatura zaintzea besterik ez da behar.</p></div>
-      <div class="card"><h3 class="es">Inconvenientes</h3><h3 class="eu">Desabantailak</h3>
-        <p class="es">Corriente de arranque alta. Su velocidad depende de la frecuencia: para regularla hace falta un variador de frecuencia.</p>
-        <p class="eu">Abiarazte-korronte handia. Abiadura maiztasunaren araberakoa da: hura erregulatzeko maiztasun-aldagailua behar da.</p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo1"></h3>
+        <p data-texto="erabilerak.texto1"></p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo2"></h3>
+        <p data-texto="erabilerak.texto2"></p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo3"></h3>
+        <p data-texto="erabilerak.texto3"></p></div>
+      <div class="card"><h3 data-texto="erabilerak.titulo4"></h3>
+        <p data-texto="erabilerak.texto4"></p></div>
     </div>
     <div class="card">
-      <h2 data-es="¿Dónde se usa?" data-eu="Non erabiltzen da?"></h2>
+      <h2 data-texto="erabilerak.titulo5"></h2>
       <ul>
-        <li><span class="es">Bombas de agua y de líquidos.</span><span class="eu">Ur- eta likido-ponpak.</span></li>
-        <li><span class="es">Ventiladores y extractores.</span><span class="eu">Haizagailuak eta erauzgailuak.</span></li>
-        <li><span class="es">Compresores de aire.</span><span class="eu">Aire-konpresoreak.</span></li>
-        <li><span class="es">Cintas transportadoras.</span><span class="eu">Garraio-zintak.</span></li>
-        <li><span class="es">Máquinas-herramienta: tornos, taladros, sierras.</span><span class="eu">Makina-erremintak: tornuak, zulagailuak, zerrak.</span></li>
+        <li><span data-texto="erabilerak.etiqueta1"></span></li>
+        <li><span data-texto="erabilerak.etiqueta2"></span></li>
+        <li><span data-texto="erabilerak.etiqueta3"></span></li>
+        <li><span data-texto="erabilerak.etiqueta4"></span></li>
+        <li><span data-texto="erabilerak.etiqueta5"></span></li>
       </ul>
     </div>
     <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">Tensión en el estátor → <b>campo magnético giratorio</b> → <b>inducción</b> en las barras → corriente por la jaula (<b>cortocircuito</b>) → <b>campo magnético del rotor</b> → <b>giro</b>. El rotor va un poco más lento que el campo: por eso es <b>asíncrono</b>. Arranque: <b>5-7·In</b>. Para invertir el giro: <b>intercambiar dos fases</b>.</p>
-      <p class="eu">Tentsioa estatorean → <b>eremu magnetiko birakaria</b> → <b>indukzioa</b> barretan → korrontea kaiolan (<b>zirkuitulaburra</b>) → <b>errotorearen eremu magnetikoa</b> → <b>biraketa</b>. Errotoreak eremuak baino pixka bat motelago biratzen du: horregatik da <b>asinkronoa</b>. Abiaraztea: <b>5-7·In</b>. Biraketa alderantzikatzeko: <b>bi fase trukatu</b>.</p>
+      <h2 data-texto="erabilerak.titulo6"></h2>
+      <p data-texto="erabilerak.texto5"></p>
     </div>
   </section>
 </main>
+<script src="contenido/motor-jaula-ardilla.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 <script>
 (function(){
@@ -525,24 +513,18 @@
   var LADOS = [[180, 0, 1], [0, 0, -1], [300, 1, 1], [120, 1, -1], [60, 2, 1], [240, 2, -1]];
 
   var PASOS = [
-    { es: "Tensión en el estátor", eu: "Tentsioa estatorean",
-      tes: "Conectamos las tres bobinas del estátor a la red trifásica (L1, L2, L3). Por cada bobina pasa una corriente alterna, que cambia de sentido todo el rato. Las tres no van a la vez: cada una va un poco retrasada respecto a la anterior. Mira los puntos azules en los cables y los símbolos ⊙ ⊗ en las bobinas.",
-      teu: "Estatoreko hiru harilak sare trifasikora konektatzen ditugu (L1, L2, L3). Haril bakoitzetik korronte alternoa igarotzen da, eta etengabe aldatzen du noranzkoa. Hirurak ez doaz batera: bakoitza aurrekoarekiko pixka bat atzeratuta doa. Begiratu kableetako puntu urdinak eta harilen ⊙ ⊗ ikurrak." },
-    { es: "Campo magnético giratorio", eu: "Eremu magnetiko birakaria",
-      tes: "Cada bobina con corriente es un electroimán. Las tres juntas crean un campo magnético con un polo norte (N, rojo) y un polo sur (S, azul) que da vueltas dentro del estátor, como si un imán estuviera girando. ¡Y el estátor no se mueve: lo único que gira es el campo!",
-      teu: "Korrontea duen haril bakoitza elektroiman bat da. Hirurek batera eremu magnetiko bat sortzen dute, ipar polo (N, gorria) eta hego polo (S, urdina) batekin, estatorearen barruan bueltaka dabilena, iman bat biratzen ariko balitz bezala. Eta estatorea ez da mugitzen: eremua bakarrik biratzen da!" },
-    { es: "Inducción", eu: "Indukzioa",
-      tes: "El rotor todavía está parado. El campo que gira pasa por encima de sus barras, y un campo magnético que se mueve sobre un conductor induce en él una tensión. Mira cómo se «encienden» las barras que están debajo de los polos.",
-      teu: "Errotorea oraindik geldirik dago. Biratzen ari den eremua haren barren gainetik pasatzen da, eta eroale baten gainean mugitzen den eremu magnetikoak tentsio bat induzitzen du hartan. Begiratu nola «pizten» diren poloen azpian dauden barrak." },
-    { es: "Cortocircuito en el rotor", eu: "Zirkuitulaburra errotorean",
-      tes: "Las barras están unidas en sus extremos por dos anillos: la jaula está en cortocircuito. Por eso la tensión inducida hace circular una corriente grande: va por unas barras y vuelve por otras, pasando por los anillos (mira la jaula de la derecha).",
-      teu: "Barrak muturretan bi eraztunek lotzen dituzte: kaiola zirkuitulaburrean dago. Horregatik, induzitutako tentsioak korronte handi bat eragiten du: barra batzuetatik joan eta beste batzuetatik itzultzen da, eraztunetatik pasatuz (begiratu eskuineko kaiola)." },
-    { es: "Campo magnético del rotor", eu: "Errotorearen eremu magnetikoa",
-      tes: "Una corriente siempre crea un campo magnético. Las corrientes de la jaula convierten el rotor en otro imán, con su propio norte y su propio sur. Polos distintos se atraen: el N del estátor tira del S del rotor, y el S del estátor tira del N del rotor.",
-      teu: "Korronte batek beti sortzen du eremu magnetiko bat. Kaiolako korronteek errotorea beste iman bat bihurtzen dute, bere ipar eta hegoarekin. Polo desberdinek elkar erakartzen dute: estatorearen N-k errotorearen S-ari tiratzen dio, eta estatorearen S-k errotorearen N-ari." },
-    { es: "Giro", eu: "Biraketa",
-      tes: "Como el campo del estátor no para de girar, arrastra al rotor detrás de él: el motor gira. El rotor siempre va un poco más lento que el campo; si lo alcanzara, las barras ya no notarían el campo moverse, no habría inducción y perdería la fuerza. Por eso se llama motor asíncrono.",
-      teu: "Estatorearen eremuak biratzeari uzten ez dionez, errotorea bere atzetik arrastatzen du: motorrak biratzen du. Errotoreak beti eremuak baino pixka bat motelago biratzen du; harrapatuko balu, barrek ez lukete eremua mugitzen nabarituko, ez litzateke indukziorik egongo eta indarra galduko luke. Horregatik deitzen zaio motor asinkronoa." }
+    { es: C.es("datos.tension_en_el_estator"), eu: C.eu("datos.tension_en_el_estator"),
+      tes: C.es("datos.conectamos_las_tres_bobinas"), teu: C.eu("datos.conectamos_las_tres_bobinas") },
+    { es: C.es("datos.campo_magnetico_giratorio"), eu: C.eu("datos.campo_magnetico_giratorio"),
+      tes: C.es("datos.cada_bobina_con_corriente"), teu: C.eu("datos.cada_bobina_con_corriente") },
+    { es: C.es("datos.induccion"), eu: C.eu("datos.induccion"),
+      tes: C.es("datos.el_rotor_todavia_esta"), teu: C.eu("datos.el_rotor_todavia_esta") },
+    { es: C.es("datos.cortocircuito_en_el_rotor"), eu: C.eu("datos.cortocircuito_en_el_rotor"),
+      tes: C.es("datos.las_barras_estan_unidas"), teu: C.eu("datos.las_barras_estan_unidas") },
+    { es: C.es("datos.campo_magnetico_del_rotor"), eu: C.eu("datos.campo_magnetico_del_rotor"),
+      tes: C.es("datos.una_corriente_siempre_crea"), teu: C.eu("datos.una_corriente_siempre_crea") },
+    { es: C.es("datos.giro"), eu: C.eu("datos.giro"),
+      tes: C.es("datos.como_el_campo_del"), teu: C.eu("datos.como_el_campo_del") }
   ];
 
   function n1(x){ return x.toFixed(1); }
@@ -585,7 +567,7 @@
     var g = "";
     if (paso >= 3) {
       var X1 = 272, X2 = 340, CYJ = 180, RX = 9, RY = 32, j, f, y, xo, atras;
-      g += '<text class="txt" x="306" y="136" text-anchor="middle">' + T("Jaula del rotor", "Errotorearen kaiola") + '</text>';
+      g += '<text class="txt" x="306" y="136" text-anchor="middle">' + C("simulador.jaula_del_rotor") + '</text>';
       // barras: 8 alrededor; las de atrás, más claras
       for (j = 0; j < 8; j++) {
         f = j * Math.PI / 4 + Math.PI / 8;
@@ -600,9 +582,9 @@
         g += '<ellipse cx="' + x + '" cy="' + CYJ + '" rx="' + RX + '" ry="' + RY + '" fill="none" stroke="#7b8494" stroke-width="5"/>';
         if (paso >= 4) g += '<ellipse class="fluye' + (k ? " al-reves" : "") + '" cx="' + x + '" cy="' + CYJ + '" rx="' + RX + '" ry="' + RY + '" fill="none" stroke="' + AZUL + '" stroke-width="2.2"/>';
       });
-      g += '<text class="txt-s" x="' + X1 + '" y="226" text-anchor="middle">' + T("anillo", "eraztuna") + '</text>';
-      g += '<text class="txt-s" x="306" y="226" text-anchor="middle">' + T("barras", "barrak") + '</text>';
-      g += '<text class="txt-s" x="' + X2 + '" y="226" text-anchor="middle">' + T("anillo", "eraztuna") + '</text>';
+      g += '<text class="txt-s" x="' + X1 + '" y="226" text-anchor="middle">' + C("simulador.anillo") + '</text>';
+      g += '<text class="txt-s" x="306" y="226" text-anchor="middle">' + C("simulador.barras") + '</text>';
+      g += '<text class="txt-s" x="' + X2 + '" y="226" text-anchor="middle">' + C("simulador.anillo") + '</text>';
     }
     $("g-jaula").innerHTML = g;
   }
@@ -686,7 +668,7 @@
 
   function textoPaso(){
     var d = PASOS[paso - 1];
-    $("paso-tit").textContent = T("Paso " + paso + " · " + d.es, paso + ". urratsa · " + d.eu);
+    $("paso-tit").textContent = C("simulador.paso_paso_texto", { paso: paso, texto: T(d.es, d.eu) });
     $("paso-txt").textContent = T(d.tes, d.teu);
   }
 

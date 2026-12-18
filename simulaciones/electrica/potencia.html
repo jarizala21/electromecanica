@@ -21,23 +21,20 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Magnitudes" data-eu="Magnitudeak"></p>
-      <h1 data-es="Potencia eléctrica (W)" data-eu="Potentzia elektrikoa (W)"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
   <!-- ============ 1. ZER DA? ============ -->
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
     <div class="card">
-      <p class="es">La <span class="clave">potencia</span> dice <b>cuánto trabajo hace un aparato cada segundo</b>: lo rápido que transforma la electricidad en luz, calor o movimiento. Una bombilla de 100 W da más luz que una de 25 W; un motor de 4 kW hace más fuerza que uno de 1 kW.</p>
-      <p class="eu"><span class="clave">Potentzia</span> <b>aparatu batek segundo bakoitzean zenbat lan egiten duen</b> da: elektrizitatea argi, bero edo mugimendu bihurtzeko abiadura. 100 W-ko bonbilla batek 25 W-koak baino argi gehiago ematen du; 4 kW-ko motor batek 1 kW-koak baino indar gehiago egiten du.</p>
-      <p class="es">Depende de las otras dos magnitudes: de la <b>tensión</b> (el empuje) y de la <b>intensidad</b> (el caudal de corriente).</p>
-      <p class="eu">Beste bi magnitudeen araberakoa da: <b>tentsioaren</b> (bultzada) eta <b>intentsitatearen</b> (korronte-emaria).</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
       <div class="formula">P = U · I</div>
-      <p class="es">Unidad: <b>vatio (W)</b>. 1 W = 1 V × 1 A.</p>
-      <p class="eu">Unitatea: <b>watta (W)</b>. 1 W = 1 V × 1 A.</p>
+      <p data-texto="zer-da.texto3"></p>
     </div>
 
     <figure class="fig">
@@ -50,81 +47,76 @@
         <text class="med" x="53" y="52" text-anchor="middle" style="font-size:20px">U</text>
         <text class="med" x="170" y="52" text-anchor="middle" style="font-size:20px">I</text>
         <text class="med" x="287" y="52" text-anchor="middle" style="font-size:20px">P</text>
-        <text class="txt" x="53" y="72" text-anchor="middle" data-es="tensión" data-eu="tentsioa"></text>
-        <text class="txt" x="170" y="72" text-anchor="middle" data-es="intensidad" data-eu="intentsitatea"></text>
-        <text class="txt" x="287" y="72" text-anchor="middle" data-es="potencia" data-eu="potentzia"></text>
+        <text class="txt" x="53" y="72" text-anchor="middle" data-texto="zer-da.dibujo1"></text>
+        <text class="txt" x="170" y="72" text-anchor="middle" data-texto="zer-da.dibujo2"></text>
+        <text class="txt" x="287" y="72" text-anchor="middle" data-texto="zer-da.dibujo3"></text>
         <text class="txt-s" x="53" y="90" text-anchor="middle">V</text><text class="txt-s" x="170" y="90" text-anchor="middle">A</text><text class="txt-s" x="287" y="90" text-anchor="middle">W</text>
-        <text class="txt-s" x="53" y="122" text-anchor="middle" data-es="altura del agua" data-eu="uraren altuera"></text>
-        <text class="txt-s" x="170" y="122" text-anchor="middle" data-es="caudal" data-eu="emaria"></text>
-        <text class="txt-s" x="287" y="122" text-anchor="middle" data-es="fuerza del chorro" data-eu="ur-zorrotadaren indarra"></text>
-        <text class="txt-s" x="170" y="142" text-anchor="middle" data-es="Mucha altura y mucho caudal → la rueda gira con mucha fuerza" data-eu="Altuera eta emari handia → gurpilak indar handiz biratzen du"></text>
+        <text class="txt-s" x="53" y="122" text-anchor="middle" data-texto="zer-da.dibujo4"></text>
+        <text class="txt-s" x="170" y="122" text-anchor="middle" data-texto="zer-da.dibujo5"></text>
+        <text class="txt-s" x="287" y="122" text-anchor="middle" data-texto="zer-da.dibujo6"></text>
+        <text class="txt-s" x="170" y="142" text-anchor="middle" data-texto="zer-da.dibujo7"></text>
       </svg>
-      <figcaption data-es="La potencia junta las dos cosas: empuje y caudal" data-eu="Potentziak bi gauzak batzen ditu: bultzada eta emaria"></figcaption>
+      <figcaption data-texto="zer-da.pie1"></figcaption>
     </figure>
 
     <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es"><b>P = U · I</b> → vatios (W). Cuánta energía gasta un aparato durante un tiempo (kWh) y cuánto cuesta lo verás en las fichas de <b>Consumo</b> y <b>Energía</b>.</p>
-      <p class="eu"><b>P = U · I</b> → wattak (W). Aparatu batek denbora batean zenbat energia gastatzen duen (kWh) eta zenbat balio duen <b>Kontsumoa</b> eta <b>Energia</b> fitxetan ikusiko duzu.</p>
+      <h2 data-texto="zer-da.titulo1"></h2>
+      <p data-texto="zer-da.texto4"></p>
     </div>
   </section>
 
   <!-- ============ 2. APARATUETAN ============ -->
-  <section class="panel" data-tab="aparatuak" data-es="En los aparatos" data-eu="Aparatuetan" hidden>
+  <section class="panel" data-tab="aparatuak" data-texto="aparatuak.pestana" hidden>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Bombilla</h3><h3 class="eu">Bonbilla</h3>
-        <p class="es">Electricidad → <b>luz</b> (y algo de calor).</p><p class="eu">Elektrizitatea → <b>argia</b> (eta bero pixka bat).</p></div>
-      <div class="card"><h3 class="es">Resistencia (horno, radiador)</h3><h3 class="eu">Erresistentzia (labea, berogailua)</h3>
-        <p class="es">Electricidad → <b>calor</b>.</p><p class="eu">Elektrizitatea → <b>beroa</b>.</p></div>
-      <div class="card"><h3 class="es">Motor</h3><h3 class="eu">Motorra</h3>
-        <p class="es">Electricidad → <b>movimiento</b> (y pérdidas en calor).</p><p class="eu">Elektrizitatea → <b>mugimendua</b> (eta galerak beroan).</p></div>
-      <div class="card"><h3 class="es">Cargador</h3><h3 class="eu">Kargagailua</h3>
-        <p class="es">Electricidad → energía <b>química</b> en la batería.</p><p class="eu">Elektrizitatea → energia <b>kimikoa</b> baterian.</p></div>
+      <div class="card"><h3 data-texto="aparatuak.titulo1"></h3>
+        <p data-texto="aparatuak.texto1"></p></div>
+      <div class="card"><h3 data-texto="aparatuak.titulo2"></h3>
+        <p data-texto="aparatuak.texto2"></p></div>
+      <div class="card"><h3 data-texto="aparatuak.titulo3"></h3>
+        <p data-texto="aparatuak.texto3"></p></div>
+      <div class="card"><h3 data-texto="aparatuak.titulo4"></h3>
+        <p data-texto="aparatuak.texto4"></p></div>
     </div>
 
     <div class="dos">
       <figure class="fig">
         <svg viewBox="0 0 260 170" role="img" aria-label="Etiqueta de características">
           <rect x="20" y="14" width="220" height="142" rx="10" fill="#f1f3f6" stroke="#8d95a3" stroke-width="2"/>
-          <text class="med" x="34" y="40" data-es="SECADOR DE PELO" data-eu="ILE-LEHORGAILUA"></text>
+          <text class="med" x="34" y="40" data-texto="aparatuak.dibujo1"></text>
           <text class="txt-s" x="34" y="56">Mod. HD-2000</text>
           <text class="med" x="34" y="86">230 V ~ 50 Hz</text>
           <rect x="30" y="98" width="88" height="30" rx="6" fill="#ffd257"/>
           <text class="med" x="74" y="118" text-anchor="middle" style="font-size:17px">2000 W</text>
           <text class="med" x="196" y="140" style="font-size:18px">CE</text>
           <path d="M128 113h40" stroke="var(--rojo)" stroke-width="2"/><path d="M128 113l8-5v10z" fill="var(--rojo)"/>
-          <text class="txt" x="172" y="110" style="fill:var(--rojo)" data-es="potencia" data-eu="potentzia"></text>
-          <text class="txt" x="172" y="123" style="fill:var(--rojo)" data-es="nominal" data-eu="nominala"></text>
+          <text class="txt" x="172" y="110" style="fill:var(--rojo)" data-texto="aparatuak.dibujo2"></text>
+          <text class="txt" x="172" y="123" style="fill:var(--rojo)" data-texto="aparatuak.dibujo3"></text>
         </svg>
-        <figcaption data-es="Etiqueta de características de un aparato" data-eu="Aparatu baten ezaugarri-etiketa"></figcaption>
+        <figcaption data-texto="aparatuak.pie1"></figcaption>
       </figure>
       <div class="card">
-        <h2 data-es="Potencia nominal" data-eu="Potentzia nominala"></h2>
-        <p class="es">Es la potencia que da el aparato <b>a su tensión nominal</b> (230 V en casa). Viene en la etiqueta o en la placa de características.</p>
-        <p class="eu">Aparatuak bere <b>tentsio nominalean</b> (230 V etxean) ematen duen potentzia da. Etiketan edo ezaugarri-plakan dator.</p>
-        <p class="es">Con la potencia y la tensión sabemos <b>qué corriente consume</b>, y así elegimos el cable y la protección:</p>
-        <p class="eu">Potentziarekin eta tentsioarekin <b>zer korronte kontsumitzen duen</b> jakiten dugu, eta horrela kablea eta babesa aukeratzen ditugu:</p>
+        <h2 data-texto="aparatuak.titulo5"></h2>
+        <p data-texto="aparatuak.texto5"></p>
+        <p data-texto="aparatuak.texto6"></p>
         <div class="formula">I = P / U</div>
-        <p class="es">Secador: I = 2000 W / 230 V ≈ <b>8,7 A</b>.</p>
-        <p class="eu">Ile-lehorgailua: I = 2000 W / 230 V ≈ <b>8,7 A</b>.</p>
+        <p data-texto="aparatuak.texto7"></p>
       </div>
     </div>
   </section>
 
   <!-- ============ 3. NEURKETA ============ -->
-  <section class="panel" data-tab="neurketa" data-es="Unidades y medida" data-eu="Unitateak eta neurketa" hidden>
+  <section class="panel" data-tab="neurketa" data-texto="neurketa.pestana" hidden>
     <div class="card">
-      <h2 data-es="El vatio y sus múltiplos" data-eu="Watta eta bere multiploak"></h2>
+      <h2 data-texto="neurketa.titulo1"></h2>
       <div class="tabla"><table>
-        <tr><th><span class="es">Unidad</span><span class="eu">Unitatea</span></th><th><span class="es">Equivale a</span><span class="eu">Baliokidea</span></th><th><span class="es">Ejemplo</span><span class="eu">Adibidea</span></th></tr>
-        <tr><td><b>mW</b></td><td>1 mW = 0,001 W</td><td><span class="es">LED indicador: 40 mW</span><span class="eu">LED adierazlea: 40 mW</span></td></tr>
-        <tr><td><b>W</b></td><td>1 W</td><td><span class="es">bombilla LED: 10 W</span><span class="eu">LED bonbilla: 10 W</span></td></tr>
-        <tr><td><b>kW</b></td><td>1 kW = 1000 W</td><td><span class="es">horno: 3 kW · motor: 4 kW</span><span class="eu">labea: 3 kW · motorra: 4 kW</span></td></tr>
-        <tr><td><b>MW</b></td><td>1 MW = 1 000 000 W</td><td><span class="es">aerogenerador: 3 MW</span><span class="eu">aerosorgailua: 3 MW</span></td></tr>
-        <tr><td><b>CV</b> <span class="es">(caballo)</span><span class="eu">(ZP, zaldi-potentzia)</span></td><td>1 CV ≈ 736 W</td><td><span class="es">placas de motores antiguos</span><span class="eu">motor zaharren plakak</span></td></tr>
+        <tr><th><span data-texto="neurketa.etiqueta1"></span></th><th><span data-texto="neurketa.etiqueta2"></span></th><th><span data-texto="neurketa.etiqueta3"></span></th></tr>
+        <tr><td><b>mW</b></td><td>1 mW = 0,001 W</td><td><span data-texto="neurketa.etiqueta4"></span></td></tr>
+        <tr><td><b>W</b></td><td>1 W</td><td><span data-texto="neurketa.etiqueta5"></span></td></tr>
+        <tr><td><b>kW</b></td><td>1 kW = 1000 W</td><td><span data-texto="neurketa.etiqueta6"></span></td></tr>
+        <tr><td><b>MW</b></td><td>1 MW = 1 000 000 W</td><td><span data-texto="neurketa.etiqueta7"></span></td></tr>
+        <tr><td><b>CV</b> <span data-texto="neurketa.etiqueta8"></span></td><td>1 CV ≈ 736 W</td><td><span data-texto="neurketa.etiqueta9"></span></td></tr>
       </table></div>
-      <p class="nota es">De W a kW se divide entre 1000 (2500 W = 2,5 kW). De kW a W se multiplica por 1000 (0,75 kW = 750 W).</p>
-      <p class="nota eu">W-tik kW-ra 1000z zatitzen da (2500 W = 2,5 kW). kW-tik W-ra 1000z biderkatzen da (0,75 kW = 750 W).</p>
+      <p class="nota" data-texto="neurketa.texto1"></p>
     </div>
 
     <div class="dos">
@@ -146,91 +138,81 @@
           <circle cx="170" cy="200" r="5" fill="var(--azul)"/>
           <!-- carga -->
           <rect x="276" y="95" width="28" height="50" rx="4" fill="#ffe0c2" stroke="var(--marino)" stroke-width="2.4"/>
-          <text class="txt-s" x="290" y="162" text-anchor="middle" data-es="carga" data-eu="karga"></text>
-          <text class="txt" x="170" y="20" text-anchor="middle" style="fill:var(--rojo)" data-es="intensidad: en serie" data-eu="intentsitatea: seriean"></text>
-          <text class="txt" x="178" y="170" style="fill:var(--azul)" data-es="tensión: en paralelo" data-eu="tentsioa: paraleloan"></text>
+          <text class="txt-s" x="290" y="162" text-anchor="middle" data-texto="neurketa.dibujo1"></text>
+          <text class="txt" x="170" y="20" text-anchor="middle" style="fill:var(--rojo)" data-texto="neurketa.dibujo2"></text>
+          <text class="txt" x="178" y="170" style="fill:var(--azul)" data-texto="neurketa.dibujo3"></text>
         </svg>
-        <figcaption data-es="El vatímetro mide a la vez la intensidad (en serie) y la tensión (en paralelo)" data-eu="Watt-metroak aldi berean neurtzen ditu intentsitatea (seriean) eta tentsioa (paraleloan)"></figcaption>
+        <figcaption data-texto="neurketa.pie1"></figcaption>
       </figure>
       <div class="card">
-        <h2 data-es="Cómo se mide: el vatímetro" data-eu="Nola neurtzen da: watt-metroa"></h2>
-        <p class="es">El <b>vatímetro</b> lleva dentro un amperímetro y un voltímetro, y multiplica. Por eso tiene <b>cuatro bornes</b>:</p>
-        <p class="eu"><b>Watt-metroak</b> anperemetro bat eta voltmetro bat ditu barruan, eta biderkatu egiten du. Horregatik <b>lau borne</b> ditu:</p>
+        <h2 data-texto="neurketa.titulo2"></h2>
+        <p data-texto="neurketa.texto2"></p>
         <ul>
-          <li><span class="es">Circuito de <b>intensidad</b>: se conecta <b>en serie</b> con la carga (la corriente pasa por él).</span><span class="eu"><b>Intentsitate</b>-zirkuitua: kargarekin <b>seriean</b> konektatzen da (korrontea bertatik igarotzen da).</span></li>
-          <li><span class="es">Circuito de <b>tensión</b>: se conecta <b>en paralelo</b> con la carga.</span><span class="eu"><b>Tentsio</b>-zirkuitua: kargarekin <b>paraleloan</b> konektatzen da.</span></li>
+          <li><span data-texto="neurketa.etiqueta10"></span></li>
+          <li><span data-texto="neurketa.etiqueta11"></span></li>
         </ul>
-        <p class="es">En el taller también se usa la <b>pinza vatimétrica</b> o el <b>analizador de redes</b>, que miden sin abrir el circuito.</p>
-        <p class="eu">Tailerrean <b>pintza watt-metrikoa</b> edo <b>sare-analizatzailea</b> ere erabiltzen dira, zirkuitua ireki gabe neurtzen dutenak.</p>
+        <p data-texto="neurketa.texto3"></p>
       </div>
     </div>
 
     <div class="card">
-      <h2 data-es="Sin vatímetro: medir U e I y multiplicar" data-eu="Watt-metrorik gabe: U eta I neurtu eta biderkatu"></h2>
-      <p class="es">Con el <b>voltímetro</b> (o polímetro) mides la tensión y con la <b>pinza amperimétrica</b> la intensidad. Multiplicas: P = U · I. Ejemplo: 230 V × 4,3 A ≈ 990 W.</p>
-      <p class="eu"><b>Voltmetroarekin</b> (edo polimetroarekin) tentsioa neurtzen duzu eta <b>pintza anperemetrikoarekin</b> intentsitatea. Biderkatu: P = U · I. Adibidea: 230 V × 4,3 A ≈ 990 W.</p>
-      <p class="nota es">Ojo: esto vale para bombillas y resistencias. En motores, U·I sale más que la potencia real (lo verás en la ficha de la placa del motor): ahí hay que usar el vatímetro.</p>
-      <p class="nota eu">Kontuz: hau bonbilla eta erresistentzietarako balio du. Motorretan, U·I benetako potentzia baino handiagoa ateratzen da (motorraren plakaren fitxan ikusiko duzu): hor watt-metroa erabili behar da.</p>
+      <h2 data-texto="neurketa.titulo3"></h2>
+      <p data-texto="neurketa.texto4"></p>
+      <p class="nota" data-texto="neurketa.texto5"></p>
     </div>
   </section>
 
   <!-- ============ 4. PROBATU ============ -->
-  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
-    <p class="intro-s es">Enciende aparatos (todos de <b>230 V</b>) y cambia la tensión. Mira el voltímetro, el amperímetro y el vatímetro.</p>
-    <p class="intro-s eu">Piztu aparatuak (guztiak <b>230 V</b>-koak) eta aldatu tentsioa. Begiratu voltmetroa, anperemetroa eta watt-metroa.</p>
+  <section class="panel" data-tab="proba" data-texto="proba.pestana" hidden>
+    <p class="intro-s" data-texto="proba.texto1"></p>
     <div class="chips" id="cargas"></div>
     <figure class="fig"><svg id="circ" viewBox="0 0 340 240" role="img" aria-label="Circuito con varias cargas"></svg>
       <p class="formula" id="cuenta" style="margin:0;justify-self:center;font-size:16px"></p></figure>
     <div class="estado" id="estado"></div>
     <!-- Barra fija abajo: tensión + lecturas -->
     <div class="mando-fijo">
-      <div class="deslizador"><label><span data-es="Tensión de la fuente" data-eu="Iturriaren tentsioa"></span><output id="u-t"></output></label><input id="u" type="range" min="0" max="230" step="5" value="230"></div>
+      <div class="deslizador"><label><span data-texto="proba.etiqueta1"></span><output id="u-t"></output></label><input id="u" type="range" min="0" max="230" step="5" value="230"></div>
       <div class="lectura-g"><div><small>U</small><b id="l-u"></b></div><div><small>I</small><b id="l-i"></b></div><div><small>P = U · I</small><b id="l-p"></b></div></div>
     </div>
   </section>
 
   <!-- ============ 5. ARIKETAK ============ -->
   <!-- El enunciado siempre se ve; la solución va dentro del desplegable -->
-  <section class="panel" data-tab="ariketak" data-es="Ejercicios" data-eu="Ariketak" hidden>
+  <section class="panel" data-tab="ariketak" data-texto="ariketak.pestana" hidden>
     <div class="card ejercicio">
-      <p class="enunciado es">1. Una bombilla de 60 W se conecta a 230 V. ¿Qué corriente consume?</p>
-      <p class="enunciado eu">1. 60 W-ko bonbilla bat 230 V-ra konektatzen da. Zer korronte kontsumitzen du?</p>
-      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      <p class="enunciado" data-texto="ariketak.texto1"></p>
+      <details><summary data-texto="ariketak.titulo1"></summary>
       <p>I = P / U = 60 W / 230 V ≈ <b>0,26 A</b></p>
       </details>
     </div>
     <div class="card ejercicio">
-      <p class="enunciado es">2. Con la pinza medimos 8,7 A en un secador enchufado a 230 V. ¿Qué potencia tiene?</p>
-      <p class="enunciado eu">2. Pintzarekin 8,7 A neurtzen ditugu 230 V-ra entxufatutako ile-lehorgailu batean. Zer potentzia du?</p>
-      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      <p class="enunciado" data-texto="ariketak.texto2"></p>
+      <details><summary data-texto="ariketak.titulo2"></summary>
       <p>P = U · I = 230 V × 8,7 A ≈ <b>2000 W = 2 kW</b></p>
       </details>
     </div>
     <div class="card ejercicio">
-      <p class="enunciado es">3. Un circuito de enchufes tiene un magnetotérmico de 16 A (230 V). ¿Cuánta potencia admite como máximo? ¿Puedes enchufar a la vez un radiador de 2000 W y un secador de 1800 W?</p>
-      <p class="enunciado eu">3. Entxufe-zirkuitu batek 16 A-ko magnetotermikoa du (230 V). Gehienez zenbat potentzia onartzen du? Aldi berean entxufa ditzakezu 2000 W-ko berogailu bat eta 1800 W-ko ile-lehorgailu bat?</p>
-      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
-      <p class="es">P máx = 230 V × 16 A = <b>3680 W</b>. Los dos juntos suman 3800 W: <b>no</b>, se pasa y acabará saltando el magnetotérmico.</p>
-      <p class="eu">P max = 230 V × 16 A = <b>3680 W</b>. Biak batera 3800 W dira: <b>ez</b>, gainditu egiten du eta magnetotermikoa jauziko da.</p>
+      <p class="enunciado" data-texto="ariketak.texto3"></p>
+      <details><summary data-texto="ariketak.titulo3"></summary>
+      <p data-texto="ariketak.texto4"></p>
       </details>
     </div>
     <div class="card ejercicio">
-      <p class="enunciado es">4. La placa de un motor antiguo dice 3 CV. ¿Cuántos kW son?</p>
-      <p class="enunciado eu">4. Motor zahar baten plakak 3 ZP dio. Zenbat kW dira?</p>
-      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
+      <p class="enunciado" data-texto="ariketak.texto5"></p>
+      <details><summary data-texto="ariketak.titulo4"></summary>
       <p>3 × 736 W = 2208 W ≈ <b>2,2 kW</b></p>
       </details>
     </div>
     <div class="card ejercicio">
-      <p class="enunciado es">5. Una bombilla de coche de 12 V consume 0,5 A. ¿Qué potencia tiene? Si la conectas a 6 V (y su resistencia no cambia), ¿qué potencia da?</p>
-      <p class="enunciado eu">5. 12 V-ko autoko bonbilla batek 0,5 A kontsumitzen ditu. Zer potentzia du? 6 V-ra konektatzen baduzu (eta bere erresistentzia aldatzen ez bada), zer potentzia ematen du?</p>
-      <details><summary data-es="Ver solución" data-eu="Ebazpena ikusi"></summary>
-      <p class="es">P = 12 V × 0,5 A = <b>6 W</b>. A 6 V la corriente también baja a la mitad (0,25 A): P = 6 × 0,25 = <b>1,5 W</b>. ¡Con la mitad de tensión da la cuarta parte de potencia!</p>
-      <p class="eu">P = 12 V × 0,5 A = <b>6 W</b>. 6 V-an korrontea ere erdira jaisten da (0,25 A): P = 6 × 0,25 = <b>1,5 W</b>. Tentsioaren erdiarekin potentziaren laurdena ematen du!</p>
+      <p class="enunciado" data-texto="ariketak.texto6"></p>
+      <details><summary data-texto="ariketak.titulo5"></summary>
+      <p data-texto="ariketak.texto7"></p>
       </details>
     </div>
   </section>
 </main>
+<script src="contenido/potencia.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 <script>
 (function(){
@@ -244,10 +226,10 @@
   var U_NOM = 230;
   // Cada carga: potencia nominal a 230 V, posición x en el dibujo y si está encendida
   var CARGAS = [
-    { pn: 25,   x: 210, on: true,  es: "Bombilla 25 W",  eu: "Bonbilla 25 W" },
-    { pn: 60,   x: 245, on: true,  es: "Bombilla 60 W",  eu: "Bonbilla 60 W" },
-    { pn: 100,  x: 280, on: false, es: "Bombilla 100 W", eu: "Bonbilla 100 W" },
-    { pn: 2000, x: 315, on: false, es: "Secador 2000 W", eu: "Ile-lehorgailua 2000 W" }
+    { pn: 25,   x: 210, on: true,  es: C.es("datos.bombilla_25_w"), eu: C.eu("datos.bombilla_25_w") },
+    { pn: 60,   x: 245, on: true,  es: C.es("datos.bombilla_60_w"), eu: C.eu("datos.bombilla_60_w") },
+    { pn: 100,  x: 280, on: false, es: C.es("datos.bombilla_100_w"), eu: C.eu("datos.bombilla_100_w") },
+    { pn: 2000, x: 315, on: false, es: C.es("datos.secador_2000_w"), eu: C.eu("datos.secador_2000_w") }
   ];
   var fase = 0, ult = performance.now();
 
@@ -325,11 +307,11 @@
     var t = totales();
     $("cuenta").textContent = "P = " + t.U + " V × " + n(t.I, 2) + " A = " + n(t.P, 0) + " W";
     var e = $("estado"), encendidas = CARGAS.filter(function(c){ return c.on; }).length;
-    if (!encendidas) { e.className = "estado"; e.textContent = T("Todo apagado: no pasa corriente y la potencia es 0 W.", "Dena itzalita: ez da korronterik igarotzen eta potentzia 0 W da."); }
-    else if (t.U === 0) { e.className = "estado"; e.textContent = T("Sin tensión no hay corriente ni potencia.", "Tentsiorik gabe ez dago ez korronterik ez potentziarik."); }
-    else if (t.U < U_NOM) { e.className = "estado mal"; e.textContent = T("Por debajo de 230 V los aparatos dan menos potencia que la nominal: las bombillas brillan menos. Con la mitad de tensión dan solo la cuarta parte.", "230 V-tik behera aparatuek potentzia nominala baino gutxiago ematen dute: bonbillek distira gutxiago egiten dute. Tentsioaren erdiarekin laurdena baino ez dute ematen."); }
-    else { e.className = "estado ok"; e.textContent = T("A 230 V cada aparato da su potencia nominal. Las potencias de los aparatos encendidos se suman, y también sus corrientes.", "230 V-an aparatu bakoitzak bere potentzia nominala ematen du. Piztutako aparatuen potentziak batu egiten dira, baita haien korronteak ere."); }
-    if (CARGAS[3].on && t.U === U_NOM) e.textContent += " " + T("El secador solo ya consume casi 9 A.", "Ile-lehorgailuak bakarrik ia 9 A kontsumitzen ditu.");
+    if (!encendidas) { e.className = "estado"; e.textContent = C("simulador.todo_apagado_no_pasa"); }
+    else if (t.U === 0) { e.className = "estado"; e.textContent = C("simulador.sin_tension_no_hay"); }
+    else if (t.U < U_NOM) { e.className = "estado mal"; e.textContent = C("simulador.por_debajo_de_230"); }
+    else { e.className = "estado ok"; e.textContent = C("simulador.a_230_v_cada"); }
+    if (CARGAS[3].on && t.U === U_NOM) e.textContent += " " + C("simulador.el_secador_solo_ya");
   }
   $("cargas").addEventListener("click", function(ev){
     var b = ev.target.closest("button"); if (!b) return;

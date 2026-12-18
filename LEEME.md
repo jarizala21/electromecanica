@@ -27,7 +27,7 @@ La imagen redonda de la lista sale de `simulaciones/<área>/miniaturas/<archivo>
 
 ## Cambiar textos (carpeta `textos/`)
 
-Los textos de los menús están en la carpeta `textos/`, un archivo por cosa:
+Los textos de los menús, y también los de dentro de las fichas ya pasadas (de momento, todas las de Electricidad), están en la carpeta `textos/`, un archivo por cosa:
 
 ```
 textos/
@@ -35,7 +35,7 @@ textos/
 ├── _versiones.js        ← historial de versiones (sale en la portada → Novedades)
 ├── electrica/
 │   ├── _area.js         ← nombre, frase y foto del área, apartados del submenú y orden de las fichas
-│   ├── tension.js       ← título y descripción de la ficha tension.html
+│   ├── tension.js       ← título y descripción de la ficha tension.html, y todos sus textos (contenido)
 │   └── …                ← un archivo por ficha, con el mismo nombre que su .html
 └── neumatica/ …
 ```
@@ -44,7 +44,7 @@ textos/
 - Cada texto va en castellano (`es`) y en euskera (`eu`), uno debajo del otro.
 - No cambies los `id`: son los enlaces directos que se usan en Moodle.
 - En `_app.js`, `{n}`, `{t}` e `{i}` se cambian solos por un número o una palabra: déjalos tal cual.
-- Los textos de la portada están en `index.html`, y los de dentro de cada ficha, en su `.html`.
+- Los textos de la portada están en `index.html`. Los de dentro de las fichas que aún no se han pasado siguen en su `.html`.
 
 Al publicar, `herramientas/textos.py` une todos los archivos en `catalogo.js`, que es lo que lee la app (**no edites `catalogo.js`**: se vuelve a crear cada vez). Para probarlo en el ordenador antes de publicar: `python herramientas/textos.py`.
 
@@ -60,6 +60,30 @@ Campos de una ficha (`textos/<área>/<ficha>.js`):
 | `es`, `eu` | `titulo` y `descripcion` en castellano y en euskera (lo que no esté traducido sale en castellano) |
 | `oculta: true` | No sale en la lista; se abre desde otra ficha que la lleva dentro |
 | `archivo` | Solo si la ficha usa un `.html` con otro nombre (por ejemplo, la misma ficha en dos apartados) |
+
+### Textos de dentro de una ficha (`contenido`)
+
+Al final del archivo de la ficha está `contenido`, con todos los textos que se ven dentro de ella, ordenados por pestañas (cada pestaña empieza con un comentario `/* ----- PESTAÑA 1 · Nombre ----- */`):
+
+```js
+contenido: {
+  "tentsioa": {
+    pestana: { es: "Tensión",
+               eu: "Tentsioa" },
+    titulo1: { es: "¿Qué es?",
+               eu: "Zer da?" },
+    texto1:  { es: "La [tensión] o *diferencia de potencial* es el «empuje»…",
+               eu: "[Tentsioa] edo *potentzial-diferentzia* … «bultzada» da…" },
+  },
+  "simulador": { … },   ← textos que pone el simulador (botones, avisos, dibujos)
+}
+```
+
+- Cambia solo lo que hay entre comillas. **No cambies los nombres de la izquierda** (`texto1`, `pestana`, `"tentsioa"`…): la ficha los usa para saber dónde va cada texto.
+- Marcas: `*negrita*`, `[palabra clave]` (recuadro naranja) y `_cursiva_`. En `simulador` y `datos` no se usan marcas.
+- Lo que va entre llaves, como `{n1}` o `{rpm}`, lo rellena la ficha con un número o con otro texto: déjalo tal cual (puedes moverlo dentro de la frase).
+- Si falta el euskera de un texto, sale en castellano.
+- `python herramientas/textos.py` (o la publicación) crea a partir de aquí `simulaciones/<área>/contenido/<ficha>.js`, que es lo que lee la ficha: **no edites esos archivos**. Si borras o cambias el nombre de un texto que la ficha necesita, avisa del error y no publica.
 
 Para añadir una ficha nueva, copia el archivo de otra de la misma área, cámbiale el nombre por el de su `.html` y escribe sus textos. Para elegir su sitio en la lista, añade su nombre en `orden` dentro de `_area.js`; si no, sale al final.
 
@@ -100,7 +124,8 @@ La foto del botón de un área es una imagen con fondo transparente en `imagenes
 | `simulaciones/` | Las simulaciones, una carpeta por área (con sus miniaturas); `comun/` tiene el estilo de las fichas |
 | `textos/` | Textos de los menús en castellano y euskera, fotos, iconos y orden: un archivo por área y por ficha |
 | `catalogo.js` | Se crea solo a partir de `textos/` (no editar) |
-| `herramientas/textos.py` | Une `textos/` en `catalogo.js` y avisa de errores |
+| `herramientas/textos.py` | Une `textos/` en `catalogo.js`, crea los `contenido/` de las fichas y avisa de errores |
+| `herramientas/pasar_a_contenido.py` | Pasa los textos de una ficha antigua a su archivo de `textos/` (se usa una vez por ficha) |
 | `index.html`, `estilos.css`, `app.js` | La app |
 | `imagenes/` | Logo de La Salle, fotos de las áreas y distintivo de la licencia |
 | `sw.js` | Funcionamiento sin internet |

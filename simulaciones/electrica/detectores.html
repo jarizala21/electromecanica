@@ -22,130 +22,118 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Elementos de control" data-eu="Kontrol-elementuak"></p>
-      <h1 data-es="Detectores" data-eu="Detektagailuak"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
   <!-- ============ 1. ZER DA? ============ -->
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
     <div class="card">
-      <p class="es">Un <span class="clave">detector</span> (o sensor de proximidad) avisa de que <b>hay una pieza delante</b>, <b>sin tocarla</b>. Cuando la detecta, su salida se activa y se enciende un <b>LED</b> en el detector.</p>
-      <p class="eu"><span class="clave">Detektagailuak</span> (edo hurbiltasun-sentsoreak) <b>aurrean pieza bat dagoela</b> adierazten du, <b>ukitu gabe</b>. Detektatzen duenean, bere irteera aktibatzen da eta detektagailuan <b>LED</b> bat pizten da.</p>
-      <p class="es">Se usan en máquinas y cintas: contar piezas, saber si un cilindro ha llegado, si hay una caja…</p>
-      <p class="eu">Makinetan eta zintetan erabiltzen dira: piezak zenbatu, zilindro bat iritsi den jakin, kutxa bat dagoen…</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
     </div>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Sin contacto</h3><h3 class="eu">Kontakturik gabe</h3>
-        <p class="es">No se gastan como un final de carrera: no tienen piezas que se muevan.</p><p class="eu">Ez dira higatzen ibilbide-amaiera bat bezala: ez dute mugitzen den piezarik.</p></div>
-      <div class="card"><h3 class="es">Rápidos</h3><h3 class="eu">Azkarrak</h3>
-        <p class="es">Pueden detectar cientos de piezas por segundo.</p><p class="eu">Ehunka pieza detekta ditzakete segundoko.</p></div>
+      <div class="card"><h3 data-texto="zer-da.titulo1"></h3>
+        <p data-texto="zer-da.texto3"></p></div>
+      <div class="card"><h3 data-texto="zer-da.titulo2"></h3>
+        <p data-texto="zer-da.texto4"></p></div>
     </div>
   </section>
 
   <!-- ============ 2. MOTAK ============ -->
-  <section class="panel" data-tab="motak" data-es="Tipos" data-eu="Motak" hidden>
+  <section class="panel" data-tab="motak" data-texto="motak.pestana" hidden>
     <div class="card tipo-d">
       <svg viewBox="0 0 70 56"><rect x="4" y="16" width="40" height="24" rx="3" fill="#9aa3b2" stroke="#242d5f" stroke-width="2"/><path d="M48 18c6 4 6 16 0 20M54 14c9 6 9 22 0 28" stroke="#c62f2f" stroke-width="2" fill="none"/><rect x="60" y="18" width="8" height="20" fill="#5b6473"/></svg>
-      <div><h3 class="es">Inductivo</h3><h3 class="eu">Induktiboa</h3>
-        <p class="es">Crea un campo magnético delante: detecta solo <b>metales</b>. Muy poca distancia (1–15 mm). El más usado en la industria.</p>
-        <p class="eu">Eremu magnetiko bat sortzen du aurrean: <b>metalak</b> bakarrik detektatzen ditu. Distantzia oso txikia (1–15 mm). Industrian erabiliena.</p></div>
+      <div><h3 data-texto="motak.titulo1"></h3>
+        <p data-texto="motak.texto1"></p></div>
     </div>
     <div class="card tipo-d">
       <svg viewBox="0 0 70 56"><rect x="4" y="16" width="40" height="24" rx="3" fill="#e9eef5" stroke="#242d5f" stroke-width="2"/><path d="M48 16v24M54 16v24" stroke="#3a7bd5" stroke-width="3"/><circle cx="64" cy="28" r="5" fill="#3a7bd5"/></svg>
-      <div><h3 class="es">Capacitivo</h3><h3 class="eu">Kapazitiboa</h3>
-        <p class="es">Detecta <b>casi cualquier material</b>: metal, plástico, madera, agua, granos… Sirve para saber el nivel de un depósito <b>a través de la pared</b>. Se regula con un tornillo.</p>
-        <p class="eu"><b>Ia edozein material</b> detektatzen du: metala, plastikoa, egurra, ura, aleak… Depósito baten maila <b>hormaren bidez</b> jakiteko balio du. Torloju batekin erregulatzen da.</p></div>
+      <div><h3 data-texto="motak.titulo2"></h3>
+        <p data-texto="motak.texto2"></p></div>
     </div>
     <div class="card tipo-d">
       <svg viewBox="0 0 70 56"><rect x="4" y="16" width="30" height="24" rx="3" fill="#2d3340" stroke="#242d5f" stroke-width="2"/><path d="M36 24h26M36 32h26" stroke="#c62f2f" stroke-width="2" stroke-dasharray="4 3"/><rect x="62" y="16" width="6" height="24" fill="#d4a017"/></svg>
-      <div><h3 class="es">Fotoeléctrico (fotocélula)</h3><h3 class="eu">Fotoelektrikoa (fotozelula)</h3>
-        <p class="es">Usa un <b>haz de luz</b>: detecta cualquier objeto que corte o refleje la luz, <b>a mucha distancia</b> (hasta metros). Tres tipos:</p>
-        <p class="eu"><b>Argi-izpi</b> bat erabiltzen du: argia mozten edo islatzen duen edozein objektu detektatzen du, <b>distantzia handira</b> (metroetaraino). Hiru mota:</p>
+      <div><h3 data-texto="motak.titulo3"></h3>
+        <p data-texto="motak.texto3"></p>
         <ul>
-          <li><span class="es"><b>Barrera</b>: emisor y receptor separados, uno enfrente del otro.</span><span class="eu"><b>Hesia</b>: igorlea eta hartzailea bereizita, bata bestearen aurrean.</span></li>
-          <li><span class="es"><b>Réflex</b>: la luz va a un <b>espejo (reflector)</b> y vuelve.</span><span class="eu"><b>Erreflexa</b>: argia <b>ispilu (islagailu)</b> batera doa eta itzultzen da.</span></li>
-          <li><span class="es"><b>Difuso</b>: la luz rebota en el propio objeto.</span><span class="eu"><b>Barreiatua</b>: argia objektuan bertan errebotatzen da.</span></li>
+          <li><span data-texto="motak.etiqueta1"></span></li>
+          <li><span data-texto="motak.etiqueta2"></span></li>
+          <li><span data-texto="motak.etiqueta3"></span></li>
         </ul></div>
     </div>
     <div class="card tipo-d">
       <svg viewBox="0 0 70 56"><rect x="4" y="22" width="38" height="12" rx="3" fill="#e9eef5" stroke="#242d5f" stroke-width="2"/><path d="M12 28h8l4-4M28 28h6" stroke="#242d5f" stroke-width="1.5" fill="none"/><rect x="50" y="20" width="9" height="16" fill="#c62f2f"/><rect x="59" y="20" width="9" height="16" fill="#3a7bd5"/></svg>
-      <div><h3 class="es">Magnético</h3><h3 class="eu">Magnetikoa</h3>
-        <p class="es">Detecta un <b>imán</b>. Dentro tiene un <b>contacto Reed</b> (dos láminas que se juntan con el imán) o un sensor Hall. Se pone en la camisa de los <b>cilindros neumáticos</b>: el émbolo lleva un imán.</p>
-        <p class="eu"><b>Iman</b> bat detektatzen du. Barruan <b>Reed kontaktua</b> du (imanarekin elkartzen diren bi xafla) edo Hall sentsore bat. <b>Zilindro pneumatikoen</b> kamisan jartzen da: enboloak imana darama.</p></div>
+      <div><h3 data-texto="motak.titulo4"></h3>
+        <p data-texto="motak.texto4"></p></div>
     </div>
   </section>
 
   <!-- ============ 3. PROBATU ============ -->
-  <section class="panel" data-tab="proba" data-es="Pruébalo" data-eu="Probatu" hidden>
+  <section class="panel" data-tab="proba" data-texto="proba.pestana" hidden>
     <div class="chips" id="sens"></div>
     <div class="chips" id="mat"></div>
     <figure class="fig"><svg id="sim" viewBox="0 0 340 150" role="img" aria-label="Detector y pieza"></svg></figure>
     <div class="estado" id="estado"></div>
     <div class="mando-fijo">
-      <div class="deslizador"><label><span data-es="Distancia de la pieza" data-eu="Piezaren distantzia"></span><output id="d-t"></output></label><input id="d" type="range" min="0" max="100" step="1" value="30"></div>
+      <div class="deslizador"><label><span data-texto="proba.etiqueta1"></span><output id="d-t"></output></label><input id="d" type="range" min="0" max="100" step="1" value="30"></div>
     </div>
   </section>
 
   <!-- ============ 4. EZAUGARRIAK ============ -->
-  <section class="panel" data-tab="ezaugarriak" data-es="Características" data-eu="Ezaugarriak" hidden>
+  <section class="panel" data-tab="ezaugarriak" data-texto="ezaugarriak.pestana" hidden>
     <div class="card">
       <div class="tabla"><table>
-        <tr><th><span class="es">Dato</span><span class="eu">Datua</span></th><th><span class="es">Qué significa</span><span class="eu">Zer esan nahi du</span></th></tr>
-        <tr><td><b>Sn</b></td><td><span class="es">Distancia de detección nominal (con una pieza de acero). Ej.: Sn = 8 mm.</span><span class="eu">Detekzio-distantzia nominala (altzairuzko pieza batekin). Adib.: Sn = 8 mm.</span></td></tr>
-        <tr><td>M8 · M12 · M18 · M30</td><td><span class="es">Diámetro de la rosca del cuerpo. Más grande → más distancia.</span><span class="eu">Gorputzaren hariaren diametroa. Handiagoa → distantzia handiagoa.</span></td></tr>
-        <tr><td><span class="es">Enrasable</span><span class="eu">Enrasagarria</span></td><td><span class="es">Se puede meter a ras en el metal. El no enrasable detecta más lejos, pero debe sobresalir.</span><span class="eu">Metalean ertzean sar daiteke. Ez-enrasagarriak urrunago detektatzen du, baina irtenda egon behar du.</span></td></tr>
-        <tr><td>10–30 V DC</td><td><span class="es">Tensión de alimentación más habitual (24 V).</span><span class="eu">Elikadura-tentsio ohikoena (24 V).</span></td></tr>
-        <tr><td>PNP / NPN</td><td><span class="es">Tipo de salida (mira su pestaña).</span><span class="eu">Irteera mota (begiratu bere atala).</span></td></tr>
-        <tr><td>NA / NC</td><td><span class="es">Si la salida se activa al detectar (NA) o se desactiva (NC).</span><span class="eu">Irteera detektatzean aktibatzen den (NA) edo desaktibatzen den (NC).</span></td></tr>
-        <tr><td>IP67</td><td><span class="es">Protección contra polvo y agua.</span><span class="eu">Hautsaren eta uraren aurkako babesa.</span></td></tr>
+        <tr><th><span data-texto="ezaugarriak.etiqueta1"></span></th><th><span data-texto="ezaugarriak.etiqueta2"></span></th></tr>
+        <tr><td><b>Sn</b></td><td><span data-texto="ezaugarriak.etiqueta3"></span></td></tr>
+        <tr><td>M8 · M12 · M18 · M30</td><td><span data-texto="ezaugarriak.etiqueta4"></span></td></tr>
+        <tr><td><span data-texto="ezaugarriak.etiqueta5"></span></td><td><span data-texto="ezaugarriak.etiqueta6"></span></td></tr>
+        <tr><td>10–30 V DC</td><td><span data-texto="ezaugarriak.etiqueta7"></span></td></tr>
+        <tr><td>PNP / NPN</td><td><span data-texto="ezaugarriak.etiqueta8"></span></td></tr>
+        <tr><td>NA / NC</td><td><span data-texto="ezaugarriak.etiqueta9"></span></td></tr>
+        <tr><td>IP67</td><td><span data-texto="ezaugarriak.etiqueta10"></span></td></tr>
       </table></div>
     </div>
     <div class="recuerda">
-      <h2 data-es="Ojo" data-eu="Kontuz"></h2>
-      <p class="es">El inductivo detecta peor el aluminio o el cobre que el acero: la distancia baja casi a la mitad.</p>
-      <p class="eu">Induktiboak aluminioa edo kobrea altzairua baino okerrago detektatzen ditu: distantzia ia erdira jaisten da.</p>
+      <h2 data-texto="ezaugarriak.titulo1"></h2>
+      <p data-texto="ezaugarriak.texto1"></p>
     </div>
   </section>
 
   <!-- ============ 5. HARIAK ============ -->
-  <section class="panel" data-tab="hariak" data-es="Hilos" data-eu="Hariak" hidden>
+  <section class="panel" data-tab="hariak" data-texto="hariak.pestana" hidden>
     <div class="card">
-      <h2 data-es="Colores de los hilos" data-eu="Harien koloreak"></h2>
+      <h2 data-texto="hariak.titulo1"></h2>
       <div class="tabla"><table>
-        <tr><th><span class="es">Color</span><span class="eu">Kolorea</span></th><th><span class="es">Función</span><span class="eu">Funtzioa</span></th></tr>
-        <tr><td><span class="hilo" style="background:#8b5a2b"></span>BN <span class="es">marrón</span><span class="eu">marroia</span></td><td>+ 24 V</td></tr>
-        <tr><td><span class="hilo" style="background:#2b6cb0"></span>BU <span class="es">azul</span><span class="eu">urdina</span></td><td>0 V (−)</td></tr>
-        <tr><td><span class="hilo" style="background:#111"></span>BK <span class="es">negro</span><span class="eu">beltza</span></td><td><span class="es">Salida (NA)</span><span class="eu">Irteera (NA)</span></td></tr>
-        <tr><td><span class="hilo" style="background:#fff"></span>WH <span class="es">blanco</span><span class="eu">zuria</span></td><td><span class="es">Segunda salida (NC)</span><span class="eu">Bigarren irteera (NC)</span></td></tr>
+        <tr><th><span data-texto="hariak.etiqueta1"></span></th><th><span data-texto="hariak.etiqueta2"></span></th></tr>
+        <tr><td><span class="hilo" style="background:#8b5a2b"></span>BN <span data-texto="hariak.etiqueta3"></span></td><td>+ 24 V</td></tr>
+        <tr><td><span class="hilo" style="background:#2b6cb0"></span>BU <span data-texto="hariak.etiqueta4"></span></td><td>0 V (−)</td></tr>
+        <tr><td><span class="hilo" style="background:#111"></span>BK <span data-texto="hariak.etiqueta5"></span></td><td><span data-texto="hariak.etiqueta6"></span></td></tr>
+        <tr><td><span class="hilo" style="background:#fff"></span>WH <span data-texto="hariak.etiqueta7"></span></td><td><span data-texto="hariak.etiqueta8"></span></td></tr>
       </table></div>
     </div>
     <div class="rejilla">
-      <div class="card"><h3 class="es">2 hilos</h3><h3 class="eu">2 hari</h3>
-        <p class="es">Se conecta <b>en serie con la carga</b>, como un interruptor. Sencillo, pero deja pasar una pequeña corriente aunque no detecte.</p>
-        <p class="eu"><b>Kargarekin seriean</b> konektatzen da, etengailu bat bezala. Sinplea, baina korronte txiki bat uzten du pasatzen detektatu gabe ere.</p></div>
-      <div class="card"><h3 class="es">3 hilos</h3><h3 class="eu">3 hari</h3>
-        <p class="es">El más usado: <b>BN (+)</b> y <b>BU (−)</b> para alimentarlo y <b>BK</b> de salida. Puede ser <b>PNP o NPN</b>.</p>
-        <p class="eu">Erabiliena: <b>BN (+)</b> eta <b>BU (−)</b> elikatzeko eta <b>BK</b> irteerarako. <b>PNP edo NPN</b> izan daiteke.</p></div>
-      <div class="card"><h3 class="es">4 hilos</h3><h3 class="eu">4 hari</h3>
-        <p class="es">Como el de 3, pero con <b>dos salidas</b>: BK (NA) y WH (NC), una contraria a la otra.</p>
-        <p class="eu">3koa bezala, baina <b>bi irteerarekin</b>: BK (NA) eta WH (NC), bata bestearen kontrakoa.</p></div>
+      <div class="card"><h3 data-texto="hariak.titulo2"></h3>
+        <p data-texto="hariak.texto1"></p></div>
+      <div class="card"><h3 data-texto="hariak.titulo3"></h3>
+        <p data-texto="hariak.texto2"></p></div>
+      <div class="card"><h3 data-texto="hariak.titulo4"></h3>
+        <p data-texto="hariak.texto3"></p></div>
     </div>
   </section>
 
   <!-- ============ 6. PNP / NPN ============ -->
-  <section class="panel" data-tab="pnp-npn" data-es="PNP o NPN" data-eu="PNP edo NPN" hidden>
+  <section class="panel" data-tab="pnp-npn" data-texto="pnp-npn.pestana" hidden>
     <div class="card">
-      <p class="es">Dentro del detector hay un <b>transistor</b> que hace de interruptor en la salida (BK):</p>
-      <p class="eu">Detektagailuaren barruan <b>transistore</b> bat dago irteeran (BK) etengailu lana egiten duena:</p>
+      <p data-texto="pnp-npn.texto1"></p>
       <ul>
-        <li><span class="es"><b>PNP</b>: al detectar, la salida da <b>+24 V</b>. La carga va entre BK y <b>0 V</b>. (El más usado en Europa.)</span><span class="eu"><b>PNP</b>: detektatzean, irteerak <b>+24 V</b> ematen ditu. Karga BK eta <b>0 V</b> artean doa. (Europan erabiliena.)</span></li>
-        <li><span class="es"><b>NPN</b>: al detectar, la salida se une a <b>0 V</b>. La carga va entre <b>+24 V</b> y BK.</span><span class="eu"><b>NPN</b>: detektatzean, irteera <b>0 V</b>-ra lotzen da. Karga <b>+24 V</b> eta BK artean doa.</span></li>
+        <li><span data-texto="pnp-npn.etiqueta1"></span></li>
+        <li><span data-texto="pnp-npn.etiqueta2"></span></li>
       </ul>
-      <p class="nota es">Truco: <b>P</b>NP → da <b>P</b>ositivo. <b>N</b>PN → da <b>N</b>egativo.</p>
-      <p class="nota eu">Trikimailua: <b>P</b>NP → <b>P</b>ositiboa ematen du. <b>N</b>PN → <b>N</b>egatiboa ematen du.</p>
+      <p class="nota" data-texto="pnp-npn.texto2"></p>
     </div>
     <div class="chips" id="tipo"><button type="button" data-t="pnp" aria-pressed="true">PNP</button><button type="button" data-t="npn" aria-pressed="false">NPN</button></div>
     <figure class="fig"><svg id="circ" viewBox="0 0 340 200" role="img" aria-label="Conexión PNP o NPN"></svg></figure>
@@ -154,12 +142,11 @@
   </section>
 
   <!-- ============ 7. SINBOLOAK ============ -->
-  <section class="panel" data-tab="sinboloak" data-es="Símbolos" data-eu="Sinboloak" hidden>
-    <p class="intro-s es">Contacto NA con un rombo (detección sin contacto) y, dentro, el dibujo de cómo detecta:</p>
-    <p class="intro-s eu">NA kontaktua erronbo batekin (kontakturik gabeko detekzioa) eta, barruan, nola detektatzen duen:</p>
+  <section class="panel" data-tab="sinboloak" data-texto="sinboloak.pestana" hidden>
+    <p class="intro-s" data-texto="sinboloak.texto1"></p>
     <div class="simbolos" id="simb"></div>
     <div class="card">
-      <h2 data-es="Detector de 3 hilos PNP" data-eu="3 hariko PNP detektagailua"></h2>
+      <h2 data-texto="sinboloak.titulo1"></h2>
       <svg viewBox="0 0 240 110" style="width:100%;max-width:340px;display:block;margin:auto;background:#fff;border-radius:12px">
         <rect x="70" y="20" width="70" height="70" fill="#fff" stroke="#242d5f" stroke-width="2"/>
         <path d="M105 32l14 14-14 14-14-14z" fill="none" stroke="#242d5f" stroke-width="2"/>
@@ -172,6 +159,8 @@
     </div>
   </section>
 </main>
+<script src="contenido/detectores.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 <script>
 (function(){
@@ -181,13 +170,13 @@
      Cada detector tiene su distancia nominal Sn (mm) y un factor para cada material:
      detecta si factor > 0 y distancia ≤ Sn · factor. */
   var SENS = {
-    ind: { es: "Inductivo", eu: "Induktiboa", sn: 8,   f: { acero: 1, alu: 0.4, plast: 0, madera: 0, agua: 0, iman: 1 } },
-    cap: { es: "Capacitivo", eu: "Kapazitiboa", sn: 15, f: { acero: 1, alu: 1, plast: 0.4, madera: 0.6, agua: 1, iman: 1 } },
-    foto:{ es: "Fotocélula", eu: "Fotozelula", sn: 300, f: { acero: 1, alu: 1, plast: 1, madera: 1, agua: 0.4, iman: 1 } },
-    mag: { es: "Magnético", eu: "Magnetikoa", sn: 20, f: { acero: 0, alu: 0, plast: 0, madera: 0, agua: 0, iman: 1 } }
+    ind: { es: C.es("datos.inductivo"), eu: C.eu("datos.inductivo"), sn: 8,   f: { acero: 1, alu: 0.4, plast: 0, madera: 0, agua: 0, iman: 1 } },
+    cap: { es: C.es("datos.capacitivo"), eu: C.eu("datos.capacitivo"), sn: 15, f: { acero: 1, alu: 1, plast: 0.4, madera: 0.6, agua: 1, iman: 1 } },
+    foto:{ es: C.es("datos.fotocelula"), eu: C.eu("datos.fotocelula"), sn: 300, f: { acero: 1, alu: 1, plast: 1, madera: 1, agua: 0.4, iman: 1 } },
+    mag: { es: C.es("datos.magnetico"), eu: C.eu("datos.magnetico"), sn: 20, f: { acero: 0, alu: 0, plast: 0, madera: 0, agua: 0, iman: 1 } }
   };
-  var MAT = { acero: ["Acero", "Altzairua", "#9aa3b2"], alu: ["Aluminio", "Aluminioa", "#d9dee5"], plast: ["Plástico", "Plastikoa", "#f39200"],
-              madera: ["Madera", "Egurra", "#c58b4c"], agua: ["Botella de agua", "Ur-botila", "#bcd4f6"], iman: ["Imán", "Imana", "#c62f2f"] };
+  var MAT = { acero: [C.es("datos.acero"), C.eu("datos.acero"), "#9aa3b2"], alu: [C.es("datos.aluminio"), C.eu("datos.aluminio"), "#d9dee5"], plast: [C.es("datos.plastico"), C.eu("datos.plastico"), "#f39200"],
+              madera: [C.es("datos.madera"), C.eu("datos.madera"), "#c58b4c"], agua: [C.es("datos.botella_de_agua"), C.eu("datos.botella_de_agua"), "#bcd4f6"], iman: [C.es("datos.iman"), C.eu("datos.iman"), "#c62f2f"] };
   var s = "ind", m = "acero";
 
   function chipsSim(){
@@ -218,9 +207,9 @@
     $("sim").innerHTML = sv;
     $("d-t").textContent = Math.round(d) + " mm";
     var e = $("estado");
-    if (ve) { e.className = "estado ok"; e.textContent = T("¡Detectado! Se enciende el LED y se activa la salida.", "Detektatuta! LEDa pizten da eta irteera aktibatzen da."); }
-    else if (f === 0) { e.className = "estado mal"; e.textContent = T("Este detector no ve ese material, esté a la distancia que esté.", "Detektagailu honek ez du material hori ikusten, edozein distantziatara dagoela ere."); }
-    else { e.className = "estado"; e.textContent = T("Demasiado lejos. Con este material detecta hasta unos " + Math.round(S.sn * f) + " mm.", "Urrunegi. Material honekin " + Math.round(S.sn * f) + " mm ingururaino detektatzen du."); }
+    if (ve) { e.className = "estado ok"; e.textContent = C("simulador.detectado_se_enciende_el"); }
+    else if (f === 0) { e.className = "estado mal"; e.textContent = C("simulador.este_detector_no_ve"); }
+    else { e.className = "estado"; e.textContent = C("simulador.demasiado_lejos_con_este", { n1: Math.round(S.sn * f) }); }
   }
   $("sens").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; s = b.getAttribute("data-k"); chipsSim(); probar(); });
   $("mat").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; m = b.getAttribute("data-k"); chipsSim(); probar(); });
@@ -257,25 +246,25 @@
     var angulo = L ? 0 : -24;   // cerrada: vertical, tocando el borne fijo. Abierta: girada 24° hacia la izquierda
     sv += '<path id="cuchilla" d="M115 ' + bisagra + 'V' + punta + '" stroke="' + (L ? A : "#c62f2f") + '" stroke-width="3.5" stroke-linecap="round"' +
           ' style="transform-box:view-box;transform-origin:115px ' + bisagra + 'px;transform:rotate(' + anguloAntes + 'deg);transition:transform .45s ease"/>';
-    sv += '<text class="txt-s" x="120" y="' + ((fijo + bisagra) / 2 + 3) + '" style="font-size:8.5px">' + (L ? T("cerrado", "itxita") : T("abierto", "irekita")) + '</text>';
+    sv += '<text class="txt-s" x="120" y="' + ((fijo + bisagra) / 2 + 3) + '" style="font-size:8.5px">' + (L ? C("simulador.cerrado") : C("simulador.abierto")) + '</text>';
     // salida BK hacia la carga
     sv += '<path d="M160 100H240" stroke="' + (L ? A : "#111") + '" stroke-width="3"/><text class="txt-s" x="170" y="94">BK</text>';
     // carga (lámpara/relé)
     var yl = tipo === "pnp" ? 140 : 60;
     sv += '<path d="M240 100V' + (tipo === "pnp" ? 125 : 75) + 'M240 ' + (tipo === "pnp" ? 155 : 45) + 'V' + (tipo === "pnp" ? 180 : 20) + '" stroke="' + (L ? A : G) + '" stroke-width="3"/>';
     sv += '<circle cx="240" cy="' + yl + '" r="15" fill="' + (L ? "#ffd257" : "#fff") + '" stroke="#242d5f" stroke-width="2"/><path d="M230 ' + (yl - 10) + 'l20 20M250 ' + (yl - 10) + 'l-20 20" stroke="#242d5f" stroke-width="1.5"/>';
-    sv += '<text class="txt" x="262" y="' + (yl + 4) + '">' + T("carga", "karga") + '</text>';
+    sv += '<text class="txt" x="262" y="' + (yl + 4) + '">' + C("simulador.carga") + '</text>';
     $("circ").innerHTML = sv;
     // La cuchilla se dibuja en su posición anterior y luego gira a la nueva: así se ve cómo se separa o se junta
     var cu = $("cuchilla");
     cu.getBoundingClientRect();
     cu.style.transform = "rotate(" + angulo + "deg)";
     anguloAntes = angulo;
-    $("pieza").textContent = hay ? T("Quitar la pieza", "Pieza kendu") : T("Poner una pieza delante", "Pieza bat aurrean jarri");
+    $("pieza").textContent = hay ? C("simulador.quitar_la_pieza") : C("simulador.poner_una_pieza_delante");
     var e = $("e-pn");
-    if (!hay) { e.className = "estado"; e.textContent = T("Sin pieza: el transistor está abierto y la carga apagada.", "Piezarik gabe: transistorea irekita dago eta karga itzalita."); }
-    else if (tipo === "pnp") { e.className = "estado ok"; e.textContent = T("PNP detecta: BK da +24 V y la corriente baja por la carga hasta 0 V.", "PNPk detektatzen du: BKk +24 V ematen ditu eta korrontea kargatik 0 V-ra jaisten da."); }
-    else { e.className = "estado ok"; e.textContent = T("NPN detecta: BK se une a 0 V y la corriente baja desde +24 V por la carga.", "NPNk detektatzen du: BK 0 V-ra lotzen da eta korrontea +24 V-tik kargatik jaisten da."); }
+    if (!hay) { e.className = "estado"; e.textContent = C("simulador.sin_pieza_el_transistor"); }
+    else if (tipo === "pnp") { e.className = "estado ok"; e.textContent = C("simulador.pnp_detecta_bk_da"); }
+    else { e.className = "estado ok"; e.textContent = C("simulador.npn_detecta_bk_se"); }
   }
   $("tipo").addEventListener("click", function(ev){
     var b = ev.target.closest("button"); if (!b) return; tipo = b.getAttribute("data-t");
@@ -294,8 +283,8 @@
       foto: '<path class="s-l" d="M12 40l6 4M12 48l6-4"/>',
       mag: '<rect class="s-f" x="14" y="40" width="8" height="8"/>'
     };
-    var N = [["ind", "Inductivo", "Induktiboa"], ["cap", "Capacitivo", "Kapazitiboa"], ["foto", "Fotoeléctrico", "Fotoelektrikoa"], ["mag", "Magnético", "Magnetikoa"]];
-    $("simb").innerHTML = N.map(function(n){ return '<div class="simbolo"><svg viewBox="0 0 100 80">' + base + dentro[n[0]] + '</svg><b>' + T(n[1], n[2]) + '</b><small>' + T("contacto NA", "NA kontaktua") + '</small></div>'; }).join("");
+    var N = [["ind", C.es("datos.inductivo"), C.eu("datos.inductivo")], ["cap", C.es("datos.capacitivo"), C.eu("datos.capacitivo")], ["foto", C.es("datos.fotoelectrico"), C.eu("datos.fotoelectrico")], ["mag", C.es("datos.magnetico"), C.eu("datos.magnetico")]];
+    $("simb").innerHTML = N.map(function(n){ return '<div class="simbolo"><svg viewBox="0 0 100 80">' + base + dentro[n[0]] + '</svg><b>' + T(n[1], n[2]) + '</b><small>' + C("simulador.contacto_na") + '</small></div>'; }).join("");
   }
 
   alCambiarIdioma(function(){ chipsSim(); probar(); circuito(); simbolos(); });

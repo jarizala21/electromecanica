@@ -21,21 +21,19 @@
 <main class="ficha">
   <header class="cab">
     <div class="cab-t">
-      <p class="tema" data-es="Elementos de potencia" data-eu="Potentzia-elementuak"></p>
-      <h1 data-es="Motor asíncrono de rotor bobinado" data-eu="Errotore harilkatuko motor asinkronoa"></h1>
+      <p class="tema" data-texto="cabecera.texto1"></p>
+      <h1 data-texto="cabecera.titulo1"></h1>
     </div>
     <button type="button" class="idioma"></button>
   </header>
   <nav class="pestanas"></nav>
 
   <!-- ============ 1. ¿QUÉ ES? / ZER DA? ============ -->
-  <section class="panel" data-tab="zer-da" data-es="¿Qué es?" data-eu="Zer da?">
-    <figure class="foto-real"><img src="fotos/motor-rotor-bobinado.webp" alt="Motor asíncrono de rotor bobinado" loading="lazy"><figcaption data-es="Así es en la realidad" data-eu="Horrela da errealitatean"></figcaption></figure>
+  <section class="panel" data-tab="zer-da" data-texto="zer-da.pestana">
+    <figure class="foto-real"><img src="fotos/motor-rotor-bobinado.webp" alt="Motor asíncrono de rotor bobinado" loading="lazy"><figcaption data-texto="zer-da.pie1"></figcaption></figure>
     <div class="card">
-      <p class="es">Es un motor asíncrono trifásico con el <b>mismo estátor</b> que el de jaula de ardilla, pero su <span class="clave">rotor está bobinado</span>: lleva un devanado trifásico de cobre, como el estátor. Los tres finales del devanado salen por <b>tres anillos rozantes</b> y, a través de unas <b>escobillas</b>, se conectan fuera del motor (bornes <b>K-L-M</b>).</p>
-      <p class="eu">Motor asinkrono trifasikoa da, katagorri-kaiolakoaren <b>estatore berarekin</b>, baina bere <span class="clave">errotorea harilkatuta dago</span>: kobrezko harilkadura trifasikoa du, estatoreak bezala. Harilkaduraren hiru muturrak <b>hiru eraztun irristakorretatik</b> ateratzen dira eta, <b>eskobilla</b> batzuen bidez, motorretik kanpo konektatzen dira (<b>K-L-M</b> borneak).</p>
-      <p class="es">Así, desde fuera, se pueden conectar <b>resistencias al rotor</b> para arrancar con <b>mucha fuerza y poca corriente</b>.</p>
-      <p class="eu">Horrela, kanpotik <b>erresistentziak konekta daitezke errotorera</b>, <b>indar handiarekin eta korronte txikiarekin</b> abiarazteko.</p>
+      <p data-texto="zer-da.texto1"></p>
+      <p data-texto="zer-da.texto2"></p>
     </div>
     <div class="dos">
       <figure class="fig">
@@ -367,82 +365,75 @@
             <circle class="num" cx="340" cy="281" r="9"/><text class="num-t" x="340" y="285">8</text>
           </g>
         </svg>
-        <figcaption data-es="Despiece: arriba, las piezas que están quietas; abajo, las que giran. Toca una parte para verla" data-eu="Pieza bereizitako ikuspegia: goian, geldirik daudenak; behean, biratzen dutenak. Ukitu atal bat ikusteko"></figcaption>
+        <figcaption data-texto="zer-da.pie2"></figcaption>
       </figure>
       <ul class="partes" data-svg="svg-despiece">
-        <li><button data-parte="carcasa"><span class="n">1</span><span><b class="es">Carcasa y estátor</b><b class="eu">Karkasa eta estatorea</b><small class="es">Iguales que en el motor de jaula: chapas con el devanado trifásico (U-V-W) que crea el campo giratorio. La carcasa lleva las patas para fijarlo.</small><small class="eu">Kaiola-motorrean bezalakoak: eremu birakaria sortzen duen harilkadura trifasikoa (U-V-W) duten xaflak. Karkasak hankak ditu motorra finkatzeko.</small></span></button></li>
-        <li><button data-parte="rotor"><span class="n">2</span><span><b class="es">Rotor bobinado</b><b class="eu">Errotore harilkatua</b><small class="es">Chapas con ranuras y un devanado trifásico de cobre, normalmente conectado en estrella dentro del rotor. A los lados se ven las cabezas de las bobinas.</small><small class="eu">Artekak dituzten xaflak eta kobrezko harilkadura trifasikoa, normalean errotorearen barruan izarrean konektatua. Alboetan harilen buruak ikusten dira.</small></span></button></li>
-        <li><button data-parte="anillos"><span class="n">3</span><span><b class="es">Anillos rozantes</b><b class="eu">Eraztun irristakorrak</b><small class="es">Tres anillos de cobre o bronce en el eje, aislados entre sí. Cada uno va unido a una fase del rotor y gira con él.</small><small class="eu">Ardatzeko hiru eraztun, kobrezkoak edo brontzezkoak, elkarren artean isolatuak. Bakoitza errotoreko fase bati lotuta dago eta harekin biratzen du.</small></span></button></li>
-        <li><button data-parte="escobillas"><span class="n">4</span><span><b class="es">Escobillas y portaescobillas</b><b class="eu">Eskobillak eta eskobilla-euskarriak</b><small class="es">Bloques de grafito (carbón) que un muelle aprieta contra los anillos, uno por anillo. Llevan la corriente del rotor, que gira, a los cables, que están quietos.</small><small class="eu">Grafitozko (ikatzezko) blokeak, malguki batek eraztunen kontra estutzen dituenak, bat eraztun bakoitzeko. Biratzen duen errotorearen korrontea geldirik dauden kableetara eramaten dute.</small></span></button></li>
-        <li><button data-parte="bornes"><span class="n">5</span><span><b class="es">Caja de bornes: U-V-W y K-L-M</b><b class="eu">Borne-kaxa: U-V-W eta K-L-M</b><small class="es">Seis bornes del estátor (a la red) y tres del rotor <b>K-L-M</b>, donde llegan los cables de las escobillas.</small><small class="eu">Estatorearen sei borne (sarera) eta errotorearen hiru <b>K-L-M</b> borne, eskobillen kableak iristen diren lekua.</small></span></button></li>
-        <li><button data-parte="eje"><span class="n">6</span><span><b class="es">Eje y rodamientos</b><b class="eu">Ardatza eta errodamenduak</b><small class="es">El eje lleva el rotor, los anillos y el ventilador. Los rodamientos, uno en cada tapa, lo sujetan y lo dejan girar.</small><small class="eu">Ardatzak errotorea, eraztunak eta haizagailua daramatza. Errodamenduek, tapa bakoitzean bat, eusten diote eta biratzen uzten dute.</small></span></button></li>
-        <li><button data-parte="tapas"><span class="n">7</span><span><b class="es">Tapas (casquetes)</b><b class="eu">Tapak (kaskoak)</b><small class="es">Cierran el motor por los dos lados y sujetan los rodamientos. La de atrás tapa los anillos y tiene una puerta para revisar las escobillas.</small><small class="eu">Motorra bi aldeetatik ixten dute eta errodamenduei eusten diete. Atzekoak eraztunak estaltzen ditu eta eskobillak berrikusteko ate bat du.</small></span></button></li>
-        <li><button data-parte="ventilador"><span class="n">8</span><span><b class="es">Ventilador</b><b class="eu">Haizagailua</b><small class="es">Va al final del eje y gira con él. Mueve aire por el motor para enfriarlo.</small><small class="eu">Ardatzaren amaieran dago eta harekin biratzen du. Airea mugitzen du motorrean, hozteko.</small></span></button></li>
+        <li><button data-parte="carcasa"><span class="n">1</span><span><b data-texto="zer-da.etiqueta1"></b><small data-texto="zer-da.etiqueta2"></small></span></button></li>
+        <li><button data-parte="rotor"><span class="n">2</span><span><b data-texto="zer-da.etiqueta3"></b><small data-texto="zer-da.etiqueta4"></small></span></button></li>
+        <li><button data-parte="anillos"><span class="n">3</span><span><b data-texto="zer-da.etiqueta5"></b><small data-texto="zer-da.etiqueta6"></small></span></button></li>
+        <li><button data-parte="escobillas"><span class="n">4</span><span><b data-texto="zer-da.etiqueta7"></b><small data-texto="zer-da.etiqueta8"></small></span></button></li>
+        <li><button data-parte="bornes"><span class="n">5</span><span><b data-texto="zer-da.etiqueta9"></b><small data-texto="zer-da.etiqueta10"></small></span></button></li>
+        <li><button data-parte="eje"><span class="n">6</span><span><b data-texto="zer-da.etiqueta11"></b><small data-texto="zer-da.etiqueta12"></small></span></button></li>
+        <li><button data-parte="tapas"><span class="n">7</span><span><b data-texto="zer-da.etiqueta13"></b><small data-texto="zer-da.etiqueta14"></small></span></button></li>
+        <li><button data-parte="ventilador"><span class="n">8</span><span><b data-texto="zer-da.etiqueta15"></b><small data-texto="zer-da.etiqueta16"></small></span></button></li>
       </ul>
     </div>
-    <p class="nota es">Los datos del rotor (tensión y corriente entre anillos) también vienen en la placa de características: mira su ficha.</p>
-    <p class="nota eu">Errotorearen datuak (eraztunen arteko tentsioa eta korrontea) ezaugarri-plakan ere badaude: begiratu haren fitxa.</p>
+    <p class="nota" data-texto="zer-da.texto3"></p>
   </section>
 
   <!-- ============ 4. COMPARACIÓN / KONPARAKETA ============ -->
-  <section class="panel" data-tab="konparaketa" data-es="Comparación y usos" data-eu="Konparaketa eta erabilerak" hidden>
+  <section class="panel" data-tab="konparaketa" data-texto="konparaketa.pestana" hidden>
     <div class="tabla">
       <table>
-        <thead><tr><th></th><th data-es="Jaula de ardilla" data-eu="Katagorri-kaiola"></th><th data-es="Rotor bobinado" data-eu="Errotore harilkatua"></th></tr></thead>
+        <thead><tr><th></th><th data-texto="konparaketa.celda1"></th><th data-texto="konparaketa.celda2"></th></tr></thead>
         <tbody>
-          <tr><th data-es="Rotor" data-eu="Errotorea"></th><td data-es="Barras y anillos de cortocircuito" data-eu="Barrak eta zirkuitulabur-eraztunak"></td><td data-es="Devanado trifásico de cobre" data-eu="Kobrezko harilkadura trifasikoa"></td></tr>
-          <tr><th data-es="Anillos y escobillas" data-eu="Eraztunak eta eskobillak"></th><td data-es="No tiene" data-eu="Ez du"></td><td data-es="Sí (bornes K-L-M)" data-eu="Bai (K-L-M borneak)"></td></tr>
-          <tr><th data-es="Corriente de arranque" data-eu="Abiarazte-korrontea"></th><td data-es="Alta: 5-7·In" data-eu="Handia: 5-7·In"></td><td data-es="Baja, con resistencias en el rotor: 1,5-2·In" data-eu="Txikia, errotorean erresistentziekin: 1,5-2·In"></td></tr>
-          <tr><th data-es="Par de arranque" data-eu="Abiarazte-momentua"></th><td data-es="Normal" data-eu="Normala"></td><td data-es="Alto (hasta el máximo)" data-eu="Handia (maximoraino)"></td></tr>
-          <tr><th data-es="Mantenimiento" data-eu="Mantentze-lanak"></th><td data-es="Muy poco" data-eu="Oso gutxi"></td><td data-es="Más: escobillas y anillos" data-eu="Gehiago: eskobillak eta eraztunak"></td></tr>
-          <tr><th data-es="Precio" data-eu="Prezioa"></th><td data-es="Barato" data-eu="Merkea"></td><td data-es="Más caro" data-eu="Garestiagoa"></td></tr>
-          <tr><th data-es="Uso típico" data-eu="Ohiko erabilera"></th><td data-es="Casi todo: bombas, ventiladores, cintas…" data-eu="Ia dena: ponpak, haizagailuak, zintak…"></td><td data-es="Arranques duros con carga" data-eu="Kargapeko abiarazte gogorrak"></td></tr>
+          <tr><th data-texto="konparaketa.celda3"></th><td data-texto="konparaketa.celda4"></td><td data-texto="konparaketa.celda5"></td></tr>
+          <tr><th data-texto="konparaketa.celda6"></th><td data-texto="konparaketa.celda7"></td><td data-texto="konparaketa.celda8"></td></tr>
+          <tr><th data-texto="konparaketa.celda9"></th><td data-texto="konparaketa.celda10"></td><td data-texto="konparaketa.celda11"></td></tr>
+          <tr><th data-texto="konparaketa.celda12"></th><td data-texto="konparaketa.celda13"></td><td data-texto="konparaketa.celda14"></td></tr>
+          <tr><th data-texto="konparaketa.celda15"></th><td data-texto="konparaketa.celda16"></td><td data-texto="konparaketa.celda17"></td></tr>
+          <tr><th data-texto="konparaketa.celda18"></th><td data-texto="konparaketa.celda19"></td><td data-texto="konparaketa.celda20"></td></tr>
+          <tr><th data-texto="konparaketa.celda21"></th><td data-texto="konparaketa.celda22"></td><td data-texto="konparaketa.celda23"></td></tr>
         </tbody>
       </table>
     </div>
     <div class="card">
-      <h2 data-es="¿Dónde se usa?" data-eu="Non erabiltzen da?"></h2>
-      <p class="es">Donde hay que arrancar <b>con mucha carga</b> o la red no aguanta corrientes de arranque grandes:</p>
-      <p class="eu"><b>Karga handiarekin</b> abiarazi behar den lekuetan, edo sareak abiarazte-korronte handiak jasaten ez dituenean:</p>
+      <h2 data-texto="konparaketa.titulo1"></h2>
+      <p data-texto="konparaketa.texto1"></p>
       <ul>
-        <li><span class="es">Grúas y puentes grúa (elevación).</span><span class="eu">Garabiak eta zubi-garabiak (jasoketa).</span></li>
-        <li><span class="es">Molinos y trituradoras.</span><span class="eu">Errotak eta birringailuak.</span></li>
-        <li><span class="es">Cintas transportadoras largas y muy cargadas.</span><span class="eu">Garraio-zinta luzeak eta oso kargatuak.</span></li>
-        <li><span class="es">Bombas y ventiladores grandes en redes débiles.</span><span class="eu">Ponpa eta haizagailu handiak sare ahuletan.</span></li>
+        <li><span data-texto="konparaketa.etiqueta1"></span></li>
+        <li><span data-texto="konparaketa.etiqueta2"></span></li>
+        <li><span data-texto="konparaketa.etiqueta3"></span></li>
+        <li><span data-texto="konparaketa.etiqueta4"></span></li>
       </ul>
     </div>
-    <p class="nota es">Hoy en día, en muchas instalaciones nuevas se usa un motor de jaula con variador de frecuencia en su lugar, pero todavía hay muchos motores de rotor bobinado funcionando.</p>
-    <p class="nota eu">Gaur egun, instalazio berri askotan kaiola-motor bat eta maiztasun-aldagailua erabiltzen dira horren ordez, baina oraindik errotore harilkatuko motor asko daude martxan.</p>
+    <p class="nota" data-texto="konparaketa.texto2"></p>
   </section>
 
   <!-- ============ 5. MANTENIMIENTO / MANTENTZE-LANAK ============ -->
-  <section class="panel" data-tab="mantentzea" data-es="Mantenimiento" data-eu="Mantentze-lanak" hidden>
+  <section class="panel" data-tab="mantentzea" data-texto="mantentzea.pestana" hidden>
     <div class="card aviso-h">
-      <h3 class="es">Antes de empezar</h3><h3 class="eu">Hasi aurretik</h3>
-      <p class="es">Trabajar siempre <b>sin tensión</b>: desconectar, bloquear y señalizar, y comprobar ausencia de tensión. El polvo de las escobillas es conductor.</p>
-      <p class="eu">Beti <b>tentsiorik gabe</b> lan egin: deskonektatu, blokeatu eta seinaleztatu, eta egiaztatu tentsiorik ez dagoela. Eskobillen hautsa eroalea da.</p>
+      <h3 data-texto="mantentzea.titulo1"></h3>
+      <p data-texto="mantentzea.texto1"></p>
     </div>
     <div class="rejilla">
-      <div class="card"><h3 class="es">Escobillas</h3><h3 class="eu">Eskobillak</h3>
-        <p class="es">Se gastan con el roce. Medir su longitud y <b>cambiarlas antes</b> de llegar a la marca de mínimo. Poner siempre el mismo tipo de grafito y asentarlas bien sobre el anillo.</p>
-        <p class="eu">Igurtziarekin higatzen dira. Luzera neurtu eta gutxieneko markara iritsi <b>aurretik aldatu</b>. Beti grafito mota bera jarri eta eraztunaren gainean ondo egokitu.</p></div>
-      <div class="card"><h3 class="es">Muelles y portaescobillas</h3><h3 class="eu">Malgukiak eta eskobilla-euskarriak</h3>
-        <p class="es">El muelle debe apretar la escobilla con la presión correcta. La escobilla tiene que moverse libre en su portaescobillas, sin quedarse enganchada.</p>
-        <p class="eu">Malgukiak eskobilla presio egokiarekin estutu behar du. Eskobillak bere euskarrian aske mugitu behar du, trabatu gabe.</p></div>
-      <div class="card"><h3 class="es">Anillos rozantes</h3><h3 class="eu">Eraztun irristakorrak</h3>
-        <p class="es">Superficie lisa y limpia. Quitar el <b>polvo de carbón</b> (aspirar). Si hay rayas, marcas o mucho chisporroteo, hay que repasarlos.</p>
-        <p class="eu">Gainazal leuna eta garbia. <b>Ikatz-hautsa</b> kendu (xurgatu). Marradurak, markak edo txinparta asko badaude, berrikusi egin behar dira.</p></div>
-      <div class="card"><h3 class="es">Aislamiento y rodamientos</h3><h3 class="eu">Isolamendua eta errodamenduak</h3>
-        <p class="es">Medir el aislamiento de estátor y rotor con el <b>megóhmetro</b>. Engrasar los rodamientos según el fabricante.</p>
-        <p class="eu">Estatorearen eta errotorearen isolamendua <b>megohmetroarekin</b> neurtu. Errodamenduak fabrikatzaileak dioen bezala koipeztatu.</p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo2"></h3>
+        <p data-texto="mantentzea.texto2"></p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo3"></h3>
+        <p data-texto="mantentzea.texto3"></p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo4"></h3>
+        <p data-texto="mantentzea.texto4"></p></div>
+      <div class="card"><h3 data-texto="mantentzea.titulo5"></h3>
+        <p data-texto="mantentzea.texto5"></p></div>
     </div>
     <div class="recuerda">
-      <h2 data-es="Recuerda" data-eu="Gogoratu"></h2>
-      <p class="es">Estátor: bornes <b>U-V-W</b>. Rotor: bornes <b>K-L-M</b> (rotor → anillos → escobillas → K-L-M). Lo que más se revisa: <b>escobillas y anillos</b>.</p>
-      <p class="eu">Estatorea: <b>U-V-W</b> borneak. Errotorea: <b>K-L-M</b> borneak (errotorea → eraztunak → eskobillak → K-L-M). Gehien berrikusten dena: <b>eskobillak eta eraztunak</b>.</p>
+      <h2 data-texto="mantentzea.titulo6"></h2>
+      <p data-texto="mantentzea.texto6"></p>
     </div>
   </section>
 </main>
+<script src="contenido/motor-rotor-bobinado.js"></script>
+<script src="../comun/textos.js"></script>
 <script src="../comun/ficha.js"></script>
 </body>
 </html>

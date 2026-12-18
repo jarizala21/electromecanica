@@ -331,22 +331,22 @@ td.d{color:var(--neutro)}td.m{color:var(--heat)}
         <g class="badge" data-part="8" tabindex="0" role="button" aria-label="Botón de prueba"><circle cx="368" cy="262" r="11"/><text x="368" y="266">8</text></g>
         <g class="badge" data-part="9" tabindex="0" role="button" aria-label="Bornes de salida"><circle cx="88" cy="391" r="11"/><text x="88" y="395">9</text></g>
       </svg>
-      <p class="hint"><span class="solo-partes" data-es="Toca un número para ver qué es cada pieza." data-eu="Ukitu zenbaki bat pieza bakoitza zer den ikusteko."></span><span class="solo-func">La palanca y el botón T también funcionan.</span></p>
+      <p class="hint"><span class="solo-partes" data-texto="ficha.etiqueta1"></span><span class="solo-func">La palanca y el botón T también funcionan.</span></p>
     </section>
 
     <section class="panel">
       <!-- Modo «partes»: lista de piezas (solo se ve en la pestaña Partes de la ficha) -->
       <div class="partes-box">
         <div class="chips" id="chips">
-          <button type="button" class="card chip" data-part="1" aria-pressed="false"><b>1</b><span data-es="Bornes de entrada" data-eu="Sarrerako borneak"></span></button>
-          <button type="button" class="card chip" data-part="2" aria-pressed="false"><b>2</b><span data-es="Contactos (2 polos)" data-eu="Kontaktuak (2 polo)"></span></button>
-          <button type="button" class="card chip" data-part="3" aria-pressed="true"><b>3</b><span data-es="Núcleo toroidal" data-eu="Nukleo toroidala"></span></button>
-          <button type="button" class="card chip" data-part="4" aria-pressed="false"><b>4</b><span data-es="Devanado secundario" data-eu="Bigarren mailako harilkatua"></span></button>
-          <button type="button" class="card chip" data-part="5" aria-pressed="false"><b>5</b><span data-es="Relé de disparo" data-eu="Jauzi-errelea"></span></button>
-          <button type="button" class="card chip" data-part="6" aria-pressed="false"><b>6</b><span data-es="Mecanismo de disparo" data-eu="Jauzi-mekanismoa"></span></button>
-          <button type="button" class="card chip" data-part="7" aria-pressed="false"><b>7</b><span data-es="Palanca" data-eu="Palanka"></span></button>
-          <button type="button" class="card chip" data-part="8" aria-pressed="false"><b>8</b><span data-es="Botón de prueba (T)" data-eu="Proba-botoia (T)"></span></button>
-          <button type="button" class="card chip" data-part="9" aria-pressed="false"><b>9</b><span data-es="Bornes de salida" data-eu="Irteerako borneak"></span></button>
+          <button type="button" class="card chip" data-part="1" aria-pressed="false"><b>1</b><span data-texto="ficha.etiqueta2"></span></button>
+          <button type="button" class="card chip" data-part="2" aria-pressed="false"><b>2</b><span data-texto="ficha.etiqueta3"></span></button>
+          <button type="button" class="card chip" data-part="3" aria-pressed="true"><b>3</b><span data-texto="ficha.etiqueta4"></span></button>
+          <button type="button" class="card chip" data-part="4" aria-pressed="false"><b>4</b><span data-texto="ficha.etiqueta5"></span></button>
+          <button type="button" class="card chip" data-part="5" aria-pressed="false"><b>5</b><span data-texto="ficha.etiqueta6"></span></button>
+          <button type="button" class="card chip" data-part="6" aria-pressed="false"><b>6</b><span data-texto="ficha.etiqueta7"></span></button>
+          <button type="button" class="card chip" data-part="7" aria-pressed="false"><b>7</b><span data-texto="ficha.etiqueta8"></span></button>
+          <button type="button" class="card chip" data-part="8" aria-pressed="false"><b>8</b><span data-texto="ficha.etiqueta9"></span></button>
+          <button type="button" class="card chip" data-part="9" aria-pressed="false"><b>9</b><span data-texto="ficha.etiqueta10"></span></button>
         </div>
         <div class="desc">
           <h3 id="descT"></h3>
@@ -412,40 +412,35 @@ td.d{color:var(--neutro)}td.m{color:var(--heat)}
   </main>
 </div>
 
+<script src="contenido/diferencial.js"></script>
+<script src="../comun/textos.js"></script>
 <script>
 (function(){
   "use strict";
-  var PARTS = {
-    1:["Bornes de entrada","Entran la fase y el neutro. En un diferencial los dos polos se conectan siempre: necesita ver las dos corrientes para compararlas."],
-    2:["Contactos de los dos polos","Dos juegos de contactos movidos por una misma barra, así la fase y el neutro se abren a la vez. El mecanismo los mantiene apretados hasta que lo liberan."],
-    3:["Núcleo toroidal","Anillo de material magnético que abraza a la fase y al neutro. Cada conductor crea un flujo; si llevan la misma corriente en sentidos contrarios, los flujos se anulan y en el anillo no pasa nada. Es el sensor de todo el aparato."],
-    4:["Devanado secundario","Bobina arrollada sobre el toroide. Mientras los flujos se anulan no induce nada; en cuanto falta corriente de vuelta aparece un flujo residual y el devanado entrega unos pocos miliamperios al relé."],
-    5:["Relé de disparo","Relé polarizado: un imán permanente sujeta la armadura y la corriente del secundario crea un campo contrario que la suelta. Es tan sensible que basta esa pequeña señal para liberar el mecanismo."],
-    6:["Mecanismo de disparo","La misma cerradura de disparo libre que en el magnetotérmico: suelta la barra de contactos aunque sujetes la palanca en I."],
-    7:["Palanca","Abre y cierra a mano los dos polos y señala si ha disparado. Si vuelve a saltar al rearmar, la fuga sigue ahí: hay que buscar el circuito o el aparato averiado."],
-    8:["Botón de TEST","Conecta una resistencia entre la salida de un polo y la entrada del otro, saltándose el toroide. Crea a propósito un desequilibrio parecido a la sensibilidad del aparato. Comprueba el mecanismo, no la instalación, y conviene pulsarlo una vez al mes."],
-    9:["Bornes de salida","Salen hacia los magnetotérmicos de cada circuito. Si una fuga aparece aguas abajo, la corriente vuelve por tierra en vez de por el neutro y el toroide lo detecta."]
-  };
-  // Las mismas piezas en euskera (la pestaña «Partes» de la ficha es bilingüe)
-  var PARTS_EU = {
-    1:["Sarrerako borneak","Fasea eta neutroa sartzen dira. Diferentzial batean bi poloak beti konektatzen dira: bi korronteak ikusi behar ditu alderatzeko."],
-    2:["Bi poloen kontaktuak","Barra berak mugitzen dituen bi kontaktu-multzo; horrela fasea eta neutroa aldi berean irekitzen dira. Mekanismoak estu eusten ditu askatu arte."],
-    3:["Nukleo toroidala","Fasea eta neutroa besarkatzen dituen material magnetikozko eraztuna. Eroale bakoitzak fluxu bat sortzen du; korronte bera kontrako noranzkoetan badaramate, fluxuak ezeztatu egiten dira eta eraztunean ez da ezer gertatzen. Aparatu osoaren sentsorea da."],
-    4:["Bigarren mailako harilkatua","Toroidearen gainean bildutako bobina. Fluxuak ezeztatzen diren bitartean ez du ezer induzitzen; itzulerako korrontea falta denean fluxu bat agertzen da eta harilkatuak miliampere gutxi batzuk ematen dizkio erreleari."],
-    5:["Jauzi-errelea","Errele polarizatua: iman iraunkor batek armadurari eusten dio eta bigarren mailako korronteak kontrako eremu bat sortzen du, askatzeko. Hain da sentikorra, seinale txiki horrekin mekanismoa askatzen duela."],
-    6:["Jauzi-mekanismoa","Magnetotermikoaren jauzi askeko sarraila bera: kontaktuen barra askatzen du palanka I-n eutsita izan arren."],
-    7:["Palanka","Bi poloak eskuz ireki eta ixten ditu eta jauzi egin duen erakusten du. Berriro armatzean jauzten bada, ihesak hor jarraitzen du: zirkuitu edo aparatu hondatua bilatu behar da."],
-    8:["Proba-botoia (T)","Erresistentzia bat konektatzen du polo baten irteeraren eta bestearen sarreraren artean, toroidea saltatuz. Nahita desoreka bat sortzen du. Mekanismoa egiaztatzen du, ez instalazioa; hilean behin sakatzea komeni da."],
-    9:["Irteerako borneak","Zirkuitu bakoitzeko magnetotermikoetara doaz. Behealdean ihes bat agertzen bada, korrontea lurretik itzultzen da neutrotik itzuli beharrean, eta toroideak hautematen du."]
-  };
+  // Piezas: [nombre, explicación] en el idioma actual
+  function partes(){
+    return {
+      1:[C("simulador.bornes_de_entrada"), C("simulador.entran_la_fase_y")],
+      2:[C("simulador.contactos_de_los_dos"), C("simulador.dos_juegos_de_contactos")],
+      3:[C("simulador.nucleo_toroidal"), C("simulador.anillo_de_material_magnetico")],
+      4:[C("simulador.devanado_secundario"), C("simulador.bobina_arrollada_sobre_el")],
+      5:[C("simulador.rele_de_disparo"), C("simulador.rele_polarizado_un_iman")],
+      6:[C("simulador.mecanismo_de_disparo"), C("simulador.la_misma_cerradura_de")],
+      7:[C("simulador.palanca"), C("simulador.abre_y_cierra_a")],
+      8:[C("simulador.boton_de_test"), C("simulador.conecta_una_resistencia_entre")],
+      9:[C("simulador.bornes_de_salida"), C("simulador.salen_hacia_los_magnetotermicos")]
+    };
+  }
   /* Modo: «diferencial.html?modo=partes» enseña solo el dibujo con las piezas;
      sin modo (Funcionamiento) enseña el simulador sin los números de las piezas. */
   var MODO = /modo=partes/.test(location.search) ? "partes" : "func";
   document.body.classList.add(MODO === "partes" ? "modo-partes" : "modo-func");
   // Idioma: el que se eligió en la app (lo guarda ficha.js)
   function lengua(){ try { return localStorage.getItem("electromecanica:idioma") === "eu" ? "eu" : "es"; } catch(e){ return "es"; } }
+  function T(es, eu){ return lengua() === "eu" ? eu : es; }
   function traducir(){
     var l = lengua();
+    if (window.ponerTextos) ponerTextos();
     Array.prototype.forEach.call(document.querySelectorAll("[data-es]"), function(el){ el.textContent = el.getAttribute("data-" + l) || el.getAttribute("data-es"); });
     if (typeof S !== "undefined") select(S.sel);
   }
@@ -595,7 +590,7 @@ td.d{color:var(--neutro)}td.m{color:var(--heat)}
   /* ---------- partes ---------- */
   var PART_EL={1:"p-in",2:"p-con",3:"p-core",4:"p-sec",5:"p-rel",6:"p-mech",7:"leverG",8:"p-test",9:"p-out"};
   function select(n){
-    var P = lengua() === "eu" ? PARTS_EU : PARTS;
+    var P = partes();
     S.sel=n; $("descT").textContent=P[n][0]; $("descP").textContent=P[n][1];
     Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
       b.setAttribute("aria-pressed", b.dataset.part===String(n)?"true":"false"); });

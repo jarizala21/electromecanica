@@ -7,7 +7,9 @@ Qué hay en textos/
   _app.js                textos generales (menús, visor, buscador, avisos) y orden de las áreas
   _versiones.js          historial de versiones (la primera es la actual y sale en la portada)
   <área>/_area.js        nombre, frase, foto, apartados y orden de las fichas de un área
-  <área>/<ficha>.js      título y descripción de una ficha (castellano y euskera)
+  <área>/<ficha>.js      título y descripción de una ficha (castellano y euskera) y, en
+                         «contenido», todos los textos de sus pestañas. Con ese contenido
+                         se crea simulaciones/<área>/contenido/<ficha>.js, que lee la ficha.
 
 Si un archivo tiene un error (falta una coma, unas comillas sin cerrar…), dice en qué
 archivo y en qué línea, y NO cambia catalogo.js. Así, al publicar, la app no se rompe:
@@ -199,6 +201,78 @@ def sin_vacios(d):
     return {k: v for k, v in d.items() if v is not None}
 
 
+# ====================================================================
+#  CONTENIDO DE LAS PESTAÑAS DE UNA FICHA
+#  contenido: { "pestaña": { clave: { es: "…", eu: "…" }, … }, … }
+#  se aplana a  { "pestaña.clave": "…" }  en cada idioma y se guarda en
+#  simulaciones/<área>/contenido/<ficha>.js  (self.CONTENIDO = { es: …, eu: … })
+# ====================================================================
+generados = {}   # ruta del archivo generado → texto
+
+
+def aplanar(d, rel, ruta=""):
+    es, eu = {}, {}
+    for k, v in d.items():
+        clave = f"{ruta}{k}"
+        if isinstance(v, dict) and v and set(v) <= {"es", "eu"}:
+            for idi in ("es", "eu"):
+                if idi in v and not isinstance(v[idi], str):
+                    errores.append(f"{rel}: en «{clave}» el texto ({idi}) tiene que ir entre comillas.")
+            if "es" not in v:
+                avisos.append(f"{rel}: «{clave}» no tiene texto en castellano.")
+            if "eu" not in v:
+                avisos.append(f"{rel}: «{clave}» no tiene texto en euskera (saldrá en castellano).")
+            es[clave] = v.get("es", v.get("eu", ""))
+            eu[clave] = v.get("eu", v.get("es", ""))
+        elif isinstance(v, dict):
+            e2, u2 = aplanar(v, rel, clave + ".")
+            es.update(e2)
+            eu.update(u2)
+        else:
+            errores.append(f"{rel}: «{clave}» tiene que ser {{ es: \"…\", eu: \"…\" }}.")
+    return es, eu
+
+
+# Claves que usa el HTML de una ficha: data-texto="…", data-texto-tit="…", C("…"), C.es("…"), C.eu("…")
+USO_CLAVE = re.compile(r'''data-texto(?:-tit)?=["']([^"']+)["']|\bC(?:\.e[su])?\(\s*["']([^"']+)["']''')
+
+
+def revisar_contenido(c, archivo, rel, datos):
+    """Comprueba el contenido de una ficha frente a su HTML y prepara el archivo generado."""
+    ruta_html = os.path.join(SIMULACIONES, c, archivo)
+    if not os.path.exists(ruta_html):
+        return
+    with open(ruta_html, encoding="utf-8") as f:
+        html = f.read()
+    usadas = {a or b for a, b in USO_CLAVE.findall(html)}
+    base = os.path.splitext(archivo)[0]
+    script = f'contenido/{base}.js'
+    if "contenido" not in datos:
+        if usadas:
+            errores.append(f"{rel}: la ficha simulaciones/{c}/{archivo} usa textos de «contenido», pero este archivo no tiene «contenido».")
+        return
+    if not isinstance(datos["contenido"], dict):
+        errores.append(f"{rel}: «contenido» tiene que ser {{ … }}.")
+        return
+    es, eu = aplanar(datos["contenido"], rel)
+    for k in sorted(usadas - set(es)):
+        errores.append(f"{rel}: falta el texto «{k}» (lo usa la ficha simulaciones/{c}/{archivo}). ¿Se ha borrado o cambiado su nombre?")
+    for k in sorted(set(es) - usadas):
+        avisos.append(f"{rel}: el texto «{k}» no se usa en la ficha (no sale en ningún sitio).")
+    if script not in html:
+        errores.append(f"simulaciones/{c}/{archivo}: falta  <script src=\"{script}\"></script>  antes de ficha.js.")
+    if "../comun/textos.js" not in html:
+        errores.append(f"simulaciones/{c}/{archivo}: falta  <script src=\"../comun/textos.js\"></script>  antes de ficha.js.")
+    salida = os.path.join(SIMULACIONES, c, "contenido", base + ".js")
+    if salida in generados:
+        errores.append(f"{rel}: otra ficha de textos ya pone el contenido de simulaciones/{c}/{archivo}.")
+    generados[salida] = (
+        f"/* ARCHIVO CREADO AUTOMÁTICAMENTE desde {rel}: NO LO EDITES (los cambios se perderían).\n"
+        f"   Para cambiar un texto de esta ficha, edita {rel}. */\n"
+        f"self.CONTENIDO = {json.dumps({'es': es, 'eu': eu}, ensure_ascii=False, indent=1)};\n"
+    )
+
+
 def construir():
     # --- textos generales y orden de las áreas
     app = leer(os.path.join(TEXTOS, "_app.js"), "app") or {}
@@ -248,6 +322,9 @@ def construir():
             rel = f"textos/{c}/{f}"
             if not os.path.exists(os.path.join(SIMULACIONES, c, archivo)):
                 avisos.append(f"{rel}: no existe la ficha simulaciones/{c}/{archivo}.")
+            # una ficha de textos «alias» (con archivo: que apunta a otra ficha) no lleva contenido
+            if "contenido" in datos or "archivo" not in datos:
+                revisar_contenido(c, archivo, rel, datos)
             if not es.get("titulo"):
                 avisos.append(f"{rel}: no tiene título en castellano.")
             if not eu.get("titulo"):
@@ -360,6 +437,25 @@ def main():
     )
     with open(SALIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(contenido)
+    # contenido de las fichas: escribe los archivos generados y borra los que sobran
+    for ruta, texto in generados.items():
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
+        anterior = None
+        if os.path.exists(ruta):
+            with open(ruta, encoding="utf-8") as f:
+                anterior = f.read()
+        if anterior != texto:
+            with open(ruta, "w", encoding="utf-8", newline="\n") as f:
+                f.write(texto)
+    for c in os.listdir(SIMULACIONES):
+        dir_c = os.path.join(SIMULACIONES, c, "contenido")
+        if os.path.isdir(dir_c):
+            for f in os.listdir(dir_c):
+                ruta = os.path.join(dir_c, f)
+                if f.endswith(".js") and ruta not in generados:
+                    os.remove(ruta)
+    if generados:
+        print(f"Contenido de {len(generados)} fichas creado en simulaciones/<área>/contenido/.")
     secs = datos["catalogo"]["secciones"]
     n = sum(len(s["simulaciones"]) for s in secs)
     ver = datos["versiones"][0]["version"] if datos["versiones"] else "sin número"
