@@ -151,7 +151,7 @@
      Pieza exterior: bloque de 70 px de ancho (mitad 35). Pieza interior: tubo con agujero de 86 px (mitad 43).
      uC: apertura a la que las mordazas tocan la pieza. */
   var CX = 170, SUELO = 246, PIEZA_H = 50, YB_ARR = 30, YB_ABA = 107, MORD = 16, LDEDO = 74;
-  var S = { tipo: "par", agarre: "ext", u: 1, alt: 0, objAlt: 0, aire: "abrir", coge: false, py: 0, vy: 0, choque: false };
+  var S = { tipo: "par", agarre: "ext", u: 1, alt: 0, objAlt: 0, aire: "abrir", coge: false, py: 0, vy: 0, choque: false, mov: false };
   function uContacto(){
     if (S.tipo === "par") return S.agarre === "ext" ? (35 - 6) / 44 : (43 - MORD - 6) / 44;
     // angular: la punta del dedo (a 74 px del eje, que está a 18 px del centro) toca la pieza
@@ -169,11 +169,13 @@
     var c = uContacto(), abajo = S.alt > 0.999;
     // 1) dedos: van hacia abierto o cerrado según la toma con aire
     var obj = S.aire === "abrir" ? 1 : 0;
-    var nu = S.u + Math.sign(obj - S.u) * Math.min(Math.abs(obj - S.u), 2.2 * dt);
+    var nu = S.u + Math.sign(obj - S.u) * Math.min(Math.abs(obj - S.u), 1.4 * dt);
     // si la pinza está abajo (o lleva la pieza), las mordazas se paran al tocarla
     var enPieza = abajo || S.coge;
     if (enPieza && S.agarre === "ext" && S.u >= c - 0.001 && nu < c) nu = c;
     if (enPieza && S.agarre === "int" && S.u <= c + 0.001 && nu > c) nu = c;
+    // ¿se mueven los dedos? Solo entonces corre el aire por los tubos (si no, la cámara ya está llena)
+    S.mov = Math.abs(nu - S.u) > 1e-4;
     S.u = nu;
     // 2) ¿la pieza está agarrada? (mordazas apretando contra ella)
     var aprieta = S.agarre === "ext" ? (S.aire === "cerrar" && Math.abs(S.u - c) < 0.002) : (S.aire === "abrir" && Math.abs(S.u - c) < 0.002);
@@ -201,6 +203,19 @@
     return yb;
   }
 
+  // Puntitos de aire por una línea quebrada (lista de puntos [x, y]); vel en px/s
+  function puntos(pts, t, vel, col){
+    var largos = [], total = 0, s = "";
+    for (var i = 1; i < pts.length; i++) { var l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); largos.push(l); total += l; }
+    var nn = Math.max(2, Math.round(total / 20));        // un puntito cada 20 px
+    for (var j = 0; j < nn; j++) {
+      var f = (((t * vel / total) + j / nn) % 1 + 1) % 1, d = f * total, k = 0;
+      while (k < largos.length - 1 && d > largos[k]) { d -= largos[k]; k++; }
+      var a = pts[k], b = pts[k + 1], q = largos[k] ? d / largos[k] : 0;
+      s += '<circle cx="' + (a[0] + (b[0] - a[0]) * q).toFixed(1) + '" cy="' + (a[1] + (b[1] - a[1]) * q).toFixed(1) + '" r="2.3" fill="' + col + '"/>';
+    }
+    return s;
+  }
   function pintaS(yb){
     var s = "", c1 = S.aire === "cerrar" ? NAR : AZU, c2 = S.aire === "abrir" ? NAR : AZU;
     // suelo, brazo del robot
@@ -210,17 +225,38 @@
     var py = SUELO - PIEZA_H + S.py;
     if (S.agarre === "ext") s += '<rect x="' + (CX - 35) + '" y="' + py + '" width="70" height="' + PIEZA_H + '" rx="3" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/>';
     else s += '<path d="M' + (CX - 66) + ' ' + py + 'h23v' + PIEZA_H + 'h-23zM' + (CX + 43) + ' ' + py + 'h23v' + PIEZA_H + 'h-23z" fill="#f39200" stroke="' + MAR + '" stroke-width="2"/><rect x="' + (CX - 43) + '" y="' + py + '" width="86" height="' + PIEZA_H + '" fill="#f39200" opacity=".18"/>';
-    // tomas de aire (arriba del cuerpo): 1 cierra, 2 abre
-    [[CX - 40, "1", c1], [CX + 40, "2", c2]].forEach(function(p){
-      s += '<path d="M' + p[0] + ' ' + yb + 'V' + (yb - 18) + '" stroke="' + MAR + '" stroke-width="9"/><path d="M' + p[0] + ' ' + (yb + 2) + 'V' + (yb - 18) + '" stroke="' + p[2] + '" stroke-width="5"/>';
-      s += '<text class="txt-s" x="' + (p[0] + 8) + '" y="' + (yb - 10) + '">' + p[1] + '</text>';
+    // tubos de las tomas de aire (bajan desde la válvula, arriba): 1 cierra, 2 abre
+    var par = S.tipo === "par";
+    var X1 = par ? CX - 62 : CX - 32, X2 = CX + 18;
+    [[X1, "1", c1], [X2, "2", c2]].forEach(function(p){
+      s += '<path d="M' + p[0] + ' ' + (yb + 1) + 'V-4" stroke="' + MAR + '" stroke-width="9"/><path d="M' + p[0] + ' ' + (yb + 2) + 'V-4" stroke="' + p[2] + '" stroke-width="5"/>';
+      s += '<text class="txt-s" x="' + (p[0] + 8) + '" y="' + (yb - 8) + '">' + p[1] + '</text>';
     });
+    // conducto taladrado dentro del cuerpo
+    function conducto(d, col){
+      return '<path d="' + d + '" fill="none" stroke="' + MAR + '" stroke-width="6" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3.4" stroke-linejoin="round"/>';
+    }
+    // caminos que siguen los puntitos de aire (de la válvula hacia dentro)
+    var cam1, cam2;
+    if (par) {
+      // toma 1 → cámara de fuera izquierda y, por el conducto de abajo, a la de fuera derecha
+      cam1 = [[[X1, -4], [X1, yb + 30]], [[X1, yb + 30], [X1, yb + 41], [CX + 62, yb + 41], [CX + 62, yb + 16]]];
+      // toma 2 → por arriba hasta el centro → cámara del centro (entre los dos émbolos)
+      cam2 = [[[X2, -4], [X2, yb + 5], [CX, yb + 5], [CX, yb + 24]]];
+    } else {
+      // toma 1 → por la pared izquierda hasta la cámara de abajo
+      cam1 = [[[X1, -4], [X1, yb + 36], [CX - 10, yb + 36]]];
+      // toma 2 → cámara de arriba
+      cam2 = [[[X2, -4], [X2, yb + 9]]];
+    }
     if (S.tipo === "par") {
       var g = 6 + 44 * S.u;
       // cuerpo con dos émbolos horizontales
       s += '<rect x="' + (CX - 72) + '" y="' + yb + '" width="144" height="50" rx="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
       s += '<rect x="' + (CX - 64) + '" y="' + (yb + 10) + '" width="128" height="26" fill="' + c1 + '"/>';
       s += '<rect x="' + (CX - g - 4 + 5) + '" y="' + (yb + 10) + '" width="' + (2 * g - 2) + '" height="26" fill="' + c2 + '"/>';
+      s += conducto('M' + X1 + ' ' + yb + 'V' + (yb + 11), c1) + conducto('M' + X1 + ' ' + (yb + 35) + 'V' + (yb + 41) + 'H' + (CX + 62) + 'V' + (yb + 35), c1);
+      s += conducto('M' + X2 + ' ' + yb + 'V' + (yb + 5) + 'H' + CX + 'V' + (yb + 11), c2);
       [-1, 1].forEach(function(l){
         var xp = CX + l * (g + 4);                       // centro del émbolo
         s += '<rect x="' + (xp - 5) + '" y="' + (yb + 10) + '" width="10" height="26" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.2"/>';
@@ -237,6 +273,7 @@
       s += '<rect x="' + (CX - 40) + '" y="' + yb + '" width="80" height="60" rx="6" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="2"/>';
       s += '<rect x="' + (CX - 24) + '" y="' + (yb + 6) + '" width="48" height="' + (yp - yb - 6) + '" fill="' + c2 + '"/>';
       s += '<rect x="' + (CX - 24) + '" y="' + yp + '" width="48" height="' + (yb + 40 - yp) + '" fill="' + c1 + '"/>';
+      s += conducto('M' + X1 + ' ' + yb + 'V' + (yb + 36) + 'H' + (CX - 23), c1) + conducto('M' + X2 + ' ' + yb + 'V' + (yb + 7), c2);
       s += '<rect x="' + (CX - 24) + '" y="' + (yp - 4) + '" width="48" height="8" fill="#9aa3b2" stroke="' + MAR + '" stroke-width="1.2"/>';
       s += '<rect x="' + (CX - 3) + '" y="' + (yp + 4) + '" width="6" height="' + (yb + 50 - yp) + '" fill="#7d8696" stroke="' + MAR + '"/>';
       [-1, 1].forEach(function(l){
@@ -247,6 +284,14 @@
         s += '<path d="M' + (px + nx) + ' ' + (pyv + ny) + 'L' + (tx + nx) + ' ' + (ty + ny) + 'L' + (tx - nx) + ' ' + (ty - ny) + 'L' + (px - nx) + ' ' + (pyv - ny) + 'Z" fill="#ebb400" stroke="' + MAR + '" stroke-width="1.5"/>';
         s += '<circle cx="' + px + '" cy="' + pyv + '" r="4" fill="#c9cfd8" stroke="' + MAR + '" stroke-width="1.5"/>';
       });
+    }
+    // puntitos de aire: solo mientras se mueven los dedos.
+    // Naranja: entra por la toma con presión. Azul: sale por la otra hacia el escape.
+    if (S.mov) {
+      var t = performance.now() / 1000;
+      var entra = S.aire === "cerrar" ? cam1 : cam2, sale = S.aire === "cerrar" ? cam2 : cam1;
+      entra.forEach(function(c){ s += puntos(c, t, 110, "#c25e00"); });
+      sale.forEach(function(c){ s += puntos(c.slice().reverse(), t, 110, "#3a7bd5"); });
     }
     // aviso de choque
     if (S.choque) s += '<text x="' + CX + '" y="' + (SUELO - PIEZA_H - 8) + '" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#c62f2f">✕</text>';

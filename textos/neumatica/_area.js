@@ -54,7 +54,7 @@ area({
       es: { descripcion: "Presostato." },
       eu: { nombre: "Presio bidezko agintea",
             descripcion: "Presostatoa." } },
-    { id: "actuadores", tema: "Actuadores", imagen: "aleatoria", icono: "simulacion",
+    { id: "actuadores", tema: "Actuadores", imagen: "imagenes/sub-neumatica-actuadores.webp", icono: "simulacion",
       es: { descripcion: "Cilindros, actuadores de giro, pinzas, ventosas y motores." },
       eu: { nombre: "Eragingailuak",
             descripcion: "Zilindroak, biraketa-eragingailuak, pintzak, bentosak eta motorrak." } },

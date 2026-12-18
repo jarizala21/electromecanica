@@ -120,7 +120,7 @@
       <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="12" y="30" width="72" height="26"/><path class="s-l" d="M30 30v26"/><rect class="s-f" x="30" y="41" width="80" height="4"/><path class="s-l" d="M34 32l5 22 5-22 5 22 5-22 5 22 5-22 5 22 5-22 5 22 6-22" stroke-width="1.6"/><path class="s-l" d="M18 56v18"/></svg><b data-es="Simple efecto, retorno por muelle" data-eu="Efektu bakuna, malgukiz itzulia"></b><small data-es="vástago recogido en reposo" data-eu="zurtoina barruan atsedenean"></small></div>
       <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="12" y="30" width="72" height="26"/><path class="s-l" d="M66 30v26"/><rect class="s-f" x="66" y="41" width="44" height="4"/><path class="s-l" d="M14 32l5 22 5-22 5 22 5-22 5 22 5-22 5 22 5-22 6 22 5-22" stroke-width="1.6"/><path class="s-l" d="M78 56v18"/></svg><b data-es="Simple efecto, vástago extendido" data-eu="Efektu bakuna, zurtoina kanpoan"></b><small data-es="el muelle está detrás: con aire entra" data-eu="malgukia atzean dago: airearekin sartzen da"></small></div>
       <div class="simbolo"><svg viewBox="0 0 120 90"><rect class="s-l" x="22" y="24" width="38" height="38"/><rect class="s-l" x="60" y="24" width="38" height="38"/><path class="s-l" d="M34 60V30M30 34l4-6 4 6M50 62v-10M45 52h10"/><path class="s-l" d="M72 24L86 56M83 50l3 6 1-7M72 62v-10M67 52h10"/><path class="s-l" d="M22 43h-8M14 36v14M14 36a7 7 0 0 0 0 14"/><path class="s-l" d="M98 43l3-6 4 12 4-12 3 6" stroke-width="1.8"/><path class="s-l" d="M72 24v-10M72 62v12M86 62v6M82 68h8l-4 6z"/></svg><b data-es="Válvula 3/2 NC" data-eu="3/2 balbula NC"></b><small data-es="pulsador y retorno por muelle" data-eu="sakagailua eta malgukiz itzulia"></small></div>
-      <div class="simbolo"><svg viewBox="0 0 120 90"><circle class="s-l" cx="60" cy="45" r="14"/><circle class="s-f" cx="60" cy="45" r="3.5"/><path class="s-l" d="M60 31V12"/></svg><b data-es="Fuente de presión" data-eu="Presio-iturria"></b><small data-es="aire comprimido de la red" data-eu="sareko aire konprimitua"></small></div>
+      <div class="simbolo"><svg viewBox="0 0 120 90"><path class="s-l" d="M60 34l15 26H45z"/><path class="s-l" d="M60 34V12"/></svg><b data-es="Fuente de presión" data-eu="Presio-iturria"></b><small data-es="triángulo blanco = aire comprimido" data-eu="triangelu zuria = aire konprimitua"></small></div>
     </div>
     <figure class="fig circ"><svg viewBox="0 0 300 230" role="img" aria-label="Circuito: cilindro de simple efecto mandado por válvula 3/2 NC">
       <!-- cilindro -->
@@ -135,7 +135,7 @@
       <path class="s-l" d="M144 140L158 172M155 166l3 6 1-7M144 178v-10M139 168h10"/>
       <path class="s-l" d="M94 159h-8M86 152v14M86 152a7 7 0 0 0 0 14"/><path class="s-l" d="M170 159l3-6 4 12 4-12 4 12 3-6" stroke-width="1.8"/>
       <path class="s-l" d="M144 178v22M158 178v6M154 184h8l-4 6z"/>
-      <circle class="s-l" cx="144" cy="212" r="9"/><circle class="s-f" cx="144" cy="212" r="2.6"/>
+      <path class="s-l" d="M144 200l9 16h-18z"/>
       <text class="s-t" x="148" y="136" style="font-size:12px">2</text><text class="s-t" x="148" y="197" style="font-size:12px">1</text><text class="s-t" x="166" y="197" style="font-size:12px">3</text>
       <text class="s-t" x="196" y="164" style="font-size:13px">1.1</text>
     </svg><figcaption data-es="Circuito básico: la válvula 3/2 NC (1.1) manda el cilindro (1.0)" data-eu="Oinarrizko zirkuitua: 3/2 NC balbulak (1.1) zilindroa (1.0) agintzen du"></figcaption></figure>
@@ -279,7 +279,8 @@
     // ---- alimentación: fuente → vía 1 (siempre con presión) ----
     var tub1 = [[106, 248], [P1[0], 248], [P1[0], P1[1]]];
     s += tubo("M106 248H" + P1[0] + "V" + P1[1], NAR);
-    s += '<circle cx="98" cy="248" r="8" fill="#fff" stroke="' + MAR + '" stroke-width="2"/><circle cx="98" cy="248" r="2.4" fill="' + MAR + '"/>';
+    // fuente de presión: triángulo blanco con la punta hacia el tubo
+    s += '<path d="M106 248L90 239V257Z" fill="#fff" stroke="' + MAR + '" stroke-width="2" stroke-linejoin="round"/>';
     s += '<text class="txt-s" x="84" y="240" text-anchor="end">' + T("red 6 bar", "sarea 6 bar") + '</text>';
     // ---- escape 3 ----
     s += '<path d="M' + P3[0] + ' ' + P3[1] + 'v8" stroke="' + MAR + '" stroke-width="2"/><path d="M' + (P3[0] - 5) + ' ' + (P3[1] + 8) + 'h10l-5 7z" fill="#fff" stroke="' + MAR + '" stroke-width="1.5"/>';

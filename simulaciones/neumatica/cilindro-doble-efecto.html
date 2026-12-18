@@ -17,6 +17,8 @@
 .ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #242d5f}
 .fila-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .circ svg{max-width:460px;margin:0 auto}
+.pasos{display:grid;gap:10px;align-content:start}
+.pasos .card{padding:12px 16px}
 .calc p{margin:0 0 4px}
 .calc .formula{font-size:15px;display:block;width:fit-content;max-width:100%}
 </style>
@@ -118,13 +120,15 @@
       <p class="es">Si el émbolo llega al final de la carrera a toda velocidad, <b>golpea</b> la culata: ruido, vibraciones y piezas rotas. La <span class="clave">amortiguación</span> lo <b>frena en los últimos milímetros</b>.</p>
       <p class="eu">Enboloa ibilbidearen amaierara abiadura osoan iristen bada, kulata <b>kolpatzen</b> du: zarata, bibrazioak eta pieza hautsiak. <span class="clave">Amortiguazioak</span> <b>azken milimetroetan balaztatzen</b> du.</p>
     </div>
+    <div class="dos">
     <figure class="fig"><svg id="svg-a" viewBox="0 0 340 246" role="img" aria-label="Cómo funciona la amortiguación"></svg>
       <figcaption data-es="Culata delantera vista por dentro, avanzando hacia la derecha" data-eu="Aurreko kulata barrutik ikusita, eskuinerantz aurreratzen"></figcaption></figure>
-    <div class="rejilla">
+    <div class="pasos">
       <div class="card"><h3 class="es">1. Lejos del final</h3><h3 class="eu">1. Amaieratik urrun</h3><p class="es">El aire de delante sale <b>libre</b> por el agujero grande hacia la toma B.</p><p class="eu">Aurreko airea <b>libre</b> ateratzen da zulo handitik B sarrerarantz.</p></div>
       <div class="card"><h3 class="es">2. Entra la espiga</h3><h3 class="eu">2. Ziria sartzen da</h3><p class="es">La espiga del émbolo <b>tapa</b> el agujero grande. El aire que queda delante se queda <b>atrapado</b>, se comprime y frena el émbolo.</p><p class="eu">Enboloaren ziriak zulo handia <b>ixten</b> du. Aurrean geratzen den airea <b>harrapatuta</b> geratzen da, konprimitu egiten da eta enboloa balaztatzen du.</p></div>
       <div class="card"><h3 class="es">3. Tornillo de regulación</h3><h3 class="eu">3. Erregulazio-torlojua</h3><p class="es">El aire atrapado solo puede salir por un paso pequeño. Con el tornillo lo abres o cierras: <b>más cerrado → frena más</b>.</p><p class="eu">Harrapatutako airea pasabide txiki batetik bakarrik atera daiteke. Torlojuarekin ireki edo ixten duzu: <b>itxiago → gehiago balaztatzen du</b>.</p></div>
       <div class="card"><h3 class="es">4. Al arrancar</h3><h3 class="eu">4. Abiatzean</h3><p class="es">Para salir rápido del final, un pequeño <b>antirretorno</b> deja entrar el aire sin pasar por el tornillo.</p><p class="eu">Amaieratik azkar ateratzeko, <b>atzera-ezin</b> txiki batek airea sartzen uzten du torlojutik pasatu gabe.</p></div>
+    </div>
     </div>
     <p class="nota es">Prueba en el «Simulador» a quitar la amortiguación con el regulador muy abierto: verás el golpe al final.</p>
     <p class="nota eu">Probatu «Simulagailua» atalean amortiguazioa kentzen erregulagailua oso irekita dagoela: amaieran kolpea ikusiko duzu.</p>
@@ -295,7 +299,8 @@
     // alimentación y escapes
     var tP = [[148, 274], [P1[0], 274], [P1[0], P1[1]]];
     s += tubo(linea(tP), NAR);
-    s += '<circle cx="140" cy="274" r="8" fill="#fff" stroke="' + MAR + '" stroke-width="2"/><circle cx="140" cy="274" r="2.4" fill="' + MAR + '"/>';
+    // fuente de presión: triángulo blanco con la punta hacia el tubo
+    s += '<path d="M148 274L132 265V283Z" fill="#fff" stroke="' + MAR + '" stroke-width="2" stroke-linejoin="round"/>';
     s += '<text class="txt-s" x="126" y="270" text-anchor="end">' + T("red 6 bar", "sarea 6 bar") + '</text>';
     [P5, P3].forEach(function(p){ s += '<path d="M' + p[0] + ' ' + p[1] + 'v7" stroke="' + MAR + '" stroke-width="1.9"/><path d="M' + (p[0] - 4.5) + ' ' + (p[1] + 7) + 'h9l-4.5 6z" fill="#fff" stroke="' + MAR + '" stroke-width="1.4"/>'; });
     s += '<text class="txt" x="' + (P4[0] - 9) + '" y="' + (VY - 3) + '">4</text><text class="txt" x="' + (P2[0] + 3) + '" y="' + (VY - 3) + '">2</text>';
@@ -520,7 +525,7 @@
     s += simVal52(112, 180, 38);
     s += '<path class="s-l" d="M68 122v34h93v24M182 122v20h-5v38"/>';
     s += '<path class="s-l" d="M169 218v22M158 218v5M180 218v5"/><path class="s-l" d="M154 223h8l-4 6zM176 223h8l-4 6z" stroke-width="1.4"/>';
-    s += '<circle class="s-l" cx="169" cy="250" r="9"/><circle class="s-f" cx="169" cy="250" r="2.6"/>';
+    s += '<path class="s-l" d="M169 240l9 16h-18z"/>';   // fuente de presión
     s += '<text class="s-t" x="150" y="176" style="font-size:11px">4</text><text class="s-t" x="181" y="176" style="font-size:11px">2</text>';
     s += '<text class="s-t" x="146" y="232" style="font-size:11px">5</text><text class="s-t" x="173" y="236" style="font-size:11px">1</text><text class="s-t" x="187" y="232" style="font-size:11px">3</text>';
     s += '<text class="s-t" x="218" y="204" style="font-size:12px">1.1</text>';

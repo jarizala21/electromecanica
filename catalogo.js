@@ -733,7 +733,7 @@ self.CATALOGO = {
         {
           "id": "actuadores",
           "tema": "Actuadores",
-          "imagen": "aleatoria",
+          "imagen": "imagenes/sub-neumatica-actuadores.webp",
           "icono": "simulacion",
           "descripcion": "Cilindros, actuadores de giro, pinzas, ventosas y motores.",
           "eu": {
@@ -2283,6 +2283,22 @@ self.CATALOGO = {
 };
 
 self.VERSIONES = [
+  {
+    "version": "0.9",
+    "fecha": "18/12/2026",
+    "es": [
+      "Neumática › Actuadores: el botón del menú tiene la foto de un cilindro.",
+      "Cilindros de simple y doble efecto: la fuente de presión se dibuja con su símbolo (triángulo blanco), no con un círculo.",
+      "Cilindro de doble efecto › Amortiguación: los 4 pasos salen a la derecha del dibujo.",
+      "Pinzas neumáticas › Simulador: unos puntitos enseñan por dónde entra el aire (naranja) y por dónde sale al escape (azul)."
+    ],
+    "eu": [
+      "Pneumatika › Eragingailuak: menuko botoiak zilindro baten argazkia du.",
+      "Efektu bakuneko eta bikoitzeko zilindroak: presio-iturria bere ikurrarekin marrazten da (triangelu zuria), ez zirkulu batekin.",
+      "Efektu bikoitzeko zilindroa › Amortiguazioa: 4 urratsak marrazkiaren eskuinean ateratzen dira.",
+      "Pintza neumatikoak › Simulagailua: puntu batzuek erakusten dute airea nondik sartzen den (laranja) eta nondik ateratzen den ihesera (urdina)."
+    ]
+  },
   {
     "version": "0.8",
     "fecha": "17/12/2026",
